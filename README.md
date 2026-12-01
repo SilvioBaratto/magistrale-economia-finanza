@@ -36,9 +36,9 @@ tutte le lezioni di un insegnamento in ordine di data.
 
 | Insegnamento | Appunti | Sintesi |
 |---|---|---|
-| Econometria | [PDF](dispense/appunti/01-econometria.pdf) · 172 pp | [PDF](dispense/appunti-sintetici/01-econometria.pdf) · 97 pp |
-| Legislazione Bancaria — modulo 2 | [PDF](dispense/appunti/04-legislazione-bancaria-2.pdf) · 182 pp | [PDF](dispense/appunti-sintetici/04-legislazione-bancaria-2.pdf) · 99 pp |
-| Finanza Strategica | [PDF](dispense/appunti/11-finanza-strategica.pdf) · 148 pp | [PDF](dispense/appunti-sintetici/11-finanza-strategica.pdf) · 85 pp |
+| Econometria | [PDF](dispense/appunti/01-econometria.pdf) · 187 pp | [PDF](dispense/appunti-sintetici/01-econometria.pdf) · 97 pp |
+| Legislazione Bancaria — modulo 2 | [PDF](dispense/appunti/04-legislazione-bancaria-2.pdf) · 204 pp | [PDF](dispense/appunti-sintetici/04-legislazione-bancaria-2.pdf) · 110 pp |
+| Finanza Strategica | [PDF](dispense/appunti/11-finanza-strategica.pdf) · 159 pp | [PDF](dispense/appunti-sintetici/11-finanza-strategica.pdf) · 91 pp |
 
 ### Econometria
 
@@ -52,6 +52,7 @@ tutte le lezioni di un insegnamento in ordine di data.
 | 20/11/2026 | Collinearità, Frisch-Waugh-Lovell e introduzione al test F | [nota](obsidian/01-Econometria/appunti/2026-11-20%20Collinearita%CC%80%2C%20Frisch-Waugh-Lovell%20e%20introduzione%20al%20test%20F.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-11-20%20Collinearita%CC%80%2C%20Frisch-Waugh-Lovell%20e%20introduzione%20al%20test%20F.md) |
 | 26/11/2026 | registrazione interrotta dall'allarme antincendio, unita in ordine (prima parte sopra, seconda parte sotto) | [nota](obsidian/01-Econometria/appunti/2026-11-26%20Test%20F%20e%20standard%20error%20robusti%20di%20White.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-11-26%20Test%20F%20e%20standard%20error%20robusti%20di%20White.md) |
 | 27/11/2026 | Test di eteroschedasticità: Breusch-Pagan e White | [nota](obsidian/01-Econometria/appunti/2026-11-27%20Test%20di%20eteroschedasticita%CC%80%20Breusch-Pagan%20e%20White.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-11-27%20Test%20di%20eteroschedasticita%CC%80%20Breusch-Pagan%20e%20White.md) |
+| 01/12/2026 | Serie storiche, stazionarietà e autocorrelogramma | [nota](obsidian/01-Econometria/appunti/2026-12-01%20Serie%20storiche%2C%20stazionariet%C3%A0%20e%20autocorrelogramma.md) | — |
 
 ### Legislazione Bancaria — modulo 2
 
@@ -66,6 +67,7 @@ tutte le lezioni di un insegnamento in ordine di data.
 | 24/11/2026 | Governo societario delle banche: organi, deleghe e non esecutivi | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-11-24%20Governo%20societario%20delle%20banche%20organi%2C%20deleghe%20e%20non%20esecutivi.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-11-24%20Governo%20societario%20delle%20banche%20organi%2C%20deleghe%20e%20non%20esecutivi.md) |
 | 26/11/2026 | Comitati endoconsiliari, controlli interni e remunerazioni | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-11-26%20Comitati%20endoconsiliari%2C%20controlli%20interni%20e%20remunerazioni.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-11-26%20Comitati%20endoconsiliari%2C%20controlli%20interni%20e%20remunerazioni.md) |
 | 27/11/2026 | I poteri di intervento e la vigilanza ispettiva | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-11-27%20I%20poteri%20di%20intervento%20e%20la%20vigilanza%20ispettiva.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-11-27%20I%20poteri%20di%20intervento%20e%20la%20vigilanza%20ispettiva.md) |
+| 01/12/2026 | Ispezioni bancarie: rapporto ispettivo e sanzioni | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-12-01%20Ispezioni%20bancarie%20rapporto%20ispettivo%20e%20sanzioni.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-12-01%20Ispezioni%20bancarie%20rapporto%20ispettivo%20e%20sanzioni.md) |
 
 ### Finanza Strategica
 
@@ -79,6 +81,7 @@ tutte le lezioni di un insegnamento in ordine di data.
 | 24/11/2026 | Metodi DCF, terminal value e modelli multi-step | [nota](obsidian/11-Finanza-Strategica/appunti/2026-11-24%20Metodi%20DCF%2C%20terminal%20value%20e%20modelli%20multi-step.md) | [nota](obsidian/11-Finanza-Strategica/appunti-sintetici/2026-11-24%20Metodi%20DCF%2C%20terminal%20value%20e%20modelli%20multi-step.md) |
 | 26/11/2026 | Terminal value, VAM e domande di teoria | [nota](obsidian/11-Finanza-Strategica/appunti/2026-11-26%20Terminal%20value%2C%20VAM%20e%20domande%20di%20teoria.md) | [nota](obsidian/11-Finanza-Strategica/appunti-sintetici/2026-11-26%20Terminal%20value%2C%20VAM%20e%20domande%20di%20teoria.md) |
 | 27/11/2026 | Multipli di borsa, criticità e mappe del valore | [nota](obsidian/11-Finanza-Strategica/appunti/2026-11-27%20Multipli%20di%20borsa%2C%20criticita%CC%80%20e%20mappe%20del%20valore.md) | [nota](obsidian/11-Finanza-Strategica/appunti-sintetici/2026-11-27%20Multipli%20di%20borsa%2C%20criticita%CC%80%20e%20mappe%20del%20valore.md) |
+| 01/12/2026 | Tipi di integrazione e valore delle sinergie | [nota](obsidian/11-Finanza-Strategica/appunti/2026-12-01%20Tipi%20di%20integrazione%20e%20valore%20delle%20sinergie.md) | [nota](obsidian/11-Finanza-Strategica/appunti-sintetici/2026-12-01%20Tipi%20di%20integrazione%20e%20valore%20delle%20sinergie.md) |
 
 ## Formulari
 
