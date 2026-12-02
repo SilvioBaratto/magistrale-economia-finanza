@@ -5,6 +5,7 @@ fonte: Audio/legislazione_bancaria_2/legislazione_bancaria_2_2026-12-01.txt
 tipo: appunti-lezione
 tags: [appunti, legislazione-bancaria-2]
 revisione: trascrizione gpt-transcribe ripulita, fedele al parlato
+integrato: 2026-12-01
 ---
 
 # Ispezioni bancarie: rapporto ispettivo e sanzioni

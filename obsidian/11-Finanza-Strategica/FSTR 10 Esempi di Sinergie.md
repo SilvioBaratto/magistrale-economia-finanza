@@ -44,6 +44,10 @@ Swisscom ha rivisto le previsioni di EBITDA per il 2024 perché doveva contabili
 
 I due soggetti sono operatori di telecomunicazioni che servono lo stesso mercato nazionale: l'integrazione è orizzontale. Al closing la forma giuridica è l'acquisto delle azioni, perché Vodafone Italia conserva la propria identità societaria.
 
+### Ykone e Digital Dust (2026)
+
+Ykone, agenzia di influencer marketing specializzata nel lusso, ha acquisito Digital Dust, anch'essa attiva nell'influencer marketing e nella produzione di contenuti digitali e forte nel settore beauty. Le due imprese operano nella stessa linea di business: l'integrazione è orizzontale. Trattandosi di società di servizi, ciò che si condivide non sono impianti o mezzi ma persone, e le sinergie possono quindi riguardare le risorse. Un'altra possibile fonte di sinergie sono i clienti: l'esperienza nel beauty completa il portafoglio di Ykone, più concentrato sul lusso, e poiché il beauty comprende sia il consumo sia il lusso, le clientele delle due agenzie possono incrociarsi.
+
 ## Integrazione verticale
 
 Nei casi di questo gruppo l'impresa estende il proprio controllo verso i fornitori (a monte) o verso il cliente finale (a valle).
@@ -60,6 +64,10 @@ Il 20 gennaio 2022 è stata costituita a Rozzano (Milano) Medtruck Srl, società
 
 La stampa specializzata parla di prosecuzione dell'integrazione verticale della logistica da parte di Msc anche in Italia: alle attività già presidiate (trasporto marittimo, terminal portuali, rimorchio portuale, spedizioni intermodali) si aggiunge il trasporto su strada dei container. Questo stadio segue il trasporto marittimo nella catena logistica, quindi l'espansione è verso valle. La forma dell'operazione è una **joint venture**, cioè una società costituita con un partner: non è né una fusione né un acquisto di azioni.
 
+### Msc e Jobson (2026)
+
+Msc, attiva nel trasporto marittimo con le crociere e i container, acquisisce il controllo di Jobson, società che esegue manutenzioni e riparazioni sulle flotte: i servizi tecnici sono la sua attività principale. Msc incorpora così un fornitore di servizi tecnici per le proprie navi: l'integrazione è verticale a monte. Avere il fornitore in casa può ridurre il fermo delle navi, che pesa perché una nave ferma non produce e i suoi costi sono fissi: più si accorcia il tempo di manutenzione della flotta, più si guadagna.
+
 ### Hermès e i fornitori italiani (2023)
 
 Nell'ottobre 2023 Eric du Halgouët, responsabile finanziario di Hermès, ha indicato che il pellettiere francese potrebbe investire nei subfornitori italiani di abbigliamento e calzature con cui già collabora, integrando ulteriormente in azienda le catene di fornitura. Non si tratta di un'operazione conclusa ma di un'intenzione dichiarata, senza indicazione di società target o di tempi. Investire nei propri fornitori è integrazione verticale a monte.
@@ -71,6 +79,10 @@ Nel novembre 2025 la stampa di settore ha riportato l'acquisto di circa il 15% d
 Nell'ottobre 2024 (notizia del 21 ottobre) Gruppo Mastrotto, player conciario italiano che opera in moda, automotive e interior design, ha acquisito la maggioranza della portoghese Coindu (Componentes Para A Indústria Automóvel). Coindu progetta e produce interni automobilistici di alta qualità in pelle e tessuto, in particolare rivestimenti per sedili e interni auto, con processi e finiture distintive. L'operazione è avvenuta con un apporto di capitale, nella forma di un aumento di capitale sottoscritto da Mastrotto, per sostenere il rilancio dell'impresa; i termini finanziari non sono stati resi noti e Coindu mantiene marchio, strategia produttiva e indipendenza sul mercato.
 
 Per Coindu l'operazione significa entrare in un gruppo leader nel settore della pelle e rafforzare stabilità finanziaria e operativa. Per Gruppo Mastrotto, nelle parole della presidente Chiara Mastrotto, rafforza l'integrazione a valle e consente sinergie sia sui ricavi sia sulla struttura dei costi: aumenta la capacità di fornire soluzioni complete per gli interni auto e consolida la posizione sul mercato globale. Un gruppo che produce pelle si sposta verso la produzione di componenti finiti per il costruttore di automobili, cioè verso il cliente finale della filiera: l'integrazione è verticale a valle.
+
+### NewPrinces e Carrefour Italia (2025)
+
+NewPrinces, gruppo alimentare, ha acquistato Carrefour Italia, la catena di supermercati. Un produttore di beni alimentari che acquisisce i punti vendita in cui i beni sono venduti estende il proprio controllo alla rete distributiva, cioè verso il consumatore finale: l'integrazione è verticale a valle. I valori dell'operazione sono esaminati nel capitolo sui [[FSTR 06 Multipli di Borsa lez01|multipli di borsa]].
 
 ## Portafogli ampi di marchi
 
@@ -117,9 +129,15 @@ Unilever presenta la stessa struttura su scala maggiore, con decine di marchi in
 
 Gli elenchi di marchi riportati sopra per Virgin, Nestlé, P&G e Unilever corrispondono a portafogli anteriori a cessioni successive. P&G ha ceduto, tra gli altri, Pringles (a Kellogg, nel 2012), Iams (a Mars), Duracell (a Berkshire Hathaway) e Wella, Clairol, CoverGirl e Max Factor (a Coty). Unilever ha ceduto Skippy (a Hormel, nel 2013), Wish-Bone (a Pinnacle Foods, nel 2013), Slim-Fast (a Kainos Capital, nel 2014) e Ragù e Bertolli (a Mizkan). Nestlé ha venduto a Ferrero le attività dolciarie negli Stati Uniti, con marchi come Butterfinger, Nerds, SweeTarts, Laffy Taffy e Wonka (accordo del gennaio 2018, 2,8 miliardi di USD), e Virgin America è stata venduta ad Alaska Air Group nel 2016.
 
+## Acquisizioni seriali
+
+Bending Spoons compie acquisizioni in serie ed è diventata un caso di studio. Tra le società rilevate ci sono WeTransfer, per l'invio di file di grandi dimensioni, Vimeo, per la condivisione di video, Eventbrite, per la creazione di eventi, ed Evernote, per note e agende. Operano tutte nel settore informatico, ma con prodotti molto diversi tra loro, e le operazioni non sono piccole: raggiungono importi dell'ordine dei miliardi.
+
+Ciò che accomuna le acquisizioni non è la correlazione tra i prodotti ma il metodo. Bending Spoons applica a ogni società la propria strategia e il proprio modo di gestire, rivoluziona l'impresa e ne aumenta la redditività.
+
 ## Forme giuridiche dell'integrazione
 
-Le tre forme giuridiche (fusione per unione, fusione per incorporazione, acquisto delle azioni) sono definite nel capitolo sulle [[FSTR 11 Le Sinergie|sinergie]]. Per ciascuna sono riportati due casi.
+Le tre forme giuridiche (fusione per unione, fusione per incorporazione, acquisto delle azioni) sono definite nel capitolo sulle [[FSTR 11 Le Sinergie|sinergie]]. Per ciascuna sono riportati alcuni casi.
 
 ## Fusione per unione
 
@@ -161,6 +179,10 @@ TDR Capital, società europea di private equity, ha acquisito da H.I.G. Capital 
 
 In entrambi i casi l'acquirente è un investitore finanziario e la società acquistata conserva la propria identità giuridica.
 
+### Kering e Raselli Franco Group (2026)
+
+Kering ha acquisito il 20% di Raselli Franco Group, impresa italiana già partner del gruppo, con l'intento di rilevarne l'intero capitale, anche progressivamente negli anni. Partire da una quota e salire per tappe consente di arrivare al controllo e di acquisire il business.
+
 ## Quadro riassuntivo
 
 | Operazione | Anno | Profilo industriale | Forma |
@@ -168,15 +190,20 @@ In entrambi i casi l'acquirente è un investitore finanziario e la società acqu
 | Valpizza e La Pizza +1 | 2021 | orizzontale (il piano prevede anche una componente verticale) | acquisizione di partecipazione, in add-on |
 | TeamSystem e Multifatture, MultiCAF, Brainware, Millesimo | 2025 | orizzontale | acquisizione di attività scorporate e di società |
 | Swisscom e Vodafone Italia | 2024 | orizzontale | acquisto del 100% delle azioni |
+| Ykone e Digital Dust | 2026 | orizzontale | acquisizione |
 | illycaffè e Capitani | 2025 | verticale a monte | acquisto dell'80% |
 | Msc e Medtruck | 2022 | verticale, a valle del trasporto marittimo | joint venture (80% Medlog, 20% Miele) |
+| Msc e Jobson | 2026 | verticale a monte (fornitore di manutenzione) | acquisizione del controllo |
 | Hermès e i fornitori italiani | 2023 | verticale a monte | intenzione dichiarata, nessuna operazione |
 | Gruppo Mastrotto e Coindu | 2024 | verticale a valle | maggioranza con aumento di capitale |
+| NewPrinces e Carrefour Italia | 2025 | verticale a valle | acquisizione |
 | Virgin | | conglomerale | partecipazioni e licenze del marchio |
 | Nestlé, Procter & Gamble, Unilever | | affine nel largo consumo, con tratti conglomerali | portafogli di marchi |
+| Bending Spoons | | stesso settore (informatico), prodotti eterogenei | acquisizioni seriali |
 | Eni: Matrìca e Novamont | 2025 | interna al gruppo Eni | fusione (per unione secondo la classificazione adottata; si veda sopra) |
 | Mila e Brimi | 2026 | orizzontale | fusione per unione |
 | Friulsider e SI.COP Etanco | 2024 | stesso settore, interna al gruppo Simpson Strong-Tie | fusione per incorporazione |
 | Leonardo e UTM | 2024 | riorganizzazione societaria interna | fusione per incorporazione |
 | LBO France e Amahorse | 2025 | acquirente finanziario | acquisto della maggioranza |
 | TDR Capital e Acqua & Sapone | 2024 | acquirente finanziario | acquisto della maggioranza |
+| Kering e Raselli Franco Group | 2026 | impresa già partner dell'acquirente | acquisto del 20%, con l'intento di arrivare al controllo |

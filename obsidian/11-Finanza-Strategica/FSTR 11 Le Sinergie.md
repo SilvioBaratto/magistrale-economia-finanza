@@ -20,13 +20,19 @@ Le operazioni di crescita esterna si classificano secondo due profili: quello in
 
 ### Profilo industriale
 
-Un'integrazione **orizzontale** riunisce imprese che operano nella stessa linea di business. Nell'integrazione **verticale** un'impresa estende il proprio controllo a monte, verso le materie prime, oppure a valle, verso il consumatore finale. Le integrazioni **conglomerali** coinvolgono aziende che operano in settori non correlati; un esempio è il gruppo Tata, presente tra l'altro nella ristorazione, nell'acciaio, nell'auto e negli hotel.
+Un'integrazione **orizzontale** riunisce imprese che operano nella stessa linea di business e nella stessa fase della filiera produttiva. Uno degli scopi è aumentare la quota di mercato, e quindi la base di clienti, a scapito dei concorrenti o assorbendo un concorrente. Una base di clienti più ampia consente [[FSTR 12 Valutazione Operazioni di Integrazione|economie di scala]]: un servizio di assistenza già esistente può gestire anche le richieste dei clienti dell'impresa acquisita, senza crearne un secondo. L'integrazione permette inoltre di condividere risorse produttive e commerciali: un agente di vendita già retribuito può proporre anche i prodotti dell'impresa acquisita e la stessa risorsa vende due tipi di prodotto anziché uno.
+
+Nell'integrazione **verticale** un'impresa estende il proprio controllo a monte, verso le materie prime, oppure a valle, verso il consumatore finale. L'integrazione a monte porta l'impresa a controllare fornitori, produttori di materie prime o di componenti, e può garantire la continuità degli approvvigionamenti: quando le alternative sono scarse o costose, il fornitore può aumentare il prezzo o dilatare i tempi di consegna, e l'impresa ne subisce le condizioni. Si acquista l'impresa, anziché un macchinario, quando la sua capacità dipende dalle competenze delle persone che vi lavorano, che l'acquisto di un impianto non riproduce.
+
+Nell'integrazione a valle, rilevando il punto vendita, ad esempio un produttore di occhiali che acquista i negozi di ottica, l'impresa vi colloca i propri prodotti al posto di quelli dei concorrenti e lo allestisce in modo coerente con la propria immagine aziendale. L'integrazione a valle può riguardare anche i mezzi con cui le merci raggiungono il cliente, come una flotta di trasporto, a volte per ragioni analoghe a quelle dell'integrazione a monte.
+
+Le integrazioni **conglomerali** coinvolgono aziende che operano in settori non correlati; un esempio è il gruppo Tata, presente tra l'altro nella ristorazione, nell'acciaio, nell'auto e negli hotel. Uno scopo tipico è la diversificazione, come nella composizione di un portafoglio di titoli: un grande gruppo può arrivare a scegliere i settori in cui entrare in base al loro rendimento, più che alla coerenza con il proprio business. La diversificazione come ragione per integrarsi è però discussa nel capitolo sulla [[FSTR 12 Valutazione Operazioni di Integrazione|valutazione delle operazioni di integrazione]]. Il criterio è analogo a quello dei fondi di private equity, che detengono imprese di settori molto diversi senza un legame di business.
 
 ### Profilo giuridico
 
 Sotto il profilo giuridico l'integrazione assume tre forme.
 
-Nella **fusione per unione** una società nuova nasce dalle società fuse, che perdono la propria precedente identità giuridica; il loro patrimonio è trasferito nella nuova società. Nella **fusione per incorporazione** l'incorporante mantiene la propria identità, mentre le incorporate la perdono e i loro patrimoni confluiscono nell'incorporante. Il **semplice acquisto delle azioni** dell'impresa in vendita lascia invece distinte le due società: cambia chi detiene le azioni della società acquistata, che conserva la propria identità giuridica.
+Nella **fusione per unione** una società nuova nasce dalle società fuse, che perdono la propria precedente identità giuridica; il loro patrimonio è trasferito nella nuova società. I soci delle società fuse ricevono azioni o quote della società nuova, e occorre stabilire quante ne spettino a ciascuno. Nella **fusione per incorporazione** l'incorporante mantiene la propria identità, mentre le incorporate la perdono e i loro patrimoni confluiscono nell'incorporante. Il **semplice acquisto delle azioni** dell'impresa in vendita lascia invece distinte le due società: cambia chi detiene le azioni della società acquistata, che conserva la propria identità giuridica.
 
 Casi reali di ciascuna forma sono raccolti negli [[FSTR 10 Esempi di Sinergie|esempi di integrazione industriale e giuridica]].
 
@@ -86,7 +92,7 @@ Alla classificazione per origine si affianca quella per il canale attraverso cui
 | Costo del capitale | sinergie finanziarie | Modificano il tasso di attualizzazione, per un cambiamento del profilo di rischio o della struttura finanziaria. |
 | Scudi fiscali | sinergie fiscali | Aggiungono il valore dei risparmi d'imposta, ad esempio quelli legati alla deducibilità degli interessi sul nuovo debito. |
 
-La quantificazione dei tre effetti è sviluppata nel capitolo sulla [[FSTR 12 Valutazione Operazioni di Integrazione|valutazione delle operazioni di integrazione]].
+Un'integrazione tra imprese può produrre uno, due o tutti e tre gli effetti; se non ne produce alcuno, all'acquirente manca un motivo particolare per integrarsi. La quantificazione dei tre effetti è sviluppata nel capitolo sulla [[FSTR 12 Valutazione Operazioni di Integrazione|valutazione delle operazioni di integrazione]].
 
 ## Benefici privati e valore di una quota di controllo
 
@@ -128,6 +134,7 @@ La formula si ottiene separando la parte di valore che si ripartisce in proporzi
 > $$W_\alpha = (W_S + W_D)\times \alpha - \alpha\, W_{PB} + W_{PB} + W_{PB^*} = (W_S + W_D)\times \alpha + W_{PB^*} + (1-\alpha)\times W_{PB} \qquad (2)$$
 >
 > che è la formula del paragrafo precedente.
+
 ## Il valore di acquisizione delle partecipazioni di controllo
 
 ### Formula sintetica
