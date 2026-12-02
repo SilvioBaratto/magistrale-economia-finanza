@@ -40,6 +40,8 @@ Questi dati sono molto diversi dai dati in cross-section: si tratta di dati **di
 >
 > **Figura 2** — Stima della distribuzione di probabilità dei tassi per decadi. Si nota che la distribuzione di $Y_t$ tende a cambiare nel tempo (forma e posizione delle distribuzioni stimate cambiano decade per decade), quindi è difficile ipotizzare che le osservazioni siano identicamente distribuite.
 
+Nel modello di regressione l'ipotesi I.I.D. comprende, oltre all'indipendenza, l'identica distribuzione delle osservazioni: tutte le unità provengono da una popolazione omogenea, descritta da un'unica distribuzione di probabilità e quindi da un'unica media e un'unica varianza.
+
 ## Notazione: ritardi, differenza prima, variazione percentuale
 
 > [!abstract] Definizione
@@ -55,6 +57,8 @@ Questi dati sono molto diversi dai dati in cross-section: si tratta di dati **di
 > $$
 > 100\times[\log Y_t - \log Y_{t-1}] = 100\times[\log(Y_{t-1}+\Delta Y_t)-\log Y_{t-1}] \approx 100\times\frac{\Delta Y_t}{Y_{t-1}}, \quad \text{se } \Delta Y_t \to 0.
 > $$
+
+La differenza prima misura la variazione tra due periodi consecutivi, che per un'attività finanziaria è ciò che determina il guadagno o la perdita. Poiché una variazione assoluta non dice quanto pesi rispetto al livello della serie, si considera la differenza dei logaritmi, definita per serie a valori strettamente positivi, come i prezzi, e interpretabile come rendimento. La variazione su $j$ periodi è $Y_t-Y_{t-j}$ (con dati giornalieri un anno corrisponde a circa 252 giorni di contrattazione).
 
 ## La trasformazione logaritmica e la stabilizzazione della varianza
 
@@ -487,6 +491,8 @@ Quindi l'idea è considerare modelli che, oltre a relazioni statiche tra variabi
 > - la varianza di $Y_t$ non dipende da $t$, $\mathrm{Var}(Y_t)=\sigma^2$;
 > - la struttura di dipendenza lineare dipende solo dalla distanza tra due osservazioni: $\mathrm{Cov}(Y_s,Y_t)=\gamma_{t-s}$.
 >
+> La terza condizione interviene nella stima dei coefficienti: nell'AR(1) lo stimatore OLS di $\beta$ è il rapporto tra la covarianza campionaria di $Y_t$ e $Y_{t-1}$ e la varianza campionaria di $Y_{t-1}$, calcolate su tutte le coppie di osservazioni contigue. Se la dipendenza tra osservazioni contigue cambia nel tempo, la stima è una media dei coefficienti dei diversi periodi, pesata con il contributo di ciascun periodo alla varianza di $Y_{t-1}$ (coincide con la media semplice solo se le varianze sono uguali), e non coincide con nessuno di essi: per avere un unico parametro valido dall'inizio alla fine del campione la dipendenza deve essere stabile.
+>
 > Un altro caso di endogenità si ha con errore autocorrelato ed endogena ritardata. Si consideri il modello
 > $$
 > Y_t = \beta_1+\beta_2 X_t+\beta_3 Y_{t-1}+\varepsilon_t, \qquad \varepsilon_t=\rho\varepsilon_{t-1}+\upsilon_t.
@@ -514,6 +520,12 @@ Quindi l'idea è considerare modelli che, oltre a relazioni statiche tra variabi
 > E[Y_t] = \sum_{j=0}^{\infty}\beta_1^j E[\epsilon_{t-j}] = 0,
 > $$
 > che non dipende da $t$.
+>
+> Senza l'ipotesi $\beta_0=0$ la media marginale si ricava come segue. Con $|\beta_1|<1$ il processo è stazionario, quindi $E[Y_t]=E[Y_{t-1}]=\mu$, e il valore atteso di $Y_t=\beta_0+\beta_1Y_{t-1}+\epsilon_t$ diventa $\mu=\beta_0+\beta_1\mu$, da cui
+> $$
+> E[Y_t]=\frac{\beta_0}{1-\beta_1}.
+> $$
+> La media condizionale $E[Y_t|Y_{t-1}]=\beta_0+\beta_1Y_{t-1}$ varia invece con $Y_{t-1}$. La stazionarietà è un'ipotesi sui momenti marginali e non su quelli condizionali; i due sono comunque legati, perché dalla media condizionale si ricava quella marginale.
 >
 > La varianza non dipende da $t$ solo se $|\beta_1|<1$:
 > $$

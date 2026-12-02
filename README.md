@@ -19,8 +19,8 @@ Un PDF per insegnamento, generato dalle note Obsidian.
 |---|---|---|---|---|
 | Econometria | EM0004 | [PDF](dispense/01-econometria.pdf) | 148 | [note](obsidian/01-Econometria/) |
 | Legislazione Bancaria — modulo 1 | EM2101 | [PDF](dispense/03-legislazione-bancaria-1.pdf) | 197 | [note](obsidian/03-Legislazione-Bancaria-1/) |
-| Legislazione Bancaria — modulo 2 | EM2101 | [PDF](dispense/04-legislazione-bancaria-2.pdf) | 187 | [note](obsidian/04-Legislazione-Bancaria-2/) |
-| Finanza Strategica | EM5005 | [PDF](dispense/11-finanza-strategica.pdf) | 178 | [note](obsidian/11-Finanza-Strategica/) |
+| Legislazione Bancaria — modulo 2 | EM2101 | [PDF](dispense/04-legislazione-bancaria-2.pdf) | 189 | [note](obsidian/04-Legislazione-Bancaria-2/) |
+| Finanza Strategica | EM5005 | [PDF](dispense/11-finanza-strategica.pdf) | 180 | [note](obsidian/11-Finanza-Strategica/) |
 | 14-Economia-Rischio-Assicurazioni |  | [PDF](dispense/14-economia-rischio-assicurazioni.pdf) | 114 | [note](obsidian/14-Economia-Rischio-Assicurazioni/) |
 
 ## Appunti delle lezioni
@@ -52,7 +52,7 @@ tutte le lezioni di un insegnamento in ordine di data.
 | 20/11/2026 | Collinearità, Frisch-Waugh-Lovell e introduzione al test F | [nota](obsidian/01-Econometria/appunti/2026-11-20%20Collinearita%CC%80%2C%20Frisch-Waugh-Lovell%20e%20introduzione%20al%20test%20F.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-11-20%20Collinearita%CC%80%2C%20Frisch-Waugh-Lovell%20e%20introduzione%20al%20test%20F.md) |
 | 26/11/2026 | registrazione interrotta dall'allarme antincendio, unita in ordine (prima parte sopra, seconda parte sotto) | [nota](obsidian/01-Econometria/appunti/2026-11-26%20Test%20F%20e%20standard%20error%20robusti%20di%20White.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-11-26%20Test%20F%20e%20standard%20error%20robusti%20di%20White.md) |
 | 27/11/2026 | Test di eteroschedasticità: Breusch-Pagan e White | [nota](obsidian/01-Econometria/appunti/2026-11-27%20Test%20di%20eteroschedasticita%CC%80%20Breusch-Pagan%20e%20White.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-11-27%20Test%20di%20eteroschedasticita%CC%80%20Breusch-Pagan%20e%20White.md) |
-| 01/12/2026 | Serie storiche, stazionarietà e autocorrelogramma | [nota](obsidian/01-Econometria/appunti/2026-12-01%20Serie%20storiche%2C%20stazionariet%C3%A0%20e%20autocorrelogramma.md) | — |
+| 01/12/2026 | Serie storiche, stazionarietà e autocorrelogramma | [nota](obsidian/01-Econometria/appunti/2026-12-01%20Serie%20storiche%2C%20stazionarieta%CC%80%20e%20autocorrelogramma.md) | — |
 
 ### Legislazione Bancaria — modulo 2
 

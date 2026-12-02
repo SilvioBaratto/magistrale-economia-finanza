@@ -38,6 +38,8 @@ In questo caso si utilizza la **tecnica del richiamo**: nelle lettere successive
 - l'art. **51** (vigilanza informativa);
 - l'art. **53** (vigilanza regolamentare).
 
+La tecnica evita di enumerare le condotte illecite, troppo numerose per essere elencate. L'art. 53, che comprende fra l'altro il contenimento del rischio nelle sue diverse configurazioni (comma 1, lett. b), rende così sanzionabile l'inosservanza di una parte molto estesa della disciplina prudenziale.
+
 **Comma 8.** Le sanzioni previste dai commi 1, lettere b), c), d), e), e-bis) ed e-ter), e 4 si applicano quando le infrazioni rivestono carattere rilevante, secondo i criteri definiti dalla Banca d'Italia, con provvedimento di carattere generale, tenuto conto dell'incidenza delle condotte sulla complessiva organizzazione e sui profili di rischio aziendali. (Comma autoesplicativo. Elenco delle lettere aggiornato dal d.lgs. 116/2024, che ha aggiunto la lettera e-ter.)
 
 **Comma 9.** Se il vantaggio ottenuto dall'autore della violazione come conseguenza della violazione stessa è superiore ai massimali indicati nel presente articolo, le sanzioni amministrative pecuniarie di cui al presente articolo sono elevate **fino al doppio** dell'ammontare del vantaggio ottenuto, purché tale ammontare sia determinabile. (Comma autoesplicativo.)
@@ -56,7 +58,7 @@ In questo articolo si definisce una misura alternativa: a seguito di una violazi
 
 Le sanzioni sono state inasprite nei confronti degli esponenti aziendali e restano previste anche verso il personale (già punibile prima del d.lgs. 72/2015, quando l'art. 144, comma 1, colpiva soltanto esponenti e dipendenti con una sanzione da euro 2.580 a 129.110). La sanzione amministrativa pecuniaria va da 5.000 a 5 milioni di euro: cifre volutamente elevate, perché dovrebbero costituire un disincentivo (deterrente).
 
-Nel testo vigente la banca non risponde più in solido della sanzione irrogata ai responsabili né è tenuta a esercitare il regresso nei loro confronti: l'art. 145, comma 10, che lo prevedeva, è stato abrogato dal d.lgs. 72/2015, e il comma 11 esclude oggi l'applicazione dell'art. 6 della l. 689/1981 (solidarietà dell'ente per la sanzione dovuta dal suo dipendente o rappresentante). Nel regime previgente, detto **azione surrogatoria**, per le sanzioni erogate nei confronti del personale la banca aveva l'obbligo di esperirla; se il soggetto non era in grado di pagare la propria sanzione, la banca poteva sostituirsi a lui ma doveva poi farsi restituire la somma "anticipata". Il testo previgente parlava in realtà di responsabilità solidale della banca con obbligo di esercitare il regresso verso il responsabile.
+Nel testo vigente la banca non risponde più in solido della sanzione irrogata ai responsabili né è tenuta a esercitare il regresso nei loro confronti: l'art. 145, comma 10, che lo prevedeva, è stato abrogato dal d.lgs. 72/2015, e il comma 11 esclude oggi l'applicazione degli artt. 6, 10, 11 e 16 della l. 689/1981 (l'art. 6 riguarda la solidarietà dell'ente per la sanzione dovuta dal suo dipendente o rappresentante). Nel regime previgente, detto **azione surrogatoria**, per le sanzioni erogate nei confronti del personale la banca aveva l'obbligo di esperirla; se il soggetto non era in grado di pagare la propria sanzione, la banca poteva sostituirsi a lui ma doveva poi farsi restituire la somma "anticipata". Il testo previgente parlava in realtà di responsabilità solidale della banca con obbligo di esercitare il regresso verso il responsabile.
 
 Il regolamento sul MVU prevede come destinatarie delle sanzioni solo le persone giuridiche; l'ordinamento italiano conserva la sanzione delle persone fisiche e del personale, che incide sul patrimonio di chi gestisce e controlla l'intermediario e può avere un effetto deterrente più forte.
 
@@ -73,6 +75,10 @@ d-bis) pregiudizio arrecato o arrecabile all'esercizio delle funzioni di vigilan
 (...)
 
 In questo comma si specificano i criteri che vengono tenuti in considerazione nella determinazione delle sanzioni (testo vigente dopo il d.lgs. 208/2025, che ha esteso i criteri alle penalità di mora, ha riformulato la lettera d e ha aggiunto la lettera d-bis).
+
+Il grado di responsabilità (lett. b) si valuta per ciascun soggetto: nella deliberazione di un organo collegiale, per esempio, rileva il comportamento del singolo componente che abbia chiesto chiarimenti o votato contro, anche se le conseguenze della decisione sono state comunque dannose.
+
+Alle sanzioni amministrative del TUB si applica anche la disciplina generale della l. 689/1981, per gli aspetti che l'art. 145 non regola né deroga. Prima del d.lgs. 72/2015 i criteri indicati dalla legge per graduare la sanzione erano soltanto quelli della l. 689/1981; il TUB ne detta oggi di propri nell'art. 144-quater.
 
 Il TUB indica come criteri anche le precedenti violazioni, il pregiudizio recato a terzi, il livello di cooperazione del responsabile e le potenziali conseguenze sistemiche della violazione (art. 70 dir. 2013/36/UE). La CRD VI (2024) aggiunge le sanzioni penali già irrogate per la stessa violazione, in applicazione del divieto di *bis in idem*, che la Corte di giustizia estende alle sanzioni amministrative a «colorazione penale».
 
