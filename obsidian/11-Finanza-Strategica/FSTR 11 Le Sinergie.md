@@ -47,10 +47,12 @@ Il valore di un'impresa è pari ai flussi di cassa *stand alone* attesi, cioè q
 >
 > dove $W_{acq}$ è il valore di acquisizione, $W_S$ il valore *stand alone* e $W_D$ il valore delle sinergie.
 
+Nella pratica le sinergie che formano $W_D$ si individuano e si quantificano nel piano industriale.
+
 ### Effetto delle sinergie sul valore: due casi
 
 > [!example] Esempio
-> La società B intende acquistare la società A. Per ciascuna componente il valore si ottiene dividendo il flusso di cassa (FC) per il tasso di rendimento (R), cioè come valore di una rendita perpetua a flusso costante: $W = FC/R$. Il valore *stand alone* è quindi $100/10\% = 1.000$. Il flusso differenziale da sinergie è attualizzato a un tasso proprio, l'8%, diverso da quello dei flussi *stand alone*.
+> La società B intende acquistare la società A. Per ciascuna componente il valore si ottiene dividendo il flusso di cassa (FC) per il tasso di rendimento (R), cioè come valore di una rendita perpetua a flusso costante: $W = FC/R$. Il valore *stand alone* è quindi $100/10\% = 1.000$. Il flusso differenziale da sinergie è attualizzato a un tasso proprio, l'8%, diverso da quello dei flussi *stand alone*. I due tassi differiscono perché ciascuno rispecchia i flussi che attualizza: il 10% corrisponde alla rischiosità dell'impresa *stand alone*, mentre l'8% riguarda i soli flussi da sinergie.
 >
 > Nel primo caso i flussi da sinergie ammontano a 50 e il loro valore è $50/8\% = 625$. Il valore di acquisizione è $1.000 + 625 = 1.625$.
 >
@@ -76,9 +78,9 @@ Il valore riconosciuto in un'operazione dipende da chi acquisisce. Se l'impresa 
 
 Le sinergie **generiche** si sviluppano a prescindere dal settore delle imprese e dalle parti coinvolte; un esempio è la riduzione del numero dei componenti del consiglio di amministrazione dopo l'integrazione.
 
-Le sinergie **endemiche** dipendono dal settore in cui opera l'impresa, ad esempio perché vi è un'integrazione verticale: un reparto dell'impresa acquisita viene smantellato perché già presente nell'impresa acquirente.
+Le sinergie **endemiche** dipendono dal settore in cui opera l'impresa, ad esempio perché vi è un'integrazione verticale: un reparto dell'impresa acquisita viene smantellato perché già presente nell'impresa acquirente. Un altro esempio riguarda il settore dei trasporti: due corrieri che consegnano nella stessa città senza coordinarsi riempiono i mezzi ciascuno per conto proprio; uniti, possono ottimizzare le tratte e saturare meglio i mezzi, consegnando più pacchi a parità di chilometri percorsi.
 
-Le sinergie **specifiche** dipendono dalle parti coinvolte. L'impresa A si integra con B anziché con C perché con B ottiene risparmi sui costi di trasporto dei beni; un'integrazione con un soggetto alternativo non produrrebbe lo stesso valore.
+Le sinergie **specifiche** dipendono dalle parti coinvolte. L'impresa A si integra con B anziché con C perché con B ottiene risparmi sui costi di trasporto dei beni; un'integrazione con un soggetto alternativo non produrrebbe lo stesso valore. Un altro caso è la compatibilità tecnica: un produttore di telefoni che intende acquistare un'impresa di applicazioni sceglie, tra due imprese con prodotti analoghi, quella le cui applicazioni sono già pienamente compatibili con i propri sistemi, perché con questa si genera la sinergia.
 
 I **benefici privati** maturano in capo a chi controlla l'impresa, anziché all'insieme indistinto degli investitori, ed emergono soltanto in caso di acquisizione.
 

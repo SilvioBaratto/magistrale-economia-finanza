@@ -35,10 +35,11 @@ Le sanzioni amministrative rispettano il principio di tipicità e richiedono pro
 In questo caso si utilizza la **tecnica del richiamo**: nelle lettere successive dello stesso comma si richiamano direttamente tutte le discipline che potrebbero essere soggette a violazione e comporterebbero una sanzione. Fra gli articoli richiamati si hanno:
 
 - l'art. **18** (società finanziarie ammesse al mutuo riconoscimento);
-- l'art. **51** (vigilanza informativa);
+- l'art. **26** (requisiti degli esponenti aziendali);
+- l'art. **51** (vigilanza informativa: le violazioni possono riguardare l'intera matrice dei conti e l'intera Centrale dei rischi);
 - l'art. **53** (vigilanza regolamentare).
 
-La tecnica evita di enumerare le condotte illecite, troppo numerose per essere elencate. L'art. 53, che comprende fra l'altro il contenimento del rischio nelle sue diverse configurazioni (comma 1, lett. b), rende così sanzionabile l'inosservanza di una parte molto estesa della disciplina prudenziale.
+La tecnica evita di enumerare le condotte illecite, troppo numerose per essere elencate. L'art. 53, che riguarda l'adeguatezza patrimoniale, il contenimento del rischio nelle sue diverse configurazioni (comma 1, lett. b), l'organizzazione amministrativa e contabile, i controlli interni e i sistemi di remunerazione, rende così sanzionabile l'inosservanza di una parte molto estesa della disciplina prudenziale. Le sanzioni si applicano anche all'inosservanza di disposizioni dell'Unione europea direttamente applicabili, come il regolamento (UE) n. 575/2013 (art. 144-quinquies).
 
 **Comma 8.** Le sanzioni previste dai commi 1, lettere b), c), d), e), e-bis) ed e-ter), e 4 si applicano quando le infrazioni rivestono carattere rilevante, secondo i criteri definiti dalla Banca d'Italia, con provvedimento di carattere generale, tenuto conto dell'incidenza delle condotte sulla complessiva organizzazione e sui profili di rischio aziendali. (Comma autoesplicativo. Elenco delle lettere aggiornato dal d.lgs. 116/2024, che ha aggiunto la lettera e-ter.)
 
@@ -48,7 +49,7 @@ La tecnica evita di enumerare le condotte illecite, troppo numerose per essere e
 
 **Comma 1.** (Testo vigente dopo il d.lgs. 116/2024, che ha esteso l'ordine alla lettera e-ter; nella versione previgente era richiamata la sola lettera a.) Per le violazioni previste dall'articolo 144, comma 1, lettere a) ed e-ter), quando esse siano connotate da scarsa offensività o pericolosità, la Banca d'Italia può, in alternativa all'applicazione delle sanzioni amministrative pecuniarie, applicare nei confronti della società o dell'ente una sanzione consistente nell'**ordine di eliminare le infrazioni**, anche indicando le misure da adottare e il termine per l'adempimento.
 
-In questo articolo si definisce una misura alternativa: a seguito di una violazione caratterizzata da scarsa offensività o pericolosità (ad esempio una violazione di una certa soglia per un ammontare molto contenuto e per un periodo di tempo piuttosto ristretto), BI, invece di erogare una sanzione, può applicare una sanzione consistente nell'ordine di eliminare le infrazioni. La misura è detta *cease and desist order*.
+In questo articolo si definisce una misura alternativa: a seguito di una violazione caratterizzata da scarsa offensività o pericolosità (ad esempio una violazione di una certa soglia per un ammontare molto contenuto e per un periodo di tempo piuttosto ristretto), BI, invece di erogare una sanzione, può applicare una sanzione consistente nell'ordine di eliminare le infrazioni. La misura è detta *cease and desist order*. Evita che una violazione minima, subito sanata dalla banca, comporti comunque una sanzione pecuniaria il cui minimo è di 30.000 euro; prima di questa previsione la Banca d'Italia, accertato il superamento della soglia, non disponeva di un'alternativa alla sanzione pecuniaria.
 
 **Comma 2.** Per l'inosservanza dell'ordine entro il termine stabilito, la Banca d'Italia applica le sanzioni amministrative pecuniarie previste dall'articolo 144, comma 1; l'importo delle sanzioni è aumentato **sino a un terzo** rispetto a quello previsto per la violazione originaria, fermi restando i massimali stabiliti dall'articolo 144. (Comma autoesplicativo.)
 
@@ -78,9 +79,11 @@ In questo comma si specificano i criteri che vengono tenuti in considerazione ne
 
 Il grado di responsabilità (lett. b) si valuta per ciascun soggetto: nella deliberazione di un organo collegiale, per esempio, rileva il comportamento del singolo componente che abbia chiesto chiarimenti o votato contro, anche se le conseguenze della decisione sono state comunque dannose.
 
+La capacità finanziaria (lett. c) impedisce di applicare lo stesso importo a un dipendente neoassunto e a un amministratore delegato con una retribuzione molto più alta. Per il pregiudizio all'esercizio delle funzioni di vigilanza (lett. d-bis), una segnalazione erronea pesa diversamente a seconda che alteri o meno la rappresentazione che l'autorità può farsi dell'intermediario. Quanto alla cooperazione con la Banca d'Italia (lett. f), il sindaco che ha inoltrato la segnalazione prevista dall'art. 52, anche se tardiva, può far valere la propria collaborazione per ottenere un trattamento diverso da quello di chi ha cercato di nascondere l'irregolarità.
+
 Alle sanzioni amministrative del TUB si applica anche la disciplina generale della l. 689/1981, per gli aspetti che l'art. 145 non regola né deroga. Prima del d.lgs. 72/2015 i criteri indicati dalla legge per graduare la sanzione erano soltanto quelli della l. 689/1981; il TUB ne detta oggi di propri nell'art. 144-quater.
 
-Il TUB indica come criteri anche le precedenti violazioni, il pregiudizio recato a terzi, il livello di cooperazione del responsabile e le potenziali conseguenze sistemiche della violazione (art. 70 dir. 2013/36/UE). La CRD VI (2024) aggiunge le sanzioni penali già irrogate per la stessa violazione, in applicazione del divieto di *bis in idem*, che la Corte di giustizia estende alle sanzioni amministrative a «colorazione penale».
+Il TUB indica come criteri anche le precedenti violazioni, il pregiudizio recato a terzi, il livello di cooperazione del responsabile e le potenziali conseguenze sistemiche della violazione (art. 70 dir. 2013/36/UE). La CRD VI (2024) aggiunge le sanzioni penali già irrogate per la stessa violazione, in applicazione del divieto di *bis in idem*, che la Corte di giustizia estende alle sanzioni amministrative a «colorazione penale». Nel TUB il criterio (lett. h-bis) comprende le sanzioni penali o amministrative già irrogate per la stessa violazione alla persona fisica o giuridica responsabile.
 
 ## Art. 144-septies TUB: Applicazione delle sanzioni nell'ambito del MVU
 
@@ -106,7 +109,11 @@ Dopo la legge sul risparmio la sanzione non viene più erogata dal **MEF**[^38] 
 
 [^38]: Il MEF decideva con decreto motivato "sulla base della proposta" di BI (art. 145, commi 1 e 2, nel testo anteriore alla l. 262/2005), proposta che non veniva quasi mai disattesa.
 
-Nella procedura della Banca d'Italia l'istruttoria spetta a un'unità responsabile dei procedimenti sanzionatori, che propone al Direttorio l'irrogazione della sanzione o l'archiviazione e notifica la proposta agli interessati, i quali possono presentare ulteriori osservazioni (nuova fase di contraddittorio). La decisione spetta al Direttorio, che le valuta: istruttoria e decisione sono separate.
+Quando la sanzione segue un accertamento ispettivo, uno dei casi più frequenti, le lettere di contestazione sono notificate nella riunione in cui è consegnata la parte aperta del rapporto ispettivo; se le carenze organizzative sono gravi, possono raggiungere tutti i componenti del consiglio di amministrazione, del collegio sindacale e della direzione generale e, più in basso, il responsabile della funzione di controllo interno. Le deduzioni, dette in senso tecnico controdeduzioni, sono lo strumento di difesa: il destinatario può negare che vi sia stata violazione oppure, riconosciutala, contestare che gli sia imputabile, per esempio perché risale a un periodo in cui non era ancora amministratore. Ogni destinatario della contestazione, compresa la banca, può presentare le proprie.
+
+Nella procedura della Banca d'Italia l'istruttoria spetta a un'unità responsabile dei procedimenti sanzionatori, che propone al Direttorio l'irrogazione della sanzione o l'archiviazione e notifica la proposta agli interessati, i quali possono presentare ulteriori osservazioni (nuova fase di contraddittorio, in applicazione dei principi del contraddittorio e della conoscenza degli atti istruttori: art. 145, comma 1-bis). La decisione spetta al Direttorio, che le valuta: istruttoria e decisione sono separate.
+
+Il provvedimento che applica la sanzione è pubblicato senza ritardo e per estratto sul sito web della Banca d'Italia. La pubblicazione per estratto, con omissis, evita di rendere noti dati che coinvolgono indirettamente altri soggetti (per esempio, il cliente a cui la banca ha concesso un credito che non poteva concedere), ma produce comunque un effetto di biasimo pubblico, con possibile danno reputazionale per la banca sanzionata. Se la pubblicazione ordinaria può recare pregiudizio alla stabilità dei mercati finanziari, e negli altri casi previsti dal comma 3-bis, il provvedimento è pubblicato in forma anonima; la valutazione spetta alla Banca d'Italia.
 
 **Comma 4.** Contro il provvedimento che applica la sanzione è ammesso ricorso alla **corte di appello di Roma**. Il ricorso è notificato, a pena di decadenza, alla Banca d'Italia nel termine di trenta giorni dalla comunicazione del provvedimento impugnato, ovvero sessanta giorni se il ricorrente risiede all'estero, ed è depositato in cancelleria, unitamente ai documenti offerti in comunicazione, nel termine perentorio di trenta giorni dalla notifica.
 
@@ -121,7 +128,15 @@ Le spiegazioni fornite a queste eccezioni sono:
 - alla seconda eccezione: le autorità che erogano la sanzione (MEF prima e BI dopo) sono considerate in un certo qual modo già un primo grado di giudizio;
 - alla terza eccezione: si è preferito evitare che gli addetti alla consulenza di BI viaggiassero in tutta Italia (è quindi una norma di favore).
 
-La competenza della corte d'appello di Roma, confermata nel 2014, deroga alla regola generale della competenza del Tribunale amministrativo del Lazio sui provvedimenti della Banca d'Italia; è una scelta del legislatore, che ha affidato il riesame a una corte da tempo specializzata, già competente secondo la legge bancaria del 1936. I provvedimenti sanzionatori della BCE sono impugnabili davanti al Tribunale dell'Unione europea e, in appello, alla Corte di giustizia.
+La competenza della corte d'appello di Roma, confermata nel 2014, deroga alla regola generale della competenza del Tribunale amministrativo del Lazio sui provvedimenti della Banca d'Italia; è una scelta del legislatore, che ha affidato il riesame a una corte da tempo specializzata, già competente secondo la legge bancaria del 1936. Il percorso riguarda soltanto il provvedimento che applica la sanzione: gli altri provvedimenti della Banca d'Italia, come la revoca, seguono la regola generale, con appello al Consiglio di Stato. I provvedimenti sanzionatori della BCE sono impugnabili davanti al Tribunale dell'Unione europea e, in appello, alla Corte di giustizia.
+
+## Art. 145.3 TUB: Cumulo di procedimenti amministrativi e penali
+
+L'articolo dispone che, in caso di cumulo di procedimenti amministrativi e penali relativi alla medesima violazione, possono essere applicate sanzioni amministrative e penali allo stesso soggetto responsabile del medesimo fatto, purché il cumulo sia strettamente necessario e proporzionato ai fini del perseguimento di obiettivi di interesse generale diversi e complementari.
+
+La norma risponde al problema del divieto di *bis in idem*, per cui lo stesso fatto non può essere sanzionato due volte. La questione si è posta per le sanzioni irrogate dalla Consob in materia di insider trading: l'autorità amministrativa irrogava la sanzione per prima, il giudizio penale, più lungo, si concludeva dopo, e la difesa eccepiva che l'imputato era già stato sanzionato per quel fatto, con la conseguenza che in certe materie la sanzione penale non avrebbe mai potuto essere applicata.
+
+Il cumulo non è quindi precluso, ma richiede una giustificazione, il cui onere grava sull'autorità amministrativa e sul giudice penale: devono poter indicare che le due sanzioni perseguono obiettivi di interesse generale diversi ma complementari. Per esempio, la sanzione amministrativa può mirare alla sana e prudente gestione dell'intermediario, mentre la norma penale protegge un interesse di mercato.
 
 ## Misure di enforcement (penalità di mora)
 

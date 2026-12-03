@@ -192,7 +192,7 @@ La differenza prima misura la variazione tra due periodi consecutivi, che per un
 >
 > La **funzione di autocorrelazione (ACF)** descrive in maniera sintetica la struttura di correlazione tra $Y_t$ ed $Y_{t-j}$, indicata con $\rho_j$ per qualsiasi $j\ge 1$. Una rappresentazione grafica di tale dipendenza al variare di $j$ è detta **correlogramma**.
 >
-> Il coefficiente di **autocorrelazione parziale** misura la dipendenza di $Y_t$ da $Y_{t-j}$ al netto dei valori intermedi $Y_{t-1},\dots,Y_{t-j+1}$. La **funzione di autocorrelazione parziale (PACF)** descrive in maniera sintetica la sequenza di queste statistiche al variare di $j$.
+> Il coefficiente di **autocorrelazione parziale** misura la dipendenza di $Y_t$ da $Y_{t-j}$ al netto dei valori intermedi $Y_{t-1},\dots,Y_{t-j+1}$. La **funzione di autocorrelazione parziale (PACF)** descrive in maniera sintetica la sequenza di queste statistiche al variare di $j$. Per una serie stazionaria $\rho_j$ è il coefficiente di $Y_{t-j}$ nella regressione semplice di $Y_t$ su $Y_{t-j}$, mentre l'autocorrelazione parziale di ordine $j$ è il coefficiente di $Y_{t-j}$ nella regressione multipla di $Y_t$ su $Y_{t-1},\dots,Y_{t-j}$, cioè l'ultimo coefficiente della regressione; per $j=1$ le due coincidono.
 >
 > ![](assets/econ-06/fig04.png)
 >
@@ -313,7 +313,7 @@ Quindi l'idea è considerare modelli che, oltre a relazioni statiche tra variabi
 ## Modelli a media mobile MA(1) e MA(q)
 
 > [!abstract] Definizione
-> Una semplice estensione del modello White Noise si ottiene facendo dipendere l'osservazione presente dagli shock passati. Questa categoria di modelli prende il nome di **Moving Average (MA)**. Il modello MA(1), in cui l'osservabile dipende esclusivamente dallo shock passato e da quello presente, è
+> Una semplice estensione del modello White Noise si ottiene facendo dipendere l'osservazione presente dagli shock passati. Uno shock non è prevedibile con l'informazione del periodo precedente, ma può avere ripercussioni anche sul periodo successivo, per le aspettative e l'inerzia che genera: la dipendenza dallo shock passato descrive questo effetto. Questa categoria di modelli prende il nome di **Moving Average (MA)**. Il modello MA(1), in cui l'osservabile dipende esclusivamente dallo shock passato e da quello presente, è
 > $$
 > Y_t = \alpha + \epsilon_t + \theta\epsilon_{t-1}, \qquad \epsilon_t \sim WN(0,\sigma^2).
 > $$
@@ -374,12 +374,14 @@ Quindi l'idea è considerare modelli che, oltre a relazioni statiche tra variabi
 >
 > **Figura 12** — Autocorrelogramma del modello MA(2) precedente: l'ACF mostra valori significativi solo ai primi due ritardi, come previsto dalla teoria per un MA(2); anche la PACF è marcata soprattutto ai primi due ritardi (in teoria, per un MA, la PACF decade gradualmente senza annullarsi).
 
+Un'ACF che si annulla bruscamente dopo un certo ritardo $q$, senza un decadimento graduale, suggerisce un modello MA($q$). La PACF decade invece senza annullarsi: un MA(1) con $|\theta|<1$ ammette infatti una rappresentazione equivalente in cui $Y_t$ dipende da tutto il proprio passato: si esprime lo shock $\epsilon_{t-1}$ tramite $Y_{t-1}$ e lo shock $\epsilon_{t-2}$ e si itera la sostituzione, che è un'identità e non cambia la natura del processo. Il peso di $Y_{t-k}$ risulta in valore assoluto $|\theta|^k$ e decresce con $k$. Nel MA(1) la PACF, che si ottiene da regressioni di $Y_t$ sui propri ritardi, risulta quindi diversa da zero a ogni ritardo e decrescente in valore assoluto.
+
 ## Esempio: il modello di Roll per il bid-ask spread (MA(1))
 
 > [!example] Esempio
 > In finanza il modello MA(1) può servire a descrivere l'andamento di un rendimento atteso in presenza di uno spread tra prezzi di domanda e di offerta.
 >
-> In alcuni mercati (NYSE) i *market maker* forniscono liquidità comprando e vendendo quantità rilevanti di asset in maniera anonima, senza modificarne sostanzialmente il prezzo. In cambio si riservano il diritto di vendere gli asset ad un prezzo leggermente maggiore rispetto a quello di acquisto. Essi acquistano un asset al prezzo *bid* $P_b$ e cercano di venderlo al prezzo *ask* $P_a$; la differenza $S=P_a-P_b$, detta **bid-ask spread**, è di solito piccola.
+> In alcuni mercati (NYSE) i *market maker* forniscono liquidità comprando e vendendo quantità rilevanti di asset in maniera anonima, senza modificarne sostanzialmente il prezzo. In cambio si riservano il diritto di vendere gli asset ad un prezzo leggermente maggiore rispetto a quello di acquisto. Essi acquistano un asset al prezzo *bid* $P_b$ e cercano di venderlo al prezzo *ask* $P_a$; la differenza $S=P_a-P_b$, detta **bid-ask spread**, è di solito piccola. Lo spread è anche un indicatore della liquidità del mercato: più è piccolo, più il mercato è liquido.
 >
 > Si consideri la serie storica dei prezzi intra-giornalieri di un asset finanziario osservata per 15 giorni nel mercato NYSE.
 >
@@ -409,13 +411,13 @@ Quindi l'idea è considerare modelli che, oltre a relazioni statiche tra variabi
 > $$
 > \Delta P_t = \begin{cases} 0 & \text{con prob. } 0.5 \\ -S & \text{con prob. } 0.5 \end{cases}
 > $$
-> L'autocorrelazione negativa a ritardo 1 (e non a ritardi successivi) emerge quindi in modo evidente.
+> L'autocorrelazione negativa a ritardo 1 (e non a ritardi successivi) emerge quindi in modo evidente. Per la teoria dei mercati efficienti il prezzo è quello del periodo precedente più uno shock imprevedibile e i rendimenti sono white noise, privi di autocorrelazione; nei dati ad alta frequenza si osserva invece un'autocorrelazione significativa al ritardo 1, spiegata dalla presenza del market maker.
 >
 > ![](assets/econ-06/fig14.png)
 >
 > **Figura 14** — Struttura di autocorrelazione (ACF e PACF) dei rendimenti calcolati sui dati di Figura 13: si osserva un unico valore negativo significativo al ritardo 1 nell'ACF, in linea con quanto atteso per un modello MA(1); la PACF mostra invece una struttura decrescente su più ritardi, tipica della rappresentazione AR di un processo MA.
 >
-> I modelli MA si stimano tipicamente per massima verosimiglianza. Stima dei parametri del modello MA(1) $Y_t = \alpha + \theta\epsilon_{t-1}+\epsilon_t$:
+> I modelli MA si stimano tipicamente per massima verosimiglianza. L'autocorrelazione al ritardo 1 indotta dallo spread è prevedibile, perché dipende dall'organizzazione del mercato: stimare il MA(1) permette di eliminarla e di analizzare la parte stocastica dei rendimenti, quella rilevante per le misure di rischio e di investimento. Stima dei parametri del modello MA(1) $Y_t = \alpha + \theta\epsilon_{t-1}+\epsilon_t$:
 >
 > Modello 2: MA, usando le osservazioni 1:002-124:017 (T = 12316). Stimato usando il filtro di Kalman (MV esatta). Variabile dipendente: rendimenti. Errori standard basati sull'Hessiana.
 >
@@ -460,6 +462,8 @@ Quindi l'idea è considerare modelli che, oltre a relazioni statiche tra variabi
 >
 > **Figura 18** — Autocorrelogramma del modello AR(3): l'ACF decresce lentamente, restando positiva fino a circa il ritardo 12, mentre la PACF supera le bande di confidenza solo ai primi due ritardi (il terzo, di circa 0.1, resta all'interno; fuori banda c'è solo un valore isolato al ritardo 19), in linea con la teoria per un AR($p$), la cui PACF si annulla oltre il ritardo $p$ (qui $p=3$).
 
+Nella regressione di $Y_t$ sui ritardi da 1 a $j>p$, i ritardi oltre $p$ hanno coefficiente nullo, come ogni regressore in eccesso rispetto al processo che genera i dati. Di qui la forma della PACF di un AR($p$), diversa da zero fino al ritardo $p$ e nulla oltre: guardare fino a quale ritardo la PACF è significativa suggerisce quanti ritardi inserire nel modello.
+
 ## Il modello autoregressivo misto ADL(p,q)
 
 > [!abstract] Definizione
@@ -467,7 +471,7 @@ Quindi l'idea è considerare modelli che, oltre a relazioni statiche tra variabi
 > $$
 > Y_t = \beta_0+\beta_1 Y_{t-1}+\dots+\beta_p Y_{t-p}+\delta_0 X_t+\delta_1 X_{t-1}+\dots+\delta_q X_{t-q}+\epsilon_t,
 > $$
-> in cui la dinamica riguarda sia la parte autoregressiva (relativa a $Y$) sia la componente detta **a ritardi distribuiti** (legata a $X$).
+> in cui la dinamica riguarda sia la parte autoregressiva (relativa a $Y$) sia la componente detta **a ritardi distribuiti** (legata a $X$). Nella componente a ritardi distribuiti l'effetto di $X$ su $Y$ si distribuisce nel tempo: le vendite di auto, ad esempio, possono dipendere dagli incentivi fiscali del periodo corrente e di quelli precedenti.
 
 ## Le ipotesi per la stima OLS nei modelli dinamici: il problema dell'esogenità
 
@@ -491,7 +495,7 @@ Quindi l'idea è considerare modelli che, oltre a relazioni statiche tra variabi
 > - la varianza di $Y_t$ non dipende da $t$, $\mathrm{Var}(Y_t)=\sigma^2$;
 > - la struttura di dipendenza lineare dipende solo dalla distanza tra due osservazioni: $\mathrm{Cov}(Y_s,Y_t)=\gamma_{t-s}$.
 >
-> La terza condizione interviene nella stima dei coefficienti: nell'AR(1) lo stimatore OLS di $\beta$ è il rapporto tra la covarianza campionaria di $Y_t$ e $Y_{t-1}$ e la varianza campionaria di $Y_{t-1}$, calcolate su tutte le coppie di osservazioni contigue. Se la dipendenza tra osservazioni contigue cambia nel tempo, la stima è una media dei coefficienti dei diversi periodi, pesata con il contributo di ciascun periodo alla varianza di $Y_{t-1}$ (coincide con la media semplice solo se le varianze sono uguali), e non coincide con nessuno di essi: per avere un unico parametro valido dall'inizio alla fine del campione la dipendenza deve essere stabile.
+> La terza condizione interviene nella stima dei coefficienti: nell'AR(1) lo stimatore OLS di $\beta$ è il rapporto tra la covarianza campionaria di $Y_t$ e $Y_{t-1}$ e la varianza campionaria di $Y_{t-1}$, calcolate su tutte le coppie di osservazioni contigue. Se la dipendenza tra osservazioni contigue cambia nel tempo, la stima è una media dei coefficienti dei diversi periodi, pesata con il contributo di ciascun periodo alla varianza di $Y_{t-1}$ (coincide con la media semplice solo se le varianze sono uguali), e non coincide con nessuno di essi: per avere un unico parametro valido dall'inizio alla fine del campione la dipendenza deve essere stabile. La stabilità del parametro è anche ciò che consente di usare la dipendenza stimata per prevedere: se il coefficiente che lega oggi a ieri vale 0.7, lo stesso coefficiente lega domani a oggi.
 >
 > Un altro caso di endogenità si ha con errore autocorrelato ed endogena ritardata. Si consideri il modello
 > $$
@@ -544,6 +548,21 @@ Quindi l'idea è considerare modelli che, oltre a relazioni statiche tra variabi
 > $$
 > = \beta_1^s\mathrm{Var}[Y_{t-s}]+\sum_{j=0}^{s-1}\mathrm{Cov}(Y_{t-s},\beta_1^j\epsilon_{t-j}) = \beta_1^s\mathrm{Var}(Y_t).
 > $$
+
+Dalla covarianza ricavata segue che l'autocorrelazione dell'AR(1) a ritardo $s$ è $\rho_s=\beta_1^s$, che per $|\beta_1|<1$ tende a zero. La dipendenza tra $Y_t$ e $Y_{t-s}$ con $s\ge2$ è indiretta: $Y_{t-s}$ non compare nel modello, ma la ricorsione che lega ogni osservazione alla precedente induce una dipendenza anche con i ritardi più lontani, trasmessa attraverso $Y_{t-1}$, per cui al netto di $Y_{t-1}$ essa si annulla. L'ACF segnala che esiste dipendenza, ma da sola non permette di stabilire quanti ritardi includere nel modello.
+
+## Esempio: aggiustamento graduale verso un target (AR(1))
+
+> [!example] Esempio
+> Un modello AR(1) può descrivere la politica di una banca centrale che porta una variabile, ad esempio il tasso di interesse, verso un valore obiettivo senza un aggiustamento brusco, che potrebbe avere ripercussioni pesanti sull'economia: lo scarto dal target si riduce per passi successivi.
+>
+> Sia $i_t$ il tasso di interesse e $i^*$ il target fissato dalla banca centrale. Il tasso si sposta di una frazione $\lambda$ dello scarto dal target osservato nel periodo precedente:
+> $$
+> i_t = i_{t-1}+\lambda\,(i^*-i_{t-1}), \qquad 0<\lambda<1.
+> $$
+> Riscrivendo, $i_t=\lambda i^*+(1-\lambda)\,i_{t-1}$ è la parte sistematica di un AR(1), con intercetta $\beta_0=\lambda i^*$ e coefficiente $\beta_1=1-\lambda$.
+>
+> Sottraendo $i^*$ a entrambi i membri si ha $i^*-i_t=(1-\lambda)\,(i^*-i_{t-1})$, e per ricorsione $i^*-i_{t+h}=(1-\lambda)^{h+1}\,(i^*-i_{t-1})$. Dato che $0<\lambda<1$, il fattore tende a zero al crescere dell'orizzonte $h$: in assenza di shock $i_t$ converge a $i^*$. Il valore di $\lambda$ determina la rapidità del processo.
 
 ## Break strutturali e il test di Chow
 
