@@ -5,6 +5,7 @@ fonte: Audio/finanza_strategica/finanza_strategica_2026-12-03.txt
 tipo: appunti-lezione
 tags: [appunti, finanza-strategica]
 revisione: trascrizione gpt-transcribe ripulita, fedele al parlato
+integrato: 2026-12-03
 ---
 
 # Tipi di sinergie e benefici privati
