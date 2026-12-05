@@ -36,9 +36,9 @@ tutte le lezioni di un insegnamento in ordine di data.
 
 | Insegnamento | Appunti | Sintesi |
 |---|---|---|
-| Econometria | [PDF](dispense/appunti/01-econometria.pdf) · 218 pp | [PDF](dispense/appunti-sintetici/01-econometria.pdf) · 117 pp |
-| Legislazione Bancaria — modulo 2 | [PDF](dispense/appunti/04-legislazione-bancaria-2.pdf) · 226 pp | [PDF](dispense/appunti-sintetici/04-legislazione-bancaria-2.pdf) · 123 pp |
-| Finanza Strategica | [PDF](dispense/appunti/11-finanza-strategica.pdf) · 165 pp | [PDF](dispense/appunti-sintetici/11-finanza-strategica.pdf) · 95 pp |
+| Econometria | [PDF](dispense/appunti/01-econometria.pdf) · 244 pp | [PDF](dispense/appunti-sintetici/01-econometria.pdf) · 132 pp |
+| Legislazione Bancaria — modulo 2 | [PDF](dispense/appunti/04-legislazione-bancaria-2.pdf) · 249 pp | [PDF](dispense/appunti-sintetici/04-legislazione-bancaria-2.pdf) · 135 pp |
+| Finanza Strategica | [PDF](dispense/appunti/11-finanza-strategica.pdf) · 185 pp | [PDF](dispense/appunti-sintetici/11-finanza-strategica.pdf) · 106 pp |
 
 ### Econometria
 
@@ -54,6 +54,7 @@ tutte le lezioni di un insegnamento in ordine di data.
 | 27/11/2026 | Test di eteroschedasticità: Breusch-Pagan e White | [nota](obsidian/01-Econometria/appunti/2026-11-27%20Test%20di%20eteroschedasticita%CC%80%20Breusch-Pagan%20e%20White.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-11-27%20Test%20di%20eteroschedasticita%CC%80%20Breusch-Pagan%20e%20White.md) |
 | 01/12/2026 | Serie storiche, stazionarietà e autocorrelogramma | [nota](obsidian/01-Econometria/appunti/2026-12-01%20Serie%20storiche%2C%20stazionarieta%CC%80%20e%20autocorrelogramma.md) | — |
 | 03/12/2026 | Autocorrelazione parziale, modelli MA e AR(1) | [nota](obsidian/01-Econometria/appunti/2026-12-03%20Autocorrelazione%20parziale%2C%20modelli%20MA%20e%20AR%281%29.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-12-03%20Autocorrelazione%20parziale%2C%20modelli%20MA%20e%20AR%281%29.md) |
+| 04/12/2026 | Stazionarietà dell'AR(1), ARMA, Wold e break strutturali | [nota](obsidian/01-Econometria/appunti/2026-12-04%20Stazionariet%C3%A0%20dell%27AR%281%29%2C%20ARMA%2C%20Wold%20e%20break%20strutturali.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-12-04%20Stazionariet%C3%A0%20dell%27AR%281%29%2C%20ARMA%2C%20Wold%20e%20break%20strutturali.md) |
 
 ### Legislazione Bancaria — modulo 2
 
@@ -70,6 +71,7 @@ tutte le lezioni di un insegnamento in ordine di data.
 | 27/11/2026 | I poteri di intervento e la vigilanza ispettiva | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-11-27%20I%20poteri%20di%20intervento%20e%20la%20vigilanza%20ispettiva.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-11-27%20I%20poteri%20di%20intervento%20e%20la%20vigilanza%20ispettiva.md) |
 | 01/12/2026 | Ispezioni bancarie: rapporto ispettivo e sanzioni | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-12-01%20Ispezioni%20bancarie%20rapporto%20ispettivo%20e%20sanzioni.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-12-01%20Ispezioni%20bancarie%20rapporto%20ispettivo%20e%20sanzioni.md) |
 | 03/12/2026 | Sanzioni amministrative e articoli 56, 57, 58 del TUB | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-12-03%20Sanzioni%20amministrative%20e%20articoli%2056%2C%2057%2C%2058%20del%20TUB.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-12-03%20Sanzioni%20amministrative%20e%20articoli%2056%2C%2057%2C%2058%20del%20TUB.md) |
+| 04/12/2026 | Antitrust bancario e avvio della disciplina delle crisi | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-12-04%20Antitrust%20bancario%20e%20avvio%20della%20disciplina%20delle%20crisi.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-12-04%20Antitrust%20bancario%20e%20avvio%20della%20disciplina%20delle%20crisi.md) |
 
 ### Finanza Strategica
 
@@ -85,6 +87,7 @@ tutte le lezioni di un insegnamento in ordine di data.
 | 27/11/2026 | Multipli di borsa, criticità e mappe del valore | [nota](obsidian/11-Finanza-Strategica/appunti/2026-11-27%20Multipli%20di%20borsa%2C%20criticita%CC%80%20e%20mappe%20del%20valore.md) | [nota](obsidian/11-Finanza-Strategica/appunti-sintetici/2026-11-27%20Multipli%20di%20borsa%2C%20criticita%CC%80%20e%20mappe%20del%20valore.md) |
 | 01/12/2026 | Tipi di integrazione e valore delle sinergie | [nota](obsidian/11-Finanza-Strategica/appunti/2026-12-01%20Tipi%20di%20integrazione%20e%20valore%20delle%20sinergie.md) | [nota](obsidian/11-Finanza-Strategica/appunti-sintetici/2026-12-01%20Tipi%20di%20integrazione%20e%20valore%20delle%20sinergie.md) |
 | 03/12/2026 | Tipi di sinergie e benefici privati | [nota](obsidian/11-Finanza-Strategica/appunti/2026-12-03%20Tipi%20di%20sinergie%20e%20benefici%20privati.md) | [nota](obsidian/11-Finanza-Strategica/appunti-sintetici/2026-12-03%20Tipi%20di%20sinergie%20e%20benefici%20privati.md) |
+| 04/12/2026 | Benefici privati, premi e sconti, strati delle sinergie | [nota](obsidian/11-Finanza-Strategica/appunti/2026-12-04%20Benefici%20privati%2C%20premi%20e%20sconti%2C%20strati%20delle%20sinergie.md) | [nota](obsidian/11-Finanza-Strategica/appunti-sintetici/2026-12-04%20Benefici%20privati%2C%20premi%20e%20sconti%2C%20strati%20delle%20sinergie.md) |
 
 ## Formulari
 
