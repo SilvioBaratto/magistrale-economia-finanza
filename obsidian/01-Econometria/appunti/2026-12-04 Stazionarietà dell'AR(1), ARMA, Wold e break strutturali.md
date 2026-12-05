@@ -5,6 +5,7 @@ fonte: Audio/econometria/econometria_2026-12-04.txt
 tipo: appunti-lezione
 tags: [appunti, econometria]
 revisione: trascrizione gpt-transcribe ripulita, fedele al parlato
+integrato: 2026-12-05
 ---
 
 # Stazionarietà dell'AR(1), ARMA, Wold e break strutturali

@@ -5,6 +5,7 @@ fonte: Audio/legislazione_bancaria_2/legislazione_bancaria_2_2026-12-04.txt
 tipo: appunti-lezione
 tags: [appunti, legislazione-bancaria-2]
 revisione: trascrizione gpt-transcribe ripulita, fedele al parlato
+integrato: 2026-12-05
 ---
 
 # Antitrust bancario e avvio della disciplina delle crisi

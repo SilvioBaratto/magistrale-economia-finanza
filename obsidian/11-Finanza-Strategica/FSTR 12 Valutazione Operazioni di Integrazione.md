@@ -50,6 +50,10 @@ La quantificazione delle sinergie si effettua con il **modello di stratificazion
 > Il valore delle sinergie è la somma dei tre strati:
 > $$W_D = W_{flussi} + W_{TS} + W_{c.cap.}$$
 
+I flussi incrementali $\Delta FCFO$ derivano da maggiori ricavi, come quelli della vendita incrociata di prodotti, oppure da costi eliminati, come l'affitto di un deposito: un costo evitato è un flusso di cassa in più, al netto delle imposte come ogni FCFO. Si manifestano nell'entità combinata e non nelle imprese di partenza, e per questo si attualizzano al tasso $r_{0,A+B}$ anziché a quelli di A e di B, come rendita perpetua se il maggior flusso è permanente.
+
+Il debito incrementale $\Delta D$ può derivare dalla maggiore credibilità dell'entità combinata presso le banche, ad esempio quando un'impresa giovane si unisce a una consolidata. Se il nuovo debito finanzia interamente un investimento addizionale, il valore del debito incrementale comprende, oltre allo scudo fiscale, il valore attuale netto di tale investimento, calcolato al tasso $r_{0,A+B}$ con un esborso iniziale pari a $\Delta D$. Per un flusso operativo perpetuo $FCFO_{inv}$ vale $W_{inv} = FCFO_{inv}/r_{0,A+B} - \Delta D$, che si somma a $W_{TS}$ nel secondo strato. Ad esempio, con $\Delta D = 1.950.000$, $FCFO_{inv} = 202.000$ e $r_{0,A+B} = 9{,}4\%$ si ha $W_{inv} = 2.148.936 - 1.950.000 = 198.936$.
+
 Il modello non include i benefici privati trattati nel capitolo sul [[FSTR 11 Le Sinergie|valore di una quota di controllo]]. Si pone quindi $W_{PB} = W_{PB^*} = 0$, da cui $W_{DIV} = W_D$ e $W_{IND} = 0$, e il valore di acquisizione di una quota $\alpha$ del capitale è $\alpha\,(W_S + W_D)$. L'esempio che segue riguarda l'acquisto dell'intero capitale ($\alpha = 1$).
 
 > [!note] Dimostrazione
@@ -202,4 +206,4 @@ Un quarto motivo è l'**eccesso di fondi**. Le imprese mature (*cash cows*) hann
 
 ## Ragioni dubbie per una fusione: la diversificazione
 
-Tra le ragioni addotte per una fusione ma economicamente dubbie rientra la **diversificazione**. La diversificazione in sé è positiva, ma è più facile per l'azionista, che può diversificare da solo il proprio portafoglio, che per l'impresa. Gli investitori non pagano un premio per le aziende diversificate: si osserva anzi il cosiddetto *discount* di gruppo.
+Tra le ragioni addotte per una fusione ma economicamente dubbie rientra la **diversificazione**. La diversificazione in sé è positiva, ma è più facile per l'azionista, che può diversificare da solo il proprio portafoglio, che per l'impresa. Per l'impresa diversificare significa integrare nuove aziende, con le loro persone, procedure e processi, e la complessità di gestione che ne deriva si contrappone al beneficio della diversificazione. Gli investitori non pagano un premio per le aziende diversificate: si osserva anzi il cosiddetto *discount* di gruppo.
