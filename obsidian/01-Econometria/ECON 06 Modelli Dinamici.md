@@ -347,7 +347,7 @@ Quindi l'idea è considerare modelli che, oltre a relazioni statiche tra variabi
 > $$
 > \mathrm{Var}[Y_t] = \sigma^2\left(1+\theta_1^2+\dots+\theta_q^2\right).
 > $$
-> In generale, la funzione di autocorrelazione di un modello MA(q) assume valori diversi da 0 solo ai primi $q$ ritardi.
+> In generale, la funzione di autocorrelazione di un modello MA(q) assume valori diversi da 0 solo ai primi $q$ ritardi. Media, varianza e covarianze non dipendono da $t$, e le covarianze dipendono solo dal ritardo: un modello MA è quindi stazionario per qualunque valore dei parametri.
 >
 > Come esempio, si consideri il modello MA(2) $Y_t = \alpha + \epsilon_t + \theta_1\epsilon_{t-1}+\theta_2\epsilon_{t-2}$. La struttura di autocorrelazione si calcola come segue.
 >
@@ -449,10 +449,11 @@ Un'ACF che si annulla bruscamente dopo un certo ritardo $q$, senza un decadiment
 > $$
 > Y_t = \beta_0 + \beta_1 Y_{t-1} + \dots + \beta_p Y_{t-p} + \epsilon_t.
 > $$
-> La previsione per $Y_{T+1}$ è data da
+> Serve quando l'informazione rilevante non si esaurisce nell'ultima osservazione: con vendite mensili di gelati, ad esempio, per prevedere le vendite di agosto è più informativa l'osservazione di agosto dell'anno precedente (ritardo 12) di quella di tre mesi prima, quando se ne vende meno. La previsione per $Y_{T+1}$ è data da
 > $$
 > \hat Y_{T+1|T} = \hat\beta_0 + \hat\beta_1 Y_T + \dots + \hat\beta_p Y_{T-p+1}.
 > $$
+> Per la previsione a due passi di un AR(1) la ricorsione $Y_{T+2}=\beta_0+\beta_1Y_{T+1}+\epsilon_{T+2}$ richiede $Y_{T+1}$, che al tempo $T$ non è osservato. Il termine d'errore futuro ha media nulla e si pone uguale a zero; $Y_{T+1}$ si sostituisce con la sua previsione e si ottiene $\hat Y_{T+2|T}=\hat\beta_0+\hat\beta_1\hat Y_{T+1|T}$. Iterando la sostituzione si ricavano le previsioni a un numero qualsiasi di passi, e lo stesso procedimento vale per modelli più complessi.
 >
 > ![](assets/econ-06/fig17.png)
 >
@@ -462,7 +463,19 @@ Un'ACF che si annulla bruscamente dopo un certo ritardo $q$, senza un decadiment
 >
 > **Figura 18** — Autocorrelogramma del modello AR(3): l'ACF decresce lentamente, restando positiva fino a circa il ritardo 12, mentre la PACF supera le bande di confidenza solo ai primi due ritardi (il terzo, di circa 0.1, resta all'interno; fuori banda c'è solo un valore isolato al ritardo 19), in linea con la teoria per un AR($p$), la cui PACF si annulla oltre il ritardo $p$ (qui $p=3$).
 
-Nella regressione di $Y_t$ sui ritardi da 1 a $j>p$, i ritardi oltre $p$ hanno coefficiente nullo, come ogni regressore in eccesso rispetto al processo che genera i dati. Di qui la forma della PACF di un AR($p$), diversa da zero fino al ritardo $p$ e nulla oltre: guardare fino a quale ritardo la PACF è significativa suggerisce quanti ritardi inserire nel modello.
+Nella regressione di $Y_t$ sui ritardi da 1 a $j>p$, i ritardi oltre $p$ hanno coefficiente nullo, come ogni regressore in eccesso rispetto al processo che genera i dati. Di qui la forma della PACF di un AR($p$), diversa da zero fino al ritardo $p$ e nulla oltre: guardare fino a quale ritardo la PACF è significativa suggerisce quanti ritardi inserire nel modello. Sui dati reali i segnali sono meno netti che su dati simulati, per cui ACF e PACF indicano un punto di partenza e non il modello definitivo. Se il modello di partenza ha più ritardi del necessario, alcuni coefficienti risultano non significativi e si eliminano gradualmente. Se ne ha troppo pochi, i ritardi omessi confluiscono nel termine d'errore: i residui risultano autocorrelati, l'ACF dei residui lo mostra e si aggiungono ritardi finché i residui sono compatibili con un white noise.
+
+## I modelli ARMA
+
+> [!abstract] Definizione
+> Un modello **ARMA($p$,$q$)** combina una componente autoregressiva con $p$ ritardi e una a media mobile con $q$ ritardi. L'ARMA(1,1), ad esempio, è
+> $$
+> Y_t=\beta_0+\beta_1Y_{t-1}+\epsilon_t+\theta\epsilon_{t-1}.
+> $$
+
+Un ARMA descrive con pochi parametri una dipendenza temporale persistente per la quale un AR puro richiederebbe molti ritardi: se la PACF è significativa per dodici ritardi, un AR usa dodici coefficienti, e più parametri si stimano con minore precisione (principio di parsimonia). Il prezzo è un'interpretazione più difficile, perché i modelli ARMA sono strumenti puramente statistici.
+
+Quando né l'ACF né la PACF si annullano bruscamente ma entrambe decrescono gradualmente verso zero, è più utile una combinazione delle due componenti: in un ARMA gli effetti della parte autoregressiva e di quella a media mobile si mescolano.
 
 ## Il modello autoregressivo misto ADL(p,q)
 
@@ -486,9 +499,9 @@ Nella regressione di $Y_t$ sui ritardi da 1 a $j>p$, i ritardi oltre $p$ hanno c
 > $$
 > E[\epsilon_t X_{t+1}] = E[\epsilon_t Y_t] = E[\epsilon_t(\beta Y_{t-1}+\epsilon_t)] = \beta\underbrace{E[\epsilon_t Y_{t-1}]}_{=0 \text{ per ip.}} + E[\epsilon_t^2] \neq 0.
 > $$
-> Quindi, nel caso di modelli dinamici, non può essere utilizzata l'ipotesi di stretta esogenità e non si può parlare di non distorsione (unbiasedness) dello stimatore OLS. È però ancora possibile dimostrare, sotto opportune ipotesi, che lo stimatore OLS è consistente (l'eventuale distorsione sparisce per $T$ sufficientemente grande).
+> Quindi, nel caso di modelli dinamici, non può essere utilizzata l'ipotesi di stretta esogenità e non si può parlare di non distorsione (unbiasedness) dello stimatore OLS. È però ancora possibile dimostrare, sotto opportune ipotesi, che lo stimatore OLS è consistente (l'eventuale distorsione sparisce per $T$ sufficientemente grande). Tra queste ipotesi, al posto dell'esogenità stretta basta l'**esogenità debole**: ciascun regressore è incorrelato con l'errore dello stesso istante, $\mathrm{Cov}(X_t,\epsilon_t)=0$, condizione che nell'AR(1), dove $X_t\equiv Y_{t-1}$, è $E[\epsilon_t Y_{t-1}]=0$. Non è necessaria la normalità degli errori, purché abbiano momenti finiti.
 >
-> Non si può utilizzare l'ipotesi di indipendenza del vettore $(Y,X_1,\dots,X_K)$: i dati in serie storica per loro natura non sono indipendenti. È comunque possibile indebolire tale ipotesi sostituendola con opportune condizioni di regolarità sulla forma di dipendenza, ad esempio richiedendo che la serie storica sia stazionaria.
+> Non si può utilizzare l'ipotesi di indipendenza del vettore $(Y,X_1,\dots,X_K)$: i dati in serie storica per loro natura non sono indipendenti. È comunque possibile indebolire tale ipotesi sostituendola con opportune condizioni di regolarità sulla forma di dipendenza, ad esempio richiedendo che la serie storica sia stazionaria. La stazionarietà sostituisce così l'indipendenza e l'identica distribuzione, perché per dati stazionari, con ulteriori condizioni di natura più tecnica, valgono la legge dei grandi numeri e il teorema del limite centrale.
 >
 > Una serie storica è definita **stazionaria (debolmente)** se:
 > - la media di $Y_t$ non dipende dal tempo, $E[Y_t]=\mu$;
@@ -548,8 +561,15 @@ Nella regressione di $Y_t$ sui ritardi da 1 a $j>p$, i ritardi oltre $p$ hanno c
 > $$
 > = \beta_1^s\mathrm{Var}[Y_{t-s}]+\sum_{j=0}^{s-1}\mathrm{Cov}(Y_{t-s},\beta_1^j\epsilon_{t-j}) = \beta_1^s\mathrm{Var}(Y_t).
 > $$
+> Nell'ultimo passaggio le covarianze tra $Y_{t-s}$ e gli shock $\epsilon_{t-j}$, $j=0,\dots,s-1$, sono nulle, perché questi shock sono successivi a $t-s$ e uno shock non può influire su osservazioni precedenti.
 
 Dalla covarianza ricavata segue che l'autocorrelazione dell'AR(1) a ritardo $s$ è $\rho_s=\beta_1^s$, che per $|\beta_1|<1$ tende a zero. La dipendenza tra $Y_t$ e $Y_{t-s}$ con $s\ge2$ è indiretta: $Y_{t-s}$ non compare nel modello, ma la ricorsione che lega ogni osservazione alla precedente induce una dipendenza anche con i ritardi più lontani, trasmessa attraverso $Y_{t-1}$, per cui al netto di $Y_{t-1}$ essa si annulla. L'ACF segnala che esiste dipendenza, ma da sola non permette di stabilire quanti ritardi includere nel modello.
+
+## La rappresentazione a media mobile infinita e la risposta agli shock
+
+La sostituzione all'indietro mostra che un AR(1) con $|\beta_1|<1$ è la somma della propria media e di una media mobile con infiniti shock passati, $Y_t=\dfrac{\beta_0}{1-\beta_1}+\sum_{j=0}^{\infty}\beta_1^j\epsilon_{t-j}$, detta rappresentazione MA($\infty$). Il coefficiente $\beta_1^j$ misura l'effetto su $Y_{t+j}$ di uno shock imprevisto al tempo $t$, e la sequenza di questi effetti al variare di $j$ è la funzione di risposta all'impulso (*impulse response function*), lo strumento principale con cui in macroeconomia si analizzano le politiche economiche. Se $|\beta_1|<1$ i pesi tendono a zero e l'effetto di uno shock si esaurisce: con $\beta_1=0.5$ si ha $0.5^{10}\approx 0.001$, per cui dopo dieci periodi lo shock ha praticamente esaurito il suo effetto.
+
+La rappresentazione non è una peculiarità dell'AR(1). Secondo il teorema di Wold, un processo stazionario, a meno di un'eventuale componente deterministica, si scrive come la somma della propria media $\mu$ e di una combinazione lineare di shock passati, $Y_t=\mu+\sum_{j=0}^{\infty}\psi_j\epsilon_{t-j}$, senza che il teorema specifichi i pesi $\psi_j$. Nell'AR(1) sono $\psi_j=\beta_1^j$; in un MA($q$) sono nulli per $j>q$, per cui anche i modelli a media mobile rientrano nella rappresentazione. Poiché il risultato riguarda soltanto i processi stazionari, per un AR($p$) occorre la condizione di stazionarietà, che non si riduce a $|\beta_1|<1$ ma coinvolge $\beta_1,\dots,\beta_p$.
 
 ## Esempio: aggiustamento graduale verso un target (AR(1))
 
@@ -567,7 +587,7 @@ Dalla covarianza ricavata segue che l'autocorrelazione dell'AR(1) a ritardo $s$ 
 ## Break strutturali e il test di Chow
 
 > [!tip] Teorema
-> Quando si analizzano modelli di serie storiche, può succedere che un evento esterno modifichi il tipo di relazione tra variabile dipendente e regressore. I parametri del modello di regressione in un sotto-campione (ad esempio le prime $T_1$ osservazioni) possono essere diversi da quelli del secondo sotto-campione (le osservazioni da $T_1+1$ a $T$). Si parla in questi casi di **break strutturale**.
+> Quando si analizzano modelli di serie storiche, può succedere che un evento esterno modifichi il tipo di relazione tra variabile dipendente e regressore. I parametri del modello di regressione in un sotto-campione (ad esempio le prime $T_1$ osservazioni) possono essere diversi da quelli del secondo sotto-campione (le osservazioni da $T_1+1$ a $T$). Si parla in questi casi di **break strutturale**. Un break strutturale viola la stazionarietà: se in un AR(1) cambiano $\beta_0$ o $\beta_1$, in generale la media marginale $\beta_0/(1-\beta_1)$ non è la stessa su tutto il campione e non esiste un unico parametro che leghi $Y_t$ a $Y_{t-1}$.
 >
 > Si scelga, per fissare le idee, il modello ADL(1,1)
 > $$
@@ -590,13 +610,13 @@ Dalla covarianza ricavata segue che l'autocorrelazione dell'AR(1) a ritardo $s$ 
 > (\beta_0+\gamma_0)+(\beta_1+\gamma_1)Y_{t-1}+(\delta_0+\gamma_2)X_t+(\delta_1+\gamma_3)X_{t-1}+\epsilon_t & t>\tau.
 > \end{cases}
 > $$
-> Se non ci fosse rottura strutturale in $\tau$, le funzioni di regressione prima e dopo tale data dovrebbero coincidere. Il test di Chow verifica sotto $H_0$ l'uguaglianza a zero dei parametri $\gamma_i,\ \forall i$, cioè $\gamma_0=\gamma_1=\gamma_2=\gamma_3=0$. Se $H_0$ fosse vera, non si verificherebbe un cambiamento del modello in data $\tau$. Dal punto di vista pratico si tratta di calcolare un'opportuna statistica $F$.
+> Se non ci fosse rottura strutturale in $\tau$, le funzioni di regressione prima e dopo tale data dovrebbero coincidere. Il test di Chow verifica sotto $H_0$ l'uguaglianza a zero dei parametri $\gamma_i,\ \forall i$, cioè $\gamma_0=\gamma_1=\gamma_2=\gamma_3=0$. Se $H_0$ fosse vera, non si verificherebbe un cambiamento del modello in data $\tau$. Dal punto di vista pratico si tratta di calcolare un'opportuna statistica $F$. Se $H_0$ è rifiutata, almeno un parametro è cambiato tra i due periodi e il modello va stimato e analizzato separatamente nei due sottocampioni.
 >
 > In generale non è nota a priori la data $\tau$ in cui si verificherà il break strutturale. Si può affrontare il problema calcolando il test di Chow per ogni potenziale valore di $\tau$, ottenendo una sequenza di statistiche $F_\tau$: la statistica $F$ con valore più grande presumibilmente corrisponde al possibile break. La statistica **QLR** (Quandt Likelihood Ratio) è
 > $$
 > QLR = \max\{F(\tau_0),\dots,F(\tau_1)\},
 > $$
-> dove $\tau_0$ e $\tau_1$ escludono una quota iniziale e finale del campione, di solito il 15% come nell'esempio Exelon, perché agli estremi un sotto-campione è troppo piccolo per stimare i parametri. La distribuzione della statistica non è nota in forma chiusa, anche se è comunque possibile calcolare numericamente i p-value.
+> dove $\tau_0$ e $\tau_1$ escludono una quota iniziale e finale del campione, di solito il 15% come nell'esempio Exelon, perché agli estremi un sotto-campione è troppo piccolo per stimare i parametri. La distribuzione della statistica non è nota in forma chiusa, anche se è comunque possibile calcolare numericamente i p-value. Si considera il massimo perché è il caso più sfavorevole all'ipotesi di parametri costanti: se neppure il massimo è significativo non vi è evidenza di break in nessuna data, se lo è si rifiuta l'ipotesi di parametri costanti e vi è evidenza di almeno un break.
 
 ## Esempio: break strutturale nel titolo Exelon
 
@@ -632,7 +652,7 @@ Dalla covarianza ricavata segue che l'autocorrelazione dell'AR(1) a ritardo $s$ 
 > | const | 0.0254586 | 0.0170836 | 1.490 | 0.14627 |
 > | rend_mkt | -0.483655 | 0.328312 | -1.473 | 0.15079 |
 >
-> Ora il $\beta$ risulta non significativo, ma solo in questo sottocampione (si verifichi che applicando il test QLR nei due sottocampioni non si verificano altri break).
+> Ora il $\beta$ risulta non significativo, ma solo in questo sottocampione (si verifichi che applicando il test QLR nei due sottocampioni non si verificano altri break). Il coefficiente cambia segno, da 0.58 a $-0.48$, con ampiezza simile: il legame tra Exelon e S&P 500 è cambiato nel 1998, e la stima sull'intero campione, che combina i due periodi, risulta prossima a zero.
 
 ## Trend deterministico e trend stocastico
 

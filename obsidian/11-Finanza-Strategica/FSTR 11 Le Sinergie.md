@@ -72,7 +72,7 @@ Nella pratica le sinergie che formano $W_D$ si individuano e si quantificano nel
 
 ## Tipologie di sinergie ed effetto sul valore
 
-Il valore riconosciuto in un'operazione dipende da chi acquisisce. Se l'impresa è acquistata da una persona fisica o da un altro investitore generico, vale il valore *stand alone* definito sopra. Se è acquisita, incorporata o fusa da un'altra impresa, il valore riconosciuto è il valore *stand alone* più le sinergie. In quest'ultimo caso le sinergie si classificano in due modi: per origine e per effetto sul valore.
+Il valore riconosciuto in un'operazione dipende da chi acquisisce. Se l'impresa è acquistata da una persona fisica o da un altro investitore generico, vale il valore *stand alone* definito sopra. Lo stesso vale per gli investitori finanziari, come gli investitori istituzionali, i fondi di private equity e le SGR, e per le holding, società che detengono partecipazioni: acquistano un pacchetto azionario e non ne traggono sinergie. Se è acquisita, incorporata o fusa da un'altra impresa, il valore riconosciuto è il valore *stand alone* più le sinergie. In quest'ultimo caso le sinergie si classificano in due modi: per origine e per effetto sul valore.
 
 ### Sinergie per origine
 
@@ -98,7 +98,7 @@ Un'integrazione tra imprese può produrre uno, due o tutti e tre gli effetti; se
 
 ## Benefici privati e valore di una quota di controllo
 
-Quando l'acquisizione non riguarda l'intero pacchetto azionario, ma solo una quota sufficiente a garantire il controllo della società, il valore di acquisizione dipende da tre componenti: i flussi di cassa *stand alone*, i flussi differenziali prodotti dalle sinergie e i flussi riferibili ai cosiddetti benefici privati.
+Quando l'acquisizione non riguarda l'intero pacchetto azionario, ma solo una quota sufficiente a garantire il controllo della società, il valore di acquisizione dipende da tre componenti: i flussi di cassa *stand alone*, i flussi differenziali prodotti dalle sinergie e i flussi riferibili ai cosiddetti benefici privati. Il controllo si fonda sulla maggioranza dei voti in assemblea ordinaria, che nomina il consiglio di amministrazione, ne fissa i compensi e, per suo tramite, determina la strategia dell'impresa: da questo potere derivano i benefici privati.
 
 > [!abstract] Definizione
 > I **benefici privati** sono flussi di cassa di cui godono gli azionisti-manager di controllo. Possono ridurre i flussi *stand alone*, ad esempio con remunerazioni più elevate degli standard di mercato, oppure non avere alcun effetto sui flussi aziendali, ad esempio quando le risorse intangibili della società sono usate per sviluppare altri business non legati a essa.
@@ -136,6 +136,8 @@ La formula si ottiene separando la parte di valore che si ripartisce in proporzi
 > $$W_\alpha = (W_S + W_D)\times \alpha - \alpha\, W_{PB} + W_{PB} + W_{PB^*} = (W_S + W_D)\times \alpha + W_{PB^*} + (1-\alpha)\times W_{PB} \qquad (2)$$
 >
 > che è la formula del paragrafo precedente.
+
+Il termine $(1-\alpha)\,W_{PB}$ è il beneficio netto che il socio di maggioranza ricava dai benefici privati con effetto sui flussi. Incassa per intero $W_{PB}$, ma l'importo sottratto riduce i flussi della società e quindi il valore di tutte le quote: ne sopporta la frazione $\alpha$, gli altri soci la frazione $1-\alpha$. Il beneficio netto è perciò $(1-\alpha)\,W_{PB}$, pari alla perdita che ricade sugli altri soci. Con $\alpha = 0{,}6$ e $W_{PB} = 5$ vale $0{,}4 \times 5 = 2$. Per $\alpha = 1$ si annulla, perché i flussi sottratti alla società appartengono interamente a chi li sottrae.
 
 ## Il valore di acquisizione delle partecipazioni di controllo
 
@@ -211,4 +213,4 @@ Il premio è determinato dalla presenza di benefici privati, sia di natura monet
 
 ### Sconto di minoranza
 
-Quando viene ceduta una quota di minoranza, l'acquirente è disposto a pagare un prezzo inferiore, per gli svantaggi di essere azionista di minoranza. Lo **sconto di minoranza** dipende da due fattori. Il primo è l'impossibilità di decidere gli indirizzi strategici, e dà luogo a uno sconto per mancanza di controllo. Il secondo è la difficoltà di negoziare partecipazioni di scarso rilievo ai fini del controllo, e dà luogo a uno sconto per mancanza di liquidità.
+Quando viene ceduta una quota di minoranza, l'acquirente è disposto a pagare un prezzo inferiore, per gli svantaggi di essere azionista di minoranza. Lo **sconto di minoranza** dipende da due fattori. Il primo è l'impossibilità di decidere gli indirizzi strategici, e dà luogo a uno sconto per mancanza di controllo. Il secondo è la difficoltà di negoziare partecipazioni di scarso rilievo ai fini del controllo, e dà luogo a uno sconto per mancanza di liquidità. Questa difficoltà è propria delle società non quotate: una quota di minoranza è difficile da rivendere, perché occorre trovare un investitore disposto a entrare, mentre in una società quotata anche una piccola partecipazione si cede subito sul mercato.

@@ -20,23 +20,24 @@ La **vecchia legge bancaria** prevedeva due istituti:
 - l'**amministrazione straordinaria**, utilizzata in situazioni ritenute *gravi*;
 - la **liquidazione coatta amministrativa**, utilizzata in casi ritenuti di *eccezionale gravità*.
 
-A seguito della seconda direttiva banche, il TUB, non essendo ancora all'epoca armonizzata a livello europeo la disciplina sulla crisi, aveva ripreso esattamente gli stessi istituti della precedente legge bancaria (restavano comunque evidenti problematiche di carattere interpretativo e applicativo).
+A seguito della seconda direttiva banche, il TUB, non essendo ancora all'epoca armonizzata a livello europeo la disciplina sulla crisi, aveva ripreso esattamente gli stessi istituti della precedente legge bancaria (restavano comunque evidenti problematiche di carattere interpretativo e applicativo). Ne è un esempio il raccordo con l'art. 5 TUB, che impone alle autorità di esercitare i poteri di vigilanza avendo riguardo alla sana e prudente gestione dei soggetti vigilati: una finalità che mal si concilia con la liquidazione coatta, perché una banca posta in liquidazione coatta non è, per definizione, né sana né prudente.
 
 I cambiamenti più rilevanti sono avvenuti a seguito della ricezione della **direttiva 2014/59/UE**, rubricata come **BRRD** (*Banking Recovery and Resolution Directive*), che ha permesso di armonizzare la disciplina europea in merito alla gestione delle crisi; il legislatore ha aggiunto numerosi articoli ed è stato creato un apposito corpo normativo.
 
 Nonostante la vecchia legge bancaria prevedesse soltanto due istituti veri e propri, in realtà le modalità e gli strumenti attraverso cui le autorità di vigilanza potevano (e possono) operare erano molti di più (fusioni fra banche, scissioni, cartolarizzazioni, etc.). Si considerano qui due esempi: il **Decreto Sindona** e la **crisi del Banco di Napoli**.
 
-**Il Decreto Sindona.** È un esempio dei numerosi mezzi effettivamente a disposizione delle autorità di vigilanza: una misura *ad hoc* adottata per evitare il fallimento di una banca. Con questo decreto si garantiva alle banche che avessero aiutato ad evitare il fallimento di un istituto la possibilità di ottenere un finanziamento agevolato da parte di Banca d'Italia (BI). Lo strumento venne adottato negli anni in cui era ancora presente una vigilanza di tipo strutturale e non era stata ancora disciplinata adeguatamente la materia degli aiuti di Stato.
+**Il Decreto Sindona.** È un esempio dei numerosi mezzi effettivamente a disposizione delle autorità di vigilanza: una misura *ad hoc* adottata per evitare il fallimento di una banca. Con questo decreto si garantiva alle banche che avessero aiutato ad evitare il fallimento di un istituto la possibilità di ottenere un finanziamento agevolato, al tasso dell'1%, da parte di Banca d'Italia (BI). Lo strumento venne adottato negli anni in cui era ancora presente una vigilanza di tipo strutturale e non era stata ancora disciplinata adeguatamente la materia degli aiuti di Stato.
 
-Il decreto fu emanato nel 1974 dal ministro del Tesoro per la crisi della banca gestita da Michele Sindona. A differenza dell'*Emergency Liquidity Assistance* (ELA), che presuppone una banca solvibile ma illiquida, il finanziamento *ex* decreto Sindona era concesso a banche insolventi. Non è più utilizzato perché contrasta con l'art. 123 del Trattato UE, che vieta alle banche centrali di concedere facilitazioni creditizie al settore pubblico.
+Il decreto fu emanato nel 1974 dal ministro del Tesoro per la crisi della banca gestita da Michele Sindona. A differenza dell'*Emergency Liquidity Assistance* (ELA), che presuppone una banca solvibile ma illiquida, il finanziamento *ex* decreto Sindona era concesso a banche insolventi. Non è più utilizzato perché contrasta con l'art. 123 del Trattato UE, che vieta alle banche centrali di concedere facilitazioni creditizie al settore pubblico. Una misura di questo tipo costituirebbe inoltre un aiuto di Stato, perché finanziata da un ente pubblico come la Banca d'Italia, e gli aiuti di Stato sono vietati in via generale dallo stesso Trattato.
 
-**La crisi del Banco di Napoli.** Caso più recente, relativo all'ex istituto bancario più grande del Mezzogiorno. Non potendo adottare misure come quelle del Decreto Sindona (ci si trovava già nel contesto della vigilanza strutturale), le autorità italiane chiesero alla Commissione europea una deroga su alcune discipline (come quelle sugli aiuti di Stato) per poter evitare il fallimento della banca, risanarla e renderla appetibile per il mercato. La Commissione europea, anche alla luce di un'analoga richiesta mossa dalle autorità francesi a causa del fallimento di una loro banca di grandi dimensioni, decise di accettare la proposta dell'Italia.
+**La crisi del Banco di Napoli.** Caso più recente, relativo all'ex istituto bancario più grande del Mezzogiorno. Non potendo adottare misure come quelle del Decreto Sindona (ci si trovava già nel contesto della vigilanza prudenziale introdotta dal TUB), le autorità italiane chiesero alla Commissione europea una deroga su alcune discipline (come quelle sugli aiuti di Stato) per poter evitare il fallimento della banca, risanarla e renderla appetibile per il mercato. La Commissione europea, anche alla luce di un'analoga richiesta mossa dalle autorità francesi a causa del fallimento di una loro banca di grandi dimensioni, decise di accettare la proposta dell'Italia.
 
 Le misure concretamente adottate per evitare il fallimento del Banco di Napoli furono numerose e in sequenza:
 
 1. sottoscrizione di un aumento di capitale da parte del Ministero del Tesoro;
 2. "alleggerimento" dell'istituto delle posizioni a sofferenza, gestite da una società costituita appositamente, la **SGA**[^46];
-3. emissione di obbligazioni.
+3. emissione di obbligazioni;
+4. cessione di sportelli ad altre banche (art. 58 TUB), per ridurre le dimensioni dell'istituto.
 
 Per rendere appetibili le obbligazioni, dal momento che le banche concorrenti non avrebbero voluto sottoscrivere obbligazioni di un loro competitor, il governo utilizzò anche il Decreto Sindona. A seguito di questi interventi la crisi venne superata con successo.
 
@@ -65,7 +66,7 @@ Oltre alle situazioni più gravi, la BRRD si è concentrata anche su meccanismi 
 
 Successivamente è stata emanata anche una **BRRD II** (direttiva (UE) 2019/879, recepita tramite d.lgs. 193/2021), che ha apportato ulteriori modifiche alla disciplina delle crisi.
 
-Per analizzare la disciplina delle crisi nel TUB occorre fare riferimento al **Titolo IV**. Inizialmente rubricato "disciplina delle crisi", il Titolo IV è oggi rubricato come "misure preparatorie, di intervento precoce e liquidazione coatta amministrativa". Il primo articolo del titolo era l'art. 70 TUB (ancora oggi riferito all'amministrazione straordinaria), a cui sono stati progressivamente aggiunti numerosi altri articoli.
+Per analizzare la disciplina delle crisi nel TUB occorre fare riferimento al **Titolo IV**. Inizialmente rubricato "disciplina delle crisi", il Titolo IV è oggi rubricato come "misure preparatorie, di intervento precoce e liquidazione coatta amministrativa". Il primo articolo del titolo era l'art. 70 TUB (ancora oggi riferito all'amministrazione straordinaria), a cui sono stati progressivamente aggiunti numerosi altri articoli. Poiché non esiste un art. 70-bis, le misure preparatorie e di intervento precoce, che precedono logicamente l'amministrazione straordinaria, sono state collocate prima dell'art. 70, con la numerazione 69-bis e seguenti.
 
 ### Le novità della disciplina europea
 
@@ -102,7 +103,7 @@ Questi articoli si collocano nel **Capo 01-I**, relativo ai piani di risanamento
 
 **Comma 1.** Le banche si dotano di un piano di risanamento individuale che preveda l'adozione di misure volte al riequilibrio della situazione patrimoniale e finanziaria in caso di suo significativo deterioramento. Il piano riguarda, se di interesse non trascurabile per il risanamento della banca, anche le società italiane ed estere incluse nella vigilanza consolidata indicate nell'articolo 69-ter, comma 1, lettera c).
 
-*Commento.* Le banche devono dotarsi di un piano di risanamento: si tratta di uno strumento di natura preventiva che indica cosa farebbe una banca e quali misure adotterebbe laddove si trovasse in una situazione di crisi.
+*Commento.* Le banche devono dotarsi di un piano di risanamento: si tratta di uno strumento di natura preventiva che indica cosa farebbe una banca e quali misure adotterebbe laddove si trovasse in una situazione di crisi. Le banche appartenenti a un gruppo bancario, di regola, non ne sono tenute, perché provvede la capogruppo con il piano di gruppo (art. 69-quinquies).
 
 **Comma 5.** Il piano di risanamento è approvato dall'organo amministrativo, che lo sottopone alla Banca d'Italia per le valutazioni di cui all'articolo 69-sexies. Il piano è riesaminato e, se necessario, aggiornato almeno annualmente o con la maggiore frequenza richiesta dalla Banca d'Italia. Si procede comunque al riesame e all'eventuale aggiornamento del piano in caso di significativo mutamento della struttura giuridica o organizzativa della banca o della sua situazione patrimoniale o finanziaria.
 
@@ -122,15 +123,21 @@ Questi articoli si collocano nel **Capo 01-I**, relativo ai piani di risanamento
 
 **Comma 1.** La decisione di adottare una misura prevista nel piano di risanamento o di astenersi dall'adottare una misura pur ricorrendone le circostanze è comunicata senza indugio alla Banca d'Italia.
 
-*Commento.* Laddove la situazione dovesse effettivamente peggiorare, si darà attuazione a quanto previsto nel piano di risanamento; ciò può significare sia l'adozione di determinate misure, sia l'astenersi dall'adottarne altre.
+*Commento.* Laddove la situazione dovesse effettivamente peggiorare, si darà attuazione a quanto previsto nel piano di risanamento; ciò può significare sia l'adozione di determinate misure, sia l'astenersi dall'adottarne altre. La decisione di attivare o no le misure del piano spetta alla banca e la responsabilità resta in capo a essa, perché la banca è ancora sana o relativamente sana.
 
 ### I piani di risanamento e di risoluzione nel sistema europeo
 
 I piani sono una novità della direttiva: non si redigono quando la banca è già in difficoltà, ma devono essere pronti anche per banche in ottimo stato di salute. Sono aggiornati ogni anno e in ogni caso di riorganizzazione dell'attività e sono predisposti anche dai gruppi. I piani di risanamento sono redatti dalle singole banche, sono dettagliati, basati su ipotesi realistiche e applicabili in una serie di scenari validi e rigorosi, e tengono conto dell'importanza sistemica della banca o del gruppo e della possibilità di ricorrere al sostegno di altre componenti del gruppo. I piani di risoluzione sono invece predisposti dalle autorità di risoluzione, sulla base delle informazioni delle banche e con la collaborazione delle autorità di vigilanza.
 
-## Il sostegno finanziario di gruppo (artt. 69-terdecies, 69-quaterdecies, 69-sexiesdecies TUB)
+## Il sostegno finanziario di gruppo (artt. 69-duodecies, 69-terdecies, 69-quaterdecies, 69-quinquiesdecies, 69-sexiesdecies TUB)
 
-Il **Capo 02-I** è relativo al sostegno finanziario di gruppo: disciplina la possibilità per cui, in caso di necessità, si possa attivare un sostegno finanziario da parte dell'intero gruppo bancario.
+Il **Capo 02-I** è relativo al sostegno finanziario di gruppo: disciplina la possibilità per cui, in caso di necessità, si possa attivare un sostegno finanziario da parte dell'intero gruppo bancario. È, insieme ai piani di risanamento, una delle due misure di carattere preparatorio.
+
+### Art. 69-duodecies TUB: Accordo di gruppo
+
+**Comma 1.** La capogruppo di un gruppo bancario, (...) possono concludere un accordo per fornirsi sostegno finanziario per il caso in cui si realizzino per una di esse i presupposti dell'intervento precoce (...).
+
+*Commento.* L'accordo è un vero e proprio contratto tra le società aderenti. Deve rispettare alcuni principi: è sottoscritto da ciascuna parte nell'esercizio della propria autonomia negoziale; le parti chiamate a fornire il sostegno devono essere pienamente informate sulla situazione dei beneficiari prima di decidere; l'accordo indica i criteri di calcolo del corrispettivo dovuto per ogni operazione effettuata in base ad esso.
 
 ### Art. 69-terdecies TUB: Autorizzazione dell'accordo
 
@@ -140,7 +147,13 @@ Il **Capo 02-I** è relativo al sostegno finanziario di gruppo: disciplina la po
 
 **Comma 1.** Il progetto di accordo autorizzato ai sensi dell'articolo 69-terdecies è sottoposto all'approvazione dell'assemblea straordinaria dei soci di ciascuna società del gruppo che si propone di aderirvi, unitamente a un parere predisposto dai componenti indipendenti dell'organo amministrativo sull'interesse della società ad aderire all'accordo, nonché sulla convenienza e sulla correttezza sostanziale delle relative condizioni. L'accordo produce effetti solo nei confronti delle società le cui assemblee hanno approvato il progetto.
 
-*Commento.* Si stabilisce che il progetto di accordo, già autorizzato da BI, debba essere approvato dall'**assemblea straordinaria** dei soci (e non da quella ordinaria, come ci si potrebbe aspettare).
+*Commento.* Si stabilisce che il progetto di accordo, già autorizzato da BI, debba essere approvato dall'**assemblea straordinaria** dei soci (e non da quella ordinaria, come ci si potrebbe aspettare). Si tratta di una decisione delicata, perché l'adesione all'accordo può comportare un onere molto gravoso per la società aderente.
+
+### Art. 69-quinquiesdecies TUB: Condizioni per il sostegno
+
+**Comma 1.** Il sostegno finanziario previsto dall'accordo è concesso se sono soddisfatte tutte le seguenti condizioni: **a)** si può ragionevolmente prospettare che il sostegno fornito ponga sostanziale rimedio alle difficoltà finanziarie del beneficiario; (...).
+
+*Commento.* Le condizioni sono cumulative, non alternative. La prima esprime un criterio di efficacia: il sostegno è concesso solo se può essere considerato idoneo a risolvere le difficoltà del beneficiario.
 
 ### Art. 69-sexiesdecies TUB: Opposizione della Banca d'Italia e comunicazioni
 
