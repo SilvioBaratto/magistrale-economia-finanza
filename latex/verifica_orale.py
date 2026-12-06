@@ -20,16 +20,48 @@ Due famiglie di controlli:
   aggiungere: se il file finale ha meno domande o meno righe della bozza,
   l'agente che l'ha riscritto si e' fermato a meta' ed e' stato troncato.
   E' il guasto piu' insidioso, perche' il file resta sintatticamente valido.
+
+Per legislazione-bancaria-2 ci sono due controlli ulteriori, sulla cartella intera:
+
+* SEDUTE — src/ deve coincidere con le sedute di
+  .claude/skills/capire-legb-2/data/rami.yaml (un file per codice, nome col
+  suo slug, da 1 a 8 domande).
+
+* COPERTURA — esami/legislazione-bancaria-2/copertura.md assegna ogni
+  argomento delle 12 note a una o più domande (o a un'esclusione motivata) e
+  non deve contenere lacune aperte né id inesistenti. Se una nota è cambiata
+  dopo l'audit lo segnala come avviso, senza fallire: va ricontrollata.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import re
 import sys
 from pathlib import Path
 
 ESAMI = Path(__file__).resolve().parent / "esami"
 CORSI = ("legislazione-bancaria-1", "legislazione-bancaria-2")
+CORSO_A_SEDUTE = "legislazione-bancaria-2"
+RAMI_YAML = Path(__file__).resolve().parents[1] / ".claude/skills/capire-legb-2/data/rami.yaml"
+MAX_DOMANDE_PER_SEDUTA = 8
+NOME_SEDUTA = "LEGB2_Orale_{codice}_{slug}.md"
+# Two digits plus an optional lowercase letter: the letter marks a seduta added
+# after the first numbering (07b sits between 07 and 08).
+NOME_SEDUTA_RE = re.compile(r"^LEGB2_Orale_(\d\d[a-z]?)_.+\.md$")
+NOTE_DIR = Path(__file__).resolve().parents[1] / "obsidian/04-Legislazione-Bancaria-2"
+COPERTURA = ESAMI / CORSO_A_SEDUTE / "copertura.md"
+NOME_NOTA_RE = re.compile(r"^LEGB2 (\d\d) .+\.md$")
+SEZIONE_NOTA_RE = re.compile(r"^##\s+Nota\s+(\d\d)\s+—\s+.*·\s+sha256\s+([0-9a-f]{64})\s*$")
+ID_DOMANDA_RE = re.compile(r"\b\d\d[a-z]?-D\d+\b")
+CELLE_RIGA_COPERTURA = 4
+STATI_CON_DOMANDE = ("coperta", "parziale")
+STATO_ESCLUSA = "esclusa"
+STATO_LACUNA = "lacuna"
+# Reasons an argument of a note may be left out of the oral volume; they mirror
+# what the examiner does not ask (history, boilerplate, minor acts, textbook
+# framing, FinTech, illustrative examples).
+MOTIVI_ESCLUSIONE = ("storia", "contorno", "atto minore", "manuale", "FinTech", "esempio")
 # Set per course by main(); controlla() reads the drafts from BOZZE.
 SRC, BOZZE = Path(), Path()
 CORSO = ""
@@ -141,6 +173,193 @@ def controlla(path: Path) -> list[str]:
     return problemi
 
 
+def carica_rami(path: Path = RAMI_YAML) -> dict:
+    """Load the branches and sedute of the LEGB-2 volume.
+
+    Args:
+        path: The `rami.yaml` file to parse.
+
+    Returns:
+        The parsed document, with the `rami` and `sedute` lists.
+    """
+    # Imported here so that the other courses run without PyYAML installed.
+    import yaml
+
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def _problemi_numero_domande(path: Path) -> list[str]:
+    """Report a seduta file with no questions or with more than the per-seduta cap."""
+    righe = path.read_text(encoding="utf-8").splitlines()
+    numero = sum(1 for riga in righe if Q_RE.match(riga))
+    if numero == 0:
+        return [f"{path.name}: nessuna domanda"]
+    if numero > MAX_DOMANDE_PER_SEDUTA:
+        return [f"{path.name}: {numero} domande, il massimo per seduta è {MAX_DOMANDE_PER_SEDUTA}"]
+    return []
+
+
+def controlla_rami(src: Path, rami: dict) -> list[str]:
+    """Check that the seduta files in `src` match the sedute listed in `rami`.
+
+    Question numbering is not checked here: `controlla` already rejects gaps and
+    duplicated `## D<n>` ids in each file.
+
+    Args:
+        src: Folder holding the `LEGB2_Orale_<codice>_<slug>.md` files.
+        rami: Parsed `rami.yaml`; only the `codice` and `slug` of each entry of
+            its `sedute` list are read.
+
+    Returns:
+        One message per problem, empty when the folder matches `rami`: a file
+        with an unlisted code or a name outside the pattern, a file whose name
+        differs from the expected one, a listed code without file, a seduta with
+        no questions or with more than `MAX_DOMANDE_PER_SEDUTA`.
+    """
+    slug_per_codice = {seduta["codice"]: seduta["slug"] for seduta in rami["sedute"]}
+    problemi: list[str] = []
+    codici_presenti: set[str] = set()
+    for path in sorted(src.glob("*.md")):
+        corrisponde = NOME_SEDUTA_RE.match(path.name)
+        if not corrisponde:
+            forma = NOME_SEDUTA.format(codice="<codice>", slug="<slug>")
+            problemi.append(f"{path.name}: nome non nella forma «{forma}»")
+            continue
+        codice = corrisponde.group(1)
+        if codice not in slug_per_codice:
+            problemi.append(f"{path.name}: il codice «{codice}» non è in rami.yaml")
+            continue
+        codici_presenti.add(codice)
+        atteso = NOME_SEDUTA.format(codice=codice, slug=slug_per_codice[codice])
+        if path.name != atteso:
+            problemi.append(f"{path.name}: nome atteso «{atteso}», trovato «{path.name}»")
+        problemi.extend(_problemi_numero_domande(path))
+    for codice, slug in slug_per_codice.items():
+        if codice not in codici_presenti:
+            atteso = NOME_SEDUTA.format(codice=codice, slug=slug)
+            problemi.append(f"seduta {codice}: manca il file {atteso} in src/")
+    return problemi
+
+
+def problemi_rami_del_corso() -> list[str]:
+    """Return the `src/` versus `rami.yaml` problems of the course being checked.
+
+    Courses that are not laid out in sedute have nothing to compare, so they
+    get an empty list and `rami.yaml` is never read for them.
+    """
+    if CORSO != CORSO_A_SEDUTE:
+        return []
+    return controlla_rami(SRC, carica_rami())
+
+
+def _id_domande_del_volume(src: Path) -> set[str]:
+    """Return every question id (`<codice seduta>-D<n>`) found in the seduta files of `src`."""
+    ids: set[str] = set()
+    for path in src.glob("*.md"):
+        corrisponde = NOME_SEDUTA_RE.match(path.name)
+        if not corrisponde:
+            continue
+        for riga in path.read_text(encoding="utf-8").splitlines():
+            domanda = Q_RE.match(riga)
+            if domanda:
+                ids.add(f"{corrisponde.group(1)}-D{domanda.group(1)}")
+    return ids
+
+
+def _sezioni_copertura(testo: str) -> dict[str, tuple[str, list[list[str]]]]:
+    """Split `copertura.md` into its `## Nota NN` sections.
+
+    Args:
+        testo: The whole file.
+
+    Returns:
+        For each note code, the SHA-256 recorded in the section header and the
+        table rows whose first cell is a line number, each as its list of cells.
+    """
+    sezioni: dict[str, tuple[str, list[list[str]]]] = {}
+    righe_correnti: list[list[str]] | None = None
+    for riga in testo.splitlines():
+        intestazione = SEZIONE_NOTA_RE.match(riga)
+        if intestazione:
+            righe_correnti = []
+            sezioni[intestazione.group(1)] = (intestazione.group(2), righe_correnti)
+        elif riga.startswith("##"):
+            righe_correnti = None
+        elif righe_correnti is not None and riga.startswith("|"):
+            celle = [cella.strip() for cella in riga.strip().strip("|").split("|")]
+            if celle[0].isdigit():
+                righe_correnti.append(celle)
+    return sezioni
+
+
+def _problemi_riga_copertura(nota: str, celle: list[str], id_volume: set[str]) -> list[str]:
+    """Check one row of the coverage table; return its problems, empty when the row is sound."""
+    posizione = f"nota {nota} riga {celle[0]}"
+    if len(celle) != CELLE_RIGA_COPERTURA:
+        return [f"{posizione}: la riga ha {len(celle)} celle, ne servono {CELLE_RIGA_COPERTURA}"]
+    _, argomento, cella_id, stato = celle
+    if stato in STATI_CON_DOMANDE:
+        ids = ID_DOMANDA_RE.findall(cella_id)
+        if not ids:
+            return [f"{posizione}: stato «{stato}» ma nessun id ({argomento})"]
+        return [f"{posizione}: l'id {id_domanda} non esiste in src/" for id_domanda in ids if id_domanda not in id_volume]
+    if stato.startswith(STATO_ESCLUSA):
+        motivo = stato.partition(":")[2].strip()
+        if motivo not in MOTIVI_ESCLUSIONE:
+            return [f"{posizione}: esclusione senza uno dei motivi ammessi ({', '.join(MOTIVI_ESCLUSIONE)})"]
+        return []
+    if stato == STATO_LACUNA:
+        return [f"{posizione}: lacuna aperta ({argomento})"]
+    return [f"{posizione}: stato «{stato}» sconosciuto"]
+
+
+def controlla_copertura(copertura: Path, src: Path, note_dir: Path) -> tuple[list[str], list[str]]:
+    """Check that `copertura.md` covers every note of the dispensa and cites real questions.
+
+    Args:
+        copertura: The coverage file, one `## Nota NN — titolo · sha256 <hash>`
+            section per note, each with rows `| riga | argomento | id | stato |`.
+        src: Folder holding the seduta files, the source of the valid question ids.
+        note_dir: Folder holding the `LEGB2 NN <titolo>.md` notes.
+
+    Returns:
+        A pair (problems, warnings). Problems: missing file, a note with no
+        section, a malformed row, an unknown state, a covered row with no id or
+        with an id that is not in `src`, an exclusion without a known reason, an
+        open gap. Warnings: a note whose SHA-256 differs from the recorded one,
+        so its rows must be checked again.
+    """
+    if not copertura.is_file():
+        return [f"{copertura.name} assente"], []
+    id_volume = _id_domande_del_volume(src)
+    sezioni = _sezioni_copertura(copertura.read_text(encoding="utf-8"))
+    note = {corrispondenza.group(1): path for path in sorted(note_dir.glob("*.md")) if (corrispondenza := NOME_NOTA_RE.match(path.name))}
+    problemi = [f"nota {codice}: manca la sezione in {copertura.name}" for codice in note if codice not in sezioni]
+    for codice, (_, righe) in sezioni.items():
+        for celle in righe:
+            problemi.extend(_problemi_riga_copertura(codice, celle, id_volume))
+    return problemi, _avvisi_note_cambiate(sezioni, note)
+
+
+def _avvisi_note_cambiate(sezioni: dict[str, tuple[str, list[list[str]]]], note: dict[str, Path]) -> list[str]:
+    """Warn for each note whose SHA-256 differs from the one recorded in its section."""
+    return [
+        f"nota {codice}: cambiata dopo l'audit di copertura, da ricontrollare"
+        for codice, (digest, _) in sezioni.items()
+        if codice in note and hashlib.sha256(note[codice].read_bytes()).hexdigest() != digest
+    ]
+
+
+def problemi_copertura_del_corso() -> tuple[list[str], list[str]]:
+    """Return the coverage problems and warnings of the course being checked.
+
+    Only the LEGB-2 course has a `copertura.md`; the others get two empty lists.
+    """
+    if CORSO != CORSO_A_SEDUTE:
+        return [], []
+    return controlla_copertura(COPERTURA, SRC, NOTE_DIR)
+
+
 def rinumera(path: Path) -> int:
     """Riporta le intestazioni «## D<n> — titolo» a una sequenza continua.
 
@@ -206,8 +425,43 @@ def verifica_corso(args: argparse.Namespace) -> int:
                 print(f"    {x}")
         elif not args.quiet:
             print(f"✓ {p.name}")
+    guasti_cartella = stampa_problemi_rami() + stampa_problemi_copertura()
     print(f"\n{len(files) - guasti}/{len(files)} tracce integre")
-    return guasti
+    return guasti + guasti_cartella
+
+
+def stampa_problemi_rami() -> int:
+    """Print the problems of the folder as a whole against `rami.yaml`; return 1 if there are any, else 0.
+
+    They are not tied to one file, so they count as a single failure for the exit status and
+    leave the per-file tally alone.
+    """
+    # rami.yaml lives in the capire-legb-2 skill, which the public export of this
+    # folder does not carry: there the check is skipped instead of crashing.
+    if CORSO == CORSO_A_SEDUTE and not RAMI_YAML.is_file():
+        print(f"! {RAMI_YAML.name} non trovato: src/ non è confrontata con i rami")
+        return 0
+    problemi = problemi_rami_del_corso()
+    if problemi:
+        print("✗ src/ non coerente con rami.yaml")
+        for problema in problemi:
+            print(f"    {problema}")
+    return 1 if problemi else 0
+
+
+def stampa_problemi_copertura() -> int:
+    """Print the coverage problems and warnings of the course; return 1 if there are problems, else 0.
+
+    Warnings (a note changed after the audit) are shown but never fail the run.
+    """
+    problemi, avvisi = problemi_copertura_del_corso()
+    if problemi:
+        print("✗ copertura.md non coerente con le note e con il volume")
+        for problema in problemi:
+            print(f"    {problema}")
+    for avviso in avvisi:
+        print(f"! {avviso}")
+    return 1 if problemi else 0
 
 
 if __name__ == "__main__":

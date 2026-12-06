@@ -1,11 +1,11 @@
 ---
-title: "Modifiche statutarie, fusioni, cessioni e concorrenza"
-subtitle: "Punto 9 del programma — Altre vigilanze: artt. 56-58 TUB e tutela della concorrenza"
+title: "Modifiche statutarie, fusioni e cessioni (artt. 56-58)"
+subtitle: "Punto 9 del programma — Ramo 10: Altre forme di vigilanza"
 ---
 
-# Modifiche statutarie, fusioni, cessioni e concorrenza
+# Modifiche statutarie, fusioni e cessioni (artt. 56-58)
 
-Il capitolo copre i poteri di vigilanza che il TUB aggiunge ai tre classici: il controllo sulle operazioni straordinarie della banca (modificazioni dello statuto, fusioni e scissioni, cessioni di aziende e rapporti giuridici, artt. 56, 57 e 58) e il rapporto fra stabilità e concorrenza (l. 287/1990, riparto fra Banca d'Italia e AGCM). All'orale ci si può aspettare di partire da uno dei tre articoli, si prosegue sulla differenza fra accertamento e autorizzazione o sull'opposizione dei creditori, e si chiude chiedendo chi decide oggi sulla concorrenza.
+Questa seduta riunisce i poteri che l'autorità esercita sulle operazioni straordinarie della banca. Si parte da una visione d'insieme, poi si esaminano le modificazioni dello statuto, le fusioni e le scissioni, la differenza fra accertamento e autorizzazione e il caso delle fusioni miste. Segue l'opposizione dei creditori nella fusione bancaria. Le ultime domande trattano la cessione di rapporti giuridici in blocco e la confrontano con la cessione d'azienda del codice civile.
 
 ## D1 — Gli altri poteri di vigilanza: artt. 56, 57 e 58
 
@@ -49,7 +49,17 @@ Il capitolo copre i poteri di vigilanza che il TUB aggiunge ai tre classici: il 
 >
 > Le fusioni miste hanno due sensi. L'art. 57 non parla di fusioni *tra* banche ma di fusioni a cui *prendono parte* banche, quindi anche con non banche, purché ne risulti ancora un intermediario bancario; il testo nuovo, quando si applicherà, guarda alla banca italiana incorporante o scissa, ma la formula «fusioni a cui prendono parte banche» resta nel comma 2. L'altro senso è quello dell'art. 36: una BCC può fondersi con banche di diversa natura, ma la risultante deve essere una società per azioni. Per questo, quando nel 2004 un'azienda bancaria in forma di spa fu ceduta a una BCC, non era percorribile l'incorporazione, e la BCC, con voto capitario, non avrebbe accolto i soci della spa senza alterare i propri equilibri: si ricorse alla cessione, cioè all'art. 58.
 
-## D5 — Art. 58: la cessione di rapporti giuridici
+## D5 — L'opposizione dei creditori nella fusione bancaria
+
+> [!question] Domanda
+> In che cosa la fusione bancaria differisce da quella del codice civile quanto alla tutela dei creditori?
+
+> [!success] Risposta ideale
+> La fusione bancaria segue il codice civile con una sola deroga: l'art. 57, comma 3, riduce a quindici giorni i sessanta dell'art. 2503 per l'opposizione dei creditori. Nel diritto comune la fusione si attua solo dopo sessanta giorni dall'iscrizione della decisione di fusione dell'ultima società partecipante. In quel periodo i creditori possono opporsi davanti al Tribunale, che può comunque consentire la fusione se ritiene infondato il pericolo di pregiudizio o se la società presta idonee garanzie. L'attesa si supera con il consenso dei creditori, con il pagamento di chi non consente, con il deposito presso una banca delle somme dovute, oppure con la relazione di un'unica società di revisione che asseveri non necessarie garanzie.
+>
+> La deroga è una specialità a favore dell'operazione, coerente con il *favor* per le aggregazioni che si vede anche nella scomparsa della fusione coatta, che negava l'autonomia imprenditoriale delle banche. E il controllo pubblico arriva prima: l'autorizzazione è condizione per l'iscrizione del progetto, quindi precede la pubblicazione e il voto dei soci.
+
+## D6 — Art. 58: la cessione di rapporti giuridici
 
 > [!question] Domanda
 > Commenti l'art. 58 TUB. A quali cessioni si applica e che cosa controlla la Banca d'Italia?
@@ -61,37 +71,7 @@ Il capitolo copre i poteri di vigilanza che il TUB aggiunge ai tre classici: il 
 >
 > Oggi il d.lgs. 208/2025 ha tolto dal comma 1 il potere di prevedere l'autorizzazione e ha introdotto l'art. 58-bis, comunicazione preventiva dei trasferimenti rilevanti, ma per l'art. 4, comma 8, solo con le disposizioni attuative; e, con il provvedimento della Banca d'Italia del 22 luglio 2026, in vigore dal 31 luglio, la Circolare 229 non chiede più l'autorizzazione ma una comunicazione preventiva.
 
-## D6 — L'opposizione dei creditori nella fusione bancaria
-
-> [!question] Domanda
-> In che cosa la fusione bancaria differisce da quella del codice civile quanto alla tutela dei creditori?
-
-> [!success] Risposta ideale
-> La fusione bancaria segue il codice civile con una sola deroga: l'art. 57, comma 3, riduce a quindici giorni i sessanta dell'art. 2503 per l'opposizione dei creditori. Nel diritto comune la fusione si attua solo dopo sessanta giorni dall'iscrizione della decisione di fusione dell'ultima società partecipante. In quel periodo i creditori possono opporsi davanti al Tribunale, che può comunque consentire la fusione se ritiene infondato il pericolo di pregiudizio o se la società presta idonee garanzie. L'attesa si supera con il consenso dei creditori, con il pagamento di chi non consente, con il deposito presso una banca delle somme dovute, oppure con la relazione di un'unica società di revisione che asseveri non necessarie garanzie.
->
-> La deroga è una specialità a favore dell'operazione, coerente con il *favor* per le aggregazioni che si vede anche nella scomparsa della fusione coatta, che negava l'autonomia imprenditoriale delle banche. E il controllo pubblico arriva prima: l'autorizzazione è condizione per l'iscrizione del progetto, quindi precede la pubblicazione e il voto dei soci.
-
-## D7 — Stabilità e concorrenza: il potere antitrust bancario ieri e oggi
-
-> [!question] Domanda
-> Per anni l'antitrust bancario è stato della Banca d'Italia: perché, e che cosa resta oggi di quella scelta?
-
-> [!success] Risposta ideale
-> Fino al 2005 la concorrenza fra banche la tutelava la Banca d'Italia; oggi è dell'AGCM, e alla Banca d'Italia resta la stabilità. La legge 287/1990 disciplina intese, abuso di posizione dominante e concentrazioni, e istituisce l'AGCM. Per le banche, però, l'art. 20, comma 2, faceva una deroga: i poteri antitrust spettavano alla Banca d'Italia, e l'AGCM dava solo un parere non vincolante, perché si riteneva che la Banca d'Italia conoscesse il settore molto meglio. Con il TUB emersero due problemi: il riparto, perché dopo la despecializzazione una banca può vendere anche un prodotto assicurativo, e il conflitto fra i criteri. Il caso è la Banca Popolare di Sassari: la fusione con il Banco di Sardegna non dava problemi di sana e prudente gestione, perché una banca sana ne assorbiva una in difficoltà, ma ne dava enormi per la concorrenza, perché le due avevano le maggiori quote in un'isola, mercato chiuso. L'AGCM espresse parere negativo e la Banca d'Italia autorizzò lo stesso.
->
-> Oggi la deroga non c'è più: la l. 262/2005, all'art. 19, comma 11, ha abrogato l'art. 20, comma 2, anche perché l'Italia era l'unico paese ad averla, e la tutela della concorrenza è tornata all'AGCM; come si compongano le due competenze lo vediamo sulle concentrazioni.
-
-## D8 — Il riparto fra AGCM e Banca d'Italia oggi
-
-> [!question] Domanda
-> Oggi, su una fusione fra due grandi banche, chi decide e con quale criterio? Perché non c'è un provvedimento unico?
-
-> [!success] Risposta ideale
-> Decidono due autorità, ciascuna con un proprio provvedimento e un proprio criterio. La Banca d'Italia valuta la sana e prudente gestione ai sensi dell'art. 57, salvo che l'operazione richieda già un'autorizzazione della BCE ai sensi dell'art. 14; l'AGCM valuta la concentrazione ai sensi della l. 287/1990, cioè gli effetti sulla concorrenza. I criteri non si sovrappongono: anche i criteri del nuovo comma 1-bis dell'art. 57, che si applicherà con le disposizioni attuative, sono tutti prudenziali, dalla reputazione al rischio di riciclaggio. Rispetto al diritto comune, dove la concentrazione è solo materia antitrust, si sommano due ottiche, e il problema nasce quando le banche hanno quote elevate, anche in un mercato locale chiuso, come in Sardegna.
->
-> Non è sempre stato così. La l. 262/2005, all'art. 19, aveva previsto per le operazioni soggette all'autorizzazione della Banca d'Italia e a quella antitrust, in particolare le acquisizioni di controllo, un unico atto concordato fra le due autorità. Se una delle due era contraria l'atto non veniva pubblicato, quindi non esisteva ed era inoppugnabile. Il d.lgs. 303/2006 ha abrogato quelle norme e ha previsto due provvedimenti distinti per le acquisizioni di controllo, nell'art. 20, comma 5, l. 287/1990; per le fusioni vale lo stesso principio, perché art. 57 e controllo delle concentrazioni restano separati. È anche la soluzione del problema di Sassari: oggi un via libera prudenziale non assorbe né sostituisce il giudizio dell'AGCM.
-
-## D9 — Cessione in blocco e cessione d'azienda del codice civile
+## D7 — Cessione in blocco e cessione d'azienda del codice civile
 
 > [!question] Domanda
 > In che cosa la cessione di rapporti giuridici in blocco dell'art. 58 si distingue dalla cessione d'azienda del codice civile?
