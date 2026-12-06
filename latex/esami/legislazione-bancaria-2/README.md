@@ -1,7 +1,7 @@
 # Legislazione Bancaria 2 (EM2101) — tracce per la prova orale
 
 Domande d'esame e risposte da esporre a voce, sui **punti 8-11** del programma, cioè la
-**seconda prova** orale. Un PDF per sezione più il volume unico.
+**seconda prova** orale. Un PDF per seduta (al massimo otto domande) più il volume unico.
 
 Il modulo 1 (punti 1-7) sta in `../legislazione-bancaria-1/`. I sorgenti stanno
 qui; i PDF escono in `esami/legislazione-bancaria-2/` alla radice del repository.
@@ -22,6 +22,9 @@ le fonti normative* → ogni risposta poggia sull'articolo che regge il ragionam
 sul testo della norma.
 
 ## Come è stato rifatto il volume (07/11/2026)
+
+I numeri di sezione citati in questa parte e in `dubbi-verifica.md` sono quelli del volume in 14
+sezioni di allora; `mappa-id.yaml` li traduce negli id di oggi.
 
 Il volume precedente (100 domande a tre blocchi: domanda, risposta da dare, spiegazione) è stato
 sostituito con lo stesso metodo di LEGB-1. Per LEGB-2 non esistono testimonianze di studenti:
@@ -51,6 +54,24 @@ filtri prudenziali, denominatore del coefficiente, metodo standardizzato, autori
 NSFR, governo del rischio di liquidità, clienti connessi, limite del 25% e esenzioni, rischio di
 controparte e di regolamento, rischio di mercato). Hanno avuto una revisione indipendente.
 
+**Fase 2 (06/12/2026).** Le 14 domande tecniche e due domande di SREP e sanzioni (`11-D6`, `14-D6`)
+sono state riformulate come le altre, con l'esaminatore che apre largo; sono state scritte otto
+domande nuove per lacune verificate e due sedute nuove, `13b` (art. 57-bis e collocamento con
+garanzia) e `14b` (cumulo con le sanzioni penali e penalità di mora). Il volume aveva allora 157
+domande in 26 sedute. Ogni modifica è stata riletta da un revisore indipendente contro il testo di legge.
+Dove il volume dice più delle note, o altro, lo registra `OLTRE-LA-DISPENSA.md`; i punti non
+verificabili sul testo sono nella sezione 99 di `dubbi-verifica.md`, che usa gli id di oggi. Le note
+della dispensa non sono state toccate.
+
+**Fase 3 (06/12/2026).** Un audit indipendente ha confrontato ogni argomento delle 12 note con il
+volume: `copertura.md` ne è il registro (coperta, parziale, esclusa col motivo; nessuna lacuna
+aperta) e `verifica_orale.py` lo controlla, avvisando se una nota cambia dopo l'audit. Ha portato a
+quattro domande nuove: l'art. 136 TUB (`06b`), la reazione della banca a una segnalazione a
+sofferenza altrui e la responsabilità fra banche (`10b`), la pubblicazione delle sanzioni (`14b-D3`).
+Il volume ha ora 161 domande in 28 sedute. Gli argomenti esclusi per il criterio dell'esaminatore
+(atti minori, storia, esempi) e quelli lasciati da parte sono elencati in `OLTRE-LA-DISPENSA.md`,
+sezioni D ed E.
+
 ## Vincolo temporale sulla seconda prova
 
 Chi ha superato la prova intermedia sui punti 1-7 può completare l'esame sulla parte rimanente
@@ -60,28 +81,58 @@ cartelle dei due moduli siano allineate e utilizzabili insieme.
 
 ## Che cosa c'è
 
-| PDF | Punto | Domande | Pagine |
-|---|---|---|---|
-| `LEGB2_Orale_01_Basilea-e-Quadro-Prudenziale.pdf` | 8 (premessa) | 8 | 7 |
-| `LEGB2_Orale_02_Vigilanza-Informativa.pdf` | 8 | 13 | 10 |
-| `LEGB2_Orale_03_Adeguatezza-Patrimoniale.pdf` | 8 | 14 | 10 |
-| `LEGB2_Orale_04_Rischi-e-Centrale-dei-Rischi.pdf` | 8 | 15 | 11 |
-| `LEGB2_Orale_05_Partecipazioni-Detenibili.pdf` | 8 | 8 | 7 |
-| `LEGB2_Orale_06_Governo-Societario-e-Controlli.pdf` | 8 | 12 | 9 |
-| `LEGB2_Orale_07_Poteri-di-Intervento.pdf` | 8 | 8 | 7 |
-| `LEGB2_Orale_08_Vigilanza-Ispettiva.pdf` | 8 | 8 | 7 |
-| `LEGB2_Orale_09_Disciplina-Sanzionatoria.pdf` | 8 | 8 | 7 |
-| `LEGB2_Orale_10_Altre-Vigilanze-e-Concorrenza.pdf` | 9 | 9 | 8 |
-| `LEGB2_Orale_11_Gruppi-e-Vigilanza-Consolidata.pdf` | 10 | 10 | 8 |
-| `LEGB2_Orale_12_Crisi-Amministrazione-Straordinaria-e-LCA.pdf` | 11 | 12 | 10 |
-| `LEGB2_Orale_13_Risoluzione-e-BRRD.pdf` | 11 | 13 | 10 |
-| `LEGB2_Orale_14_Percorsi.pdf` | 8-11 | 11 | 9 |
-| **`LEGB2_Orale_Completo.pdf`** | **8-11** | **149** | **99** |
+Il volume è organizzato per **rami** (13 filoni del programma) e per **sedute**: una seduta è una
+sessione di studio, con al massimo otto domande e un PDF a sé. Il ramo 13 (Percorsi) attraversa i
+punti 8-11. L'albero punto → ramo → seduta si legge con
+`python3 ../../../.claude/skills/capire-legb-2/scripts/domande.py mappa` e sta in
+`.claude/skills/capire-legb-2/references/mappa.md`; i dati sono in
+`.claude/skills/capire-legb-2/data/rami.yaml`.
 
-Il punto 8 è diviso in nove sezioni perché è il più esteso del programma: vi confluiscono la
-cornice di Basilea, le tre forme di vigilanza, i poteri di intervento e l'apparato sanzionatorio.
-Le sezioni 03 e 04 sono state ridisegnate sulle note (adeguatezza patrimoniale; rischi e Centrale
-dei rischi).
+| PDF | Ramo | Punto | Domande | Pagine |
+|---|---|---|---|---|
+| `LEGB2_Orale_01_Basilea-e-Valore-degli-Standard.pdf` | 1 · Basilea e valore degli standard | 8 | 8 | 7 |
+| `LEGB2_Orale_02_Forme-di-Vigilanza-La-Cornice.pdf` | 2 · Forme di vigilanza nel TUB | 8 | 6 | 6 |
+| `LEGB2_Orale_03_Vigilanza-Ispettiva.pdf` | 2 · Forme di vigilanza nel TUB | 8 | 6 | 6 |
+| `LEGB2_Orale_04_Segnalazioni-e-Bilancio.pdf` | 3 · Segnalazioni e bilancio | 8 | 5 | 6 |
+| `LEGB2_Orale_05_Organi-di-Controllo-e-Controlli-Interni.pdf` | 4 · Governo societario e organi di controllo | 8 | 7 | 7 |
+| `LEGB2_Orale_06_Governo-Societario.pdf` | 4 · Governo societario e organi di controllo | 8 | 7 | 7 |
+| `LEGB2_Orale_06b_Obbligazioni-degli-Esponenti.pdf` | 4 · Governo societario e organi di controllo | 8 | 1 | 3 |
+| `LEGB2_Orale_07_Fondi-Propri.pdf` | 5 · Adeguatezza patrimoniale e fondi propri | 8 | 8 | 7 |
+| `LEGB2_Orale_08_Requisiti-per-Tipo-di-Rischio.pdf` | 5 · Adeguatezza patrimoniale e fondi propri | 8 | 7 | 7 |
+| `LEGB2_Orale_09_Concentrazione-e-Liquidita.pdf` | 6 · Contenimento dei rischi | 8 | 7 | 7 |
+| `LEGB2_Orale_10_Credito-Deteriorato-e-Centrale-dei-Rischi.pdf` | 6 · Contenimento dei rischi | 8 | 8 | 7 |
+| `LEGB2_Orale_10b_Segnalazione-Altrui-e-Rapporti-fra-Banche.pdf` | 6 · Contenimento dei rischi | 8 | 2 | 4 |
+| `LEGB2_Orale_11_SREP-e-Processo-Prudenziale.pdf` | 7 · Processo di controllo prudenziale | 8 | 7 | 7 |
+| `LEGB2_Orale_12_Poteri-di-Intervento.pdf` | 7 · Processo di controllo prudenziale | 8 | 5 | 5 |
+| `LEGB2_Orale_13_Partecipazioni-Detenibili.pdf` | 8 · Partecipazioni detenibili | 8 | 8 | 7 |
+| `LEGB2_Orale_13b_Partecipazioni-57-bis-e-Collocamento.pdf` | 8 · Partecipazioni detenibili | 8 | 2 | 4 |
+| `LEGB2_Orale_14_Sanzioni.pdf` | 9 · Sanzioni | 8 | 8 | 8 |
+| `LEGB2_Orale_14b_Cumulo-e-Penalita-di-Mora.pdf` | 9 · Sanzioni | 8 | 3 | 5 |
+| `LEGB2_Orale_15_Fusioni-Cessioni-e-Modifiche-Statutarie.pdf` | 10 · Altre forme di vigilanza | 9 | 7 | 7 |
+| `LEGB2_Orale_16_Antitrust-Bancario.pdf` | 10 · Altre forme di vigilanza | 9 | 2 | 4 |
+| `LEGB2_Orale_17_Gruppo-Bancario.pdf` | 11 · Gruppi e vigilanza consolidata | 10 | 6 | 6 |
+| `LEGB2_Orale_18_Vigilanza-Consolidata.pdf` | 11 · Gruppi e vigilanza consolidata | 10 | 4 | 5 |
+| `LEGB2_Orale_19_Crisi-Risanamento-e-Intervento-Precoce.pdf` | 12 · Crisi e risoluzione | 11 | 6 | 6 |
+| `LEGB2_Orale_20_Amministrazione-Straordinaria-e-LCA.pdf` | 12 · Crisi e risoluzione | 11 | 6 | 6 |
+| `LEGB2_Orale_21_Risoluzione-Principi-e-Presupposti.pdf` | 12 · Crisi e risoluzione | 11 | 7 | 7 |
+| `LEGB2_Orale_22_Strumenti-di-Risoluzione-e-Bail-in.pdf` | 12 · Crisi e risoluzione | 11 | 7 | 7 |
+| `LEGB2_Orale_23_Percorsi-I.pdf` | 13 · Percorsi tra i rami | 8-11 | 6 | 6 |
+| `LEGB2_Orale_24_Percorsi-II.pdf` | 13 · Percorsi tra i rami | 8-11 | 5 | 6 |
+| **`LEGB2_Orale_Completo.pdf`** | | **8-11** | **161** | **121** |
+
+Il punto 8 conta 105 domande su 161, cioè il 65%, perché è il più esteso del programma: lo
+si studia ramo per ramo (i rami da 1 a 9) e non tutto insieme. Gli id delle domande sono `SS-Dn`,
+con `SS` = codice della seduta (`11-D4`); `SS` può avere un suffisso di una lettera (`06b`, `10b`, `13b`, `14b`) per una
+seduta aggiunta in un secondo momento.
+
+**Id vecchi.** Prima del 06/12/2026 il volume era in 14 sezioni (da `LEGB2_Orale_01` a
+`LEGB2_Orale_14`) e gli id erano diversi: `07-D1` era il commento all'art. 53-bis, oggi `07-D1` è
+«Dal patrimonio di vigilanza ai fondi propri». `mappa-id.yaml` traduce id vecchio → id nuovo
+(`domande.py vecchio ID`). `migrazione.yaml` e `latex/migra_volume_legb2.py` sono lo script e i dati
+che hanno fatto lo spostamento, a testo invariato: non vanno rilanciati su `src/`, che ora ha i
+file nuovi. Il registro `dubbi-verifica.md` resta quello storico, con gli id vecchi. I 14 PDF del
+volume in 14 sezioni stanno in `esami/legislazione-bancaria-2/_vecchie-sezioni/`: servono solo per
+confrontare, non si aggiornano più.
 
 ## Com'è fatta ogni domanda
 
@@ -157,9 +208,9 @@ Dalla cartella `latex/`, con lo stesso template e gli stessi filtri delle dispen
 ```bash
 python3 verifica_orale.py --corso legislazione-bancaria-2 --rinumera   # formato
 python3 build_esami.py --corso legislazione-bancaria-2 --list          # che cosa c'è e quante domande
-python3 build_esami.py --corso legislazione-bancaria-2 --all           # un PDF per sezione
+python3 build_esami.py --corso legislazione-bancaria-2 --all           # un PDF per seduta
 python3 build_esami.py --corso legislazione-bancaria-2 --volume        # il volume unico
-python3 build_esami.py --corso legislazione-bancaria-2 --exam 05       # una sola sezione
+python3 build_esami.py --corso legislazione-bancaria-2 --exam 05       # una sola seduta
 ```
 
 Servono `pandoc`, `xelatex` e `latexmk` (TeX Live). Le tracce compilate stanno in `src/`.

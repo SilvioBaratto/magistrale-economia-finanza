@@ -1,11 +1,11 @@
 ---
-title: "La disciplina sanzionatoria"
-subtitle: "Punto 8 del programma — la disciplina sanzionatoria: le sanzioni amministrative del TUB e il riparto fra BCE e Banca d'Italia"
+title: "Il sistema sanzionatorio"
+subtitle: "Punto 8 del programma — Ramo 9: Sanzioni"
 ---
 
-# La disciplina sanzionatoria
+# Il sistema sanzionatorio
 
-Questo capitolo copre le sanzioni del Titolo VIII del TUB: l'art. 144 e la responsabilità di ente, esponenti e personale, l'ordine di porre termine alle violazioni, i criteri di commisurazione e le penalità di mora, il procedimento dell'art. 145 e il riparto del potere sanzionatorio fra BCE e Banca d'Italia. Le domande tipiche partono dall'esito di un accertamento di irregolarità e chiedono chi viene sanzionato e perché, quali garanzie ha il sanzionato e a chi spetta sanzionare quando la banca è vigilata dalla BCE.
+Questa seduta presenta il sistema sanzionatorio del testo unico bancario. Si parte da una visione d'insieme e dalla disposizione principale, poi si distingue la sanzione a carico dell'ente da quella che riguarda esponenti e personale. Seguono l'ordine di porre termine alle violazioni, i criteri con cui si determina l'importo della sanzione e il procedimento che porta ad applicarla. L'ultima domanda riguarda il riparto di compiti fra la Banca centrale europea e la Banca d'Italia nel Meccanismo di vigilanza unico.
 
 ## D1 — Il sistema sanzionatorio del TUB
 
@@ -61,19 +61,21 @@ Questo capitolo copre le sanzioni del Titolo VIII del TUB: l'art. 144 e la respo
 > Davanti a una violazione di scarsa gravità la Banca d'Italia deve per forza sanzionare? Mi parli dell'art. 144-bis: perché esiste l'ordine di porre termine alla violazione?
 
 > [!success] Risposta ideale
-> L'art. 144-bis dà alla Banca d'Italia uno strumento più lieve della sanzione pecuniaria. Se la violazione è connotata da scarsa offensività o pericolosità, può applicare alla società o all'ente, in alternativa alla sanzione, un ordine di eliminare le infrazioni, anche indicando le misure da adottare e il termine per l'adempimento: è il *cease and desist order*. L'esempio fatto a lezione è la soglia superata per un importo molto contenuto e per poco tempo. Sanzionare sarebbe sproporzionato, e ciò che alla vigilanza interessa è che l'irregolarità cessi. Vale per le violazioni prudenziali dell'art. 144 e, dopo il d.lgs. 116/2024, per quelle sui gestori di crediti in sofferenza, non per la trasparenza verso la clientela.
+> L'art. 144-bis dà alla Banca d'Italia uno strumento più lieve della sanzione pecuniaria. Se la violazione è connotata da scarsa offensività o pericolosità, può applicare alla società o all'ente, in alternativa alla sanzione, un ordine di eliminare le infrazioni, anche indicando le misure da adottare e il termine per l'adempimento: è il *cease and desist order*. L'esempio tipico è la soglia superata per un importo molto contenuto e per poco tempo. Sanzionare sarebbe sproporzionato, e ciò che alla vigilanza interessa è che l'irregolarità cessi. Vale per le violazioni prudenziali dell'art. 144 e, dopo il d.lgs. 116/2024, per quelle sui gestori di crediti in sofferenza, non per la trasparenza verso la clientela.
 >
 > L'alternativa ha però un prezzo. Se l'ordine non è eseguito entro il termine, si applicano le sanzioni pecuniarie dell'art. 144, aumentate fino a un terzo rispetto a quelle previste per la violazione originaria, restando fermi i massimali: senza questa conseguenza l'ordine si potrebbe ignorare. Lo distinguo dai provvedimenti specifici dell'art. 53-bis, che sono misure di vigilanza, non sanzioni: l'ordine è una sanzione, scelta all'esito del procedimento al posto di quella pecuniaria. E se la banca non ottempera, risponde anche chi vi ha contribuito, secondo l'art. 144-ter.
 
-## D6 — I criteri di commisurazione e le penalità di mora
+## D6 — L'art. 144-quater: i criteri di commisurazione
 
 > [!question] Domanda
-> Come decide la Banca d'Italia quanto sanzionare? Mi commenti l'art. 144-quater e mi dica anche delle penalità di mora.
+> Commenti l'art. 144-quater TUB.
 
 > [!success] Risposta ideale
-> L'art. 144-quater dice come si passa dalla cornice di legge all'importo concreto, e recepisce l'art. 70 della direttiva: la Banca d'Italia considera ogni circostanza rilevante e, distinguendo fra persona fisica e giuridica, i criteri pertinenti. Sono la gravità e la durata della violazione, il grado di responsabilità, la capacità finanziaria del responsabile, il vantaggio conseguito o le perdite evitate, la cooperazione, le precedenti violazioni, le conseguenze sistemiche e le sanzioni già irrogate per la stessa violazione, criterio che discende dal divieto di *bis in idem*, esteso dalla Corte di giustizia alle sanzioni amministrative a colorazione penale.
+> L'art. 144-quater dice come si passa dalla cornice di legge all'importo concreto, e recepisce l'art. 70 della CRD IV: la Banca d'Italia considera ogni circostanza rilevante e, distinguendo fra persona fisica e giuridica, i criteri pertinenti. Sono la gravità e la durata della violazione, il grado di responsabilità, la capacità finanziaria del responsabile, il vantaggio conseguito o le perdite evitate, il pregiudizio all'esercizio delle funzioni di vigilanza, i pregiudizi a terzi, la cooperazione, le precedenti violazioni, le conseguenze sistemiche e le sanzioni già irrogate per la stessa violazione. Prima del 2015 i criteri erano soltanto quelli della l. 689/1981; oggi il TUB ne detta di propri.
 >
-> Dal d.lgs. 208/2025 gli stessi criteri valgono per le penalità di mora. Lo strumento nasce nel MVU: la BCE può irrogarle per la violazione protratta dei propri regolamenti e decisioni, fino al 5 per cento del fatturato medio giornaliero. La CRD VI ha chiesto agli Stati di introdurle, e oggi il TUB le prevede agli artt. 144-ter.1 e 145.1, di regola per le violazioni commesse dal 9 gennaio 2026 (con efficacia differita per le norme che dipendono da disposizioni attuative, come il nuovo art. 26, e dall'11 gennaio 2027 per gli artt. 14-16); il procedimento lo disciplina la Banca d'Italia con provvedimento generale. Non puniscono ciò che è stato fatto, spingono a far cessare l'inosservanza in corso: la Banca d'Italia la contesta e fissa un termine perentorio; se la banca non si adegua è dovuta una somma finché dura l'inosservanza, per al massimo sei mesi; se si adegua nel termine non è dovuto nulla. Possono affiancare la sanzione o sostituirla, e il totale resta proporzionato alla gravità. Per le sanzioni vere e proprie vale invece il procedimento dell'art. 145.
+> I criteri servono a differenziare caso da caso. Il grado di responsabilità si valuta per ciascun soggetto: nella deliberazione di un organo collegiale conta il comportamento del componente che ha chiesto chiarimenti o votato contro. La capacità finanziaria impedisce di applicare lo stesso importo a un neoassunto e a un amministratore delegato. Una segnalazione erronea pesa diversamente a seconda che alteri o meno la rappresentazione che l'autorità si fa dell'intermediario. E il sindaco che ha inoltrato la segnalazione dell'art. 52, anche se tardiva, può far valere la cooperazione rispetto a chi ha cercato di nascondere l'irregolarità. Dal d.lgs. 208/2025 gli stessi criteri valgono anche per le penalità di mora.
+>
+> L'ultimo criterio, le sanzioni già irrogate per la stessa violazione, discende dal divieto di *bis in idem*, esteso dalla Corte di giustizia alle sanzioni amministrative a colorazione penale: è il ponte con il cumulo fra sanzioni amministrative e penali.
 
 ## D7 — Il procedimento sanzionatorio: art. 145
 

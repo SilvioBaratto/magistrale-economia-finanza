@@ -1,11 +1,11 @@
 ---
-title: "Le partecipazioni detenibili dalle banche"
-subtitle: "Punto 8 del programma — la vigilanza regolamentare sulle partecipazioni detenibili e sui conflitti di interesse"
+title: "Le partecipazioni detenibili"
+subtitle: "Punto 8 del programma — Ramo 8: Partecipazioni detenibili"
 ---
 
-# Le partecipazioni detenibili dalle banche
+# Le partecipazioni detenibili
 
-Il capitolo copre ciò che la banca può possedere in altre imprese (le partecipazioni «a valle»): finalità della disciplina, nozione di partecipazione, limiti, eccezioni, autorizzazioni, conflitti di interesse e regole organizzative. All'esame si parte quasi sempre dalla ratio, cioè perché la vigilanza si occupa di ciò che la banca possiede; la storia della separatezza banca-industria si chiede solo con il taglio «che cosa resta oggi». Subito dopo si scende al limite generale e all'art. 89 CRR, e di lì ai conflitti di interesse. Un'avvertenza vale per tutto il capitolo: la base legale, l'art. 53, comma 1, lettera c), TUB, è stata abrogata dal d.lgs. 208/2025; fino alle disposizioni attuative del nuovo art. 57-bis continuano però ad applicarsi il vecchio art. 53 e la Circolare 285 (art. 4, comma 7, d.lgs. 208/2025). Il comma 4 dell'art. 53, su cui poggia la disciplina dei soggetti collegati, resta in vigore.
+Questa seduta riguarda le partecipazioni che una banca può detenere. Si comincia dalla ragione per cui la vigilanza se ne occupa e dal passaggio dalla separatezza fra banca e industria al regime attuale. Seguono il limite generale a partecipazioni e immobili, le partecipazioni qualificate in imprese non finanziarie e quelle in imprese in difficoltà o acquisite per recuperare crediti. Si passa poi alle partecipazioni in altri intermediari e alle autorizzazioni necessarie, ai soggetti collegati e infine alla nozione di partecipazione, con le regole organizzative.
 
 ## D1 — Le partecipazioni detenibili: perché la vigilanza se ne occupa
 
@@ -69,7 +69,7 @@ Il capitolo copre ciò che la banca può possedere in altre imprese (le partecip
 > [!success] Risposta ideale
 > L'autorizzazione è l'eccezione, e lo dice la Premessa: serve per investimenti in imprese finanziarie che, per la loro rilevanza, possano incidere sulla struttura finanziaria e patrimoniale dell'acquirente, e per acquisizioni da cui possano derivare ostacoli alla vigilanza consolidata. La Sezione V lo traduce in due ipotesi per le partecipazioni in banche, IMEL, imprese finanziarie e assicurative, considerando anche ciò che la banca già detiene: la partecipazione supera il 10 per cento dei fondi propri consolidati del gruppo, oppure comporta controllo o influenza notevole su un'impresa insediata in uno Stato extracomunitario non equiparato. Per le imprese strumentali vale solo la seconda ipotesi.
 >
-> La Banca d'Italia verifica che la situazione tecnica e organizzativa della banca regga l'operazione e che l'ulteriore articolazione sia compatibile con la vigilanza consolidata; nega l'autorizzazione se, per la deduzione o per il consolidamento, viene meno il requisito patrimoniale complessivo. Non è l'art. 19: la soglia del 10 per cento è riferita ai fondi propri di chi acquista, non al capitale della partecipata, e per l'acquisto di una banca restano ferme anche le autorizzazioni degli artt. 19 e seguenti. E oggi? Il nuovo art. 57-bis richiede l'autorizzazione preventiva per le partecipazioni rilevanti, ma si applica con le nuove disposizioni attuative; fino ad allora vale questo regime.
+> La Banca d'Italia verifica che la situazione tecnica e organizzativa della banca regga l'operazione e che l'ulteriore articolazione sia compatibile con la vigilanza consolidata; nega l'autorizzazione se, per la deduzione o per il consolidamento, viene meno il requisito patrimoniale complessivo. Se l'acquisto comporta il controllo di un'altra impresa, la valutazione è più attenta: conta la sostenibilità finanziaria dell'investimento, i rischi aggiuntivi dell'attività della partecipata, bancaria o no, e gli ostacoli alla vigilanza consolidata; e si estende al complesso aziendale che ne risulta, come nelle fusioni fra banche. Non è l'art. 19: la soglia del 10 per cento è riferita ai fondi propri di chi acquista, non al capitale della partecipata, e per l'acquisto di una banca restano ferme anche le autorizzazioni degli artt. 19 e seguenti. E oggi? Il nuovo art. 57-bis richiede l'autorizzazione preventiva per le partecipazioni rilevanti, ma si applica con le nuove disposizioni attuative; fino ad allora vale questo regime.
 
 ## D7 — Attività di rischio e conflitti di interesse verso soggetti collegati
 

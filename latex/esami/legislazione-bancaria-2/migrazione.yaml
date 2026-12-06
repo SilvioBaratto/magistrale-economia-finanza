@@ -1,0 +1,243 @@
+sedute:
+  - codice: "01"
+    domande: ["01-D1", "01-D2", "01-D3", "01-D4", "01-D5", "01-D6", "01-D7", "01-D8"]
+    intro: >-
+      Questa seduta riunisce le domande sull'evoluzione della regolazione prudenziale e sul peso
+      degli accordi di Basilea. Si parte dal passaggio dalla vigilanza strutturale a quella
+      regolamentare e dal valore giuridico degli standard. Seguono le successive versioni degli
+      accordi: la prima con il coefficiente di solvibilità e i suoi limiti, la seconda con i tre
+      pilastri, poi la crisi finanziaria e le revisioni che ne sono derivate, fino al quadro in
+      vigore. In chiusura si affronta il controllo del paese d'origine e di quello ospitante.
+
+  - codice: "02"
+    domande: ["02-D1", "02-D2", "03-D1", "08-D1", "08-D2", "02-D9"]
+    intro: >-
+      Questa seduta offre la cornice delle forme di vigilanza. Si apre con la vigilanza informativa
+      e con il commento alla disposizione che la riguarda, passa poi alla vigilanza regolamentare
+      e alla disposizione di base che la prevede, e arriva alla vigilanza ispettiva, letta anch'essa
+      nella norma di riferimento. L'ultima domanda sposta lo sguardo dalla singola banca al
+      sistema finanziario nel suo insieme, con l'analisi macroprudenziale e con le autorità che la
+      svolgono.
+
+  - codice: "03"
+    domande: ["08-D3", "08-D4", "08-D5", "08-D6", "08-D7", "08-D8"]
+    intro: >-
+      Questa seduta approfondisce la vigilanza ispettiva dopo la cornice generale. Le domande
+      seguono il percorso dell'ispezione: prima le diverse tipologie, poi il modo in cui si svolge
+      e il rapporto che ne risulta. Si passa quindi alla cooperazione con le autorità estere e alle
+      ispezioni nel Meccanismo di vigilanza unico, cioè al piano internazionale ed europeo.
+      L'ultima domanda trae una lezione d'insieme da ciò che i rapporti ispettivi mostrano nella
+      pratica.
+
+  - codice: "04"
+    domande: ["02-D3", "02-D10", "02-D11", "02-D12", "02-D4"]
+    intro: >-
+      Questa seduta riguarda i dati che la banca trasmette all'autorità di vigilanza. Si parte
+      dalla matrice dei conti e dal passaggio agli schemi europei di segnalazione, poi si guarda
+      alla struttura della matrice stessa, con sezioni, periodicità e termini. Segue la questione
+      di chi risponde della correttezza delle segnalazioni e di come l'autorità usa i dati per
+      formarsi un giudizio a distanza. L'ultima domanda confronta il bilancio della banca con
+      quello previsto dal diritto comune.
+
+  - codice: "05"
+    domande: ["06-D2", "06-D10", "06-D11", "06-D12", "06-D6", "02-D7", "02-D8"]
+    intro: >-
+      Questa seduta riunisce le domande sul sistema dei controlli della banca. Si parte dal quadro
+      generale dei controlli interni e dai livelli in cui si articolano, poi si esaminano le
+      funzioni di compliance, di gestione del rischio e di revisione interna e il quadro di
+      riferimento per la propensione al rischio. Seguono le domande sull'organo di controllo, prima
+      nel suo ruolo e poi nella disposizione che lo riguarda, e infine quella sulle segnalazioni di
+      violazioni da parte del personale.
+
+  - codice: "06"
+    domande: ["06-D1", "06-D4", "06-D5", "06-D7", "06-D8", "06-D9", "06-D3"]
+    intro: >-
+      Questa seduta tratta il governo societario della banca. La prima domanda spiega perché la
+      vigilanza se ne occupa. Seguono la scelta del modello di amministrazione e il progetto di
+      governo societario, poi le funzioni di supervisione strategica, di gestione e di controllo.
+      Si passa alla composizione dell'organo, con i consiglieri non esecutivi e indipendenti e il
+      principio di proporzionalità, ai comitati interni al consiglio e al ruolo del presidente.
+      L'ultima domanda riguarda le politiche di remunerazione e di incentivazione.
+
+  - codice: "07"
+    domande: ["03-D2", "03-D3", "03-D10", "03-D11", "03-D4", "03-D12", "03-D5", "03-D6"]
+    intro: >-
+      Questa seduta segue la costruzione del capitale della banca. Si parte dal passaggio dal
+      patrimonio di vigilanza ai fondi propri e dalle categorie di capitale che li compongono, poi
+      si confronta il capitale della banca con il capitale sociale del diritto comune e si vede
+      come dal patrimonio netto si arriva al capitale di qualità primaria, con filtri e deduzioni.
+      Seguono il coefficiente di solvibilità, il calcolo del suo denominatore, le riserve di
+      capitale e il requisito combinato. Chiude il coefficiente di leva finanziaria.
+
+  - codice: "08"
+    domande: ["03-D7", "03-D13", "03-D14", "04-D14", "04-D5", "04-D15", "04-D6"]
+    intro: >-
+      Questa seduta passa in rassegna i requisiti patrimoniali che la banca deve rispettare per
+      ciascun tipo di rischio. Si parte dal rischio di credito, con il metodo standardizzato e
+      quello basato sui rating interni, e dall'autorizzazione necessaria per usare quest'ultimo.
+      Si prosegue con la distinzione fra rischio di controparte e rischio di regolamento, poi con
+      i rischi di mercato e con il modo in cui si calcola il relativo requisito. L'ultima domanda
+      riguarda il rischio operativo e i metodi per misurarlo.
+
+  - codice: "09"
+    domande: ["04-D1", "04-D12", "04-D13", "04-D3", "04-D10", "04-D11", "04-D4"]
+    intro: >-
+      Questa seduta riunisce due temi di contenimento del rischio, la concentrazione e la
+      liquidità. Per la concentrazione si parte dalle grandi esposizioni e dalla ragione del
+      limite, poi si vede quando più debitori contano come un solo cliente e quali sono i limiti
+      particolari e le esenzioni. Per la liquidità si affrontano la riserva obbligatoria, i due
+      requisiti di copertura e di finanziamento stabile, il governo interno del rischio di
+      liquidità e infine la trasformazione delle scadenze con gli investimenti immobiliari.
+
+  - codice: "10"
+    domande: ["02-D6", "02-D13", "04-D2", "04-D7", "04-D8", "04-D9"]
+    intro: >-
+      Questa seduta riguarda il credito che non viene rimborsato e le banche dati che lo
+      registrano. Si apre con la nozione di esposizione deteriorata e con le regole che la
+      riguardano, poi con le linee guida della Banca centrale europea sui crediti deteriorati. Si
+      passa alla Centrale dei rischi: a che cosa serve, quando un soggetto è censito e quali
+      diritti ha l'interessato. L'ultima domanda affronta la segnalazione a sofferenza, quando è
+      legittima e quando la banca ne risponde.
+
+  - codice: "11"
+    domande: ["02-D5", "03-D9", "03-D8", "07-D4", "07-D2", "07-D7"]
+    intro: >-
+      Questa seduta segue il processo di controllo prudenziale dall'autovalutazione della banca
+      fino alle decisioni dell'autorità. Si parte dai processi interni e dallo SREP, poi si vede
+      come la valutazione è organizzata per blocchi e per rischi e come il secondo pilastro si
+      traduce in requisiti e indicazioni aggiuntive. Si passa quindi alle conseguenze sul capitale,
+      al principio di proporzionalità e di gradualità nell'azione e alle misure correttive che
+      seguono dalla valutazione.
+
+  - codice: "12"
+    domande: ["07-D1", "07-D3", "07-D5", "07-D6", "07-D8"]
+    intro: >-
+      Questa seduta tratta i poteri con cui l'autorità interviene sulla banca. Si parte dal
+      commento alla disposizione di base, poi si esaminano alcuni poteri in particolare: la
+      convocazione degli organi, la rimozione degli esponenti con i requisiti di idoneità e il
+      controllo sulle funzioni esternalizzate. L'ultima domanda distingue i provvedimenti rivolti a
+      una singola banca, a più banche o all'intero sistema, e chiude il percorso dalla valutazione
+      all'azione.
+
+  - codice: "13"
+    domande: ["05-D1", "05-D2", "05-D3", "05-D4", "05-D5", "05-D6", "05-D7", "05-D8"]
+    intro: >-
+      Questa seduta riguarda le partecipazioni che una banca può detenere. Si comincia dalla
+      ragione per cui la vigilanza se ne occupa e dal passaggio dalla separatezza fra banca e
+      industria al regime attuale. Seguono il limite generale a partecipazioni e immobili, le
+      partecipazioni qualificate in imprese non finanziarie e quelle in imprese in difficoltà o
+      acquisite per recuperare crediti. Si passa poi alle partecipazioni in altri intermediari e
+      alle autorizzazioni necessarie, ai soggetti collegati e infine alla nozione di
+      partecipazione, con le regole organizzative.
+
+  - codice: "14"
+    domande: ["09-D1", "09-D2", "09-D3", "09-D4", "09-D5", "09-D6", "09-D7", "09-D8"]
+    intro: >-
+      Questa seduta presenta il sistema sanzionatorio del testo unico bancario. Si parte da una
+      visione d'insieme e dalla disposizione principale, poi si distingue la sanzione a carico
+      dell'ente da quella che riguarda esponenti e personale. Seguono l'ordine di porre termine
+      alle violazioni, i criteri con cui si determina la sanzione e le penalità di mora, e il
+      procedimento che porta ad applicarle. L'ultima domanda riguarda il riparto di compiti fra la
+      Banca centrale europea e la Banca d'Italia nel Meccanismo di vigilanza unico.
+
+  - codice: "15"
+    domande: ["10-D1", "10-D2", "10-D3", "10-D4", "10-D6", "10-D5", "10-D9"]
+    intro: >-
+      Questa seduta riunisce i poteri che l'autorità esercita sulle operazioni straordinarie della
+      banca. Si parte da una visione d'insieme, poi si esaminano le modificazioni dello statuto, le
+      fusioni e le scissioni, la differenza fra accertamento e autorizzazione e il caso delle
+      fusioni miste. Segue l'opposizione dei creditori nella fusione bancaria. Le ultime domande
+      trattano la cessione di rapporti giuridici in blocco e la confrontano con la cessione
+      d'azienda del codice civile.
+
+  - codice: "16"
+    domande: ["10-D7", "10-D8"]
+    intro: >-
+      Questa seduta è dedicata al rapporto fra stabilità del sistema bancario e concorrenza. La
+      prima domanda ricostruisce come il potere di tutelare la concorrenza nel settore bancario è
+      stato attribuito nel tempo e come lo è oggi. La seconda ne trae la conseguenza pratica e
+      chiede come si dividono i compiti fra l'Autorità garante della concorrenza e del mercato e
+      la Banca d'Italia. Le due domande vanno studiate di seguito, perché la seconda presuppone la
+      prima.
+
+  - codice: "17"
+    domande: ["11-D1", "11-D2", "11-D3", "11-D4", "11-D5", "11-D6"]
+    intro: >-
+      Questa seduta riguarda il gruppo bancario. Si parte dalla ragione per cui la vigilanza sulla
+      singola banca non basta e dalla differenza fra vigilanza sui gruppi e vigilanza consolidata.
+      Seguono tre domande di commento a singole disposizioni del testo unico sul gruppo, da
+      leggere una dopo l'altra. L'ultima domanda confronta la direzione e il coordinamento nel
+      gruppo bancario con quelli del diritto comune.
+
+  - codice: "18"
+    domande: ["11-D7", "11-D8", "11-D9", "11-D10"]
+    intro: >-
+      Questa seduta approfondisce la vigilanza consolidata dopo la parte sul gruppo bancario. Si
+      comincia con il commento a una disposizione del testo unico, poi si passa al quadro europeo
+      della vigilanza consolidata e alla vigilanza regolamentare sul gruppo, letta nella norma che
+      la prevede. L'ultima domanda chiede quali poteri l'autorità possa esercitare sul gruppo
+      quando la capogruppo non è adeguata. Il filo comune è il passaggio dalla singola banca al
+      gruppo nel suo insieme.
+
+  - codice: "19"
+    domande: ["12-D1", "12-D2", "12-D3", "12-D4", "12-D5", "12-D6"]
+    intro: >-
+      Questa seduta apre il tema della crisi bancaria. Si parte dalla ragione per cui la crisi
+      della banca non segue il diritto concorsuale comune e dall'inquadramento della riforma di
+      derivazione europea della disciplina. Seguono le autorità competenti e i presupposti della
+      gestione della crisi, poi gli strumenti preventivi: i piani di risanamento, il sostegno
+      finanziario all'interno del gruppo e l'intervento precoce, con i suoi presupposti e con la
+      rimozione degli esponenti.
+
+  - codice: "20"
+    domande: ["12-D7", "12-D8", "12-D9", "12-D10", "12-D11", "12-D12"]
+    intro: >-
+      Questa seduta riguarda le procedure di crisi che si svolgono in via amministrativa. Si parte
+      dall'amministrazione straordinaria, con i suoi presupposti e le sue finalità, e con gli
+      organi e i poteri, compreso il commissariamento leggero. Si passa poi alla liquidazione
+      coatta amministrativa, dai caratteri e dai presupposti agli organi e alle fasi, con il
+      passivo e la liquidazione dell'attivo. Seguono i provvedimenti straordinari verso banche
+      italiane e comunitarie e, in chiusura, la fine della procedura con il riparto, la
+      preferenza dei depositanti e la posizione dei soci.
+
+  - codice: "21"
+    domande: ["13-D1", "13-D2", "13-D3", "13-D4", "13-D5", "13-D6"]
+    intro: >-
+      Questa seduta introduce la risoluzione della banca in crisi. Si parte dalla nozione, dagli
+      obiettivi e dai principi, poi dal cambio di logica fra il salvataggio con denaro pubblico e
+      il coinvolgimento di azionisti e creditori. Seguono i presupposti per aprire la procedura,
+      letti nella disposizione che li indica, e la scelta fra risoluzione e liquidazione coatta.
+      Le ultime domande trattano i piani di risoluzione, la risolvibilità, le autorità competenti
+      e il Fondo di risoluzione unico.
+
+  - codice: "22"
+    domande: ["13-D7", "13-D8", "13-D9", "13-D10", "13-D11", "13-D12", "13-D13"]
+    intro: >-
+      Questa seduta riguarda gli strumenti con cui si attua la risoluzione. Si parte dal bail-in,
+      con le sue finalità e il suo funzionamento, e dalle passività che ne restano escluse. Si
+      passa agli altri strumenti, cioè la cessione, l'ente ponte e la società veicolo. Seguono la
+      valutazione e la tutela giurisdizionale, poi il tema del sostegno pubblico e degli aiuti di
+      Stato con il caso Tercas e i sistemi di garanzia dei depositi. In chiusura si guarda agli
+      effetti della risoluzione su organi e azionisti.
+
+  - codice: "23"
+    domande: ["14-D1", "14-D2", "14-D3", "14-D4", "14-D5", "14-D6"]
+    intro: >-
+      Questa seduta contiene domande che collegano argomenti studiati nelle sedute precedenti.
+      Ciascuna parte da un tema e arriva a un altro seguendo un filo. La prima segue il ruolo
+      della Banca centrale europea e della Banca d'Italia dalla vigilanza alla crisi, la seconda la
+      specialità della crisi bancaria rispetto al diritto comune. Poi si va dalla vigilanza
+      informativa allo SREP e ai poteri di intervento, da Basilea ai fondi propri e ai poteri sul
+      capitale, dalla vigilanza regolamentare al governo societario e ai controlli, dall'ispezione
+      alla sanzione.
+
+  - codice: "24"
+    domande: ["14-D7", "14-D8", "14-D9", "14-D10", "14-D11"]
+    intro: >-
+      Questa seduta continua i percorsi fra gli argomenti con domande che attraversano più parti
+      del programma. Si parte dalle partecipazioni detenibili e si arriva ai soggetti collegati e
+      al gruppo, poi si confrontano la capogruppo del gruppo bancario e quella del gruppo
+      cooperativo. Seguono due percorsi sulla crisi: il primo va dall'intervento precoce
+      all'amministrazione straordinaria e alla liquidazione coatta, il secondo dalla crisi alla
+      risoluzione, con la domanda su chi decide. L'ultima domanda collega il gruppo alla crisi del
+      gruppo.

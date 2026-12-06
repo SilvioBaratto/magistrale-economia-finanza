@@ -1,33 +1,13 @@
 ---
 title: "La vigilanza ispettiva"
-subtitle: "Punto 8 del programma — l'art. 54 TUB, lo svolgimento delle ispezioni, il rapporto ispettivo e il Meccanismo di vigilanza unico"
+subtitle: "Punto 8 del programma — Ramo 2: Forme di vigilanza nel TUB"
 ---
 
 # La vigilanza ispettiva
 
-Questo capitolo copre la vigilanza ispettiva, l'ultima delle tre forme di vigilanza, dopo la regolamentare e l'informativa, e quella a più alto contenuto autoritativo: l'art. 54 TUB, le tipologie di ispezione, lo svolgimento degli accertamenti, il rapporto ispettivo, la cooperazione con le autorità estere e le ispezioni nel Meccanismo di vigilanza unico. È probabile che si parta dall'apertura larga («mi parli della vigilanza ispettiva») e dall'art. 54, in particolare dal verbo «effettuare» e dal passaggio da «funzionari» a «dipendenti», per poi scendere al rapporto ispettivo e da lì alla disciplina sanzionatoria. Il filo da tenere è l'integrazione: l'ispezione non è un atto isolato, ma il segmento in loco di un unico ciclo di vigilanza che si alimenta di quella informativa.
+Questa seduta approfondisce la vigilanza ispettiva dopo la cornice generale. Le domande seguono il percorso dell'ispezione: prima le diverse tipologie, poi il modo in cui si svolge e il rapporto che ne risulta. Si passa quindi alla cooperazione con le autorità estere e alle ispezioni nel Meccanismo di vigilanza unico, cioè al piano internazionale ed europeo. L'ultima domanda trae una lezione d'insieme da ciò che i rapporti ispettivi mostrano nella pratica.
 
-## D1 — La vigilanza ispettiva
-
-> [!question] Domanda
-> Mi parli della vigilanza ispettiva.
-
-> [!success] Risposta ideale
-> La vigilanza ispettiva è la forma di vigilanza più autoritativa: l'autorità non si limita a ricevere dati o a dettare regole, ma controlla di persona presso la banca, di norma negli uffici della direzione generale. Il perché si capisce confrontandola con la vigilanza informativa. Le segnalazioni mi dicono ciò che la banca mi rappresenta; l'ispezione mi fa vedere ciò che i dati non mostrano, cioè come funziona davvero l'organizzazione e quali sono le prassi nel governo dell'azienda, e mi permette di verificare che i dati inviati siano esatti. Per questo non funziona da sola: le ispezioni sono preparate insieme agli uffici che svolgono la vigilanza informativa, e spesso è proprio quest'ultima a far emergere carenze che impongono una verifica in loco.
->
-> La norma di base è l'art. 54 TUB, che attribuisce il potere alla Banca d'Italia. La Circolare 285, Parte terza, capitolo 8, precisa che le ispezioni servono ad accertare la sana e prudente gestione e il rispetto delle disposizioni in materia creditizia, con un'attività graduata sulla dimensione e sulla complessità dell'intermediario e fissata da una pianificazione annuale. Se vuole, mi muovo così: le tipologie di ispezione, lo svolgimento, il rapporto ispettivo, che è l'anello di congiunzione con la disciplina sanzionatoria, poi la cooperazione con le autorità estere e, nel Meccanismo di vigilanza unico, il riparto fra la BCE, che ispeziona le banche significative, e la Banca d'Italia, che ispeziona quelle meno significative.
-
-## D2 — L'art. 54 TUB
-
-> [!question] Domanda
-> Commenti l'art. 54 TUB.
-
-> [!success] Risposta ideale
-> L'art. 54 fonda il potere ispettivo e il primo comma, pur brevissimo, è costruito con parole scelte. La Banca d'Italia «può effettuare» ispezioni, mentre la legge bancaria del 1936 diceva «disporre»: il verbo nuovo chiarisce che l'attività non si può delegare e la svolge soltanto la Banca d'Italia, a differenza di ordinamenti come quello del Regno Unito, dove la Bank of England la affida in sostanza a società di revisione. Poi il personale: la legge del 1936 voleva ispezioni «a mezzo di funzionari», che hanno un grado; oggi le disposizioni di vigilanza le affidano a «dipendenti» della Banca d'Italia muniti di lettera d'incarico, e i gruppi ispettivi si formano senza requisiti di grado. Il «può», infine, non rende l'ispezione facoltativa: indica la libertà della Banca d'Italia sui tempi e sulle modalità dell'accertamento, che è libero nel metodo ma deve rispettare i principi dell'azione amministrativa, tra cui la legge 241/1990, richiamata dall'art. 4, comma 3, TUB.
->
-> Quanto ai destinatari, sono le banche e i soggetti cui hanno esternalizzato funzioni aziendali. Dopo il d.lgs. 182/2021 il testo non dice più «essenziali o importanti», formula che la Circolare 285 conserva ancora. I commi da 2 a 4 riguardano la cooperazione con le autorità estere, mentre per il gruppo la norma parallela è l'art. 68, che porta le ispezioni sui soggetti della vigilanza consolidata.
-
-## D3 — Le tipologie di ispezione
+## D1 — Le tipologie di ispezione
 
 > [!question] Domanda
 > Un tempo le ispezioni si dividevano in periodiche e straordinarie, generali e settoriali. Che cosa resta di quello schema? Come si classificano oggi?
@@ -37,7 +17,7 @@ Questo capitolo copre la vigilanza ispettiva, l'ultima delle tre forme di vigila
 >
 > Le ispezioni a «spettro esteso» prendono il posto delle generali ed esaminano la situazione aziendale complessiva; le «mirate» riguardano un settore di attività, un'area di rischio o un profilo gestionale. Le vecchie settoriali, cresciute soprattutto per trasparenza e antiriciclaggio, oggi si ritrovano nelle «mirate» e, per queste materie, nelle ispezioni di «compliance» su clientela, usura e riciclaggio. Sono nuove le «tematiche», su aspetti rilevanti per l'intero sistema, e hanno rilievo crescente le «follow-up», che verificano se le misure correttive imposte dalla Vigilanza o assunte dalla banca siano state realizzate. Resta dunque l'idea di ispezione ampia o puntuale, con in più la chiusura del cerchio sul seguito dato ai rilievi.
 
-## D4 — Lo svolgimento dell'ispezione
+## D2 — Lo svolgimento dell'ispezione
 
 > [!question] Domanda
 > Mi accompagni nello svolgimento di un'ispezione, dalla pianificazione fino alla stesura del rapporto.
@@ -47,7 +27,7 @@ Questo capitolo copre la vigilanza ispettiva, l'ultima delle tre forme di vigila
 >
 > Poi l'ispezione vera e propria, a moduli: prima i documenti generali, come i verbali del consiglio e del collegio e il registro degli esposti, poi gli aspetti quantitativi, come i crediti e gli investimenti. Gli ispettori possono accedere all'intero patrimonio informativo, di norma lavorano presso la direzione generale e, per un gruppo, presso la capogruppo, e la banca deve collaborare. Non c'è preavviso; l'effetto sorpresa conta meno di un tempo, perché oggi si verifica il sistema informatico più che la cassa. Alla fine si redige il rapporto, dopo un confronto con il capo della struttura centrale della vigilanza ispettiva, perché il giudizio non dipenda da chi ha ispezionato. E il rapporto è il passaggio successivo.
 
-## D5 — Il rapporto ispettivo
+## D3 — Il rapporto ispettivo
 
 > [!question] Domanda
 > Mi parli del rapporto ispettivo: com'è fatto, a chi è destinato e che cosa può produrre.
@@ -55,9 +35,9 @@ Questo capitolo copre la vigilanza ispettiva, l'ultima delle tre forme di vigila
 > [!success] Risposta ideale
 > Il rapporto è l'atto in cui l'accertamento diventa informazione utilizzabile dalla vigilanza, e per questo ha due destinatari e due parti. Nello schema tradizionale c'è una parte aperta, consegnata alla banca, e una parte chiusa, che resta alla Banca d'Italia. La parte aperta contiene le costatazioni, cioè i veri e propri rilievi che possono portare a sanzioni, e le ulteriori osservazioni, che non sarebbero sanzionabili ma di cui la Banca d'Italia vuole informare la banca: serve a far conoscere agli organi aziendali le carenze, nell'ottica del dialogo, e a comunicare gli eventuali fatti sanzionabili. La parte chiusa, i riferimenti riservati, contiene riclassificazioni di voci di bilancio e il giudizio sugli esponenti e sulle prospettive della banca. Gli ispettori sono pubblici ufficiali e l'art. 7, comma 2, TUB li obbliga a riferire esclusivamente al Direttorio tutte le irregolarità constatate, anche quando hanno la veste di reati. Oggi cambiano i nomi: obiettivi dell'ispezione, considerazioni di sintesi, analisi delle risultanze, con rilievi e analisi di contesto, mentre i «Riferimenti tecnici per la vigilanza» restano alla sola struttura di vigilanza.
 >
-> Il rapporto è illustrato agli organi aziendali in un'apposita riunione e la banca comunica poi le proprie considerazioni e i provvedimenti presi. Non è una revisione contabile, e il rapporto visto a lezione lo precisa espressamente. Se emergono irregolarità sanzionabili in via amministrativa, parte il procedimento in contraddittorio con gli interessati: ed è da qui che passo alla disciplina sanzionatoria.
+> Il rapporto è illustrato agli organi aziendali in un'apposita riunione e la banca comunica poi le proprie considerazioni e i provvedimenti presi. Non è una revisione contabile, e il rapporto ispettivo lo precisa espressamente. Se emergono irregolarità sanzionabili in via amministrativa, parte il procedimento in contraddittorio con gli interessati: ed è da qui che passo alla disciplina sanzionatoria.
 
-## D6 — La cooperazione con le autorità estere
+## D4 — La cooperazione con le autorità estere
 
 > [!question] Domanda
 > Perché la Banca d'Italia, che non può delegare le ispezioni, può però chiedere a un'autorità estera di effettuarle? E con i Paesi fuori dall'Unione europea che cosa cambia?
@@ -67,7 +47,7 @@ Questo capitolo copre la vigilanza ispettiva, l'ultima delle tre forme di vigila
 >
 > Con i Paesi terzi questo potere diretto manca: tutto passa per un accordo, perché la Banca d'Italia «può concordare», e solo a condizione di reciprocità. Dopo l'uscita del Regno Unito dall'Unione europea, il caso della Bank of England ricade proprio qui.
 
-## D7 — Le ispezioni nel Meccanismo di vigilanza unico
+## D5 — Le ispezioni nel Meccanismo di vigilanza unico
 
 > [!question] Domanda
 > Nel Meccanismo di vigilanza unico chi ispeziona le banche? In che cosa l'ispezione della BCE differisce da quella della Banca d'Italia?
@@ -77,7 +57,7 @@ Questo capitolo copre la vigilanza ispettiva, l'ultima delle tre forme di vigila
 >
 > La terza è la presenza nazionale: i funzionari dell'autorità nazionale hanno diritto di partecipare e, se l'ispezione incontra opposizione, prestano l'assistenza necessaria secondo il diritto nazionale. In sostanza, l'ispezione della Banca d'Italia è svolta soltanto da propri dipendenti; quella della BCE è un'ispezione europea, condotta con personale europeo e nazionale e anche con altre persone autorizzate dalla BCE, compresi esperti esterni.
 
-## D8 — Che cosa insegnano i rapporti ispettivi
+## D6 — Che cosa insegnano i rapporti ispettivi
 
 > [!question] Domanda
 > Che cosa insegnano i rapporti ispettivi visti a lezione, e che cosa è cambiato oggi?

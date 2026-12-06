@@ -1,11 +1,11 @@
 ---
-title: "Basilea e il quadro prudenziale"
-subtitle: "Punto 8 del programma — gli accordi di Basilea e le fonti della vigilanza prudenziale"
+title: "Basilea e il valore degli standard"
+subtitle: "Punto 8 del programma — Ramo 1: Basilea e valore degli standard"
 ---
 
-# Basilea e il quadro prudenziale
+# Basilea e il valore degli standard
 
-Questo capitolo copre la premessa del punto 8: la vigilanza regolamentare dell'art. 53 TUB e la cornice di Basilea entro cui stanno le regole prudenziali, dal valore giuridico degli standard del Comitato al CRR, alla CRD e alla Circolare 285. La storia si chiede solo col taglio «e oggi che cosa resta?». Il filo da tenere è sempre lo stesso: soft law internazionale, regolamento e direttiva dell'Unione, normativa secondaria nazionale.
+Questa seduta riunisce le domande sull'evoluzione della regolazione prudenziale e sul peso degli accordi di Basilea. Si parte dal passaggio dalla vigilanza strutturale a quella regolamentare e dal valore giuridico degli standard. Seguono le successive versioni degli accordi: la prima con il coefficiente di solvibilità e i suoi limiti, la seconda con i tre pilastri, poi la crisi finanziaria e le revisioni che ne sono derivate, fino al quadro in vigore. In chiusura si affronta il controllo del paese d'origine e di quello ospitante.
 
 ## D1 — Dalla vigilanza strutturale a quella regolamentare
 
@@ -53,9 +53,9 @@ Questo capitolo copre la premessa del punto 8: la vigilanza regolamentare dell'a
 > Dopo il 2008 si è detto che la regolazione prudenziale non aveva funzionato. Che cosa non ha funzionato, e Basilea II ha davvero colpe?
 
 > [!success] Risposta ideale
-> Le autorità europee erano convinte di aver varato una legislazione solida, e la crisi del 2008 ha costretto a rimettere tutto in discussione. Il primo difetto è che la regolazione era prociclica: tendeva ad accelerare le crisi e a peggiorare la situazione dell'intero sistema. L'esempio è la regola per cui le banche devono dare credito solo ai soggetti ritenuti sani: facile da applicare in una fase di crescita, ma in una crisi sistemica non ci sono soggetti sani. Il secondo è che tutte le previsioni guardavano alla banca in una prospettiva solo microeconomica, senza chiedersi se potesse resistere a una crisi di sistema. A questo si aggiungono i derivati, non regolati in modo adeguato, e la liquidità, su cui prima non c'erano vincoli regolamentari specifici, mentre l'esperienza ha mostrato che anche una banca solvibile può entrare in crisi se non riesce a rifinanziarsi.
+> Le autorità europee erano convinte di aver varato una legislazione solida, e la crisi del 2008 ha costretto a rimettere tutto in discussione. Il primo difetto è che la regolazione era prociclica: tendeva ad accelerare le crisi e a peggiorare la situazione dell'intero sistema. Ne è esempio la regola per cui le banche devono dare credito solo ai soggetti ritenuti sani: facile da applicare in una fase di crescita, ma in una crisi sistemica non ci sono soggetti sani. Il secondo è che tutte le previsioni guardavano alla banca in prospettiva solo microeconomica, senza chiedersi se potesse resistere a una crisi di sistema. Si aggiungono i derivati, non regolati in modo adeguato, e la liquidità, su cui prima non c'erano vincoli regolamentari specifici, mentre l'esperienza ha mostrato che anche una banca solvibile può entrare in crisi se non riesce a rifinanziarsi.
 >
-> Su Basilea II le critiche dicevano che avesse ridotto gli oneri di capitale per le pressioni delle grandi banche, consentito i modelli interni e dato un ruolo a società di *rating* in conflitto di interesse. In realtà non era una deregolamentazione: nel 2007 le norme sui modelli interni non erano ancora in vigore nella maggior parte dei paesi e, senza giudizi di *rating*, si applicava sostanzialmente il calcolo di Basilea I. La risposta è Basilea III, che aggiunge gli strumenti macroprudenziali.
+> Basilea II andava nella direzione di una vigilanza «post-prudenziale»: la banca costruisce i propri modelli di *rating* e li sottopone al vaglio preventivo dell'autorità, e se questa li ritiene conformi alla sana e prudente gestione deve rispettare le regole che si è data, scritte da regolatori e regolati insieme. Le critiche dicevano che avesse ridotto gli oneri di capitale per le pressioni delle grandi banche, consentito i modelli interni e dato un ruolo a società di *rating* in conflitto di interesse. Sul capitale non era una deregolamentazione: nel 2007 le norme sui modelli interni non erano ancora in vigore nella maggior parte dei paesi e, senza giudizi di *rating*, si applicava sostanzialmente il calcolo di Basilea I. La risposta è Basilea III, che aggiunge gli strumenti macroprudenziali.
 
 ## D6 — Basilea III: che cosa cambia
 
@@ -65,7 +65,7 @@ Questo capitolo copre la premessa del punto 8: la vigilanza regolamentare dell'a
 > [!success] Risposta ideale
 > No. Basilea III, pubblicata dal Comitato nel dicembre 2010 e aggiornata nel giugno 2011, non cambia radicalmente l'impianto di Basilea II: conserva i tre pilastri e il requisito patrimoniale complessivo dell'8 per cento, ma colma lacune e accresce livello e qualità del capitale. Il requisito va coperto in misura maggiore con gli strumenti di migliore qualità, a partire dal capitale primario di classe 1, come risulta dall'art. 92 CRR. La novità di sistema è la dimensione macroprudenziale: arrivano riserve di capitale primario che si sommano ai minimi e non coprono un rischio specifico dell'attivo, ma si calcolano pur sempre sull'esposizione complessiva al rischio (art. 92, par. 3, CRR; art. 129 CRD). Sono quella di conservazione del capitale, quella anticiclica contro l'eccesso di credito nelle fasi di espansione e quelle per le banche a rilevanza sistemica. La riserva a fronte del rischio sistemico, che gli Stati possono imporre ai sensi della direttiva, è invece l'unica senza fonte in Basilea III.
 >
-> Poi due vincoli nuovi: il *leverage ratio*, non ponderato per il rischio e supplementare ai requisiti patrimoniali, e la liquidità, con il *liquidity coverage ratio* su un orizzonte di 30 giorni e il *net stable funding ratio* su un anno. Infine cresce il secondo pilastro, ed è il ponte con il seguito: su quel pilastro l'autorità può imporre alla singola banca fondi propri aggiuntivi o restrizioni, con i poteri dell'art. 53-bis.
+> Poi due vincoli nuovi: il *leverage ratio*, non ponderato per il rischio e supplementare ai requisiti patrimoniali, e la liquidità, con il *liquidity coverage ratio* su un orizzonte di 30 giorni e il *net stable funding ratio* su un anno. Il modello attuale, «post-post-prudenziale», torna in parte alle regole scritte dalle autorità; fra i fattori di rischio entrano quelli di legalità, perché le crisi bancarie nascono quasi sempre da inosservanza delle regole o da governance inadeguata. Infine cresce il secondo pilastro, ed è il ponte con il seguito: su quel pilastro l'autorità può imporre alla singola banca fondi propri aggiuntivi o restrizioni, con i poteri dell'art. 53-bis.
 
 ## D7 — Basilea IV e CRR III: che cosa vale oggi
 
