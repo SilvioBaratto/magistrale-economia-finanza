@@ -18,7 +18,7 @@ La due diligence supporta le operazioni di acquisizione e la financial due dilig
 
 Un report di F.D.D. è organizzato tipicamente in cinque parti.
 
-L'*executive summary* riporta la normalizzazione dell'EBITDA, gli aggiustamenti (normalizzazione) della PFN, gli aspetti contrattuali e i *deal breakers*, cioè gli elementi che possono far fallire l'operazione. La parte su business, clienti e fornitori descrive il business e il mercato in cui opera l'azienda, le eventuali *related parties*, i principali clienti e fornitori e le tempistiche di incasso e di pagamento. La parte H.R. contiene l'organigramma funzionale, la remunerazione e il costo medio per FTE (*full time equivalent*), gli incentivi e i bonus.
+L'*executive summary* riporta la normalizzazione dell'EBITDA, gli aggiustamenti (normalizzazione) della PFN, gli aspetti contrattuali e i *deal breakers*, cioè gli elementi che possono far fallire l'operazione. La parte su business, clienti e fornitori comprende la struttura societaria, che mostra il perimetro della transazione (le società oggetto delle analisi) e i loro soci. Comprende anche la cronologia delle operazioni straordinarie (per esempio l'assorbimento di un ramo d'azienda di un'altra società), che serve a comprendere l'attività analizzata. Descrive inoltre il business e il mercato in cui opera l'azienda, le eventuali *related parties*, i principali clienti e fornitori e le tempistiche di incasso e di pagamento. La parte H.R. contiene l'organigramma funzionale, la remunerazione e il costo medio per FTE (*full time equivalent*), gli incentivi e i bonus.
 
 La parte sui dati storici è la più estesa e comprende le analisi seguenti.
 
@@ -34,6 +34,16 @@ La parte sui dati storici è la più estesa e comprende le analisi seguenti.
 - L'analisi delle poste valutative (fondi rischi e fondi svalutazione).
 
 L'ultima parte riguarda i dati prospettici: contiene la revisione del business plan e l'analisi della sua sostenibilità.
+
+La due diligence si concentra di solito sul periodo storico e su quello prospettico a breve. Agli esercizi chiusi si aggiunge il periodo già trascorso dell'esercizio in corso, per esempio i primi sei o nove mesi, di cui si richiedono le informazioni di chiusura; si richiede inoltre la base del forecast, e il business plan si esamina per esempio su un orizzonte di tre-cinque anni.
+
+## Lettura delle analisi sui dati storici
+
+Il conto economico riclassificato si legge anche in relazione ai ricavi: per ogni voce di costo occorre verificare se sia fissa o variabile rispetto al fatturato. Dei costi fissi o semifissi, come i compensi degli amministratori, ci si attende che restino costanti nel periodo; dei costi variabili, come i consumi, che aumentino con le vendite. Se l'incidenza dei consumi sui ricavi cambia, la variazione non indica per forza un'irregolarità, ma richiede una spiegazione: l'azienda può aver acquistato agli stessi prezzi e aver aumentato il prezzo di vendita, oppure i consumi possono essere cresciuti in misura non proporzionale. Quando la marginalità lorda migliora in misura marcata, ci si chiede inoltre se la dinamica permanga dopo l'acquisizione o sia temporanea.
+
+L'analisi dei ricavi procede per linea di business. Di ciascuna si rilevano i ricavi, il peso sul totale in valore e in quantità e il prezzo medio, per capire come è strutturato il portafoglio dei prodotti, come i prodotti si collocano sul mercato e quali tendenze influenzano qualità e prezzi. Si commentano inoltre i margini di contribuzione principali e i volumi per prodotto, per cliente e per area geografica. La variazione dei ricavi di una linea tra due esercizi si scompone in un effetto volume e in un effetto prezzo o mix, dove il mix è la composizione dei prodotti venduti: per esempio, su un aumento di 14,5 milioni di euro, 4,6 milioni possono derivare da maggiori volumi venduti e 9,9 milioni dai prezzi o dal mix. Quando la crescita dipende in gran parte dai prezzi, ci si chiede se il mercato possa sostenerli in futuro o se siano temporanei.
+
+L'analisi della cassa mostra che cosa la genera nel periodo, come l'EBITDA, e che cosa la assorbe, come le imposte e gli investimenti in impianti e macchinari, e permette di capire se la cassa generata derivi dalla gestione ordinaria e ricorrente o da elementi straordinari.
 
 ## Perché analizzare EBITDA e PFN
 
@@ -81,6 +91,10 @@ Anche le rimanenze, che apparentemente non hanno impatto sulla cassa, incidono s
 > La **normalizzazione** consiste nell'eliminare dalla redditività d'esercizio gli elementi eccezionali per loro natura o estranei al core business dell'azienda, siano essi positivi o negativi. Si ottiene così un livello «normale» di redditività, utilizzabile nei modelli di valutazione e sostenibile nel tempo.
 
 La normalizzazione riguarda tre categorie di elementi: gli elementi non ricorrenti o straordinari, le politiche di bilancio (per esempio le capitalizzazioni) e i costi e ricavi non collocati correttamente (per esempio le spese bancarie).
+
+Le rettifiche di normalizzazione non sono definite dalla legge: il codice civile non prevede l'EBITDA tra le voci del conto economico né ne disciplina le rettifiche. Sono strumenti negoziati, accettati in misura variabile nelle transazioni.
+
+Quando l'amministratore dell'azienda è il venditore, il compenso registrato nel bilancio è un costo non operativo se il venditore esce dopo la cessione, perché non si ripresenta. Il nuovo amministratore o direttore generale riceverà tuttavia una remunerazione, che va considerata come costo.
 
 ## EBITDA: esempio di normalizzazione
 
@@ -192,7 +206,7 @@ Le rettifiche, numerate come nella tabella, si giustificano come segue.
 4. Le spese bancarie di 1.500 euro sono state contabilizzate tra gli oneri finanziari, quindi sotto l'EBITDA. Poiché sono costi operativi, vanno incluse nell'EBITDA, che si riduce di 1.500 euro.
 5. Le manutenzioni ordinarie hanno un'incidenza del 12-13% sul costo storico degli impianti nel 2016-2018 e solo del 3% e del 2% nel 2019 e nel 2020. Il livello congruo è la media del triennio 2016-2018, anteriore al calo: (90.292 + 95.821 + 92.108) / 3 = 92.740 euro. Le manutenzioni 2020 sono 15.487 euro e la differenza, 92.740 − 15.487 = 77.253 euro, si sottrae per riportare la spesa a un livello sostenibile nel tempo.
 6. La possibile perdita di 32.000 euro sul contenzioso con il cliente, emersa a maggio 2020, è di competenza del 2020 anche se non è ancora recepita in bilancio. Si sottrae.
-7. La media dei crediti scaduti da oltre 12 mesi nel periodo 2016-2020 è (116.655 + 118.899 + 122.456 + 126.433 + 128.490) / 5 = 122.587 euro. Si applica prudenzialmente una svalutazione del 50%, pari a 61.293 euro, che non è ancora stata effettuata in bilancio.
+7. La media dei crediti scaduti da oltre 12 mesi nel periodo 2016-2020 è (116.655 + 118.899 + 122.456 + 126.433 + 128.490) / 5 = 122.587 euro. Si applica prudenzialmente una svalutazione del 50%, pari a 61.293 euro, che non è ancora stata effettuata in bilancio. I crediti scaduti da oltre 12 mesi corrispondono a ricavi che non si sono tradotti in incassi: la rettifica è negativa perché l'EBITDA approssima, in sostanza, la capacità dell'azienda di generare cassa.
 8. I contributi in conto esercizio (31.749 euro, assenti nel 2019) sono ricavi non ricorrenti e non inerenti. Si sottraggono.
 
 Il passaggio dall'EBITDA civilistico a quello rettificato è
