@@ -33,7 +33,7 @@ Un processo di acquisizione si articola tipicamente in nove fasi standard. La du
 
 | Fase | Contenuto |
 |---|---|
-| 1. Targeting | Selezione della società oggetto dell'acquisizione (Target) in base a criteri quali la dimensione, la marginalità, il modello di business, il posizionamento sul mercato, il modello distributivo e la presenza di un brand riconoscibile. |
+| 1. Targeting | Selezione della società oggetto dell'acquisizione (Target) in base a criteri quali la dimensione, la marginalità, il modello di business, il posizionamento sul mercato, il modello distributivo e la presenza di un brand riconoscibile. La Target può essere individuata dall'advisor oppure dall'acquirente stesso, che manifesta il proprio interesse per un'acquisizione. |
 | 2. Contatti preliminari | La Target viene descritta in sintesi nel *teaser*, un documento anonimo che non ne riporta il nome. In seguito le parti sottoscrivono un accordo di riservatezza (N.D.A., Non Disclosure Agreement), con cui si impegnano a non divulgare i dati e le informazioni ricevute nel corso dell'operazione. |
 | 3. Non Binding Offer (N.B.O.) | Offerta non vincolante che riassume i principali accordi tra venditore e acquirente, senza impegnare di fatto alcuna delle parti a proseguire o a concludere la transazione. |
 | 4. Lettera di intenti (L.O.I.) | Il contenuto corrisponde di fatto a quello della N.B.O. Nella definizione adottata è un «contratto preliminare» con cui le parti si impegnano a concludere l'operazione dopo aver effettuato la due diligence. |
@@ -65,7 +65,9 @@ La due diligence si classifica secondo quattro criteri: l'utilizzo, la committen
 
 La due diligence *buy side* è eseguita a beneficio di un soggetto che ha un interesse economico verso un'azienda e vuole raccogliere tutte le informazioni necessarie a finalizzare l'acquisizione. Il focus dell'analisi dipende dalla natura del committente. L'investitore strategico (un'azienda) guarda agli aspetti gestionali e di business, alle [[FSTR 11 Le Sinergie|sinergie]] e ai benefici che ne potrebbero derivare. L'investitore finanziario, solitamente un fondo di private equity, guarda alla capacità dell'impresa di assicurare un'adeguata remunerazione del capitale nel medio periodo e di generare flussi di cassa sufficienti in una logica di *exit* (*way out*).
 
-La *vendor due diligence* è un'analisi richiesta dal soggetto cedente, che vuole rendere più trasparente e rapido il processo di vendita. È solitamente meno frequente nella prassi dell'M&A, anche perché il potenziale acquirente difficilmente rinuncia alla propria due diligence buy side per recepire come attendibile ed esaustivo il report del venditore.
+La *vendor due diligence* è un'analisi richiesta dal soggetto cedente, che vuole rendere più trasparente e rapido il processo di vendita. Se più investitori, per esempio più fondi, sono interessati all'acquisto, ciascuno dispone del report della *vendor due diligence*, che contiene già molte informazioni sull'azienda, e non rivolge al management le stesse domande degli altri. Questa analisi è solitamente meno frequente nella prassi dell'M&A, anche perché il potenziale acquirente difficilmente rinuncia alla propria due diligence buy side per recepire come attendibile ed esaustivo il report del venditore.
+
+Anche nella *vendor due diligence* l'advisor mantiene l'ottica di un soggetto terzo, mentre acquirente e venditore hanno interesse a far valere le proprie posizioni.
 
 ## Classificazione in base all'ampiezza dell'incarico
 
@@ -79,6 +81,8 @@ La due diligence completa è un'analisi svolta su tutte le aree della gestione a
 > [!abstract] Definizione
 > In base allo scopo dell'investigazione si distinguono otto tipologie di due diligence: business e commerciale, financial, fiscale, legale e assicurativa, operations e tecnica, giuslavoristica (H.R.), information technology, ESG.
 
+Nella prassi la due diligence finanziaria è presente quasi sempre; le altre tipologie si aggiungono in base alle esigenze dell'acquirente.
+
 ### Business e commerciale
 
 La Business & Commercial Due Diligence si concentra sul business della società: il modello di business; il posizionamento sul mercato e l'arena competitiva; i prodotti e il vantaggio competitivo; la tipologia di clientela; la forza e il valore del brand; gli acquisti e il modello distributivo.
@@ -89,7 +93,7 @@ La Financial Due Diligence analizza gli aspetti economico-finanziari: i conti ec
 
 ### Tax (fiscale)
 
-La Tax Due Diligence riguarda gli aspetti fiscali e tributari: la corretta applicazione delle norme fiscali e civilistiche; le dichiarazioni fiscali, con attenzione agli anni ancora soggetti a verifica da parte dell'Autorità fiscale; l'esistenza di accertamenti o contenziosi aperti e in corso con l'Autorità fiscale.
+La Tax Due Diligence riguarda gli aspetti fiscali e tributari: la corretta applicazione delle norme fiscali e civilistiche; il regolare versamento delle imposte dirette e indirette; le dichiarazioni fiscali, con attenzione agli anni ancora soggetti a verifica da parte dell'Autorità fiscale; l'esistenza di accertamenti o contenziosi aperti e in corso con l'Autorità fiscale. Un eventuale debito tributario spetta economicamente al venditore, perché le imposte si pagano sulla base della performance storica.
 
 ### Legal e insurance (legale e assicurativa)
 

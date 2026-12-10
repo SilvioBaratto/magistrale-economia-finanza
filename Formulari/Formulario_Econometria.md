@@ -86,6 +86,12 @@ La media resta corretta, ma l'errore standard cresce di $\sqrt{1+(n-1)\rho}$: os
 
 $$\text{IC}=\bar y\pm z\,\frac{s}{\sqrt n}\ \ (z=1{,}64\ \text{al 90\%},\ 1{,}96\ \text{al 95\%},\ 2{,}57\ \text{al 99\%})\qquad t=\frac{\bar y-\mu_0}{s/\sqrt n}$$
 
+**Come si calcola $s$.** È la radice della varianza campionaria, con divisore $n-1$ e non $n$:
+
+$$s^2=\frac{1}{n-1}\sum_i(y_i-\bar y)^2\qquad s=\sqrt{s^2}\qquad\mathrm{se}(\bar y)=\frac{s}{\sqrt n}$$
+
+$\bar y$ è calcolata sugli stessi dati, quindi solo $n-1$ scarti sono liberi: dividere per $n$ sottostima $\sigma^2$, di molto con pochi dati. È lo stesso $n-1$ dei gradi di libertà della $t$ di Student. La covarianza $s_{xy}$ con $1/n$ vista sopra è un'altra quantità, a due variabili: nella pendenza OLS il divisore si semplifica, qui no.
+
 | Alternativa $H_1$ | Si rifiuta $H_0:\mu=\mu_0$ se | p-value |
 |---|---|---|
 | $\mu<\mu_0$ | $t<-1{,}64$ | $P(Z\le t^{obs})$ |
