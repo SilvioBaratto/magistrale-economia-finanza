@@ -616,7 +616,7 @@ La rappresentazione non è una peculiarità dell'AR(1). Secondo il teorema di Wo
 > $$
 > QLR = \max\{F(\tau_0),\dots,F(\tau_1)\},
 > $$
-> dove $\tau_0$ e $\tau_1$ escludono una quota iniziale e finale del campione, di solito il 15% come nell'esempio Exelon, perché agli estremi un sotto-campione è troppo piccolo per stimare i parametri. La distribuzione della statistica non è nota in forma chiusa, anche se è comunque possibile calcolare numericamente i p-value. Si considera il massimo perché è il caso più sfavorevole all'ipotesi di parametri costanti: se neppure il massimo è significativo non vi è evidenza di break in nessuna data, se lo è si rifiuta l'ipotesi di parametri costanti e vi è evidenza di almeno un break.
+> dove $\tau_0$ e $\tau_1$ escludono una quota iniziale e finale del campione, di solito il 15% come nell'esempio Exelon, perché agli estremi un sotto-campione è troppo piccolo per stimare i parametri. Essendo il massimo di una sequenza di statistiche $F$, la QLR non ha distribuzione $F$, né una distribuzione nota in forma chiusa: i valori critici sono diversi da quelli della $F$ e, come i p-value, si calcolano numericamente. Si considera il massimo perché è il caso più sfavorevole all'ipotesi di parametri costanti: se neppure il massimo è significativo non vi è evidenza di break in nessuna data, se lo è si rifiuta l'ipotesi di parametri costanti e vi è evidenza di almeno un break.
 
 ## Esempio: break strutturale nel titolo Exelon
 
@@ -634,7 +634,7 @@ La rappresentazione non è una peculiarità dell'AR(1). Secondo il teorema di Wo
 >
 > Errore standard dei residui = 0.0722002; R-quadro = 6.82742e-005; R-quadro corretto = -0.00847815.
 >
-> Test QLR (rapporto di verosimiglianza di Quandt) per break strutturale in un punto sconosciuto del campione, escludendo il 15 percento iniziale e finale: il massimo di $F(2,115)=7.6702$ corrisponde all'osservazione 1998:04, significativo al livello del 5 per cento (5% valore critico = 5.86). Il test suggerisce che la data $\tau$ più plausibile per il break strutturale corrisponde al mese di aprile 1998.
+> Test QLR (rapporto di verosimiglianza di Quandt) per break strutturale in un punto sconosciuto del campione, escludendo il 15 percento iniziale e finale: il massimo di $F(2,115)=7.6702$ corrisponde all'osservazione 1998:04, significativo al livello del 5 per cento (5% valore critico = 5.86). Il test suggerisce che la data $\tau$ più plausibile per il break strutturale corrisponde al mese di aprile 1998. Con la dummy pari a 1 da aprile 1998 il test di Chow sui due coefficienti aggiuntivi (quello della dummy, che sposta l'intercetta, e quello del prodotto tra dummy e rendimento del mercato, che sposta il $\beta$) coincide con il massimo precedente: $F(2,115)=7.6702$, con p-value 0.0007. I due coefficienti sono singolarmente significativi al 5%.
 >
 > Regressione sul primo sottocampione (febbraio 1991 - marzo 1998, prima del break). Modello 2: stime OLS usando le 86 osservazioni 1991:02-1998:03, variabile dipendente: rend_exln
 >
@@ -652,7 +652,7 @@ La rappresentazione non è una peculiarità dell'AR(1). Secondo il teorema di Wo
 > | const | 0.0254586 | 0.0170836 | 1.490 | 0.14627 |
 > | rend_mkt | -0.483655 | 0.328312 | -1.473 | 0.15079 |
 >
-> Ora il $\beta$ risulta non significativo, ma solo in questo sottocampione (si verifichi che applicando il test QLR nei due sottocampioni non si verificano altri break). Il coefficiente cambia segno, da 0.58 a $-0.48$, con ampiezza simile: il legame tra Exelon e S&P 500 è cambiato nel 1998, e la stima sull'intero campione, che combina i due periodi, risulta prossima a zero.
+> Ora il $\beta$ risulta non significativo, ma solo in questo sottocampione (si verifichi che applicando il test QLR nei due sottocampioni non si verificano altri break). Il coefficiente cambia segno, da 0.58 a $-0.48$, con ampiezza simile: il legame tra Exelon e S&P 500 è cambiato nel 1998, e la stima sull'intero campione, che combina i due periodi, risulta prossima a zero. Il coefficiente del prodotto tra dummy e rendimento del mercato, $-1.066$, è la differenza tra i $\beta$ dei due sottocampioni: $0.582-1.066=-0.484$.
 
 ## Trend deterministico e trend stocastico
 
@@ -696,6 +696,7 @@ La rappresentazione non è una peculiarità dell'AR(1). Secondo il teorema di Wo
 > $$
 > Y_1=\epsilon_1,\quad Y_2=Y_1+\epsilon_2=\epsilon_1+\epsilon_2,\quad\dots,\quad Y_t = \epsilon_1+\dots+\epsilon_t = \underbrace{\sum_{j=1}^{t}\epsilon_j}_{\text{trend stocastico}}.
 > $$
+> Nella somma ogni shock entra con peso 1: a differenza dell'AR(1) con $|\beta_1|<1$, in cui i pesi $\beta_1^j$ tendono a zero, l'effetto di uno shock sul random walk non si esaurisce e uno shock lontano nel tempo pesa quanto uno recente.
 > Quindi
 > $$
 > \mathrm{Var}(Y_t) = \mathrm{Var}\left(\sum_{j=1}^{t}\epsilon_j\right) = t\sigma^2,
@@ -823,7 +824,7 @@ La rappresentazione non è una peculiarità dell'AR(1). Secondo il teorema di Wo
 > - $Y_t = \beta_1 Y_{t-1}+\epsilon_t$;
 > - $Y_t = \beta_0+\beta_1 Y_{t-1}+\epsilon_t$.
 >
-> Si può dimostrare che la distribuzione asintotica della statistica $t$ dipende dal modello utilizzato (Figura 26). È comunque possibile calcolare per via numerica i valori critici ed i p-value; i pacchetti econometrici disponibili forniscono tali quantità.
+> Si può dimostrare che la distribuzione asintotica della statistica $t$ dipende dal modello utilizzato (Figura 26). È comunque possibile calcolare per via numerica i valori critici ed i p-value; i pacchetti econometrici disponibili forniscono tali quantità. Si rifiuta $H_0$ quando la statistica $t$ è minore del valore critico, e la serie è allora compatibile con un processo stazionario; se non si rifiuta, i dati non permettono di escludere il random walk.
 >
 > ![](assets/econ-06/fig26.png)
 >
@@ -856,13 +857,13 @@ La rappresentazione non è una peculiarità dell'AR(1). Secondo il teorema di Wo
 > $$
 > Il primo regressore è quello del solito modello per il test DF; il secondo è la parte *augmented*, che se omessa introdurrebbe autocorrelazione nel termine d'errore della procedura standard del test DF.
 >
-> Sotto l'ipotesi nulla, la statistica $t$ si distribuisce seguendo una distribuzione non standard, che asintoticamente coincide con quella del test DF con le stesse componenti deterministiche, per cui i valori critici non dipendono da $p$ (Said e Dickey 1984). Anche per il test ADF risulta possibile calcolare p-value e valori critici tramite simulazione.
+> Sotto l'ipotesi nulla, la statistica $t$ si distribuisce seguendo una distribuzione non standard, che asintoticamente coincide con quella del test DF con le stesse componenti deterministiche, per cui i valori critici non dipendono da $p$ (Said e Dickey 1984). Anche per il test ADF risulta possibile calcolare p-value e valori critici tramite simulazione. Il numero $p-1$ di differenze ritardate non è noto a priori: si fissa un numero massimo di differenze ritardate e una procedura di selezione del modello sceglie quante includerne, eliminando quelle superflue, in modo che i residui risultino incorrelati.
 >
 > Un'ulteriore generalizzazione consiste nell'ipotizzare un modello in cui, oltre alla componente AR(p), si aggiunge un trend deterministico:
 > $$
 > Y_t = \beta_0+\alpha_1 t+\alpha_2 t^2+\beta_1 Y_{t-1}+\dots+\beta_p Y_{t-p}+\epsilon_t.
 > $$
-> Anche in questo caso è possibile calcolare la statistica test in maniera equivalente al caso precedente; quello che cambia in questa versione del test è la sua distribuzione asintotica.
+> Anche in questo caso è possibile calcolare la statistica test in maniera equivalente al caso precedente; quello che cambia in questa versione del test è la sua distribuzione asintotica, spostata ancora più a sinistra rispetto al caso con la sola costante.
 
 ## Quale test di radice unitaria utilizzare?
 
@@ -898,7 +899,7 @@ Una regola approssimativa per decidere quale test utilizzare è la seguente:
 
 ## La differenziazione come soluzione alla non stazionarietà
 
-Il trend, o comunque gli andamenti di tipo evolutivo che spesso caratterizzano le serie economiche, impongono di apportare alcune trasformazioni ai dati prima di poterne fare un'analisi statistica corretta. La **differenziazione** dei dati è una trasformazione tipica utilizzata per rendere stazionarie serie integrate del primo ordine, cioè serie le cui differenze sono stazionarie, per cui si considera
+Il trend, o comunque gli andamenti di tipo evolutivo che spesso caratterizzano le serie economiche, impongono di apportare alcune trasformazioni ai dati prima di poterne fare un'analisi statistica corretta. La **differenziazione** dei dati è una trasformazione tipica utilizzata per rendere stazionarie serie integrate del primo ordine, cioè serie le cui differenze sono stazionarie. Un random walk $Y_t=Y_{t-1}+\epsilon_t$ è di questo tipo, perché $\Delta Y_t=\epsilon_t$ è un white noise. Si considera allora
 $$
 \Delta Y_t = \beta_0+\beta_1\Delta X_t+\epsilon_t.
 $$

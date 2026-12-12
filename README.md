@@ -36,7 +36,7 @@ tutte le lezioni di un insegnamento in ordine di data.
 
 | Insegnamento | Appunti | Sintesi |
 |---|---|---|
-| Econometria | [PDF](dispense/appunti/01-econometria.pdf) · 244 pp | [PDF](dispense/appunti-sintetici/01-econometria.pdf) · 132 pp |
+| Econometria | [PDF](dispense/appunti/01-econometria.pdf) · 297 pp | [PDF](dispense/appunti-sintetici/01-econometria.pdf) · 161 pp |
 | Legislazione Bancaria — modulo 2 | [PDF](dispense/appunti/04-legislazione-bancaria-2.pdf) · 272 pp | [PDF](dispense/appunti-sintetici/04-legislazione-bancaria-2.pdf) · 147 pp |
 | Finanza Strategica | [PDF](dispense/appunti/11-finanza-strategica.pdf) · 202 pp | [PDF](dispense/appunti-sintetici/11-finanza-strategica.pdf) · 116 pp |
 
@@ -55,6 +55,8 @@ tutte le lezioni di un insegnamento in ordine di data.
 | 01/12/2026 | Serie storiche, stazionarietà e autocorrelogramma | [nota](obsidian/01-Econometria/appunti/2026-12-01%20Serie%20storiche%2C%20stazionariet%C3%A0%20e%20autocorrelogramma.md) | — |
 | 03/12/2026 | Autocorrelazione parziale, modelli MA e AR(1) | [nota](obsidian/01-Econometria/appunti/2026-12-03%20Autocorrelazione%20parziale%2C%20modelli%20MA%20e%20AR%281%29.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-12-03%20Autocorrelazione%20parziale%2C%20modelli%20MA%20e%20AR%281%29.md) |
 | 04/12/2026 | Stazionarietà dell'AR(1), ARMA, Wold e break strutturali | [nota](obsidian/01-Econometria/appunti/2026-12-04%20Stazionariet%C3%A0%20dell%27AR%281%29%2C%20ARMA%2C%20Wold%20e%20break%20strutturali.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-12-04%20Stazionariet%C3%A0%20dell%27AR%281%29%2C%20ARMA%2C%20Wold%20e%20break%20strutturali.md) |
+| 10/12/2026 | Break strutturali, random walk e test di Dickey-Fuller | [nota](obsidian/01-Econometria/appunti/2026-12-10%20Break%20strutturali%2C%20random%20walk%20e%20test%20di%20Dickey-Fuller.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-12-10%20Break%20strutturali%2C%20random%20walk%20e%20test%20di%20Dickey-Fuller.md) |
+| 11/12/2026 | Test di Dickey-Fuller aumentato e componente deterministica | [nota](obsidian/01-Econometria/appunti/2026-12-11%20Test%20di%20Dickey-Fuller%20aumentato%20e%20componente%20deterministica.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-12-11%20Test%20di%20Dickey-Fuller%20aumentato%20e%20componente%20deterministica.md) |
 
 ### Legislazione Bancaria — modulo 2
 
