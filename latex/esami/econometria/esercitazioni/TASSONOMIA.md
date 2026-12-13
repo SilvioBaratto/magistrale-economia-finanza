@@ -15,7 +15,7 @@ Origini dei tipi (66 in tutto):
 3. **Tabelle.** Formato uniforme gretl: 6 cifre significative per coefficienti ed errori standard, 4 per la t, p-value a 4 decimali (o notazione scientifica a 3 cifre sotto 1e-4), virgola decimale. Le irregolarità dei testi veri (colonne a 5 cifre, punto decimale, t non coerente con coef/se) non si replicano.
 4. **Appelli simulati.** L'appello N usa la combinazione N di `combinazioni_appelli`: 6 domande di cross-section e 4 di serie storiche, come 5 appelli su 7.
 5. **Lacune delle note.** Modelli log-livello e log-log, elasticità, quadratici, interazioni, VIF e ARMA non compaiono in ECON 01–07. Una soluzione che le usa deve derivare la formula dai due mattoni del corso (ΔY=βΔX e la varianza di una combinazione lineare) e la derivazione va verificata numericamente in `ex.py`. Non si citano righe delle note che non esistono.
-6. **Errori noti da non copiare.** ECON 07 righe 216, 324 e 326 (le soluzioni su assorbimento e direzione dell'ECM non si ricavano da lì). La contraddizione ECON 06 sulla varianza dell'MA(1) non c'è più: la varianza giusta è (1+θ²)σ².
+6. **Errori noti da non copiare.** I passaggi di ECON 07 su assorbimento e direzione dell'ECM (le soluzioni non si ricavano da lì: i numeri di riga che li indicavano non corrispondono più al file attuale). La contraddizione ECON 06 sulla varianza dell'MA(1) non c'è più: la varianza giusta è (1+θ²)σ².
 7. **Incoerenze dei testi veri da non riprodurre.** 2025-01-21 D7 dà p-value 0,001 e 0,022 e D8–D10 procedono comunque con Engle-Granger ed ECM; 2023-08-29 D9 valuta un ECM dopo p-value di cointegrazione alti; 2023-01-17 D6 chiede l'errore standard di β2+β3 senza dare la covarianza (qui la covarianza va sempre data nel testo).
 8. **Domande ambigue.** «Riduca del 2%» e «migliore del 25%» (2023-06-15 D4, 2023-08-29 D5) ammettono letture unilaterale e bilaterale: negli esercizi l'ipotesi è sempre dichiarata nel testo.
 
@@ -683,7 +683,7 @@ Il rapporto completo dell'agente (classificazioni difficili, tabelle riciclate f
    "valore": -1.95,
    "appello": "2023-06-15",
    "domanda": "D8",
-   "nota": "Unico valore critico per un test sui residui in tutti i testi; coincide con il valore DF senza costante di ECON 06 r. 833, mentre ECON 07 r. 129 dice che la distribuzione CDF differisce da quella dei test di radice unitaria classici."
+   "nota": "Unico valore critico per un test sui residui in tutti i testi; coincide con il valore DF senza costante di ECON 06, mentre ECON 07 dice che la distribuzione CDF differisce da quella dei test di radice unitaria classici."
   },
   {
    "statistica": "test di radice unitaria, valore critico",
@@ -739,7 +739,7 @@ Il rapporto completo dell'agente (classificazioni difficili, tabelle riciclate f
    "valore": null,
    "appello": "2024-06-13",
    "domanda": "D9",
-   "nota": "Solo p-value 0,372 e data del massimo (settembre 1943). Le note citano un valore critico al 5% di 5,86 solo per l'esempio Exelon (ECON 06 r. 626)."
+   "nota": "Solo p-value 0,372 e data del massimo (settembre 1943). Le note citano un valore critico al 5% di 5,86 solo per l'esempio Exelon (ECON 06)."
   }
  ],
  "combinazioni_appelli": [

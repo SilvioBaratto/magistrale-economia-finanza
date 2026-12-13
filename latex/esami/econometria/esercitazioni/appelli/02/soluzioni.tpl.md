@@ -18,7 +18,7 @@
 > Dire che senza la costante il coefficiente di `att` resta ${{a02_01.b_att|m}}$: senza costante non c'è più una categoria di riferimento e ogni coefficiente è un livello, non un differenziale. Un altro errore è leggere il coefficiente di `dif`, ${{a02_01.b_dif|m}}$, come lo stipendio dei difensori invece che come il loro scarto rispetto ai centrocampisti.
 
 > [!success] Risposta
-> **(a)** La categoria di riferimento è il centrocampista, codice ${{a02_01.base|m}}$: la sua dummy è stata omessa perché $\text{dif}+\text{cen}+\text{att}=1$ coincide con la costante. **(b)** Un attaccante guadagna in media circa il ${{a02_01.pct_att|m}}\%$ in più di un centrocampista. **(c)** Senza la costante il coefficiente di `att` varrebbe ${{a02_01.liv_att|m}}$, cioè $\hat\beta_0+\hat\delta_3$.
+> **(a)** La categoria di riferimento è il centrocampista, codice ${{a02_01.base|m}}$: la sua dummy è stata omessa perché $\text{dif}+\text{cen}+\text{att}=1$ coincide con la costante. **(b)** Un attaccante guadagna in media circa il ${{a02_01.pct_att|m}}\%$ in più di un centrocampista, a parità di tutte le altre condizioni. **(c)** Senza la costante il coefficiente di `att` varrebbe ${{a02_01.liv_att|m}}$, cioè $\hat\beta_0+\hat\delta_3$.
 
 ![A sinistra, con la costante, i differenziali di `dif` e `att` rispetto al centrocampista, che sta a zero; a destra, senza la costante, gli stessi tre ruoli come livelli: il livello degli attaccanti è ${{a02_01.liv_att|m}}$.]({{a02_01.fig.ruoli}}){width=85%}
 
@@ -62,14 +62,14 @@
 > Leggere $\hat\beta_3={{a02_01.b_esper|m}}$ da solo come effetto dell'esperienza: con il termine al quadrato l'effetto cambia con il livello di esperienza. Un altro errore è confondere «decrescente» con «negativo»: l'effetto marginale è positivo per i giovani e diminuisce, fino a diventare negativo oltre un certo livello di esperienza.
 
 > [!success] Risposta
-> **(a)** Si rifiuta $H_0:\beta_4=0$: il termine al quadrato è significativo al 5\% e la relazione non è lineare. **(b)** Sì: $\hat\beta_4$ è negativo, quindi ogni anno di esperienza in più aggiunge al $\log(\text{salario})$ meno dell'anno precedente.
+> **(a)** Si rifiuta $H_0:\beta_4=0$: il termine al quadrato è significativo al 5\% e la relazione non è lineare. **(b)** Sì: $\hat\beta_4$ è negativo, quindi ogni anno di esperienza in più aggiunge al $\log(\text{salario})$ meno dell'anno precedente, a parità di tutte le altre condizioni.
 
 ![Effetto marginale stimato dell'esperienza, $\hat\beta_3+2\hat\beta_4\,\text{esper}$: decresce al crescere di `esper`.]({{a02_01.fig.effetto}}){width=85%}
 
 ## Soluzione della Domanda 4 — Breusch-Pagan contro White
 
 > [!tip] Richiamo
-> Breusch-Pagan e White hanno la stessa ipotesi nulla, l'omoschedasticità, ma alternative diverse. Breusch-Pagan regredisce $\hat\epsilon^2$ sui regressori e cerca una dipendenza lineare; White aggiunge quadrati e prodotti dei regressori continui e cerca anche dipendenze non lineari. In entrambi $LM=nR^2\sim\chi^2$ con tanti gradi di libertà quanti sono i regressori ausiliari, e si rifiuta $H_0$ al 5\% se il p-value è minore di $0{,}05$. Un test che non rifiuta non dimostra l'omoschedasticità. Se almeno uno rifiuta, la varianza condizionale dipende dai regressori e si usano errori standard robusti.
+> Il software scrive per Breusch-Pagan e White la stessa ipotesi nulla, l'omoschedasticità, ma in realtà $H_0$ è l'assenza della forma di eteroschedasticità che ciascun test cerca, e le alternative sono diverse. Breusch-Pagan regredisce $\hat\epsilon^2$ sui regressori e cerca una dipendenza lineare; White aggiunge quadrati e prodotti dei regressori continui e cerca anche dipendenze non lineari. In entrambi $LM=nR^2\sim\chi^2$ con tanti gradi di libertà quanti sono i regressori ausiliari, e si rifiuta $H_0$ al 5\% se il p-value è minore di $0{,}05$. Un test che non rifiuta non dimostra l'omoschedasticità. Se almeno uno rifiuta, la varianza condizionale dipende dai regressori e servono errori standard robusti; questi sono validi anche quando nessun test rifiuta, ed è consigliabile usarli sempre.
 
 > [!example] Svolgimento
 > **Impostazione.** Si confronta ogni p-value con $0{,}05$, poi si decide che cosa farne.
@@ -84,7 +84,7 @@
 > Concludere dal non rifiuto di Breusch-Pagan che gli errori siano omoschedastici. Quel test cerca soltanto una dipendenza lineare di $\hat\epsilon^2$ dai regressori: una varianza più alta agli estremi delle presenze, come quella del grafico, ha una retta di regressione piatta e gli sfugge, mentre White, che include i quadrati, la rileva.
 
 > [!success] Risposta
-> **(a)** Non si rifiuta l'omoschedasticità con Breusch-Pagan (p-value {{a02_01.p_bp}}). **(b)** Si rifiuta con White (p-value {{a02_01.p_w}}). **(c)** Sì: i due test non si contraddicono, hanno alternative diverse; poiché White rifiuta, sembra ragionevole l'ipotesi di eteroschedasticità e conviene usare errori standard robusti.
+> **(a)** Con Breusch-Pagan non si rifiuta $H_0$ (p-value {{a02_01.p_bp}}): non emerge una dipendenza lineare dai regressori, il che non prova l'omoschedasticità. **(b)** Si rifiuta $H_0$ con White (p-value {{a02_01.p_w}}). **(c)** Sì: i due test non si contraddicono, hanno alternative diverse; poiché White rifiuta, sembra ragionevole l'ipotesi di eteroschedasticità e conviene usare errori standard robusti, che valgono comunque in entrambi i casi.
 
 ![Residui al quadrato contro le presenze: la media per classe ha forma di U, la retta di Breusch-Pagan è piatta, la parabola di White segue i dati.]({{a02_01.fig.varianza}}){width=85%}
 
@@ -104,7 +104,7 @@
 > Leggere $\hat\beta_1={{a02_01.b_gol|m}}$ come una variazione percentuale (senza moltiplicare per $100$) o dimenticare di moltiplicare per i gol aggiunti. Un altro errore è calcolare $\Delta\text{gol}$ come ${{a02_01.obiettivo|m}}\times\hat\beta_1$ invece di dividere: il coefficiente è un effetto per gol, e per raggiungere un obiettivo si divide l'obiettivo per l'effetto.
 
 > [!success] Risposta
-> **(a)** ${{a02_01.dgol|m}}$ gol in più fanno aumentare il salario atteso di circa il ${{a02_01.pct_gol|m}}\%$. **(b)** Per un aumento del ${{a02_01.obiettivo|m}}\%$ servono circa ${{a02_01.gol_servono|m}}$ gol in più.
+> **(a)** ${{a02_01.dgol|m}}$ gol in più fanno aumentare il salario atteso di circa il ${{a02_01.pct_gol|m}}\%$, a parità di tutte le altre condizioni. **(b)** Per un aumento del ${{a02_01.obiettivo|m}}\%$ servono circa ${{a02_01.gol_servono|m}}$ gol in più, sempre a parità di tutte le altre condizioni.
 
 ![Variazione percentuale attesa del salario al crescere dei gol: ${{a02_01.dgol|m}}$ gol valgono ${{a02_01.pct_gol|m}}\%$ e l'obiettivo del ${{a02_01.obiettivo|m}}\%$ si raggiunge con ${{a02_01.gol_servono|m}}$ gol.]({{a02_01.fig.gol}}){width=85%}
 
@@ -126,7 +126,7 @@
 > Guardare il rapporto $t$ della tabella, ${{a02_01.t_pres|m}}$, che verifica $H_0:\beta_2=0$ e risponde a un'altra domanda. Un altro errore è cercare la regione di rifiuto dalla parte sbagliata, $t>1{,}64$, o confrontare $t$ con $1{,}96$: con l'alternativa $\beta_2<c$ si rifiuta solo per valori molto negativi di $t$.
 
 > [!success] Risposta
-> **(a)** $c={{a02_01.soglia|m}}$. **(b)** $t={{a02_01.t_riv|m}}$. **(c)** Si rifiuta $H_0$ al 5\%, perché $t<-1{,}64$: la stima ${{a02_01.b_pres|m}}$ è significativamente sotto la soglia ${{a02_01.soglia|m}}$, quindi i dati sostengono l'affermazione che una presenza in più valga meno del ${{a02_01.riv|m}}\%$.
+> **(a)** $c={{a02_01.soglia|m}}$. **(b)** $t={{a02_01.t_riv|m}}$. **(c)** Si rifiuta $H_0$ al 5\%, perché $t<-1{,}64$: la stima ${{a02_01.b_pres|m}}$ è significativamente sotto la soglia ${{a02_01.soglia|m}}$, quindi i dati sostengono l'affermazione che una presenza in più valga meno del ${{a02_01.riv|m}}\%$, a parità di tutte le altre condizioni.
 
 ![Regione di rifiuto a sinistra al 5\% (sotto $-1{,}64$) e rapporto $t={{a02_01.t_riv|m}}$ osservato: cade nella regione di rifiuto.]({{a02_01.fig.soglia}}){width=85%}
 
@@ -135,7 +135,7 @@
 ## Soluzione della Domanda 7 — Le serie hanno una radice unitaria?
 
 > [!tip] Richiamo
-> Il test ADF ha $H_0$: radice unitaria (la serie è integrata, non stazionaria) contro $H_1$: stazionarietà. È a una coda: si rifiuta se la statistica è minore del valore critico, qui ${{a02_02.cv|m}}$. Una serie è integrata di ordine $d$ se occorre differenziarla $d$ volte per renderla stazionaria: si testa il livello e, se non si rifiuta, si testa la differenza prima.
+> Il test ADF ha $H_0$: radice unitaria (la serie è integrata, non stazionaria) contro $H_1$: stazionarietà. È a una coda: si rifiuta se la statistica è minore del valore critico, qui ${{a02_02.cv|m}}$. La regressione di riferimento, con la costante come dice il testo, è $\Delta y_t=\alpha+\gamma\,y_{t-1}+\sum_{j=1}^{2}\delta_j\,\Delta y_{t-j}+e_t$ e $H_0:\gamma=0$ contro $H_1:\gamma<0$, equivalente a $\beta=1$ contro $\beta<1$ nella regressione di $y_t$ su $y_{t-1}$; i ritardi servono solo a ricondursi al caso noto, e sotto $H_0$ la $t$ non è gaussiana, quindi non valgono i quantili normali. Una serie è integrata di ordine $d$ se occorre differenziarla $d$ volte per renderla stazionaria: si testa il livello e, se non si rifiuta, si testa la differenza prima.
 
 > [!example] Svolgimento
 > **Impostazione.** Si confronta ogni statistica con ${{a02_02.cv|m}}$, a sinistra del quale si rifiuta.
@@ -147,7 +147,7 @@
 > **(c)** Sulla differenza prima di $\log(\text{elet})$ la statistica è ${{a02_02.t_dy|m}}<{{a02_02.cv|m}}$: si rifiuta, la differenza è stazionaria. Una sola differenziazione basta, quindi l'ordine di integrazione è ${{a02_02.ord_y|m}}$; lo stesso vale per $\log(\text{pil})$, la cui differenza ha statistica ${{a02_02.t_dx|m}}$.
 
 > [!warning] Errore tipico
-> Rifiutare quando la statistica è maggiore del valore critico, come in un test $t$ a coda destra: nel test ADF si rifiuta per valori molto negativi. Un altro errore è fermarsi al livello e dire soltanto «non stazionaria»: l'ordine di integrazione richiede anche il test sulla differenza prima.
+> Rifiutare quando la statistica è maggiore del valore critico, come in un test $t$ a coda destra: nel test ADF si rifiuta per valori molto negativi, e una statistica meno negativa del valore critico cade dalla parte di $H_0$. Un altro errore è fermarsi al livello e dire soltanto «non stazionaria»: l'ordine di integrazione richiede anche il test sulla differenza prima.
 
 > [!success] Risposta
 > **(a)** Non si rifiuta $H_0$: $\log(\text{elet})$ ha una radice unitaria. **(b)** Non si rifiuta $H_0$ nemmeno per $\log(\text{pil})$. **(c)** La differenza prima è stazionaria (si rifiuta la radice unitaria), quindi $\log(\text{elet})$ è integrata di ordine ${{a02_02.ord_y|m}}$, come $\log(\text{pil})$.

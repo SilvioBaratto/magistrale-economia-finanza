@@ -1,7 +1,7 @@
 {{testo:e07_01}}
 
 > [!tip] Richiamo
-> Il test di Dickey-Fuller guarda il rapporto $t$ di $\delta$ nella regressione $\Delta s_t=c+\delta\,s_{t-1}+\phi\,\Delta s_{t-1}+\epsilon_t$: sotto $H_0:\delta=0$ (radice unitaria) lo si confronta, a una coda, con il valore critico (qui ${{e07_01.cv|m}}$) e si rifiuta se $t$ è minore. Il test di Engle-Granger è un test di radice unitaria sui residui della relazione di lungo periodo: $H_0$ è l'assenza di cointegrazione e si rifiuta se il p-value è minore di $0{,}05$. Due serie sono cointegrate quando sono entrambe non stazionarie (integrate) e una loro combinazione lineare è stazionaria: servono quindi due non rifiuti sulle serie e un rifiuto sui residui.
+> Il test di Dickey-Fuller guarda il rapporto $t$ di $\delta$ nella regressione $\Delta s_t=c+\delta\,s_{t-1}+\phi\,\Delta s_{t-1}+\epsilon_t$: sotto $H_0:\delta=0$ (radice unitaria) lo si confronta, a una coda, con il valore critico (qui ${{e07_01.cv|m}}$) e si rifiuta se $t$ è minore. Poiché $\delta=\rho-1$, con $\rho$ il coefficiente di $s_{t-1}$ nella regressione in livelli, $H_0:\delta=0$ equivale a $\rho=1$ contro $\rho<1$. I valori sono negativi: una statistica a destra del valore critico (più vicina a zero) cade dalla parte di $H_0$. Rifiuto: serie stazionaria; non rifiuto: random walk. Il test di Engle-Granger è un test di radice unitaria sui residui della relazione di lungo periodo: $H_0$ è l'assenza di cointegrazione e si rifiuta se il p-value è minore di $0{,}05$. Due serie sono cointegrate quando sono entrambe non stazionarie (integrate) e una loro combinazione lineare è stazionaria: servono quindi due non rifiuti sulle serie e un rifiuto sui residui.
 
 > [!example] Svolgimento
 > **Impostazione.** Le domande (a) e (b) sono due test di Dickey-Fuller a una coda; la (c) legge il p-value di Engle-Granger; la (d) combina i tre risultati.
@@ -15,10 +15,10 @@
 > **(d)** Le due serie vanno trattate come non stazionarie e Engle-Granger rifiuta l'assenza di cointegrazione: `rot` e `chi` risultano cointegrate.
 
 > [!warning] Errore tipico
-> Confrontare il rapporto $t$ di Dickey-Fuller con $\pm 1{,}96$ come in un test bilaterale: qui la regione di rifiuto è la sola coda sinistra, $t<{{e07_01.cv|m}}$, e il valore critico non è quello della normale. Un altro errore è fermarsi al p-value di Engle-Granger senza controllare che entrambe le serie siano non stazionarie.
+> Confrontare il rapporto $t$ di Dickey-Fuller con $\pm 1{,}96$ come in un test bilaterale: qui la regione di rifiuto è la sola coda sinistra, $t<{{e07_01.cv|m}}$, e il valore critico non è quello della normale, perché sotto $H_0$ la $t$ non è gaussiana. Un altro errore è fermarsi al p-value di Engle-Granger senza controllare che entrambe le serie siano non stazionarie.
 
 > [!success] Risposta
-> **(a)** Non si rifiuta $H_0$: `rot` va trattata come non stazionaria. **(b)** Non si rifiuta $H_0$: anche `chi` va trattata come non stazionaria. **(c)** Si rifiuta l'ipotesi nulla di Engle-Granger perché il p-value è minore del 5\%: i residui sono stazionari. **(d)** Sì: due serie non stazionarie con una combinazione lineare stazionaria sono cointegrate, cioè il prezzo a Rotterdam e quello a Chicago condividono lo stesso trend stocastico.
+> **(a)** Non si rifiuta $H_0:\delta=0$: $t={{e07_01.t_y|m}}$ sta a destra di ${{e07_01.cv|m}}$, `rot` va trattata come non stazionaria. **(b)** Non si rifiuta $H_0$: $t={{e07_01.t_x|m}}$ sta a destra di ${{e07_01.cv|m}}$, anche `chi` va trattata come non stazionaria. **(c)** Si rifiuta l'ipotesi nulla di Engle-Granger perché il p-value è minore del 5\%: i residui sono stazionari. **(d)** Sì: due serie non stazionarie con una combinazione lineare stazionaria sono cointegrate, cioè il prezzo a Rotterdam e quello a Chicago condividono lo stesso trend stocastico.
 
 ![Sinistra: le statistiche di Dickey-Fuller di `rot` e `chi` restano a destra del valore critico ${{e07_01.cv|m}}$, fuori dalla regione di rifiuto. Destra: il p-value di Engle-Granger, ${{e07_01.p_eg|m}}$, cade nella regione di rifiuto sotto $0{,}05$.]({{e07_01.fig.test}}){width=85%}
 
@@ -42,7 +42,7 @@
 > Fidarsi della tabella della regressione statica: il rapporto $t$ di `bund` è ${{e07_02.t_beta|m}}$, in valore assoluto maggiore di $1{,}96$, e porterebbe a dire che il Bund spiega lo spread. Ma la regressione non è ben definita e quel $t$ non ha il significato di un test: prima di leggere i coefficienti si controllano gli ordini di integrazione.
 
 > [!success] Risposta
-> **(a)** Si rifiuta $H_0$: `spread` è stazionaria. **(b)** Non si rifiuta $H_0$: `bund` va trattata come non stazionaria. **(c)** No: la regressione statica lega una serie stazionaria a una non stazionaria e non è ben definita. **(d)** No: la cointegrazione richiede serie non stazionarie e `spread` è stazionaria.
+> **(a)** Si rifiuta $H_0:\delta=0$: $t={{e07_02.t_y|m}}$ sta a sinistra di ${{e07_02.cv|m}}$, `spread` è stazionaria. **(b)** Non si rifiuta $H_0$: $t={{e07_02.t_x|m}}$ sta a destra di ${{e07_02.cv|m}}$, `bund` va trattata come non stazionaria. **(c)** No: la regressione statica lega una serie stazionaria a una non stazionaria e non è ben definita. **(d)** No: la cointegrazione richiede serie non stazionarie e `spread` è stazionaria.
 
 ![Lo spread oscilla attorno alla sua media (stazionaria), il rendimento del Bund vaga senza un livello medio (radice unitaria): nessuna combinazione lineare con un coefficiente non nullo può essere stazionaria.]({{e07_02.fig.serie}}){width=85%}
 
@@ -242,7 +242,7 @@
 > Concludere che c'è cointegrazione in entrambi i casi perché i due p-value di Engle-Granger sono minori di $0{,}05$. Il test non verifica che le serie siano $I(1)$: con una serie stazionaria e una $I(1)$ il rifiuto è quasi automatico quando la serie stazionaria è la dipendente, ma una serie stazionaria non può avere un trend stocastico in comune con un'altra.
 
 > [!success] Risposta
-> **(a)** Si rifiuta $H_0$: `margine` è stazionaria, mentre per `petr` e `benz` non si rifiuta la radice unitaria. **(b)** No: `margine` è stazionaria e quindi non può essere cointegrata con `petr`, nonostante il p-value di Engle-Granger sia minore di $0{,}05$. **(c)** Sì: `benz` e `petr` sono $I(1)$ e i residui sono stazionari. **(d)** No: lega una serie stazionaria a una $I(1)$. **(e)** Sì: due serie $I(1)$ cointegrate.
+> **(a)** Si rifiuta $H_0:\delta=0$ per `margine` ($t={{e07_10.t_m|m}}$ sta a sinistra di ${{e07_10.cv|m}}$): è stazionaria; per `petr` e `benz` $t$ sta a destra di ${{e07_10.cv|m}}$ e non si rifiuta la radice unitaria. **(b)** No: `margine` è stazionaria e quindi non può essere cointegrata con `petr`, nonostante il p-value di Engle-Granger sia minore di $0{,}05$. **(c)** Sì: `benz` e `petr` sono $I(1)$ e i residui sono stazionari. **(d)** No: lega una serie stazionaria a una $I(1)$. **(e)** Sì: due serie $I(1)$ cointegrate.
 
 ![Sinistra: le statistiche di Dickey-Fuller; solo `margine` cade nella regione di rifiuto. Destra: i due p-value di Engle-Granger sono entrambi sotto $0{,}05$, ma uno solo dei due risultati ha senso.]({{e07_10.fig.test}}){width=85%}
 
@@ -308,12 +308,12 @@
 >
 > **(b)** $\hat\lambda={{e07_13.lam|m}}$ e $t={{e07_13.t_lam|m}}$, in valore assoluto maggiore di $1{,}96$: si rifiuta $H_0:\lambda=0$.
 >
-> **(c)** Senza cointegrazione $\text{ecm}_{t-1}$ non è stazionario e il modello non è bilanciato: non è ben definito, benché $\hat\lambda$ sia negativo e significativo.
+> **(c)** Senza evidenza di cointegrazione non si può assumere che $\text{ecm}_{t-1}$ sia stazionario e il modello non risulta bilanciato: non è ben definito, benché $\hat\lambda$ sia negativo e significativo.
 
 > [!warning] Errore tipico
 > Concludere che il modello sia valido perché $\hat\lambda$ è negativo e significativo ($t={{e07_13.t_lam|m}}$). Il segno e la significatività di $\hat\lambda$ hanno senso solo se $\text{ecm}_{t-1}$ è stazionario; qui il test di Engle-Granger non rifiuta l'assenza di cointegrazione, quindi non c'è evidenza che lo sia. Per questo non ha senso nemmeno calcolare in quanti periodi si riassorbe un disequilibrio.
 
 > [!success] Risposta
-> **(a)** No: le serie vanno trattate come non stazionarie ma Engle-Granger non rifiuta l'assenza di cointegrazione. **(b)** Si rifiuta $H_0:\lambda=0$, ma il risultato non è interpretabile. **(c)** No: senza cointegrazione il termine di correzione non è stazionario, il modello non è bilanciato e il coefficiente $\hat\lambda$ non misura una velocità di aggiustamento.
+> **(a)** No: le serie vanno trattate come non stazionarie ma Engle-Granger non rifiuta l'assenza di cointegrazione. **(b)** Si rifiuta $H_0:\lambda=0$, ma il risultato non è interpretabile. **(c)** No: senza evidenza di cointegrazione non si può assumere il termine di correzione stazionario, il modello non risulta bilanciato e il coefficiente $\hat\lambda$ non misura una velocità di aggiustamento.
 
 ![Sinistra: il rapporto $t$ di $\hat\lambda$ cade oltre $-1{,}96$. Destra: il p-value di Engle-Granger, ${{e07_13.p_eg|m}}$, resta a destra di $0{,}05$. Il primo segnale non basta senza il secondo.]({{e07_13.fig.contrasto}}){width=85%}

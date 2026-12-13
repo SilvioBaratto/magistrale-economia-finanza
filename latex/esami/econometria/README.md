@@ -1,13 +1,19 @@
 # Esami di Econometria — soluzioni svolte
 
 Soluzioni dei temi d'esame **in stile docente** (prof. Raggi): per ogni domanda il
-testo integrale, una risposta breve di 3-8 righe e una figura. Un PDF per appello.
+testo integrale, una risposta breve di 3-8 righe (lunghezza dedotta dai Problem Set:
+a lezione il docente non l'ha mai precisata) e una figura. Un PDF per appello.
 
 Il metodo è quello delle soluzioni ufficiali dei Problem Set e dei manoscritti del
-15/06/2023 e del 29/08/2023: effetto marginale scritto come Δ, decisione con
-l'intervallo di confidenza o con il test F su un vincolo lineare, conversioni in
-percentuale con la sola approssimazione 100·β, soglia VIF 10, numerazione dei
-coefficienti come nel testo dell'esame. Ogni numero è ricavabile dalle sole tabelle
+15/06/2023 e del 29/08/2023, rivisto sulle lezioni del 2026: effetto marginale scritto
+come Δ e «a parità di tutte le altre condizioni», decisione con l'intervallo di
+confidenza, col p-value o col valore critico che dà il testo, un solo test F su più
+vincoli lineari, ipotesi che si rifiutano o non si rifiutano e mai si accettano,
+Dickey-Fuller come test unilaterale a sinistra, conversioni in percentuale con 100·β
+(il docente dice che nel compito servono sia l'approssimazione sia l'esatta
+exp(β)−1, che nelle soluzioni compare a parole solo in 2023-12-21),
+soglia VIF 10 o 12 come regola empirica, numerazione dei coefficienti come nel testo
+dell'esame. Ogni numero è ricavabile dalle sole tabelle
 del testo d'esame. Per le domande 1-6 di 15/06/2023 e 29/08/2023 le risposte seguono
 il manoscritto; per gli altri cinque appelli non esiste una soluzione del prof e lo
 stile è dedotto dai Problem Set.

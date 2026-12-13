@@ -13,7 +13,7 @@
 > **(c)** Nel Modello A la varianza degli errori dipende da $\hat y$, quindi $\hat\sigma^2/\sum_i(x_i-\bar x)^2$ non stima correttamente la varianza di $\hat\beta_1$: i test $t$ usuali non sono affidabili e vanno sostituiti da quelli con errori standard robusti.
 
 > [!warning] Errore tipico
-> Guardare la posizione dei residui invece della loro ampiezza: la media complessiva dei residui è zero per costruzione (con la costante), mentre per l'omoschedasticità conta l'ampiezza della dispersione; un andamento sistematico della posizione dei residui segnalerebbe invece non linearità. Un altro errore è concludere dal Modello B che l'omoschedasticità sia dimostrata: il grafico è solo indicativo, e per escludere l'eteroschedasticità serve un test.
+> Guardare la posizione dei residui invece della loro ampiezza: la media complessiva dei residui è zero per costruzione (con la costante), mentre per l'omoschedasticità conta l'ampiezza della dispersione; un andamento sistematico della posizione dei residui segnalerebbe invece non linearità. Un altro errore è concludere dal Modello B che l'omoschedasticità sia dimostrata: il grafico è solo indicativo, e anche un test che non rifiuta non dimostra l'omoschedasticità.
 
 > [!success] Risposta
 > **(a)** No: la dispersione dei residui del Modello A aumenta con $\hat y$ (ventaglio). **(b)** Sì: nel Modello B la dispersione è costante. **(c)** No: con l'eteroschedasticità gli errori standard usuali non sono consistenti, quindi per i test $t$ del Modello A servono errori standard robusti.
@@ -23,7 +23,7 @@
 {{testo:e05_02}}
 
 > [!tip] Richiamo
-> Il test di Breusch-Pagan assume $\text{Var}(\epsilon\mid X)=\delta_0+\delta_1X_1+\dots+\delta_kX_k$, per cui $H_0:\text{Var}(\epsilon\mid X)=\sigma^2$ equivale a $H_0:\delta_1=\dots=\delta_k=0$ contro $H_1$: almeno un $\delta_j\neq 0$. Poiché $\epsilon^2$ non è osservabile, si stima la regressione ausiliaria di $\hat\epsilon^2$ sui regressori e si calcola $LM=nR^2_{\hat\epsilon^2}$, che sotto $H_0$ è approssimativamente $\chi^2_k$. Si rifiuta $H_0$ se $LM$ supera il valore critico. Se non si rifiuta, non si accetta $H_0$: il test al più permette di rifiutarla.
+> Il test di Breusch-Pagan assume $\text{Var}(\epsilon\mid X)=\delta_0+\delta_1X_1+\dots+\delta_kX_k$, per cui $H_0:\text{Var}(\epsilon\mid X)=\sigma^2$ equivale a $H_0:\delta_1=\dots=\delta_k=0$ contro $H_1$: almeno un $\delta_j\neq 0$. Poiché $\epsilon^2$ non è osservabile, si stima la regressione ausiliaria di $\hat\epsilon^2$ sui regressori e si calcola $LM=nR^2_{\hat\epsilon^2}$, che sotto $H_0$ è approssimativamente $\chi^2_k$. Si rifiuta $H_0$ se $LM$ supera il valore critico. Se non si rifiuta, non si accetta $H_0$: il test al più permette di rifiutarla. Il software scrive come $H_0$ l'omoschedasticità, ma l'$H_0$ vera è «non c'è questa forma di eteroschedasticità», non l'omoschedasticità in generale.
 
 > [!example] Svolgimento
 > **Impostazione.** La statistica si ricava da $n$ e da $R^2$ della regressione ausiliaria, poi si confronta con il valore critico della $\chi^2_{{{e05_02.k}}}$.
@@ -93,7 +93,7 @@
 {{testo:e05_05}}
 
 > [!tip] Richiamo
-> Breusch-Pagan e White hanno la stessa ipotesi nulla, l'omoschedasticità, ma alternative diverse. Breusch-Pagan regredisce $\hat\epsilon^2$ sui $k$ regressori e usa $LM=nR^2\sim\chi^2_k$; White aggiunge i quadrati e i prodotti dei regressori e usa $LM=nR^2\sim\chi^2_{\#\text{vincoli}}$, con molti più vincoli. Si rifiuta $H_0$ al 5\% se il p-value è minore di $0{,}05$. Nessuno di questi test accetta l'ipotesi nulla: al più permettono di rifiutarla. Se uno dei due rifiuta, la varianza condizionale dipende dai regressori e si usano errori standard robusti.
+> Il software scrive per entrambi i test l'ipotesi nulla «omoschedasticità», ma l'$H_0$ vera è «non c'è questa forma di eteroschedasticità», non l'omoschedasticità in generale: Breusch-Pagan e White cercano forme diverse. Breusch-Pagan regredisce $\hat\epsilon^2$ sui $k$ regressori e usa $LM=nR^2\sim\chi^2_k$; White aggiunge i quadrati e i prodotti dei regressori e usa $LM=nR^2\sim\chi^2_{\#\text{vincoli}}$, con molti più vincoli. Si rifiuta $H_0$ al 5\% se il p-value è minore di $0{,}05$. Nessuno di questi test accetta l'ipotesi nulla: al più permettono di rifiutarla. Se uno dei due rifiuta, la varianza condizionale dipende dai regressori e si usano errori standard robusti.
 
 > [!example] Svolgimento
 > **Impostazione.** Si confronta ogni p-value con $0{,}05$, poi si ragiona sul perché i due test possono discordare.

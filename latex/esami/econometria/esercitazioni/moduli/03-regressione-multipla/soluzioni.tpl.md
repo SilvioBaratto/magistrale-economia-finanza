@@ -14,7 +14,7 @@
 > Leggere $\hat\beta_1={{e03_01.beta|m}}$ come se fosse già una percentuale. Con la dipendente in logaritmo il coefficiente è una variazione in punti di $\log$: va moltiplicato per $100$.
 
 > [!success] Risposta
-> **(a)** Un anno di istruzione in più fa aumentare il salario di circa ${{e03_01.pct|m}}\%$. **(b)** Lo zero non cade nell'intervallo di confidenza al 95\%, quindi si rifiuta $H_0$: l'istruzione è significativa al 5\%.
+> **(a)** Un anno di istruzione in più fa aumentare il salario di circa ${{e03_01.pct|m}}\%$, a parità di tutte le altre condizioni. **(b)** Lo zero non cade nell'intervallo di confidenza al 95\%, quindi si rifiuta $H_0$: l'istruzione è significativa al 5\%.
 
 ![Intervallo di confidenza al 95\% per $\beta_1$, $[{{e03_01.ic_lo|m}};\,{{e03_01.ic_hi|m}}]$: lo zero è fuori dall'intervallo.]({{e03_01.fig.ic}}){width=85%}
 
@@ -36,19 +36,19 @@
 > Moltiplicare $\hat\beta_1$ per $100$ come si fa con un regressore in livello. Qui $\hat\beta_1$ è già il rapporto fra due variazioni percentuali: $100\times\hat\beta_1$ darebbe la variazione per $\Delta\log(\text{nox})=1$, non per un raddoppio: un raddoppio è $\Delta\log(\text{nox})=\ln 2$ e l'approssimazione lineare non regge per variazioni così grandi.
 
 > [!success] Risposta
-> **(a)** L'elasticità del prezzo rispetto all'inquinamento è ${{e03_02.el|m}}$: ad ogni aumento dell'1\% di `nox` il prezzo atteso varia di circa ${{e03_02.el|m}}\%$. **(b)** Con `nox` $+{{e03_02.var|m}}\%$ il prezzo varia di circa ${{e03_02.pct|m}}\%$. **(c)** Lo zero non cade nell'intervallo di confidenza al 95\%, quindi si rifiuta $H_0$: l'effetto è significativo al 5\%.
+> **(a)** L'elasticità del prezzo rispetto all'inquinamento è ${{e03_02.el|m}}$: ad ogni aumento dell'1\% di `nox` il prezzo atteso varia di circa ${{e03_02.el|m}}\%$, a parità di tutte le altre condizioni. **(b)** Con `nox` $+{{e03_02.var|m}}\%$ il prezzo varia di circa ${{e03_02.pct|m}}\%$. **(c)** Lo zero non cade nell'intervallo di confidenza al 95\%, quindi si rifiuta $H_0$: l'effetto è significativo al 5\%.
 
 ![Variazione percentuale attesa del prezzo al variare di `nox`: retta di pendenza $\hat\beta_1={{e03_02.el|m}}$ con banda al 95\%. Per $+{{e03_02.var|m}}\%$ di `nox` il prezzo varia di ${{e03_02.pct|m}}\%$.]({{e03_02.fig.effetto}}){width=85%}
 
 {{testo:e03_03}}
 
 > [!tip] Richiamo
-> Per lo stimatore di $\beta_j$ vale $\widehat{\text{Var}}(\hat\beta_j)=\dfrac{\hat\sigma^2}{\sum_i(x_{ij}-\bar x_j)^2}\cdot\dfrac{1}{1-R_j^2}$ e il secondo fattore è il $\text{VIF}_j$. Rispetto al caso di regressori indipendenti ($R_j^2=0$) la varianza è moltiplicata per il VIF e l'errore standard per $\sqrt{\text{VIF}_j}$. Con un VIF maggiore di $10$ si parla di quasi-collinearità. La quasi-collinearità non distorce gli stimatori: ne gonfia soltanto gli errori standard e abbassa le statistiche $t$.
+> Per lo stimatore di $\beta_j$ vale $\widehat{\text{Var}}(\hat\beta_j)=\dfrac{\hat\sigma^2}{\sum_i(x_{ij}-\bar x_j)^2}\cdot\dfrac{1}{1-R_j^2}$ e il secondo fattore è il $\text{VIF}_j$. Rispetto al caso di regressori indipendenti ($R_j^2=0$) la varianza è moltiplicata per il VIF e l'errore standard per $\sqrt{\text{VIF}_j}$. Con un VIF maggiore di $10$ (il docente dice 10 o 12, regola empirica) si parla di quasi-collinearità; il VIF si legge dalla tabella del software. La quasi-collinearità non distorce gli stimatori: ne gonfia soltanto gli errori standard e abbassa le statistiche $t$.
 
 > [!example] Svolgimento
 > **Impostazione.** La (a) è un confronto di ogni VIF con la soglia $10$; la (b) è la radice quadrata del VIF di `reddito`; la (c) incrocia il VIF con la significatività del coefficiente.
 >
-> **(a)** I VIF di `reddito` (${{e03_03.vif|m}}$) e di `sq_reddito` (${{e03_03.vif_sq|m}}$) superano $10$; tutti gli altri stanno sotto soglia, il più alto è ${{e03_03.resto|m}}$. I regressori sopra soglia sono ${{e03_03.conta}}$.
+> **(a)** Dalla tabella, i VIF di `reddito` (${{e03_03.vif|m}}$) e di `sq_reddito` (${{e03_03.vif_sq|m}}$) superano $10$; tutti gli altri stanno sotto soglia, il più alto è ${{e03_03.resto|m}}$. I regressori sopra soglia sono ${{e03_03.conta}}$.
 >
 > **(b)** $\sqrt{\text{VIF}}=\sqrt{{{e03_03.vif|m}}}={{e03_03.fattore|m}}$: l'errore standard di $\hat\beta_1$ è circa ${{e03_03.fattore|m}}$ volte quello che si avrebbe con regressori indipendenti.
 >
@@ -82,7 +82,7 @@
 > Leggere ${{e03_04.b3|m}}$ o ${{e03_04.pct|m}}$ come dollari. Con la dipendente in logaritmo il coefficiente della dummy è una variazione relativa del salario e diventa un importo in dollari solo moltiplicandolo per il salario di partenza. Per lo stesso motivo non si può confrontare l'affermazione in dollari direttamente con $\hat\beta_3$.
 
 > [!success] Risposta
-> **(a)** Servono circa ${{e03_04.anni|m}}$ anni di istruzione in più. **(b)** Uno sposato guadagna in media circa il ${{e03_04.pct|m}}\%$ in più di un single con le stesse altre caratteristiche. **(c)** Su un salario di ${{e03_04.w0|m}}$ dollari sono circa ${{e03_04.dollari|m}}$ dollari al mese. **(d)** No: l'intervallo di confidenza al 95\% per la differenza è $[{{e03_04.ic_lo|m}};\,{{e03_04.ic_hi|m}}]$ dollari e non contiene ${{e03_04.riv|m}}$, quindi l'affermazione non è compatibile con i dati.
+> **(a)** Servono circa ${{e03_04.anni|m}}$ anni di istruzione in più, a parità di tutte le altre condizioni. **(b)** Uno sposato guadagna in media circa il ${{e03_04.pct|m}}\%$ in più di un single con le stesse altre caratteristiche. **(c)** Su un salario di ${{e03_04.w0|m}}$ dollari sono circa ${{e03_04.dollari|m}}$ dollari al mese. **(d)** No: l'intervallo di confidenza al 95\% per la differenza è $[{{e03_04.ic_lo|m}};\,{{e03_04.ic_hi|m}}]$ dollari e non contiene ${{e03_04.riv|m}}$, quindi l'affermazione non è compatibile con i dati.
 
 ![Sopra: variazione percentuale attesa del salario al crescere dell'istruzione; l'obiettivo del ${{e03_04.obiettivo|m}}\%$ si raggiunge con ${{e03_04.anni|m}}$ anni in più. Sotto: intervallo di confidenza al 95\% per la differenza in dollari fra sposato e single, con l'affermazione di ${{e03_04.riv|m}}$ dollari fuori dall'intervallo.]({{e03_04.fig.effetto}}){width=85%}
 
@@ -106,7 +106,7 @@
 > Leggere $\hat\beta_1={{e03_05.beta|m}}$ come una variazione percentuale della ricchezza, o moltiplicarlo per $100$, come si fa quando la dipendente è in logaritmo. Qui la dipendente è in livello: $\hat\beta_1$ è in migliaia di dollari e per una variazione relativa del reddito va diviso per $100$. Un altro errore è dimenticare di convertire le migliaia in dollari.
 
 > [!success] Risposta
-> **(a)** Con il reddito $+{{e03_05.var|m}}\%$ la ricchezza attesa aumenta di circa ${{e03_05.dollari|m}}$ dollari. **(b)** Per ${{e03_05.obiettivo|m}}$ dollari in più il reddito deve crescere di circa il ${{e03_05.pct|m}}\%$. **(c)** Lo zero non cade nell'intervallo di confidenza al 95\%, quindi si rifiuta $H_0$: il reddito è significativo al 5\%. **(d)** Sì: a parità di variazione relativa del reddito, la variazione attesa di ricchezza è la stessa per i due redditi.
+> **(a)** Con il reddito $+{{e03_05.var|m}}\%$ la ricchezza attesa aumenta di circa ${{e03_05.dollari|m}}$ dollari, a parità di tutte le altre condizioni. **(b)** Per ${{e03_05.obiettivo|m}}$ dollari in più il reddito deve crescere di circa il ${{e03_05.pct|m}}\%$. **(c)** Lo zero non cade nell'intervallo di confidenza al 95\%, quindi si rifiuta $H_0$: il reddito è significativo al 5\%. **(d)** Sì: a parità di variazione relativa del reddito, la variazione attesa di ricchezza è la stessa per i due redditi.
 
 ![Ricchezza attesa in funzione del reddito, a età fissata: un aumento del ${{e03_05.var|m}}\%$ aggiunge circa ${{e03_05.migliaia|m}}$ migliaia di dollari sia partendo da ${{e03_05.ra|m}}$ sia da ${{e03_05.rb|m}}$.]({{e03_05.fig.curva}}){width=85%}
 
@@ -128,7 +128,7 @@
 > Interpretare $\hat\beta_2$ da solo come effetto dell'esperienza: con il termine al quadrato nel modello l'effetto è $\hat\beta_2+2\hat\beta_3\,x$ e cambia con $x$. Un altro errore è dimenticare che $x^*$ va confrontato con l'intervallo di esperienza osservato: fuori da quell'intervallo è un'estrapolazione.
 
 > [!success] Risposta
-> **(a)** Il termine al quadrato è significativo al 5\%: la relazione non è lineare. **(b)** Con ${{e03_06.x0}}$ anni di esperienza un anno in più fa aumentare il salario di circa ${{e03_06.eff|m}}\%$. **(c)** L'effetto marginale si annulla a circa ${{e03_06.punto|m}}$ anni: prima il salario cresce con l'esperienza, poi decresce.
+> **(a)** Il termine al quadrato è significativo al 5\%: la relazione non è lineare. **(b)** Con ${{e03_06.x0}}$ anni di esperienza un anno in più fa aumentare il salario di circa ${{e03_06.eff|m}}\%$, a parità di tutte le altre condizioni. **(c)** L'effetto marginale si annulla a circa ${{e03_06.punto|m}}$ anni: prima il salario cresce con l'esperienza, poi decresce.
 
 ![Effetto marginale dell'esperienza: positivo fino a ${{e03_06.punto|m}}$ anni, poi negativo.]({{e03_06.fig.effetto}}){width=85%}
 
@@ -146,7 +146,7 @@
 >
 > **(c)** Nella regressione ausiliaria $\hat\delta_1={{e03_07.delta|m}}$ con $t={{e03_07.t_delta|m}}$, in valore assoluto minore di $1{,}96$: non si rifiuta $H_0:\delta_1=0$, quindi non c'è evidenza di correlazione (parziale) fra `ore` e `istr`.
 >
-> **(d)** Manca la seconda condizione. Come verifica, $100\,\hat\beta_3\,\hat\delta_1=100\times{{e03_07.b_ore|m}}\times({{e03_07.delta|m}})={{e03_07.c|m}}$ punti percentuali, uguale alla differenza in (a).
+> **(d)** La seconda condizione non risulta soddisfatta. Come verifica, $100\,\hat\beta_3\,\hat\delta_1=100\times{{e03_07.b_ore|m}}\times({{e03_07.delta|m}})={{e03_07.c|m}}$ punti percentuali, uguale alla differenza in (a).
 
 > [!warning] Errore tipico
 > Concludere per la distorsione solo perché la variabile omessa è significativa nel Modello 2. Serve anche che sia correlata con il regressore incluso: se non lo è, il Modello 1 lascia `ore` nell'errore ma l'errore resta incorrelato con `istr`, e la stima del rendimento dell'istruzione cambia di poco. Il mancato rifiuto di $H_0:\delta_1=0$ non prova che $\delta_1$ sia nullo: dice che i dati non lo distinguono da zero, e infatti la stima cambia di poco.
@@ -202,7 +202,7 @@
 > Leggere la pendenza del passo (1) o del passo (2) come effetto di `classe`: sono relazioni fra `reddito` e un'altra variabile. Un altro errore è stimare `punteggio` su `classe` senza controllare per `reddito`: la pendenza grezza è molto più negativa (figura a sinistra) perché assorbe l'effetto del reddito. Il passo (3) usa $n-2$ gradi di libertà anziché $n-3$, quindi la sua $t$ è appena più grande di quella della regressione completa: la decisione non cambia.
 
 > [!success] Risposta
-> **(a)** $\hat\beta_1={{e03_09.beta|m}}$: a parità di reddito, un'unità in più di `classe` fa variare il punteggio di questo valore. **(b)** Lo zero cade nell'intervallo di confidenza al 95\%: non si rifiuta $H_0$, `classe` non è significativa al 5\%. **(c)** $\text{VIF}={{e03_09.vif|m}}$, inferiore a $10$. **(d)** I residui hanno media zero, quindi la retta fra i residui passa per l'origine.
+> **(a)** $\hat\beta_1={{e03_09.beta|m}}$: a parità di reddito, un'unità in più di `classe` fa variare il punteggio di questo valore. **(b)** Lo zero cade nell'intervallo di confidenza al 95\%: non si rifiuta $H_0$, `classe` non è significativa al 5\%. **(c)** $\text{VIF}={{e03_09.vif|m}}$, inferiore alla soglia empirica ($10$ o $12$). **(d)** I residui hanno media zero, quindi la retta fra i residui passa per l'origine.
 
 ![A sinistra la nuvola grezza di `punteggio` contro `classe`, con la pendenza della regressione semplice; a destra i residui del passo (3), con pendenza $\hat\beta_1={{e03_09.beta|m}}$.]({{e03_09.fig.residui}}){width=85%}
 
@@ -228,7 +228,7 @@
 > Calcolare l'errore standard dell'effetto marginale senza il termine di covarianza: si otterrebbe ${{e03_10.se_ingenuo|m}}$ invece di ${{e03_10.se_eff|m}}$ e non si rifiuterebbe l'ipotesi. $\hat\beta_1$ e $\hat\beta_2$ sono fortemente correlati, perché `red` e `sq_red` si muovono insieme, e la covarianza (negativa) riduce la varianza della combinazione. Un altro errore è dimenticare l'unità di misura: ${{e03_10.punto_unita|m}}$ sono decine di migliaia di dollari, non dollari.
 
 > [!success] Risposta
-> **(a)** Si rifiuta $H_0:\beta_2=0$: la relazione fra reddito e spesa non è lineare. **(b)** Sì: $\hat\beta_2$ è negativo e significativo, l'effetto marginale è decrescente. **(c)** L'effetto marginale si annulla per un reddito di circa ${{e03_10.punto|m}}$ dollari. **(d)** In $\text{red}={{e03_10.x0|m}}$ l'effetto marginale è del ${{e03_10.eff|m}}\%$ per ogni (piccolo) aumento di una decina di migliaia di dollari; per un aumento discreto di un'intera unità l'aumento è minore, perché $\hat\beta_2$ è negativo e l'effetto marginale decresce. **(e)** Con errore standard ${{e03_10.se_eff|m}}$ (che include la covarianza) il rapporto $t$ è ${{e03_10.t_eff|m}}$: si rifiuta $H_0$, l'effetto in $x_0$ è significativamente diverso da zero anche se già prossimo al punto di svolta.
+> **(a)** Si rifiuta $H_0:\beta_2=0$: la relazione fra reddito e spesa non è lineare. **(b)** Sì: $\hat\beta_2$ è negativo e significativo, l'effetto marginale è decrescente. **(c)** L'effetto marginale si annulla per un reddito di circa ${{e03_10.punto|m}}$ dollari. **(d)** In $\text{red}={{e03_10.x0|m}}$ l'effetto marginale è del ${{e03_10.eff|m}}\%$ per ogni (piccolo) aumento di una decina di migliaia di dollari, a parità di tutte le altre condizioni; per un aumento discreto di un'intera unità l'aumento è minore, perché $\hat\beta_2$ è negativo e l'effetto marginale decresce. **(e)** Con errore standard ${{e03_10.se_eff|m}}$ (che include la covarianza) il rapporto $t$ è ${{e03_10.t_eff|m}}$: si rifiuta $H_0$, l'effetto in $x_0$ è significativamente diverso da zero anche se già prossimo al punto di svolta.
 
 ![Effetto marginale del reddito con la banda al 95\% calcolata con la covarianza: positivo e significativo in $x_0={{e03_10.x0|m}}$ (punto verde), si annulla in ${{e03_10.punto_unita|m}}$ (linea tratteggiata verticale), dove la banda comprende lo zero.]({{e03_10.fig.effetto}}){width=85%}
 
@@ -252,19 +252,19 @@
 > Applicare $100\,\hat\beta$ anche a `l_mq`: la superficie è in logaritmo e $\hat\beta_1$ è già un'elasticità, mentre la regola $100\,\hat\beta\,\Delta x$ vale per `km`, che è in livello. Un altro errore è confrontare «${{e03_11.ds|m}}\%$ di superficie» con «${{e03_11.dkm|m}}$ chilometri» senza portarli entrambi in variazione percentuale dell'affitto.
 
 > [!success] Risposta
-> **(a)** Con la superficie $+{{e03_11.ds|m}}\%$ l'affitto aumenta di circa ${{e03_11.size|m}}\%$. **(b)** Con ${{e03_11.dkm|m}}$ chilometri in più l'affitto varia di circa ${{e03_11.km|m}}\%$. **(c)** Per compensare la perdita serve una superficie maggiore di circa il ${{e03_11.compensa|m}}\%$. **(d)** Sì: l'elasticità implicita nell'affermazione, ${{e03_11.el|m}}$, cade nell'intervallo di confidenza al 95\% per $\beta_1$, quindi l'affermazione è compatibile con i dati.
+> **(a)** Con la superficie $+{{e03_11.ds|m}}\%$ l'affitto aumenta di circa ${{e03_11.size|m}}\%$, a parità di tutte le altre condizioni. **(b)** Con ${{e03_11.dkm|m}}$ chilometri in più l'affitto varia di circa ${{e03_11.km|m}}\%$. **(c)** Per compensare la perdita serve una superficie maggiore di circa il ${{e03_11.compensa|m}}\%$. **(d)** Sì: l'elasticità implicita nell'affermazione, ${{e03_11.el|m}}$, cade nell'intervallo di confidenza al 95\% per $\beta_1$, quindi l'affermazione è compatibile con i dati.
 
 ![Variazione percentuale dell'affitto per un aumento della superficie (retta blu) contro la perdita dovuta ai ${{e03_11.dkm|m}}$ chilometri in più (linea rossa): le due si pareggiano in $+{{e03_11.compensa|m}}\%$ di superficie.]({{e03_11.fig.pareggio}}){width=85%}
 
 {{testo:e03_12}}
 
 > [!tip] Richiamo
-> Per lo stimatore di $\beta_j$ vale $\widehat{\text{Var}}(\hat\beta_j)=\dfrac{\hat\sigma^2}{\sum_i(x_{ij}-\bar x_j)^2}\cdot\dfrac{1}{1-R_j^2}$ e il secondo fattore è il $\text{VIF}_j$: rispetto a regressori indipendenti l'errore standard cresce di $\sqrt{\text{VIF}_j}$. Con un VIF maggiore di $10$ si parla di quasi-collinearità, che gonfia gli errori standard ma non distorce le stime. Omettere invece un regressore rilevante e correlato con uno incluso distorce: $\tilde\beta_1=\hat\beta_1+\hat\beta_3\,\hat\delta_1$.
+> Per lo stimatore di $\beta_j$ vale $\widehat{\text{Var}}(\hat\beta_j)=\dfrac{\hat\sigma^2}{\sum_i(x_{ij}-\bar x_j)^2}\cdot\dfrac{1}{1-R_j^2}$ e il secondo fattore è il $\text{VIF}_j$: rispetto a regressori indipendenti l'errore standard cresce di $\sqrt{\text{VIF}_j}$. Con un VIF maggiore di $10$ (il docente dice 10 o 12, regola empirica) si parla di quasi-collinearità, che gonfia gli errori standard ma non distorce le stime. Omettere invece un regressore rilevante e correlato con uno incluso distorce: $\tilde\beta_1=\hat\beta_1+\hat\beta_3\,\hat\delta_1$.
 
 > [!example] Svolgimento
 > **Impostazione.** Si leggono i VIF, li si confronta con il cambio degli errori standard fra i due modelli e si controlla che cosa succede alla stima quando si toglie `anz`.
 >
-> **(a)** I VIF di `esper` (${{e03_12.vif|m}}$) e di `anz` (${{e03_12.vif_anz|m}}$) superano $10$, quello di `istr` è ${{e03_12.vif_istr|m}}$: c'è quasi-collinearità fra `esper` e `anz`, com'è naturale perché più si lavora e più cresce l'anzianità.
+> **(a)** Dalla tabella, i VIF di `esper` (${{e03_12.vif|m}}$) e di `anz` (${{e03_12.vif_anz|m}}$) superano $10$, quello di `istr` è ${{e03_12.vif_istr|m}}$: c'è quasi-collinearità fra `esper` e `anz`, com'è naturale perché più si lavora e più cresce l'anzianità.
 >
 > **(b)** $\sqrt{\text{VIF}}=\sqrt{{{e03_12.vif|m}}}={{e03_12.fattore|m}}$.
 >

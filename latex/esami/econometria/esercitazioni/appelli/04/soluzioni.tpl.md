@@ -16,7 +16,7 @@
 > Moltiplicare $\hat\beta_1$ per $100$ come si fa con un regressore in livello: qui $\hat\beta_1$ è già il rapporto fra due variazioni percentuali, e $100\times\hat\beta_1$ darebbe la variazione per $\Delta\log(\text{nox})=1$, non per un raddoppio: un raddoppio è $\Delta\log(\text{nox})=\ln 2$ e l'approssimazione lineare non regge per variazioni così grandi. Un altro errore è leggere $\hat\beta_1$ come l'elasticità di tutte le aree: vale solo per $\text{lontano}=0$.
 
 > [!success] Risposta
-> **(a)** L'elasticità del prezzo rispetto all'inquinamento nelle aree vicine al centro è ${{a04_01.el|m}}$: a ogni aumento dell'1\% di `nox` il prezzo atteso varia di circa ${{a04_01.el|m}}\%$. **(b)** Con `nox` $+{{a04_01.var|m}}\%$ il prezzo atteso varia di circa ${{a04_01.pct|m}}\%$.
+> **(a)** L'elasticità del prezzo rispetto all'inquinamento nelle aree vicine al centro è ${{a04_01.el|m}}$: a ogni aumento dell'1\% di `nox` il prezzo atteso varia di circa ${{a04_01.el|m}}\%$. **(b)** Con `nox` $+{{a04_01.var|m}}\%$ il prezzo atteso varia di circa ${{a04_01.pct|m}}\%$, a parità di tutte le altre condizioni.
 
 ![Variazione percentuale attesa del prezzo al variare di `nox` nelle aree vicine: retta di pendenza $\hat\beta_1={{a04_01.el|m}}$ con banda al 95\%. Per $+{{a04_01.var|m}}\%$ di `nox` il prezzo varia di ${{a04_01.pct|m}}\%$.]({{a04_01.fig.elasticita}}){width=85%}
 
@@ -38,7 +38,7 @@
 > Sommare i due errori standard senza la covarianza, oppure usare $\widehat{\text{se}}(\hat\beta_5)$ per la combinazione. Un altro errore è dedurre dalla non significatività di $\hat\beta_1+\hat\beta_5$ che l'elasticità non cambi con la distanza: le due domande sono diverse. Qui l'elasticità è molto diversa fra aree vicine e lontane ($\beta_5$ è significativo), ma nelle aree lontane non si distingue da zero.
 
 > [!success] Risposta
-> **(a)** Nelle aree lontane l'elasticità stimata è ${{a04_01.eff|m}}$, molto più vicina a zero di quella delle aree vicine. **(b)** Si rifiuta $H_0:\beta_5=0$: l'elasticità dipende dalla distanza dal centro. **(c)** Non si rifiuta $H_0:\beta_1+\beta_5=0$: per le aree lontane i dati non permettono di distinguere l'effetto dell'inquinamento sul prezzo da zero.
+> **(a)** Nelle aree lontane l'elasticità stimata è ${{a04_01.eff|m}}$, molto più vicina a zero di quella delle aree vicine. **(b)** Si rifiuta $H_0:\beta_5=0$: l'elasticità dipende dalla distanza dal centro. **(c)** Non si rifiuta $H_0:\beta_1+\beta_5=0$: per le aree lontane i dati non permettono di distinguere l'effetto dell'inquinamento sul prezzo da zero, a parità di tutte le altre condizioni.
 
 ![Variazione percentuale attesa del prezzo al variare di `nox`: nelle aree vicine la pendenza è ${{a04_01.el|m}}$, nelle aree lontane ${{a04_01.eff|m}}$ e la banda al 95\% contiene la retta orizzontale.]({{a04_01.fig.interazione}}){width=85%}
 
@@ -58,7 +58,7 @@
 > Usare il rapporto $t$ della tabella, ${{a04_01.t_crime|m}}$, che verifica $H_0:\beta_2=0$: la tabella dice che l'effetto dei reati è significativo, non che valga $-{{a04_01.riv|m}}\%$. Un altro errore è confrontare $\hat\beta_2$ con $-{{a04_01.riv|m}}$ senza dividere per $100$.
 
 > [!success] Risposta
-> **(a)** Il rapporto $t$ vale ${{a04_01.t_valore|m}}$. **(b)** Non si rifiuta $H_0$: l'affermazione del comitato (un reato in più riduce il prezzo del ${{a04_01.riv|m}}\%$) è compatibile con i dati, e la stima è una variazione di ${{a04_01.b_crime|m}}$ in logaritmi per reato, cioè di circa ${{a04_01.pct_crime|m}}\%$.
+> **(a)** Il rapporto $t$ vale ${{a04_01.t_valore|m}}$. **(b)** Non si rifiuta $H_0$: l'affermazione del comitato (un reato in più riduce il prezzo del ${{a04_01.riv|m}}\%$) è compatibile con i dati, e la stima è una variazione di ${{a04_01.b_crime|m}}$ in logaritmi per reato, cioè di circa ${{a04_01.pct_crime|m}}\%$, a parità di tutte le altre condizioni.
 
 ![Intervallo di confidenza al 95\% per la variazione percentuale del prezzo dovuta a un reato in più: contiene $-{{a04_01.riv|m}}\%$.]({{a04_01.fig.valore}}){width=85%}
 
@@ -80,7 +80,7 @@
 > Dimenticare di dividere per ${{a04_01.delta|m}}$, cioè confrontare $\hat\beta_3$ con ${{a04_01.lim|m}}$ anziché con la soglia $s$ sul singolo coefficiente. Un altro errore è usare il rapporto $t$ della tabella, ${{a04_01.t_rooms|m}}$, che verifica $H_0:\beta_3=0$, oppure una regione bilaterale: qui $t$ supera anche $1{,}96$, ma in generale per un test a una coda la soglia al 5\% è $1{,}64$.
 
 > [!success] Risposta
-> **(a)** La soglia sul coefficiente è ${{a04_01.soglia|m}}$. **(b)** Il rapporto $t$ vale ${{a04_01.t_soglia|m}}$. **(c)** Si rifiuta $H_0$: ${{a04_01.delta|m}}$ stanze in più fanno aumentare il prezzo atteso di più del ${{a04_01.perc|m}}\%$ (la stima è circa ${{a04_01.pct_stanze|m}}\%$).
+> **(a)** La soglia sul coefficiente è ${{a04_01.soglia|m}}$. **(b)** Il rapporto $t$ vale ${{a04_01.t_soglia|m}}$. **(c)** Si rifiuta $H_0$: ${{a04_01.delta|m}}$ stanze in più fanno aumentare il prezzo atteso di più del ${{a04_01.perc|m}}\%$ (la stima è circa ${{a04_01.pct_stanze|m}}\%$), a parità di tutte le altre condizioni.
 
 ![Statistica $t={{a04_01.t_soglia|m}}$ contro la regione di rifiuto a una coda ($t>1{,}64$).]({{a04_01.fig.soglia}}){width=85%}
 
@@ -100,14 +100,14 @@
 > Leggere $\hat\beta_4$ come la differenza fra aree lontane e vicine a qualsiasi livello di inquinamento: vale solo per $\text{l\_nox}=c$, altrove si aggiunge $\hat\beta_5\,(\text{l\_nox}-c)$. Per la (b), un altro errore è dividere ${{a04_01.ob|m}}$ per $\hat\beta_3$ senza passare da $100$, ottenendo un numero cento volte più grande.
 
 > [!success] Risposta
-> **(a)** A parità di tutto e con `nox` al livello di riferimento, la differenza fra il prezzo atteso di un'area lontana dal centro e quello di un'area vicina (lontana meno vicina) è di circa ${{a04_01.pct_lont|m}}\%$: l'area lontana costa meno. **(b)** Servono circa ${{a04_01.stanze|m}}$ stanze in più perché il prezzo atteso aumenti del ${{a04_01.ob|m}}\%$.
+> **(a)** A parità di tutte le altre condizioni e con `nox` al livello di riferimento, la differenza fra il prezzo atteso di un'area lontana dal centro e quello di un'area vicina (lontana meno vicina) è di circa ${{a04_01.pct_lont|m}}\%$: l'area lontana costa meno. **(b)** Servono circa ${{a04_01.stanze|m}}$ stanze in più perché il prezzo atteso aumenti del ${{a04_01.ob|m}}\%$, a parità di tutte le altre condizioni.
 
 ![Sopra: variazione percentuale del prezzo al crescere delle stanze; l'obiettivo del ${{a04_01.ob|m}}\%$ si raggiunge con ${{a04_01.stanze|m}}$ stanze in più. Sotto: intervallo al 95\% per la differenza percentuale lontano meno vicino, ${{a04_01.pct_lont|m}}\%$.]({{a04_01.fig.percentuali}}){width=85%}
 
 ## Soluzione della Domanda 6 — Che cosa dice il test di White
 
 > [!tip] Richiamo
-> Il test di White ha $H_0$: omoschedasticità, cioè $\text{Var}(\epsilon\mid X)$ costante. La statistica è $LM=nR^2$ della regressione ausiliaria di $\hat\epsilon^2$ e sotto $H_0$ si distribuisce come un $\chi^2$ con tanti gradi di libertà quanti sono i regressori ausiliari; si rifiuta se il p-value è minore di $0{,}05$. L'eteroschedasticità riguarda la varianza dell'errore, non la sua media: se $E[\epsilon\mid X]=0$ gli stimatori OLS restano non distorti e consistenti. Ciò che cade è la formula usuale dell'errore standard, e si usano errori standard robusti.
+> Il software scrive come $H_0$ l'omoschedasticità, ma in realtà $H_0$ è che non ci sia la forma di eteroschedasticità cercata dal test (qui una varianza che dipende dai regressori, dai loro quadrati e prodotti), non l'omoschedasticità in generale: un non rifiuto non la dimostrerebbe. La statistica è $LM=nR^2$ della regressione ausiliaria di $\hat\epsilon^2$ e sotto $H_0$ si distribuisce come un $\chi^2$ con tanti gradi di libertà quanti sono i regressori ausiliari; si rifiuta se il p-value è minore di $0{,}05$. L'eteroschedasticità riguarda la varianza dell'errore, non la sua media: se $E[\epsilon\mid X]=0$ gli stimatori OLS restano non distorti e consistenti. Ciò che cade è la formula usuale dell'errore standard, e si usano errori standard robusti, che restano validi anche se la varianza fosse costante: si possono usare sempre.
 
 > [!example] Svolgimento
 > **Impostazione.** La (a) legge il p-value; la (b) e la (c) separano ciò che l'eteroschedasticità implica da ciò che non implica.
@@ -131,10 +131,10 @@
 ## Soluzione della Domanda 7 — Le due serie hanno una radice unitaria?
 
 > [!tip] Richiamo
-> Nel test ADF l'ipotesi nulla è la radice unitaria (non stazionarietà, comportamento da random walk) contro l'alternativa di stazionarietà. Si rifiuta $H_0$ solo se il p-value è minore di $0{,}05$; un p-value più grande non dimostra la radice unitaria, ma lascia i dati compatibili con essa. Entrambe le serie devono essere non stazionarie perché abbia senso cercare una relazione di cointegrazione.
+> Nel test ADF l'ipotesi nulla è la radice unitaria (non stazionarietà, comportamento da random walk) contro l'alternativa di stazionarietà: rifiuto significa serie stazionaria, non rifiuto significa random walk. Il test è unilaterale a sinistra e, sotto $H_0$, la statistica $t$ non è gaussiana, quindi la normale non vale. Si rifiuta $H_0$ solo se il p-value è minore di $0{,}05$; un p-value più grande non dimostra la radice unitaria, ma lascia i dati compatibili con essa. Entrambe le serie devono essere non stazionarie perché abbia senso cercare una relazione di cointegrazione.
 
 > [!example] Svolgimento
-> **Impostazione.** Si confronta ogni p-value con $0{,}05$.
+> **Impostazione.** Per una serie $w_t$ la regressione del test, con costante e un ritardo della differenza come dice il testo, è $\Delta w_t=\alpha+\gamma\,w_{t-1}+\delta\,\Delta w_{t-1}+\epsilon_t$ con $\gamma=\rho-1$ ($\rho$ coefficiente di $w_{t-1}$ in livelli): $H_0:\gamma=0$ contro $H_1:\gamma<0$, equivalente a $\rho=1$ contro $\rho<1$. Si confronta ogni p-value con $0{,}05$.
 >
 > **(a)** Per `l_frumento` il p-value ${{a04_02.p_f|m}}$ è maggiore di $0{,}05$: non si rifiuta $H_0$.
 >
@@ -146,7 +146,7 @@
 > Rifiutare $H_0$ perché il p-value è «grande», o leggerlo come la probabilità che la serie sia stazionaria. Si rifiuta soltanto sotto $0{,}05$; qui nessuno dei due p-value ci arriva.
 
 > [!success] Risposta
-> **(a)** Non si rifiuta $H_0$: per `l_frumento` il p-value alto non dimostra la radice unitaria, ma i dati sono compatibili con essa. **(b)** Non si rifiuta $H_0$ nemmeno per `l_mais`. **(c)** Sì: in entrambi i casi la radice unitaria non si rifiuta, quindi le serie vanno trattate come non stazionarie ($I(1)$, il che non significa che siano random walk).
+> **(a)** Non si rifiuta $H_0$: per `l_frumento` il p-value alto non dimostra la radice unitaria, ma i dati sono compatibili con essa. **(b)** Non si rifiuta $H_0$ nemmeno per `l_mais`. **(c)** Sì: in entrambi i casi la radice unitaria non si rifiuta, quindi le serie vanno trattate come non stazionarie, cioè come random walk.
 
 ![P-value dei test ADF delle due serie contro la soglia del 5\%: entrambi cadono fuori dalla regione di rifiuto.]({{a04_02.fig.adf}}){width=85%}
 
