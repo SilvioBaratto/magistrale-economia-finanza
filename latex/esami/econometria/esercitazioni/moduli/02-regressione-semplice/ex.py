@@ -387,7 +387,7 @@ def istruzione_due_anni(rng):
         combinato = res.t_test(np.array([0.0, dx]))
         k = claim / dx
         return (abs(salto - r["eff"].valore) < 1e-9 and abs(float(combinato.sd[0, 0]) - dx * se) < 1e-9
-                and abs(float(res.t_test(f"x1 = {k}").tvalue) - r["t"].valore) < 1e-9)
+                and abs(float(res.t_test(f"x1 = {k}").tvalue.item()) - r["t"].valore) < 1e-9)
 
     def figura(path):
         """Draw the 95% interval of the two-year effect against the claimed value."""
@@ -431,7 +431,7 @@ def formazione_produttivita(rng):
 
     def stessa_statistica(r):
         """Check that statsmodels gives the same t for H0: beta = k as the hand formula."""
-        return abs(float(res.t_test(f"x1 = {dy / dx}").tvalue) - r["t"].valore) < 1e-9
+        return abs(float(res.t_test(f"x1 = {dy / dx}").tvalue.item()) - r["t"].valore) < 1e-9
 
     def figura(path):
         """Draw the left-tail rejection region of the one-sided test and the observed t."""
@@ -712,7 +712,7 @@ def visite_vendite(rng):
     def stessa_statistica(r):
         """Check the t of H0: beta = k against statsmodels and the size of the log approximation."""
         esatto = 100 * (np.exp(dx * b) - 1)
-        return (abs(float(res.t_test(f"x1 = {soglia / (100 * dx)}").tvalue) - r["t"].valore) < 1e-9
+        return (abs(float(res.t_test(f"x1 = {soglia / (100 * dx)}").tvalue.item()) - r["t"].valore) < 1e-9
                 and abs(esatto - r["pct"].valore) < 0.12 * esatto)
 
     def figura(path):
@@ -775,8 +775,8 @@ def costi_produzione(rng):
     def identita_se(r):
         """Check both se formulas against statsmodels and the t of each claim against t_test."""
         return (abs(res.bse[1] - r["se_b"].valore) < 1e-9 and abs(res.bse[0] - r["se_a"].valore) < 1e-9
-                and abs(float(res.t_test(f"x1 = {riv_b / 1000}").tvalue) - r["tb"].valore) < 1e-9
-                and abs(float(res.t_test(f"const = {riv_a / 1000}").tvalue) - r["ta"].valore) < 1e-9)
+                and abs(float(res.t_test(f"x1 = {riv_b / 1000}").tvalue.item()) - r["tb"].valore) < 1e-9
+                and abs(float(res.t_test(f"const = {riv_a / 1000}").tvalue.item()) - r["ta"].valore) < 1e-9)
 
     def figura(path):
         """Draw the two 95% intervals with the claimed values, one inside and one outside."""

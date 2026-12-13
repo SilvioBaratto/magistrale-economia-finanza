@@ -51,10 +51,10 @@
 {{testo:e06_03}}
 
 > [!tip] Richiamo
-> La regressione di Dickey-Fuller aumentata è $\Delta y_t=\beta_0+\delta\,y_{t-1}+\sum_{j}\psi_j\,\Delta y_{t-j}+\epsilon_t$, con $\delta=\beta_1+\dots+\beta_p-1$ se $y_t$ è un AR($p$). Il sistema di ipotesi è $H_0:\delta=0$ (radice unitaria, serie non stazionaria) contro $H_1:\delta<0$ (serie stazionaria). La statistica è il rapporto $t=\hat\delta/\widehat{\text{se}}(\hat\delta)$ del coefficiente di $y_{t-1}$ e di nessun altro regressore. Sotto $H_0$ non ha distribuzione Normale: si confronta con il valore critico di Dickey-Fuller dato dal testo e si rifiuta $H_0$ solo se $t$ è minore di quel valore (coda sinistra).
+> La regressione di Dickey-Fuller aumentata è $\Delta y_t=\beta_0+\delta\,y_{t-1}+\sum_{j}\psi_j\,\Delta y_{t-j}+\epsilon_t$, con $\delta=\beta_1+\dots+\beta_p-1$ se $y_t$ è un AR($p$), per cui nell'AR(1) $H_0:\delta=0$ equivale a $\beta=1$. Il sistema di ipotesi è $H_0:\delta=0$ (radice unitaria, serie non stazionaria) contro $H_1:\delta<0$ (serie stazionaria). La statistica è il rapporto $t=\hat\delta/\widehat{\text{se}}(\hat\delta)$ del coefficiente di $y_{t-1}$ e di nessun altro regressore. Sotto $H_0$ non ha distribuzione Normale (la $t$ non è gaussiana): si confronta con il valore critico di Dickey-Fuller dato dal testo e si rifiuta $H_0$ solo se $t$ è minore di quel valore (test unilaterale a sinistra). I numeri sono negativi: una statistica maggiore del valore critico, cioè più vicina a zero, cade a destra, dalla parte di $H_0$.
 
 > [!example] Svolgimento
-> **Impostazione.** La statistica del test è il rapporto $t$ della riga del livello ritardato, `cambio_1` o `spread_1`.
+> **Impostazione.** La statistica del test è il rapporto $t$ della riga del livello ritardato, `cambio_1` o `spread_1`, nella regressione con costante e due ritardi della differenza.
 >
 > **(a)** $t=\hat\delta/\widehat{\text{se}}(\hat\delta)={{e06_03.ca|m}}/{{e06_03.sa|m}}={{e06_03.ta|m}}$.
 >
@@ -103,7 +103,7 @@
 {{testo:e06_05}}
 
 > [!tip] Richiamo
-> Il test ADF ha $H_0:\delta=0$ (radice unitaria) contro $H_1:\delta<0$ (stazionarietà); la statistica è il rapporto $t$ del coefficiente di $y_{t-1}$ e si confronta con un valore critico che dipende dalla specificazione: più negativo se la regressione contiene anche il trend. Se non si rifiuta $H_0$ la serie va trattata come se avesse un trend stocastico: va differenziata. Dopo aver differenziato si ripete il test sulla serie delle differenze: se questa risulta stazionaria, la serie originale è integrata di ordine 1.
+> Il test ADF ha $H_0:\delta=0$ (radice unitaria) contro $H_1:\delta<0$ (stazionarietà); la statistica è il rapporto $t$ del coefficiente di $y_{t-1}$ e si confronta con un valore critico che dipende dalla specificazione: più negativo se la regressione contiene anche il trend. Il test è unilaterale a sinistra e sotto $H_0$ la $t$ non è gaussiana: i numeri sono negativi e si rifiuta solo se la statistica è minore, cioè più a sinistra, del valore critico. Se non si rifiuta $H_0$ la serie va trattata come se avesse un trend stocastico: va differenziata. Dopo aver differenziato si ripete il test sulla serie delle differenze: se questa risulta stazionaria, la serie originale è integrata di ordine 1.
 
 > [!example] Svolgimento
 > **Impostazione.** La statistica è il rapporto $t$ della riga `prezzo_1` (con trend) e della riga `dprezzo_1` (con sola costante).
@@ -146,7 +146,7 @@
 > Fidarsi di un rapporto $t$ molto grande e di un $R^2$ alto quando le serie hanno trend stocastico: in una regressione spuria la regola $|t|>1{,}96$ rifiuta molto più spesso del $5\%$ delle volte. Un altro errore è concludere che le due serie siano davvero legate, o che il coefficiente stimato misuri un effetto.
 
 > [!success] Risposta
-> **(a)** Si rifiuta $H_0:\beta_1=0$: in livelli $t={{e06_06.t_liv|m}}$. **(b)** $R^2={{e06_06.r2|m}}$. **(c)** No: le serie sono indipendenti per costruzione, la significatività è spuria perché entrambe sono random walk. **(d)** Non si rifiuta $H_0:\beta_1=0$: in differenze $t={{e06_06.t_dif|m}}$ e $R^2={{e06_06.r2_dif|m}}$, cioè nessuna relazione.
+> **(a)** Si rifiuta $H_0:\beta_1=0$: in livelli $t={{e06_06.t_liv|m}}$. **(b)** $R^2={{e06_06.r2|m}}$. **(c)** No: le serie sono indipendenti per costruzione, la significatività è spuria perché entrambe sono random walk. **(d)** Non si rifiuta $H_0:\beta_1=0$: in differenze $t={{e06_06.t_dif|m}}$ e $R^2={{e06_06.r2_dif|m}}$, cioè nessuna evidenza di relazione.
 
 ![A sinistra le due serie indipendenti, che sembrano muoversi insieme. A destra la distribuzione simulata del rapporto $t$ nella regressione in livelli fra due random walk indipendenti: molto più dispersa della Normale standard, con le linee tratteggiate a $\pm 1{,}96$.]({{e06_06.fig.spuria}}){width=85%}
 
@@ -214,7 +214,7 @@
 >
 > **(a)** $F=\dfrac{({{e06_09.ssr_p|m}}-{{e06_09.ssr_1|m}}-{{e06_09.ssr_2|m}})/2}{({{e06_09.ssr_1|m}}+{{e06_09.ssr_2|m}})/({{e06_09.T|m}}-4)}={{e06_09.F|m}}$.
 >
-> **(b)** Siccome ${{e06_09.F|m}}>{{e06_09.fcrit|m}}$ si rifiuta $H_0$: i parametri cambiano dopo la riforma.
+> **(b)** $H_0:\gamma_0=\gamma_1=0$ contro $H_1$: almeno uno dei due coefficienti è diverso da zero. Siccome ${{e06_09.F|m}}>{{e06_09.fcrit|m}}$ si rifiuta $H_0$: i parametri cambiano dopo la riforma.
 >
 > **(c)** $\hat\beta_1^{(3)}-\hat\beta_1^{(2)}={{e06_09.b2|m}}-{{e06_09.b1|m}}={{e06_09.salto|m}}$.
 >
@@ -224,7 +224,7 @@
 > Dimenticare i gradi di libertà, cioè dividere per $\text{SSR}_2+\text{SSR}_3$ senza il fattore $T-2k$ e non dividere il numeratore per $k$. Un altro errore è confrontare le SSR in modo sbagliato: il modello vincolato è quello sull'intero campione, che ha la SSR più grande.
 
 > [!success] Risposta
-> **(a)** $F={{e06_09.F|m}}$. **(b)** È maggiore del valore critico ${{e06_09.fcrit|m}}$: si rifiuta $H_0$, c'è un break strutturale alla data della riforma. **(c)** La pendenza di `reddito` cambia di ${{e06_09.salto|m}}$: dopo la riforma è più bassa. **(d)** ${{e06_09.gl|m}}$ gradi di libertà.
+> **(a)** $F={{e06_09.F|m}}$. **(b)** È maggiore del valore critico ${{e06_09.fcrit|m}}$: si rifiuta $H_0$, c'è un break strutturale alla data della riforma. **(c)** La pendenza di `reddito` cambia di ${{e06_09.salto|m}}$: dopo la riforma è più bassa, quindi a parità di tutte le altre condizioni un'unità di reddito in più ha sul consumo un effetto minore. **(d)** ${{e06_09.gl|m}}$ gradi di libertà.
 
 ![Le osservazioni dei due sottocampioni con le loro rette di regressione (continue) e quella dell'intero campione (tratteggiata): una sola retta non descrive i due regimi.]({{e06_09.fig.rette}}){width=85%}
 
@@ -255,7 +255,7 @@
 {{testo:e06_11}}
 
 > [!tip] Richiamo
-> La componente deterministica del test di Dickey-Fuller si sceglie dal grafico: con un trend lineare netto la regressione contiene costante e trend, perché sotto $H_0$ la serie è un random walk con drift e sotto $H_1$ è stazionaria attorno a una retta. Il valore critico dipende dalla specificazione ed è più negativo con il trend. Si rifiuta $H_0:\delta=0$ contro $H_1:\delta<0$ se $t=\hat\delta/\widehat{\text{se}}(\hat\delta)$ è minore del valore critico. Omettere un trend che c'è sposta la statistica verso lo zero e fa non rifiutare la radice unitaria. Se $y_t$ è un AR($p$) con trend, la regressione aumentata ha $\delta=\beta_1+\dots+\beta_p-1$.
+> La componente deterministica del test di Dickey-Fuller si sceglie dal grafico: con un trend lineare netto la regressione contiene costante e trend, perché sotto $H_0$ la serie è un random walk con drift e sotto $H_1$ è stazionaria attorno a una retta. Il valore critico dipende dalla specificazione ed è più negativo con il trend. Si rifiuta $H_0:\delta=0$ contro $H_1:\delta<0$ se $t=\hat\delta/\widehat{\text{se}}(\hat\delta)$ è minore del valore critico (test unilaterale a sinistra: i numeri sono negativi, e sotto $H_0$ la $t$ non è gaussiana). Omettere un trend che c'è sposta la statistica verso lo zero e fa non rifiutare la radice unitaria. Se $y_t$ è un AR($p$) con trend, la regressione aumentata ha $\delta=\beta_1+\dots+\beta_p-1$.
 
 > [!example] Svolgimento
 > **Impostazione.** Il grafico decide quale modello usare; poi si legge la statistica di quel modello (riga `pil_1`) e la si confronta con il suo valore critico.
@@ -328,6 +328,6 @@
 > Fermarsi al Modello 1 e concludere che non c'è relazione fra mercato e titolo: i due regimi hanno pendenze di segno opposto (${{e06_13.b1|m}}$ e ${{e06_13.b2|m}}$) che nell'intero campione si compensano, per cui la stima ${{e06_13.b_pieno|m}}$ è vicina a zero. Un altro errore è non dividere per i gradi di libertà nel calcolo della $F$.
 
 > [!success] Risposta
-> **(a)** Non si rifiuta $H_0:\beta=0$: sull'intero campione $t={{e06_13.t_pieno|m}}$. **(b)** La statistica QLR è ${{e06_13.F|m}}$. **(c)** È maggiore di ${{e06_13.qcrit|m}}$: si rifiuta $H_0$, c'è un break strutturale in $\hat\tau$. **(d)** No: il risultato sull'intero campione è un artefatto del break, perché la pendenza ha segno opposto nei due regimi. **(e)** La pendenza cambia di ${{e06_13.salto|m}}$.
+> **(a)** Non si rifiuta $H_0:\beta=0$: sull'intero campione $t={{e06_13.t_pieno|m}}$. **(b)** La statistica QLR è ${{e06_13.F|m}}$. **(c)** È maggiore di ${{e06_13.qcrit|m}}$: si rifiuta $H_0$, c'è un break strutturale in $\hat\tau$. **(d)** No: il risultato sull'intero campione è un artefatto del break, perché la pendenza ha segno opposto nei due regimi. **(e)** La pendenza cambia di ${{e06_13.salto|m}}$: a parità di tutte le altre condizioni, l'effetto del mercato sul rendimento del titolo passa da positivo a negativo.
 
 ![A sinistra, le osservazioni dei due regimi con le loro rette e la retta dell'intero campione (tratteggiata), quasi piatta. A destra, la sequenza delle statistiche di Chow: il massimo (punto verde) supera di molto il valore critico del QLR (linea rossa).]({{e06_13.fig.rotture}}){width=85%}

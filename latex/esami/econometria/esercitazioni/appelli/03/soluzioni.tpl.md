@@ -18,7 +18,7 @@
 > Leggere $\hat\beta_2={{a03_01.b2|m}}$ come l'effetto delle ore per tutte le aziende. Con l'interazione $\hat\beta_2$ vale solo per le aziende non finanziate; per quelle finanziate serve $\hat\beta_2+\hat\beta_3$. Un altro errore è dimenticare di moltiplicare per $100$: i coefficienti di un modello con la dipendente in logaritmo sono variazioni relative, non percentuali.
 
 > [!success] Risposta
-> **(a)** Per un'azienda finanziata un'ora di formazione in più varia il tasso di scarto di circa ${{a03_01.eff_fin|m}}\%$, cioè lo riduce. **(b)** Per un'azienda non finanziata la variazione è di circa ${{a03_01.eff_nofin|m}}\%$, una riduzione più contenuta. **(c)** Si rifiuta $H_0:\beta_3=0$: l'effetto di un'ora di formazione dipende dal finanziamento, ed è più forte per le aziende finanziate.
+> **(a)** Per un'azienda finanziata un'ora di formazione in più varia il tasso di scarto di circa ${{a03_01.eff_fin|m}}\%$, cioè lo riduce. **(b)** Per un'azienda non finanziata la variazione è di circa ${{a03_01.eff_nofin|m}}\%$, una riduzione più contenuta; in entrambi i casi a parità di tutte le altre condizioni. **(c)** Si rifiuta $H_0:\beta_3=0$: l'effetto di un'ora di formazione dipende dal finanziamento, ed è più forte per le aziende finanziate.
 
 ![Valori attesi di $\log(\text{scarto})$ al crescere delle ore di formazione: la retta delle aziende finanziate è più ripida, con ${{a03_01.eff_fin|m}}\%$ per ora contro ${{a03_01.eff_nofin|m}}\%$.]({{a03_01.fig.effetto}}){width=85%}
 
@@ -42,7 +42,7 @@
 > Confrontare A e B con il solo $\hat\beta_1$, che è l'effetto del finanziamento a zero ore di formazione, trascurando che le ore sono diverse e che c'è l'interazione. Il peso di $\beta_3$ è $h_A$ e non $h_A-h_B$: il prodotto $\text{ore}\times\text{fin}$ vale $h_A$ per A e $0$ per B. Ignorare le tre covarianze dà un errore standard di ${{a03_01.se_ing|m}}$ punti invece di ${{a03_01.se_diff|m}}$.
 
 > [!success] Risposta
-> **(a)** Il tasso di scarto atteso di A differisce da quello di B di circa ${{a03_01.diff_pct|m}}\%$ (A meno B). **(b)** L'errore standard è ${{a03_01.se_diff|m}}$ punti percentuali. **(c)** Non si rifiuta l'ipotesi di uguaglianza: lo zero cade nell'intervallo di confidenza $[{{a03_01.ic_lo|m}};\,{{a03_01.ic_hi|m}}]$. Un'azienda finanziata con poche ore e una non finanziata con molte ore non si distinguono in modo statisticamente significativo.
+> **(a)** Il tasso di scarto atteso di A differisce da quello di B di circa ${{a03_01.diff_pct|m}}\%$ (A meno B), a parità di tutte le altre condizioni. **(b)** L'errore standard è ${{a03_01.se_diff|m}}$ punti percentuali. **(c)** Non si rifiuta l'ipotesi di uguaglianza: lo zero cade nell'intervallo di confidenza $[{{a03_01.ic_lo|m}};\,{{a03_01.ic_hi|m}}]$. Un'azienda finanziata con poche ore e una non finanziata con molte ore non si distinguono in modo statisticamente significativo.
 
 ![A sinistra i valori attesi di $\log(\text{scarto})$ con le due aziende, A e B, allo stesso livello; a destra l'intervallo di confidenza al 95\% per la loro differenza, in percentuale: lo zero è dentro l'intervallo.]({{a03_01.fig.profili}}){width=85%}
 
@@ -62,7 +62,7 @@
 > Dimenticare il fattore ${{a03_01.ore3|m}}$ confrontando $\hat\beta_2$ con $-{{a03_01.riv3|m}}/100$, oppure confrontare $\hat\beta_2$ con $-{{a03_01.riv3|m}}$ senza dividere per $100$. Un altro errore è dimenticare che $k$ moltiplica anche l'errore standard: $\widehat{\text{se}}(k\hat\beta_2)=k\,\widehat{\text{se}}(\hat\beta_2)$.
 
 > [!success] Risposta
-> **(a)** $t={{a03_01.t3|m}}$. **(b)** Si rifiuta $H_0$: nelle aziende non finanziate ${{a03_01.ore3|m}}$ ore di formazione in più comportano una variazione dello scarto di circa ${{a03_01.stima3|m}}\%$, non di $-{{a03_01.riv3|m}}\%$ come sostiene il responsabile.
+> **(a)** $t={{a03_01.t3|m}}$. **(b)** Si rifiuta $H_0$: nelle aziende non finanziate ${{a03_01.ore3|m}}$ ore di formazione in più comportano, a parità di tutte le altre condizioni, una variazione dello scarto di circa ${{a03_01.stima3|m}}\%$, non di $-{{a03_01.riv3|m}}\%$ come sostiene il responsabile.
 
 ![Intervallo di confidenza al 95\% per la variazione attesa dello scarto dovuta a ${{a03_01.ore3|m}}$ ore in più: il valore sostenuto, $-{{a03_01.riv3|m}}\%$, è fuori dall'intervallo.]({{a03_01.fig.affermazione}}){width=85%}
 
@@ -79,7 +79,7 @@
 > **(b)** Con la varianza che dipende da $\hat y$, gli errori standard usuali non stimano correttamente la variabilità degli stimatori: non sono affidabili.
 
 > [!warning] Errore tipico
-> Guardare la posizione dei residui invece della loro ampiezza: la media complessiva dei residui è zero per costruzione (con la costante), mentre per l'omoschedasticità conta l'ampiezza della dispersione; un andamento sistematico della posizione dei residui segnalerebbe invece non linearità. Un altro errore è pensare che gli errori standard robusti usati nelle tabelle siano superflui: proprio questo grafico li giustifica.
+> Guardare la posizione dei residui invece della loro ampiezza: la media complessiva dei residui è zero per costruzione (con la costante), mentre per l'omoschedasticità conta l'ampiezza della dispersione; un andamento sistematico della posizione dei residui segnalerebbe invece non linearità. Un altro errore è pensare che gli errori standard robusti usati nelle tabelle siano superflui: il docente consiglia di usarli sempre, e questo grafico mostra in più perché quelli usuali non bastano.
 
 > [!success] Risposta
 > **(a)** No: la dispersione dei residui aumenta con i valori predetti (ventaglio), quindi la varianza non sembra costante. **(b)** No: con l'eteroschedasticità gli errori standard usuali non sono consistenti; servono quelli robusti, già usati nelle stime.
@@ -126,7 +126,7 @@
 > Trascurare le unità. Tradurre l'affermazione come se fosse per ora anziché per giornata porta a un rapporto $t$ di circa ${{a03_01.t6_ora|m}}$ e a rifiutare a torto $H_0$; confrontare direttamente $\hat\beta_2$ con $-{{a03_01.c6|m}}$ sbaglierebbe ancora di più. Il coefficiente è una variazione relativa per ora, l'affermazione è una variazione in punti per giornata.
 
 > [!success] Risposta
-> **(a)** Una giornata di formazione in più riduce lo scarto di circa ${{a03_01.eff6|m}}$ punti (da ${{a03_01.s0|m}}$). **(b)** Non si rifiuta $H_0$: con le unità allineate l'affermazione del consulente (${{a03_01.c6|m}}$ punti in meno) è compatibile con i dati.
+> **(a)** Una giornata di formazione in più riduce, a parità di tutte le altre condizioni, lo scarto di circa ${{a03_01.eff6|m}}$ punti (da ${{a03_01.s0|m}}$). **(b)** Non si rifiuta $H_0$: con le unità allineate l'affermazione del consulente (${{a03_01.c6|m}}$ punti in meno) è compatibile con i dati.
 
 ![Intervallo di confidenza al 95\% per la variazione attesa dello scarto dovuta a una giornata di formazione, in punti: il valore sostenuto, $-{{a03_01.c6|m}}$, è dentro l'intervallo.]({{a03_01.fig.giornata}}){width=85%}
 
@@ -135,7 +135,7 @@
 ## Soluzione della Domanda 7 — La regressione di Dickey-Fuller adatta alle due serie
 
 > [!tip] Richiamo
-> Nel test di Dickey-Fuller la componente deterministica si sceglie dal grafico: se la serie non ha un andamento tendenziale netto basta la costante; se ha un trend lineare netto si usano costante e trend, perché sotto $H_0$ il trend è il drift del random walk e sotto $H_1$ la serie è stazionaria attorno a una retta. Se $y_t$ è un AR($p$), la regressione aumentata ha $p-1$ ritardi della differenza. I coefficienti sono dunque la costante, l'eventuale trend, il livello ritardato $y_{t-1}$ e i $p-1$ ritardi. Il valore critico dipende dalla regressione: ${{a03_02.cv_c|m}}$ con la sola costante, ${{a03_02.cv_t|m}}$ con costante e trend.
+> Nel test di Dickey-Fuller la componente deterministica si sceglie dal grafico: se la serie non ha un andamento tendenziale netto basta la costante; se ha un trend lineare netto si usano costante e trend, perché sotto $H_0$ il trend è il drift del random walk e sotto $H_1$ la serie è stazionaria attorno a una retta. Se $y_t$ è un AR($p$), la regressione aumentata ha $p-1$ ritardi della differenza: $\Delta y_t=\beta_0^*+\alpha\,t+\delta\,y_{t-1}+\sum_{j=1}^{p-1}\psi_j\,\Delta y_{t-j}+\epsilon_t$, con $H_0:\delta=0$ contro $H_1:\delta<0$, equivalente a $\beta=1$ contro $\beta<1$ perché $\delta=\beta-1$ ($\beta$ è il coefficiente autoregressivo). I coefficienti sono dunque la costante, l'eventuale trend, il livello ritardato $y_{t-1}$ e i $p-1$ ritardi. Il valore critico dipende dalla regressione: ${{a03_02.cv_c|m}}$ con la sola costante, ${{a03_02.cv_t|m}}$ con costante e trend.
 
 > [!example] Svolgimento
 > **Impostazione.** La (a) si decide dal grafico, la (b) conta i termini, la (c) sceglie il valore critico della regressione scelta.
@@ -144,7 +144,7 @@
 >
 > **(b)** Con $p={{a03_02.p|m}}$ servono $p-1={{a03_02.ritardi|m}}$ ritardi della differenza. I coefficienti sono la costante, il trend, il livello ritardato e i ${{a03_02.ritardi|m}}$ ritardi: $3+(p-1)=3+({{a03_02.p|m}}-1)={{a03_02.n_coef|m}}$.
 >
-> **(c)** La regressione include costante e trend, quindi il valore critico è ${{a03_02.crit|m}}$.
+> **(c)** La regressione include costante e trend, quindi il valore critico è ${{a03_02.crit|m}}$. Il test è unilaterale a sinistra: si rifiuta soltanto se la statistica cade a sinistra di questo valore.
 
 > [!warning] Errore tipico
 > Omettere il trend: se la serie è stazionaria attorno a una retta, un test con la sola costante tende a non rifiutare la radice unitaria. Un errore collegato è usare il valore critico ${{a03_02.cv_c|m}}$ della sola costante con una regressione che contiene anche il trend, e contare i ritardi come $p$ invece che $p-1$.
@@ -157,24 +157,24 @@
 ## Soluzione della Domanda 8 — Le serie sono cointegrate?
 
 > [!tip] Richiamo
-> Il test di Dickey-Fuller ha $H_0:\delta=0$ (radice unitaria) e si rifiuta se $t$ è minore del valore critico (qui ${{a03_02.crit|m}}$): non rifiutare significa che la serie va trattata come non stazionaria. Si parla di cointegrazione se le serie sono non stazionarie e i residui della relazione di lungo periodo $y_t-\hat\alpha-\hat\beta x_t$ sono stazionari: il test di Engle-Granger ha $H_0$ di assenza di cointegrazione (residui con radice unitaria) e si rifiuta se il p-value è minore di $0{,}05$.
+> Il test di Dickey-Fuller ha $H_0:\delta=0$ (radice unitaria) e si rifiuta se $t$ è minore del valore critico (qui ${{a03_02.crit|m}}$): non rifiutare significa che la serie va trattata come un random walk, cioè come non stazionaria. Il test è unilaterale a sinistra e le statistiche sono numeri negativi: una statistica più grande del valore critico cade dalla parte di $H_0$. Si parla di cointegrazione se le serie sono non stazionarie e i residui della relazione di lungo periodo $y_t-\hat\alpha-\hat\beta x_t$ sono stazionari: il test di Engle-Granger ha $H_0$ di assenza di cointegrazione (residui con radice unitaria) e si rifiuta se il p-value è minore di $0{,}05$.
 
 > [!example] Svolgimento
 > **Impostazione.** Si guardano le due statistiche ADF, poi il p-value di Engle-Granger.
 >
-> **(a)** Per `pil_a` $t={{a03_02.t_a|m}}$, maggiore di ${{a03_02.crit|m}}$: non si rifiuta $H_0$, la serie è non stazionaria.
+> **(a)** Per `pil_a` $t={{a03_02.t_a|m}}$, maggiore di ${{a03_02.crit|m}}$, quindi dalla parte di $H_0$: non si rifiuta $H_0$, la serie va trattata come un random walk.
 >
-> **(b)** Per `pil_b` $t={{a03_02.t_b|m}}$, maggiore di ${{a03_02.crit|m}}$: non si rifiuta $H_0$, la serie è non stazionaria.
+> **(b)** Per `pil_b` $t={{a03_02.t_b|m}}$, maggiore di ${{a03_02.crit|m}}$, quindi dalla parte di $H_0$: non si rifiuta $H_0$, la serie va trattata come un random walk.
 >
 > **(c)** Il p-value di Engle-Granger è ${{a03_02.p_eg|m}}<0{,}05$: si rifiuta l'ipotesi di assenza di cointegrazione, i residui sono stazionari.
 >
 > **(d)** Le due serie sono non stazionarie e i residui di lungo periodo sono stazionari: c'è cointegrazione.
 
 > [!warning] Errore tipico
-> Confrontare le statistiche ADF con $\pm 1{,}96$, che vale per i test sui coefficienti e non per la radice unitaria, oppure con ${{a03_02.cv_c|m}}$, che vale senza trend. Un altro errore è leggere il p-value di Engle-Granger al contrario: qui rifiutare $H_0$ è la conclusione favorevole alla cointegrazione.
+> Confrontare le statistiche ADF con $\pm 1{,}96$, che vale per i test sui coefficienti e non per la radice unitaria, perché sotto $H_0$ la statistica $t$ non è gaussiana, oppure con ${{a03_02.cv_c|m}}$, che vale senza trend. Un altro errore è leggere il p-value di Engle-Granger al contrario: qui rifiutare $H_0$ è la conclusione favorevole alla cointegrazione.
 
 > [!success] Risposta
-> **(a)** Non si rifiuta $H_0$: `pil_a` è non stazionaria. **(b)** Non si rifiuta $H_0$: `pil_b` è non stazionaria. **(c)** Si rifiuta: il p-value ${{a03_02.p_eg|m}}$ è minore di $0{,}05$. **(d)** Sì: serie non stazionarie con residui di lungo periodo stazionari, cioè cointegrate.
+> **(a)** Non si rifiuta $H_0$: `pil_a` va trattata come un random walk (non stazionaria). **(b)** Non si rifiuta $H_0$: `pil_b` va trattata come un random walk (non stazionaria). **(c)** Si rifiuta: il p-value ${{a03_02.p_eg|m}}$ è minore di $0{,}05$. **(d)** Sì: serie non stazionarie con residui di lungo periodo stazionari, cioè cointegrate.
 
 ![Le due statistiche ADF contro i valori critici (a sinistra) e il p-value di Engle-Granger contro la soglia del 5\% (a destra).]({{a03_02.fig.test}}){width=85%}
 
@@ -220,6 +220,6 @@
 > Dedurre dal disequilibrio positivo che `pil_a` cresca più in fretta: il segno negativo di $\hat\lambda$ lo inverte, e `pil_a` torna verso la relazione di lungo periodo crescendo più lentamente. Un altro errore è leggere $\hat\lambda$ come variazione in punti percentuali anziché come frazione del disequilibrio assorbita in ogni periodo.
 
 > [!success] Risposta
-> **(a)** Sì: la crescita attesa è inferiore a quella in equilibrio. **(b)** Di ${{a03_02.delta|m}}$ punti. **(c)** Circa il ${{a03_02.quota|m}}\%$ del disequilibrio è assorbito in un periodo.
+> **(a)** Sì: a parità di tutte le altre condizioni, la crescita attesa è inferiore a quella in equilibrio. **(b)** Di ${{a03_02.delta|m}}$ punti, a parità di tutte le altre condizioni. **(c)** Circa il ${{a03_02.quota|m}}\%$ del disequilibrio è assorbito in un periodo.
 
 ![Effetto del disequilibrio sulla variazione attesa di `pil_a`: la retta $\hat\lambda\,\text{ecm}_t$ ha pendenza negativa; per $\text{ecm}_t={{a03_02.d|m}}$ vale ${{a03_02.delta|m}}$.]({{a03_02.fig.effetto}}){width=85%}

@@ -16,7 +16,7 @@
 > Leggere $\hat\beta_4={{a01_01.b_prop|m}}$ come se fosse già una percentuale: con la dipendente in logaritmo il coefficiente è una variazione in punti di $\log$ e va moltiplicato per $100$. Nella (b) l'errore speculare è usare ${{a01_01.obiettivo|m}}$ al posto di ${{a01_01.obiettivo|m}}/100$, che dà un'età cento volte troppo grande. Il segno: l'età deve *aumentare*, e la risposta è positiva perché sono negativi sia $\hat\beta_3$ sia la variazione richiesta.
 
 > [!success] Risposta
-> **(a)** Un proprietario spende in media circa il ${{a01_01.pct|m}}\%$ in più di un non proprietario con lo stesso reddito e la stessa età; la stima è quella indicata, ma non è significativamente diversa da zero ($t={{a01_01.t_prop|m}}$). **(b)** Servono circa ${{a01_01.anni|m}}$ anni in più perché la spesa attesa si riduca del ${{a01_01.obiettivo|m}}\%$.
+> **(a)** Un proprietario spende in media circa il ${{a01_01.pct|m}}\%$ in più di un non proprietario, a parità di tutte le altre condizioni (stesso reddito e stessa età); la stima è quella indicata, ma non è significativamente diversa da zero ($t={{a01_01.t_prop|m}}$). **(b)** Servono circa ${{a01_01.anni|m}}$ anni in più, sempre a parità di tutte le altre condizioni, perché la spesa attesa si riduca del ${{a01_01.obiettivo|m}}\%$.
 
 ![Spesa attesa, in logaritmo, al variare dell'età per i due gruppi, a reddito medio: la distanza verticale fra le rette è l'effetto di `proprietario` (${{a01_01.pct|m}}\%$), la pendenza dà ${{a01_01.stima|m}}\%$ ogni ${{a01_01.dx|m}}$ anni.]({{a01_01.fig.effetti}}){width=85%}
 
@@ -36,7 +36,7 @@
 > Costruire l'intervallo per $\beta_3$ e confrontarlo con ${{a01_01.rid|m}}\%$ senza cambiare scala: l'affermazione riguarda ${{a01_01.dx|m}}$ anni e una percentuale, mentre $\beta_3$ è per un anno e in punti di $\log$. Un altro errore è moltiplicare la stima per $c$ e non l'errore standard, ottenendo un intervallo troppo stretto.
 
 > [!success] Risposta
-> **(a)** L'estremo inferiore è ${{a01_01.ic_lo|m}}$. **(b)** L'estremo superiore è ${{a01_01.ic_hi|m}}$. **(c)** No: l'intervallo di confidenza al 95\% per la variazione percentuale dovuta a ${{a01_01.dx|m}}$ anni in più è $[{{a01_01.ic_lo|m}};\,{{a01_01.ic_hi|m}}]$ e non contiene $-{{a01_01.rid|m}}$, quindi l'affermazione non è compatibile con i dati.
+> **(a)** L'estremo inferiore è ${{a01_01.ic_lo|m}}$. **(b)** L'estremo superiore è ${{a01_01.ic_hi|m}}$. **(c)** No: l'intervallo di confidenza al 95\% per la variazione percentuale attesa della spesa dovuta a ${{a01_01.dx|m}}$ anni in più, a parità di tutte le altre condizioni, è $[{{a01_01.ic_lo|m}};\,{{a01_01.ic_hi|m}}]$ e non contiene $-{{a01_01.rid|m}}$, quindi l'affermazione non è compatibile con i dati.
 
 ![Intervallo di confidenza al 95\% per la variazione percentuale attesa a ${{a01_01.dx|m}}$ anni in più, $[{{a01_01.ic_lo|m}};\,{{a01_01.ic_hi|m}}]$: il valore $-{{a01_01.rid|m}}$ cade fuori.]({{a01_01.fig.ic}}){width=85%}
 
@@ -56,7 +56,7 @@
 > Guardare il segno di $\hat\beta_1={{a01_01.b_red|m}}$, positivo, e concludere che l'effetto è crescente: la dipendenza dell'effetto marginale dal reddito passa da $2\beta_2$, non da $\beta_1$. Un altro errore è rispondere «sì» alla (b) anche quando il test della (a) non rifiuta: se $\beta_2$ non è significativo, la decrescenza stimata non è statisticamente sostenuta.
 
 > [!success] Risposta
-> **(a)** Si rifiuta $H_0$: il termine al quadrato è significativo al 5\% e la relazione non è lineare. **(b)** Sì: poiché $\hat\beta_2<0$ e significativo, l'effetto marginale del reddito è decrescente.
+> **(a)** Si rifiuta $H_0$: il termine al quadrato è significativo al 5\% e la relazione non è lineare. **(b)** Sì: poiché $\hat\beta_2<0$ e significativo, l'effetto marginale del reddito sulla spesa è decrescente, a parità di tutte le altre condizioni.
 
 ![Rapporto $t$ del termine al quadrato, ${{a01_01.t_sq|m}}$, nella regione di rifiuto $|t|>1{,}96$ del test bilaterale al 5\%.]({{a01_01.fig.test_sq}}){width=85%}
 
@@ -78,14 +78,14 @@
 > Leggere $\hat\beta_1$ da solo come effetto del reddito: con il termine al quadrato nel modello l'effetto è $\hat\beta_1+2\hat\beta_2x$ e cambia con $x$. Un altro errore è dimenticare il fattore $2$ nel punto di svolta, calcolando $-\hat\beta_1/\hat\beta_2$, oppure lasciare il risultato in decine di migliaia di dollari quando si parla di dollari.
 
 > [!success] Risposta
-> **(a)** Con reddito ${{a01_01.r0|m}}$ un'unità di reddito in più fa aumentare la spesa attesa di circa il ${{a01_01.eff|m}}\%$. **(b)** L'effetto marginale si annulla per un reddito di ${{a01_01.punto|m}}$, cioè circa {{a01_01.punto_mila}} mila dollari: prima la spesa cresce con il reddito, poi decresce. **(c)** Sì: ${{a01_01.punto|m}}$ cade nel campo osservato, da ${{a01_01.rmin|m}}$ a ${{a01_01.rmax|m}}$.
+> **(a)** Con reddito ${{a01_01.r0|m}}$ un'unità di reddito in più fa aumentare la spesa attesa di circa il ${{a01_01.eff|m}}\%$, a parità di tutte le altre condizioni. **(b)** L'effetto marginale si annulla per un reddito di ${{a01_01.punto|m}}$, cioè circa {{a01_01.punto_mila}} mila dollari: prima la spesa cresce con il reddito, poi decresce. **(c)** Sì: ${{a01_01.punto|m}}$ cade nel campo osservato, da ${{a01_01.rmin|m}}$ a ${{a01_01.rmax|m}}$.
 
 ![Effetto marginale del reddito, $\hat\beta_1+2\hat\beta_2\,\text{reddito}$: vale ${{a01_01.eff|m}}\%$ in reddito ${{a01_01.r0|m}}$ e si annulla in ${{a01_01.punto|m}}$; la fascia grigia è il campo osservato.]({{a01_01.fig.svolta}}){width=85%}
 
 ## Soluzione della Domanda 5 — Quasi-collinearità: che cosa spiega e che cosa no
 
 > [!tip] Richiamo
-> Il fattore di inflazione della varianza è $\text{VIF}_j=1/(1-R_j^2)$, dove $R_j^2$ è l'$R^2$ della regressione di $x_j$ sugli altri regressori. Con un VIF maggiore di $10$ si parla di quasi-collinearità. La quasi-collinearità gonfia l'errore standard del coefficiente del regressore coinvolto e ne abbassa la statistica $t$: può dunque spiegare la non significatività di un coefficiente solo se il VIF di *quel* regressore è alto.
+> Il fattore di inflazione della varianza è $\text{VIF}_j=1/(1-R_j^2)$, dove $R_j^2$ è l'$R^2$ della regressione di $x_j$ sugli altri regressori. Con un VIF maggiore di $10$ (il docente dice 10 o 12, regola empirica) si parla di quasi-collinearità. La quasi-collinearità gonfia l'errore standard del coefficiente del regressore coinvolto e ne abbassa la statistica $t$: può dunque spiegare la non significatività di un coefficiente solo se il VIF di *quel* regressore è alto.
 
 > [!example] Svolgimento
 > **Impostazione.** La (a) confronta ogni VIF con la soglia $10$; la (b) incrocia il VIF di `proprietario` con la sua significatività.
@@ -129,22 +129,22 @@
 ## Soluzione della Domanda 7 — Test ADF: leggere la riga giusta
 
 > [!tip] Richiamo
-> La regressione di Dickey-Fuller aumentata è $\Delta y_t=\alpha+\delta\,y_{t-1}+\gamma_1\,\Delta y_{t-1}+\gamma_2\,\Delta y_{t-2}+\epsilon_t$. La radice unitaria si verifica con $H_0:\delta=0$ contro $H_1:\delta<0$ e la statistica del test è il rapporto $t$ della sola riga del livello ritardato $y_{t-1}$, da confrontare con il valore critico ${{a01_02.cv|m}}$ nella coda sinistra: si rifiuta $H_0$ (serie stazionaria) se $t<{{a01_02.cv|m}}$. La costante e le differenze ritardate non entrano nel test. Sotto $H_0$ la statistica non è normale, quindi non si usa $1{,}96$.
+> La regressione di Dickey-Fuller aumentata è $\Delta y_t=\alpha+\delta\,y_{t-1}+\gamma_1\,\Delta y_{t-1}+\gamma_2\,\Delta y_{t-2}+\epsilon_t$. La radice unitaria si verifica con $H_0:\delta=0$ contro $H_1:\delta<0$ (con $\delta=\beta-1$ equivale a $\beta=1$ contro $\beta<1$) e la statistica del test è il rapporto $t$ della sola riga del livello ritardato $y_{t-1}$, da confrontare con il valore critico ${{a01_02.cv|m}}$ nella coda sinistra: si rifiuta $H_0$ (serie stazionaria) se $t<{{a01_02.cv|m}}$, altrimenti la serie si comporta come un random walk. La costante e le differenze ritardate non entrano nel test. Sotto $H_0$ la statistica non è normale, quindi non si usa $1{,}96$.
 
 > [!example] Svolgimento
 > **Impostazione.** Si individua in ciascuna tabella la riga del livello ritardato (`futures_1`, `spot_1`) e si confronta il suo $t$ con ${{a01_02.cv|m}}$.
 >
 > **(a)** Nella tabella di `spot` la riga `spot_1` ha $t={{a01_02.t_s|m}}$.
 >
-> **(b)** Per `futures` la riga `futures_1` dà $t={{a01_02.t_f|m}}>{{a01_02.cv|m}}$: non si rifiuta $H_0$.
+> **(b)** Per `futures` la riga `futures_1` dà $t={{a01_02.t_f|m}}>{{a01_02.cv|m}}$: la statistica sta a destra del valore critico, fuori dalla regione di rifiuto, e non si rifiuta $H_0$.
 >
 > **(c)** Per `spot` $t={{a01_02.t_s|m}}>{{a01_02.cv|m}}$: non si rifiuta $H_0$.
 
 > [!warning] Errore tipico
-> Leggere la riga sbagliata. Nella tabella di `spot` la riga `d_spot_1` ha $t={{a01_02.t_ds|m}}$, minore di ${{a01_02.cv|m}}$, ma è il coefficiente di una differenza ritardata e non fa parte del test. Un altro errore è confrontare il $t$ con $\pm 1{,}96$ come per un test normale.
+> Leggere la riga sbagliata. Nella tabella di `spot` la riga `d_spot_1` ha $t={{a01_02.t_ds|m}}$, minore di ${{a01_02.cv|m}}$, ma è il coefficiente di una differenza ritardata e non fa parte del test. Un altro errore è confrontare il $t$ con $\pm 1{,}96$ come per un test normale. Con i numeri negativi si sbaglia facilmente il verso: il test è unilaterale a sinistra e una statistica meno negativa del valore critico cade dalla parte di $H_0$.
 
 > [!success] Risposta
-> **(a)** La statistica per `spot` è ${{a01_02.t_s|m}}$. **(b)** Per `futures` non si rifiuta $H_0$. **(c)** Per `spot` non si rifiuta $H_0$. In entrambi i casi resta plausibile la radice unitaria: le due serie sono non stazionarie.
+> **(a)** La statistica per `spot` è ${{a01_02.t_s|m}}$. **(b)** Per `futures` non si rifiuta $H_0$. **(c)** Per `spot` non si rifiuta $H_0$. In entrambi i casi resta plausibile la radice unitaria: le due serie sono non stazionarie (random walk) e, poiché per il testo le differenze prime sono stazionarie, integrate di ordine 1.
 
 ![Statistiche $t$ del livello ritardato per `spot` e `futures` rispetto al valore critico ${{a01_02.cv|m}}$: entrambe fuori dalla regione di rifiuto.]({{a01_02.fig.adf}}){width=85%}
 

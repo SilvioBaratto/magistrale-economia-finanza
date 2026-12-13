@@ -18,7 +18,7 @@
 > Dividere la covarianza per la varianza di `punteggio` (${{e02_01.vy|m}}$) invece che per quella di `ore`: nella pendenza di $Y$ su $X$ il denominatore è la varianza del regressore. Un altro errore è dimenticare l'intercetta nella previsione di (d): $\hat\beta\,x_0$ da solo non è il punteggio atteso.
 
 > [!success] Risposta
-> **(a)** $\hat\beta={{e02_01.b|m}}$: un'ora di studio in più si associa a circa ${{e02_01.b|m}}$ punti in più. **(b)** $\hat\alpha={{e02_01.a|m}}$, il punteggio atteso con zero ore di studio: zero ore è probabilmente fuori dall'intervallo dei dati (estrapolazione), quindi l'intercetta va letta con cautela. **(c)** Per ${{e02_01.dx|m}}$ ore in più il punteggio atteso cresce di circa ${{e02_01.dy|m}}$ punti. **(d)** Con ${{e02_01.x0|m}}$ ore a settimana il punteggio atteso è circa ${{e02_01.yhat|m}}$.
+> **(a)** $\hat\beta={{e02_01.b|m}}$: un'ora di studio in più si associa a circa ${{e02_01.b|m}}$ punti in più, a parità di tutte le altre condizioni. **(b)** $\hat\alpha={{e02_01.a|m}}$, il punteggio atteso con zero ore di studio: zero ore è probabilmente fuori dall'intervallo dei dati (estrapolazione), quindi l'intercetta va letta con cautela. **(c)** Per ${{e02_01.dx|m}}$ ore in più il punteggio atteso cresce di circa ${{e02_01.dy|m}}$ punti. **(d)** Con ${{e02_01.x0|m}}$ ore a settimana il punteggio atteso è circa ${{e02_01.yhat|m}}$.
 
 ![Nuvola dei dati e retta OLS, che passa per il punto delle medie $(\bar x,\bar y)$: ${{e02_01.dx|m}}$ ore in più spostano la retta di ${{e02_01.dy|m}}$ punti.]({{e02_01.fig.retta}}){width=85%}
 
@@ -116,7 +116,7 @@
 > Usare il rapporto $t$ della tabella (${{e02_05.t0|m}}$), che verifica $H_0:\beta=0$, e non quello con $k$ al numeratore: porterebbe a rifiutare per il motivo sbagliato. Un altro errore è confrontare ${{e02_05.claim|m}}$ euro con $\hat\beta$, che è l'effetto di un solo anno, senza dividere per ${{e02_05.dx|m}}$ (o, all'inverso, senza moltiplicare $\hat\beta$ e il suo errore standard per ${{e02_05.dx|m}}$).
 
 > [!success] Risposta
-> **(a)** $k={{e02_05.k|m}}$ euro per anno. **(b)** $t={{e02_05.t|m}}$. **(c)** Si rifiuta $H_0$: l'affermazione non è compatibile con i dati al 5\%. **(d)** No: ${{e02_05.claim|m}}$ euro cade fuori dall'intervallo di confidenza al 95\% $[{{e02_05.ic_lo|m}};\,{{e02_05.ic_hi|m}}]$ dell'effetto di ${{e02_05.dx|m}}$ anni; l'effetto stimato è ${{e02_05.eff|m}}$ euro, più basso di quello dichiarato.
+> **(a)** $k={{e02_05.k|m}}$ euro per anno. **(b)** $t={{e02_05.t|m}}$. **(c)** Si rifiuta $H_0$: l'affermazione non è compatibile con i dati al 5\%. **(d)** No: ${{e02_05.claim|m}}$ euro cade fuori dall'intervallo di confidenza al 95\% $[{{e02_05.ic_lo|m}};\,{{e02_05.ic_hi|m}}]$ dell'effetto di ${{e02_05.dx|m}}$ anni; l'effetto stimato, a parità di tutte le altre condizioni, è ${{e02_05.eff|m}}$ euro, più basso di quello dichiarato.
 
 ![Intervallo di confidenza al 95\% per l'effetto atteso di ${{e02_05.dx|m}}$ anni di istruzione, $[{{e02_05.ic_lo|m}};\,{{e02_05.ic_hi|m}}]$: il valore dichiarato è fuori.]({{e02_05.fig.ic}}){width=85%}
 
@@ -162,7 +162,7 @@
 > Dimenticare il fattore $100\,\Delta x$ e leggere gli estremi di $\beta$ come percentuali, oppure moltiplicare per $100\,\Delta x$ soltanto la stima e non l'errore standard (o un solo estremo). Un altro errore è dedurre dalla compatibilità del ${{e02_07.claim|m}}\%$ che l'affermazione sia vera: l'intervallo contiene molti altri valori.
 
 > [!success] Risposta
-> **(a)** ${{e02_07.lo|m}}$. **(b)** ${{e02_07.hi|m}}$. **(c)** ${{e02_07.plo|m}}\%$. **(d)** ${{e02_07.phi|m}}\%$. **(e)** Sì: il valore $-{{e02_07.claim|m}}\%$ cade nell'intervallo $[{{e02_07.plo|m}};\,{{e02_07.phi|m}}]\%$, quindi l'affermazione non si può escludere al 5\%. La stima puntuale è ${{e02_07.pct|m}}\%$.
+> **(a)** ${{e02_07.lo|m}}$. **(b)** ${{e02_07.hi|m}}$. **(c)** ${{e02_07.plo|m}}\%$. **(d)** ${{e02_07.phi|m}}\%$. **(e)** Sì: il valore $-{{e02_07.claim|m}}\%$ cade nell'intervallo $[{{e02_07.plo|m}};\,{{e02_07.phi|m}}]\%$, quindi l'affermazione non si può escludere al 5\%. La stima puntuale è ${{e02_07.pct|m}}\%$ per ${{e02_07.dx|m}}$ anni di età in più, a parità di tutte le altre condizioni.
 
 ![Intervallo di confidenza al 95\% per $\beta$ (sopra) e per la variazione percentuale del prezzo dopo ${{e02_07.dx|m}}$ anni (sotto): il valore del rivenditore cade dentro entrambi.]({{e02_07.fig.ic}}){width=85%}
 
@@ -244,7 +244,7 @@
 > Concludere dalla stima puntuale (${{e02_10.pct|m}}\%$ contro ${{e02_10.soglia|m}}\%$) che l'effetto superi la soglia. Lo scarto è di soli ${{e02_10.t|m}}$ errori standard: i dati sono compatibili sia con $\beta\ge\kappa$ sia con $\beta<\kappa$, nessuna delle due ipotesi si rifiuta. Un altro errore è usare il rapporto $t$ della tabella (${{e02_10.t0|m}}$), che verifica $\beta=0$, o confrontare con la coda sbagliata.
 
 > [!success] Risposta
-> **(a)** Circa ${{e02_10.pct|m}}\%$. **(b)** $t={{e02_10.t|m}}$. **(c)** Non si rifiuta $H_0$. **(d)** Non si rifiuta $H_0$. **(e)** No: la stima supera la soglia ma non in modo statisticamente significativo, quindi non si può affermare che le vendite crescano di più del ${{e02_10.soglia|m}}\%$ e non si può nemmeno escludere che crescano di meno.
+> **(a)** Circa ${{e02_10.pct|m}}\%$ in più di vendite attese per ${{e02_10.dx|m}}$ visite in più, a parità di tutte le altre condizioni. **(b)** $t={{e02_10.t|m}}$. **(c)** Non si rifiuta $H_0$. **(d)** Non si rifiuta $H_0$. **(e)** No: la stima supera la soglia ma non in modo statisticamente significativo, quindi non si può affermare che le vendite crescano di più del ${{e02_10.soglia|m}}\%$ e non si può nemmeno escludere che crescano di meno.
 
 ![Lo stesso rapporto $t={{e02_10.t|m}}$ nelle due regioni di rifiuto unilaterali al 5\%: in nessuno dei due test cade nella regione.]({{e02_10.fig.test}}){width=85%}
 

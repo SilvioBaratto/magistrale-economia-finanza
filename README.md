@@ -111,14 +111,14 @@ una figura per ogni passaggio inferenziale.
 
 | Appello | Soluzione | Pagine | Sorgente |
 |---|---|---|---|
-| 22/12/2022 | [PDF](esami/econometria/ECON_Sol_2022-12-22.pdf) | 16 | [sorgente](latex/esami/econometria/src/ECON_Sol_2022-12-22.md) |
+| 22/12/2022 | [PDF](esami/econometria/ECON_Sol_2022-12-22.pdf) | 17 | [sorgente](latex/esami/econometria/src/ECON_Sol_2022-12-22.md) |
 | 17/01/2023 | [PDF](esami/econometria/ECON_Sol_2023-01-17.pdf) | 16 | [sorgente](latex/esami/econometria/src/ECON_Sol_2023-01-17.md) |
-| 15/06/2023 | [PDF](esami/econometria/ECON_Sol_2023-06-15.pdf) | 15 | [sorgente](latex/esami/econometria/src/ECON_Sol_2023-06-15.md) |
+| 15/06/2023 | [PDF](esami/econometria/ECON_Sol_2023-06-15.pdf) | 16 | [sorgente](latex/esami/econometria/src/ECON_Sol_2023-06-15.md) |
 | 29/08/2023 | [PDF](esami/econometria/ECON_Sol_2023-08-29.pdf) | 14 | [sorgente](latex/esami/econometria/src/ECON_Sol_2023-08-29.md) |
 | 21/12/2023 | [PDF](esami/econometria/ECON_Sol_2023-12-21.pdf) | 15 | [sorgente](latex/esami/econometria/src/ECON_Sol_2023-12-21.md) |
 | 13/06/2024 | [PDF](esami/econometria/ECON_Sol_2024-06-13.pdf) | 15 | [sorgente](latex/esami/econometria/src/ECON_Sol_2024-06-13.md) |
-| 21/01/2025 | [PDF](esami/econometria/ECON_Sol_2025-01-21.pdf) | 15 | [sorgente](latex/esami/econometria/src/ECON_Sol_2025-01-21.md) |
-| **Tutti gli appelli** | [PDF](esami/econometria/ECON_Soluzioni_Raccolta.pdf) | 102 | |
+| 21/01/2025 | [PDF](esami/econometria/ECON_Sol_2025-01-21.pdf) | 16 | [sorgente](latex/esami/econometria/src/ECON_Sol_2025-01-21.md) |
+| **Tutti gli appelli** | [PDF](esami/econometria/ECON_Soluzioni_Raccolta.pdf) | 105 | |
 
 ## Esercitazioni — Econometria
 
@@ -131,10 +131,10 @@ Esercizi sintetici costruiti a fini di studio: non sono materiale del docente.
 | Parte | Esercizi | Soluzioni | Sorgenti |
 |---|---|---|---|
 | 00 — Fondamenta di probabilità e statistica | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_00_Fondamenta-probabilita-statistica.pdf) · 16 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_00_Fondamenta-probabilita-statistica.pdf) · 30 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/00-fondamenta-probabilita-statistica/) |
-| 01 — Introduzione e causalità | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_01_Introduzione-causalita.pdf) · 11 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_01_Introduzione-causalita.pdf) · 18 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/01-introduzione-causalita/) |
+| 01 — Introduzione e causalità | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_01_Introduzione-causalita.pdf) · 11 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_01_Introduzione-causalita.pdf) · 19 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/01-introduzione-causalita/) |
 | 02 — Regressione semplice | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_02_Regressione-semplice.pdf) · 15 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_02_Regressione-semplice.pdf) · 31 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/02-regressione-semplice/) |
 | 03 — Regressione multipla | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_03_Regressione-multipla.pdf) · 20 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_03_Regressione-multipla.pdf) · 34 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/03-regressione-multipla/) |
-| 04 — Test F e restrizioni multiple | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_04_Test-f-restrizioni.pdf) · 18 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_04_Test-f-restrizioni.pdf) · 35 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/04-test-f-restrizioni/) |
+| 04 — Test F e restrizioni multiple | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_04_Test-f-restrizioni.pdf) · 18 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_04_Test-f-restrizioni.pdf) · 36 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/04-test-f-restrizioni/) |
 | 05 — Eteroschedasticità | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_05_Eteroschedasticita.pdf) · 18 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_05_Eteroschedasticita.pdf) · 28 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/05-eteroschedasticita/) |
 | 06 — Modelli dinamici | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_06_Modelli-dinamici.pdf) · 22 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_06_Modelli-dinamici.pdf) · 36 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/06-modelli-dinamici/) |
 | 07 — Cointegrazione e correzione dell'errore | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_07_Cointegrazione.pdf) · 21 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_07_Cointegrazione.pdf) · 39 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/07-cointegrazione/) |
