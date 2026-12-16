@@ -563,7 +563,7 @@ Quando né l'ACF né la PACF si annullano bruscamente ma entrambe decrescono gra
 > $$
 > Nell'ultimo passaggio le covarianze tra $Y_{t-s}$ e gli shock $\epsilon_{t-j}$, $j=0,\dots,s-1$, sono nulle, perché questi shock sono successivi a $t-s$ e uno shock non può influire su osservazioni precedenti.
 
-Dalla covarianza ricavata segue che l'autocorrelazione dell'AR(1) a ritardo $s$ è $\rho_s=\beta_1^s$, che per $|\beta_1|<1$ tende a zero. La dipendenza tra $Y_t$ e $Y_{t-s}$ con $s\ge2$ è indiretta: $Y_{t-s}$ non compare nel modello, ma la ricorsione che lega ogni osservazione alla precedente induce una dipendenza anche con i ritardi più lontani, trasmessa attraverso $Y_{t-1}$, per cui al netto di $Y_{t-1}$ essa si annulla. L'ACF segnala che esiste dipendenza, ma da sola non permette di stabilire quanti ritardi includere nel modello.
+Dalla covarianza ricavata segue che l'autocorrelazione dell'AR(1) a ritardo $s$ è $\rho_s=\beta_1^s$, che per $|\beta_1|<1$ tende a zero. In particolare $\rho_1=\beta_1$: il parametro coincide con l'autocorrelazione a ritardo 1 e si stima con $\hat\rho_1$, anche quando della serie si conosce soltanto l'ACF. La dipendenza tra $Y_t$ e $Y_{t-s}$ con $s\ge2$ è indiretta: $Y_{t-s}$ non compare nel modello, ma la ricorsione che lega ogni osservazione alla precedente induce una dipendenza anche con i ritardi più lontani, trasmessa attraverso $Y_{t-1}$, per cui al netto di $Y_{t-1}$ essa si annulla. L'ACF segnala che esiste dipendenza, ma da sola non permette di stabilire quanti ritardi includere nel modello.
 
 ## La rappresentazione a media mobile infinita e la risposta agli shock
 
@@ -824,7 +824,7 @@ La rappresentazione non è una peculiarità dell'AR(1). Secondo il teorema di Wo
 > - $Y_t = \beta_1 Y_{t-1}+\epsilon_t$;
 > - $Y_t = \beta_0+\beta_1 Y_{t-1}+\epsilon_t$.
 >
-> Si può dimostrare che la distribuzione asintotica della statistica $t$ dipende dal modello utilizzato (Figura 26). È comunque possibile calcolare per via numerica i valori critici ed i p-value; i pacchetti econometrici disponibili forniscono tali quantità. Si rifiuta $H_0$ quando la statistica $t$ è minore del valore critico, e la serie è allora compatibile con un processo stazionario; se non si rifiuta, i dati non permettono di escludere il random walk.
+> Si può dimostrare che la distribuzione asintotica della statistica $t$ dipende dal modello utilizzato (Figura 26). È comunque possibile calcolare per via numerica i valori critici ed i p-value; i pacchetti econometrici disponibili forniscono tali quantità. Si rifiuta $H_0$ quando la statistica $t$ è minore del valore critico, e la serie è allora compatibile con un processo stazionario; se non si rifiuta, i dati non permettono di escludere il random walk. Il modello senza costante, $Y_t=\beta_1Y_{t-1}+\epsilon_t$, implica una media nulla: sotto l'alternativa il processo è stazionario con media zero, sotto la nulla è un random walk con $Y_0=0$. Se la serie ha media diversa da zero il modello non la descrive e non è adatto a decidere sulla sua stazionarietà.
 >
 > ![](assets/econ-06/fig26.png)
 >
@@ -857,7 +857,7 @@ La rappresentazione non è una peculiarità dell'AR(1). Secondo il teorema di Wo
 > $$
 > Il primo regressore è quello del solito modello per il test DF; il secondo è la parte *augmented*, che se omessa introdurrebbe autocorrelazione nel termine d'errore della procedura standard del test DF.
 >
-> Sotto l'ipotesi nulla, la statistica $t$ si distribuisce seguendo una distribuzione non standard, che asintoticamente coincide con quella del test DF con le stesse componenti deterministiche, per cui i valori critici non dipendono da $p$ (Said e Dickey 1984). Anche per il test ADF risulta possibile calcolare p-value e valori critici tramite simulazione. Il numero $p-1$ di differenze ritardate non è noto a priori: si fissa un numero massimo di differenze ritardate e una procedura di selezione del modello sceglie quante includerne, eliminando quelle superflue, in modo che i residui risultino incorrelati.
+> Sotto l'ipotesi nulla, la statistica $t$ si distribuisce seguendo una distribuzione non standard, che asintoticamente coincide con quella del test DF con le stesse componenti deterministiche, per cui i valori critici non dipendono da $p$ (Said e Dickey 1984). Anche per il test ADF risulta possibile calcolare p-value e valori critici tramite simulazione. Il numero $p-1$ di differenze ritardate non è noto a priori: si fissa un numero massimo di differenze ritardate e una procedura di selezione del modello sceglie quante includerne, eliminando quelle superflue, in modo che i residui risultino incorrelati. Il massimo va commisurato alla numerosità campionaria, perché con poche osservazioni un numero elevato di ritardi non lascia dati sufficienti per stimare tutti i parametri; la scelta entro il massimo si basa di solito su un criterio di informazione, come quello di Akaike (AIC).
 >
 > Un'ulteriore generalizzazione consiste nell'ipotizzare un modello in cui, oltre alla componente AR(p), si aggiunge un trend deterministico:
 > $$
@@ -897,6 +897,11 @@ Una regola approssimativa per decidere quale test utilizzare è la seguente:
 - se la serie storica non evidenzia un andamento tendenziale netto, si può usare il primo test (componente deterministica definita solo da una costante): sia sotto l'ipotesi nulla che sotto l'alternativa il processo ha media costante;
 - se la serie storica evidenzia un andamento tendenziale di tipo lineare, si usa il secondo test: i processi compatibili sotto entrambe le ipotesi sono compatibili con un trend. Sotto la nulla il trend è causato dal drift del random walk; sotto l'alternativa è indotto dalla retta deterministica.
 
+Se la serie ha un trend e il test lo omette, il modello non descrive i dati: la componente tendenziale non specificata è assorbita dal coefficiente stimato di $Y_{t-1}$ e il p-value risulta artificialmente alto. Quando il grafico della serie non chiarisce se sia presente un trend marcato, si possono stimare entrambe le specificazioni e decidere sull'insieme dei risultati. Per i consumi aggregati americani, ad esempio, il test con costante e trend dà un p-value di circa 0.51, mentre quello con la sola costante, che omette il trend, ne dà uno prossimo a 1.
+
+> [!example] Esempio
+> Si consideri la serie dei prezzi giornalieri dell'indice Standard & Poor's 500, della quale si vuole stabilire se sia un random walk. La serie sale, scende e risale, quindi non è compatibile con un trend lineare unico dall'inizio alla fine del campione: si usa il test con la sola costante, per cui sotto $H_0$ la serie è un random walk senza drift e sotto $H_1$ è stazionaria con media costante. Il numero di differenze ritardate, scelto con il criterio di Akaike entro un massimo di 28, è 13. Il p-value, calcolato con la distribuzione del test di Dickey-Fuller e non con la Normale, è circa 0.36: non si rifiuta $H_0$ e i dati non permettono di escludere il random walk.
+
 ## La differenziazione come soluzione alla non stazionarietà
 
 Il trend, o comunque gli andamenti di tipo evolutivo che spesso caratterizzano le serie economiche, impongono di apportare alcune trasformazioni ai dati prima di poterne fare un'analisi statistica corretta. La **differenziazione** dei dati è una trasformazione tipica utilizzata per rendere stazionarie serie integrate del primo ordine, cioè serie le cui differenze sono stazionarie. Un random walk $Y_t=Y_{t-1}+\epsilon_t$ è di questo tipo, perché $\Delta Y_t=\epsilon_t$ è un white noise. Si considera allora
@@ -908,6 +913,8 @@ In maniera analoga è possibile considerare la **differenza logaritmica**, anche
 $$
 \Delta\log(Y_t) = \beta_0+\beta_1\Delta\log(X_t)+\epsilon_t.
 $$
+
+L'**ordine di integrazione** di una serie è il numero di differenze prime necessarie per renderla stazionaria. Lo si determina applicando il test ADF alla serie e alle sue differenze: se sul livello non si rifiuta $H_0$ e sulla differenza prima la si rifiuta, la serie è integrata di ordine uno.
 
 ## Riepilogo delle ipotesi OLS per le serie storiche e distribuzione asintotica
 
