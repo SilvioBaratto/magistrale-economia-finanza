@@ -22,7 +22,7 @@ generated: 2026-10-13
 
 **Dove sta nel TUB**
 - **Punto 1** (evoluzione storica e fonti): fuori dal TUB (artt. 41, 47, 117 Cost., direttive UE, Unione Bancaria) + **art. 1** definitorio.
-- **Punto 2** (autorità creditizie e Unione Bancaria): **Titolo I**, artt. 2-9 (CICR, MEF, BI, finalità art. 5, MVU art. 6-bis, segreto e collaborazione art. 7).
+- **Punto 2** (autorità creditizie e Unione Bancaria): **Titolo I**, artt. 2-9 (CICR, MEF, BI, finalità art. 5, SSM art. 6-bis, segreto e collaborazione art. 7).
 - **Punto 3** (attività e soggetti): **Titolo II, Capo I**, artt. 10-12 (attività bancaria, raccolta, obbligazioni).
 - **Punto 4** (accesso al mercato): **Titolo II, Capo II**, artt. 13-18 (albo art. 13, autorizzazione art. 14, succursali art. 15, libera prestazione di servizi e mutuo riconoscimento artt. 16-18).
 - **Punto 5** (assetti proprietari): **Titolo II, Capo III**, artt. 19-24 (autorizzazione art. 19, comunicazioni art. 20, informazioni art. 21, indirette/concerto art. 22, nozione di controllo art. 23, sanzioni civili art. 24).
@@ -39,20 +39,20 @@ generated: 2026-10-13
 - **[1 → 3]** prima direttiva 1977, recepita con il d.p.r. 350/85 —[sancisce il]→ carattere d'impresa (art. 10 co. 1) e —[vincola l'autorizzazione a]→ presupposti oggettivi.
 - **[3 → 2]** banca-impresa (art. 10 co. 1 + art. 41 Cost.) —[rende incompatibile]→ la vigilanza strutturale → regole predeterminate (art. 4 co. 2) e tecniche (art. 53).
 - **[1 → 3]** seconda direttiva 1989 (mutuo riconoscimento) —[si concretizza nella nozione di]→ «banca comunitaria» (art. 1 co. 2 lett. b).
-- **[1 → 2]** Reg. UE 1024/2013 —[affida alla BCE i compiti che l'art. 6-bis]→ ripartisce fra More e Less Significant.
+- **[1 → 2]** Reg. UE 1024/2013 —[affida all'ECB i compiti che l'art. 6-bis]→ ripartisce fra More e Less Significant.
 - **[3 → 2]** art. 11 co. 3 —[delega al CICR]→ il confine della raccolta «tra il pubblico».
 - **[3 → 2]** riserva (artt. 10 co. 2 e 11 co. 2) —[convoglia tutta la raccolta tra il pubblico verso soggetti sottoposti alla]→ vigilanza dell'art. 5.
 
 ### Dai fondamentali all'accesso (punti 3 e 2 → 4)
 - **[3 → 4]** art. 10 co. 2 (riserva dell'attività bancaria) —[rende indispensabile, e la cui violazione integra l'abusivismo ex art. 131, il filtro di]→ art. 14 (autorizzazione).
-- **[2 → 4]** Reg. UE 1024/2013, art. 4 par. 1 lett. a —[attribuisce alla BCE il rilascio dell'autorizzazione ex art. 14 co. 2 per]→ tutti gli enti creditizi degli Stati MVU (non solo i significativi).
+- **[2 → 4]** Reg. UE 1024/2013, art. 4 par. 1 lett. a —[attribuisce all'ECB il rilascio dell'autorizzazione ex art. 14 co. 2 per]→ tutti gli enti creditizi degli Stati SSM (non solo i significativi).
 
 ### L'accesso apre agli assetti e agli esponenti (punto 4 → 5 e 6)
 - **[4 → 5]** art. 14 co. 1 lett. d) —[incorpora già all'ingresso i presupposti dell'autorizzazione preventiva di]→ art. 19 co. 5 (stesso giudizio in due momenti della vita della banca).
 - **[4 → 6]** art. 14 co. 1 lett. e) —[esige già all'ingresso l'idoneità degli esponenti disciplinata da]→ art. 26 + d.m. 169/2020.
 
 ### Assetti ed esponenti si intrecciano (punti 5 ↔ 6 e 5 → 2)
-- **[5 → 2]** art. 19 co. 5 + Reg. UE 1024/2013 art. 15 —[replica per le partecipazioni il procedimento comune MVU: la BCE decide su proposta di]→ Banca d'Italia.
+- **[5 → 2]** art. 19 co. 5 + Reg. UE 1024/2013 art. 15 —[replica per le partecipazioni il procedimento comune SSM: l'ECB decide su proposta di]→ Banca d'Italia.
 - **[5 → 6]** art. 19 co. 5 (secondo criterio) —[importa nella valutazione del potenziale acquirente l'idoneità degli esponenti di]→ art. 26 co. 3 + d.m. 169/2020.
 - **[6 → 5]** art. 25 co. 1 —[individua come propri destinatari i titolari delle partecipazioni qualificate soggette a]→ art. 19.
 
@@ -69,11 +69,11 @@ generated: 2026-10-13
 - **Perché è finita la vigilanza strutturale?** → La banca è un'impresa e l'art. 41 Cost. le garantisce di scegliere dove e quanto espandersi.
 - **Perché serve l'autorizzazione?** → Per tutelare il risparmio (art. 47). Ma è vincolata: verifica la solidità di chi entra, non programma il mercato.
 - **Perché è riservata anche la sola raccolta?** → L'obbligo di rimborso crea l'affidamento del risparmiatore «inconsapevole».
-- **Perché la BCE non è autorità creditizia?** → L'elenco (art. 1) è del 1993, la BCE vigila dal 2014: è autorità di vigilanza con poteri di fonte UE.
+- **Perché l'ECB non è autorità creditizia?** → L'elenco (art. 1) è del 1993, l'ECB vigila dal 2014: è autorità di vigilanza con poteri di fonte UE.
 
 **Accesso al mercato (punto 4)**
 - **Perché l'autorizzazione è vincolata e non discrezionale?** → Per eliminare l'arbitrio della vigilanza strutturale: condizioni tassative = parità di accesso e prevedibilità per chi investe.
-- **Perché la BCE autorizza e non la Banca d'Italia?** → Il MVU (art. 4 par. 1 lett. a Reg. UE 1024/2013) le dà competenza esclusiva sull'accesso: l'accesso è il presidio strutturale del mercato unico.
+- **Perché l'ECB autorizza e non la Banca d'Italia?** → L'SSM (art. 4 par. 1 lett. a Reg. UE 1024/2013) le dà competenza esclusiva sull'accesso: l'accesso è il presidio strutturale del mercato unico.
 - **Perché l'art. 18 estende il mutuo riconoscimento a finanziarie non bancarie?** → Per equiparare il gruppo polifunzionale italiano alla banca universale tedesca (passaporto europeo).
 
 **Assetti proprietari (punto 5)**
@@ -97,15 +97,15 @@ generated: 2026-10-13
 | A | B | Cosa li distingue |
 |---|---|---|
 | Vigilanza strutturale (legge '36) | Vigilanza prudenziale (TUB, art. 5) | Decidere la struttura del mercato in modo discrezionale, oppure fissare regole tecniche prima e lasciare libera la banca |
-| Autorità creditizie (art. 1 lett. a: CICR, MEF, BI) | Autorità di vigilanza (BCE, EBA…) | Poteri attribuiti dal TUB oppure dal diritto UE |
-| More Significant: BCE, vigilanza diretta | Less Significant: autorità nazionale (art. 6-bis) | Vale per la vigilanza **corrente**; l'autorizzazione è procedimento comune per **tutte** le banche |
+| Autorità creditizie (art. 1 lett. a: CICR, MEF, BI) | Autorità di vigilanza (ECB, EBA…) | Poteri attribuiti dal TUB oppure dal diritto UE |
+| More Significant: ECB, vigilanza diretta | Less Significant: autorità nazionale (art. 6-bis) | Vale per la vigilanza **corrente**; l'autorizzazione è procedimento comune per **tutte** le banche |
 | Home country control | Host country control | Regola generale oppure tre eccezioni: liquidità, trasparenza, antiusura e antiriciclaggio |
 | Art. 10: binomio raccolta + credito | Art. 11: sola raccolta | Riserva dell'attività bancaria oppure riserva della raccolta tra il pubblico (nuova rispetto al '36) |
 | Art. 11 co. 3: **non è** tra il pubblico | Art. 11 co. 4: **è** tra il pubblico, divieto non si applica | Fuori dalla fattispecie (es. dipendenti) oppure deroga (es. obbligazioni di società) |
 | Risparmio consapevole | Risparmio inconsapevole | L'investitore sa di rischiare, il depositante no; l'art. 47 li tutela entrambi |
 | Succursale (art. 15) | Libera prestazione di servizi (art. 16) | Presenza fisica stabile con titolo d'insediamento, oppure operatività senza stabilimento (in UE: semplice notifica) |
 | Banca universale | Banca mista | Modello ordinamentale separato dall'industria, oppure pratica storica pre-1936 che mescolava credito a breve e investimento azionario |
-| Autorizzazione (art. 19) | Comunicazione (art. 20) | Valutazione qualitativa dell'acquirente su sei criteri (BCE su proposta BI), oppure mero presidio informativo con soglia BI (3%), senza merito |
+| Autorizzazione (art. 19) | Comunicazione (art. 20) | Valutazione qualitativa dell'acquirente su sei criteri (ECB su proposta BI), oppure mero presidio informativo con soglia BI (3%), senza merito |
 | Controllo ex art. 2359 c.c. | Controllo ex art. 23 TUB | Solo tra società, oppure esteso a qualunque soggetto (persone, enti, trust) e a contratti/clausole statutarie |
 | Sospensione del voto (art. 24 co. 1) | Obbligo di alienazione (art. 24 co. 3) | Sterilizza subito il potere deliberativo (anche per omessa comunicazione), oppure rimuove la quota illecita (solo per mancata/revocata autorizzazione) — si cumulano |
 | Requisiti (onorabilità, professionalità) | Criteri (competenza, correttezza, composizione, indipendenza di giudizio, tempo) | Condizioni tassative che precludono la carica, oppure valutazione motivata; solo competenza e composizione ammettono misure correttive |
@@ -119,19 +119,19 @@ generated: 2026-10-13
 
 | A | B | Cosa li distingue |
 |---|---|---|
-| Autorizzazione all'attività bancaria (art. 14, punto 4) | Autorizzazione alla partecipazione qualificata (art. 19, punto 5) | Stessa autorità (BCE su proposta BI) e stesso iter MVU, ma la BCE in art. 14 «rilascia», in art. 19 co. 5 «decide se vietare» (al decorso del termine l'operazione si intende non vietata) |
+| Autorizzazione all'attività bancaria (art. 14, punto 4) | Autorizzazione alla partecipazione qualificata (art. 19, punto 5) | Stessa autorità (ECB su proposta BI) e stesso iter SSM, ma l'ECB in art. 14 «rilascia», in art. 19 co. 5 «decide se vietare» (al decorso del termine l'operazione si intende non vietata) |
 | Tetto dell'1% nelle BP (art. 30 co. 2, punto 7) | Soglie del Capo III (artt. 19-24, punto 5) | Tutela il tipo societario cooperativo (diritto societario), oppure la sana e prudente gestione (vigilanza); coesistono e si saldano solo alla trasformazione in SpA |
 | Appartenenza obbligatoria al gruppo per le BCC (art. 33 co. 1-bis, punto 7) | Condizioni tassative dell'art. 14 per le banche ordinarie (punto 4) | Condizione strutturale ulteriore senza parallelo nelle banche ordinarie: il venir meno del gruppo travolge l'autorizzazione (art. 36 co. 1-bis) |
 
 ## Rete dei collegamenti
 
 **Fondamentali (punti 1-3)**
-- art. 1 lett. b) + art. 10 co. 2 —[insieme rendono necessaria l']→ autorizzazione, che l'art. 14 co. 2 attribuisce alla BCE
+- art. 1 lett. b) + art. 10 co. 2 —[insieme rendono necessaria l']→ autorizzazione, che l'art. 14 co. 2 attribuisce all'ECB
 - art. 14 co. 3 —[impedisce senza autorizzazione l'iscrizione nel]→ registro delle imprese (autorizzazione costitutiva)
 - art. 10 co. 3 e art. 14 co. 1 lett. a) —[realizzano la]→ despecializzazione operativa e istituzionale
 - art. 15 co. 01 —[prova il cambio di modello liberalizzando l']→ apertura delle succursali
-- art. 6-bis —[limita i poteri della Banca d'Italia entro]→ le disposizioni del MVU
-- art. 7 co. 6 —[obbliga la Banca d'Italia a collaborare con]→ le autorità del SEVIF e del MVU
+- art. 6-bis —[limita i poteri della Banca d'Italia entro]→ le disposizioni dell'SSM
+- art. 7 co. 6 —[obbliga la Banca d'Italia a collaborare con]→ le autorità dell'ESFS e dell'SSM
 - art. 10 co. 2 —[se violato, integra il reato di]→ abusivismo bancario (art. 131)
 
 **Accesso al mercato (punto 4)**
@@ -169,7 +169,7 @@ generated: 2026-10-13
 - La despecializzazione **non** sta nell'art. 5 ma negli artt. 10 co. 3 e 14 co. 1 lett. a). L'art. 5 contiene la concorrenza **come finalità**.
 - Giuffrè **non** era un banchiere: raccoglieva senza erogare credito. Riguarda il dibattito impresa / servizio pubblico, **non** è l'origine dell'art. 11.
 - L'art. 10 non nomina l'autorizzazione: va combinato con l'art. 1 lett. b). La parola chiave nella definizione di banca è «**autorizzata**».
-- La BCE autorizza **tutte** le banche, non solo le significative.
+- L'ECB autorizza **tutte** le banche, non solo le significative.
 
 **Accesso al mercato (punto 4)**
 - Contare 6 condizioni invece di 7 all'art. 14: si dimentica la lett. **a-bis** (sede legale e direzione generale in Italia), inserita tra la a) e la b).

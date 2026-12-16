@@ -108,7 +108,7 @@ Basilea III non cambia radicalmente l'impianto di Basilea II: colma lacune (liqu
 
 ### Il secondo pilastro dopo la crisi
 
-Le autorità nazionali e la BCE possono imporre fondi propri aggiuntivi rispetto ai minimi, politiche di accantonamento degli utili, la riduzione del rischio e la restrizione delle attività: sono le misure di «secondo pilastro», calibrate sulla singola banca. Le prove di stress (*stress test*) sono trattate dalla circolare 285 nel secondo pilastro. Le «aspettative di vigilanza» sono orientamenti (*guidelines*) non vincolanti, intermedi fra una norma e un intervento correttivo: la banca può discostarsene con adeguata motivazione, ma se gli accantonamenti non coprono il rischio atteso l'autorità può adottare una misura di secondo pilastro.
+Le autorità nazionali e l'ECB possono imporre fondi propri aggiuntivi rispetto ai minimi, politiche di accantonamento degli utili, la riduzione del rischio e la restrizione delle attività: sono le misure di «secondo pilastro», calibrate sulla singola banca. Le prove di stress (*stress test*) sono trattate dalla circolare 285 nel secondo pilastro. Le «aspettative di vigilanza» sono orientamenti (*guidelines*) non vincolanti, intermedi fra una norma e un intervento correttivo: la banca può discostarsene con adeguata motivazione, ma se gli accantonamenti non coprono il rischio atteso l'autorità può adottare una misura di secondo pilastro.
 
 ## Basilea IV
 

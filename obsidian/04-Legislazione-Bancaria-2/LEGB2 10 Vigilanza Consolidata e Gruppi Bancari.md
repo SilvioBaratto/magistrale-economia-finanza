@@ -64,7 +64,7 @@ La lettera a e la lettera b del comma 2, se confrontate, presentano due possibil
 - **Società di partecipazione finanziaria**: società che ha per oggetto l'assunzione di partecipazioni di controllo prevalentemente in campo finanziario, fra le quali vi sia almeno una banca; sono escluse le holding cui fanno capo prevalentemente imprese industriali. **Società di partecipazione finanziaria mista**: società che detengono il controllo di banche, imprese di investimento e imprese di assicurazione.
 - Se la capogruppo è una holding con sede in Italia o in un altro Stato dell'Unione, il gruppo è considerato italiano quando le banche italiane rappresentano una componente importante dell'insieme delle società.
 - La holding, per assumere il ruolo di capogruppo, deve essere autorizzata: l'autorità verifica gli stessi requisiti previsti per le banche in materia di esponenti aziendali e di partecipanti al capitale, e che l'articolazione del gruppo non ostacoli la vigilanza consolidata. Nel diritto UE (dir. 2019/878/UE) l'«approvazione» non è concessa se i dispositivi interni e la distribuzione dei compiti non sono adeguati ed efficaci per coordinare tutte le filiazioni, prevenire o gestire i conflitti infragruppo e far rispettare le politiche stabilite a livello di gruppo.
-- Il gruppo bancario è iscritto in un apposito albo tenuto dalla Banca d'Italia; la vigilanza può spettare alla BCE se si tratta di «gruppo vigilato significativo».
+- Il gruppo bancario è iscritto in un apposito albo tenuto dalla Banca d'Italia; la vigilanza può spettare all'ECB se si tratta di «gruppo vigilato significativo».
 
 ## Art. 61 TUB: Capogruppo
 
@@ -109,5 +109,5 @@ Da questo comma si evince che la vigilanza consolidata si riferisce non solo ai 
 ### Vigilanza consolidata in ambito UE
 
 - Se capogruppo e società del gruppo hanno sede in più Stati dell'Unione, l'autorità competente (*consolidating supervisor*) è individuata secondo l'art. 111 dir. 2013/36/UE: per la capogruppo banca, l'autorità che l'ha autorizzata; per la holding con più banche in Stati diversi, l'autorità dello Stato in cui sono insediate la capogruppo e almeno una banca, altrimenti quella che ha autorizzato la banca con il totale di bilancio più elevato.
-- Nel MVU la vigilanza consolidata spetta alla BCE per i «gruppi vigilati significativi» (stessi criteri delle banche significative) e alle autorità nazionali per gli altri.
+- Nell'SSM la vigilanza consolidata spetta all'ECB per i «gruppi vigilati significativi» (stessi criteri delle banche significative) e alle autorità nazionali per gli altri.
 - Se due banche dell'Unione fanno capo a un gruppo con impresa madre extra-UE, è richiesta un'impresa madre intermedia nell'Unione, salvo che le attività totali del gruppo estero nell'Unione siano inferiori a 40 miliardi di euro.
