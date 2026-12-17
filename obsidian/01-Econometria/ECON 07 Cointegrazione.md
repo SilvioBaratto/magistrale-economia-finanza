@@ -15,7 +15,7 @@ generated: 2026-07-10
 
 Una variabile economica osservata come serie storica può avere un comportamento non stazionario, ma può evolvere in maniera simile ad altre variabili (a loro volta non stazionarie): pur essendo erratica, può non discostarsi mai, in maniera sistematica, da altre.
 
-Questa evenienza può verificarsi quando più variabili tendono a muoversi attorno ad un unico trend stocastico. In questo caso, calcolando le differenze a coppie, queste tenderebbero ad essere stazionarie.
+Questa evenienza può verificarsi quando più variabili tendono a muoversi attorno ad un unico trend stocastico. In questo caso, calcolando le differenze a coppie, queste tenderebbero ad essere stazionarie. I tassi di interesse a breve e a lungo termine ne sono un esempio: sono legati dalla struttura a termine dei tassi di interesse, per cui una variazione del tasso a breve si accompagna a una variazione del tasso a lungo.
 
 ![](assets/econ-07/fig01.png)
 
@@ -49,7 +49,7 @@ Questa evenienza può verificarsi quando più variabili tendono a muoversi attor
 >
 > $$X_t = X_{t-1} + \epsilon_{x,t} = \sum_{j=1}^{t} \epsilon_{x,j}$$
 >
-> Di solito, una combinazione lineare di due variabili non stazionarie $X$ ed $Y$ risulta non stazionaria, e quindi problematica dal punto di vista inferenziale.
+> Di solito, una combinazione lineare di due variabili non stazionarie $X$ ed $Y$ risulta non stazionaria, e quindi problematica dal punto di vista inferenziale. Infatti, per un generico $\beta$, $Y_t - \beta X_t = \sum_{j=1}^{t} (\epsilon_{y,j} - \beta\epsilon_{x,j})$ è ancora una somma di shock passati serialmente indipendenti, cioè un random walk.
 >
 > Tuttavia, si ipotizzi la situazione in cui $\epsilon_{y,j} = \theta \epsilon_{x,j}$. Come conseguenza si avrà che $Y_t = \theta X_t$. In questo caso si dice che $Y_t$ ed $X_t$ condividono lo stesso trend stocastico, in quanto
 >
@@ -62,6 +62,8 @@ Questa evenienza può verificarsi quando più variabili tendono a muoversi attor
 > $$\epsilon_t = Y_t - \theta X_t$$
 >
 > in cui $\epsilon_t$ non è identicamente nulla ma può risultare stazionaria.
+>
+> Ciò avviene, ad esempio, se ciascuna serie è la somma di un trend stocastico e di una componente stazionaria: $Y_t = \theta \sum_{j=1}^{t} \epsilon_{x,j} + u_{y,t}$ e $X_t = \sum_{j=1}^{t} \epsilon_{x,j} + u_{x,t}$, con $u_{y,t}$ e $u_{x,t}$ congiuntamente stazionarie. Nella combinazione il trend stocastico comune si elimina e resta $\epsilon_t = u_{y,t} - \theta u_{x,t}$. Questa è stazionaria perché una combinazione lineare di processi congiuntamente stazionari ha media, varianza e autocovarianze determinate da medie, varianze, autocovarianze e covarianze incrociate dei singoli processi, e nessuna di queste dipende da $t$.
 >
 > Si dice che $X$ ed $Y$ sono **cointegrate** se esiste una loro opportuna combinazione lineare che è stazionaria. Tale definizione può essere generalizzata ad una $n$-pla di variabili $(Y, X_1, \ldots, X_{n-1})$.
 >
@@ -80,7 +82,7 @@ Questa evenienza può verificarsi quando più variabili tendono a muoversi attor
 >
 > più velocemente rispetto allo stimatore OLS calcolato nelle ipotesi del modello di regressione con variabili stazionarie.
 >
-> La distribuzione asintotica di $\hat\beta_1$ tuttavia non è Gaussiana. Tale distribuzione dipende dalle ipotesi che vengono fatte sul termine di errore $\epsilon_t$, che comunque deve rimanere stazionario. In generale, si dimostra che la statistica $t$ non si distribuisce come una normale standard. Un caso particolare, in cui vale l'approssimazione alla Normale, si ha quando $\epsilon_t$ ed $\epsilon_{x,t}$ sono serialmente e mutualmente incorrelati.
+> La distribuzione asintotica di $\hat\beta_1$ tuttavia non è Gaussiana. Tale distribuzione dipende dalle ipotesi che vengono fatte sul termine di errore $\epsilon_t$, che comunque deve rimanere stazionario. In generale, si dimostra che la statistica $t$ non si distribuisce come una normale standard, e lo stesso vale per la statistica $F$. Un caso particolare, in cui vale l'approssimazione alla Normale, si ha quando $\epsilon_t$ ed $\epsilon_{x,t}$ sono serialmente e mutualmente incorrelati.
 
 ## Lo stimatore DOLS (Dynamic OLS)
 
@@ -93,11 +95,11 @@ Questa evenienza può verificarsi quando più variabili tendono a muoversi attor
 >
 > Il parametro $\ell_T$ indica il numero di regressori da aggiungere al modello originale (più precisamente, il numero di ritardi e di anticipi di $\Delta X$: in tutto $2\ell_T + 1$ termini, contando $\Delta X_t$). Il valore di $\ell_T$ dipende dalla numerosità campionaria $T$.
 >
-> Si noti che i parametri di interesse nel modello aumentato sono solamente $\beta_0$ e $\beta_1$. Gli altri regressori hanno uno scopo puramente tecnico: servono ad eliminare l'effetto dovuto all'eventuale autocorrelazione di $\epsilon_{x,t}$.
+> Si noti che i parametri di interesse nel modello aumentato sono solamente $\beta_0$ e $\beta_1$. Gli altri regressori hanno uno scopo puramente tecnico: servono ad eliminare l'effetto dovuto all'eventuale autocorrelazione di $\epsilon_{x,t}$. Con la loro inclusione l'errore $\epsilon_t^*$ risulta incorrelato con le innovazioni $\epsilon_{x,t}$ che generano il trend stocastico di $X$, ed è questo che, insieme a errori standard robusti all'autocorrelazione, consente alla statistica $t$ di avere distribuzione Normale standard.
 >
 > Anche in questo caso la distribuzione asintotica dello stimatore DOLS $\hat\beta_1$ risulta non Gaussiana. In generale i residui del modello rimangono autocorrelati. Occorre quindi utilizzare uno stimatore consistente per gli errori standard che tenga conto dell'autocorrelazione e dell'eteroschedasticità (ad es. Newey-West o HAC).
 >
-> La statistica $t$ si distribuisce come una variabile casuale Normale standard sotto l'ipotesi nulla, con la conseguenza che l'inferenza può essere condotta come al solito.
+> La statistica $t$ si distribuisce come una variabile casuale Normale standard sotto l'ipotesi nulla, e la statistica $F$ ha la sua distribuzione usuale, con la conseguenza che l'inferenza può essere condotta come al solito.
 
 ## Test di cointegrazione di Engle-Granger (CDF)
 
@@ -114,7 +116,7 @@ Questa evenienza può verificarsi quando più variabili tendono a muoversi attor
 >
 > L'idea di Engle e Granger (1987) per verificare la presenza di cointegrazione è dunque quella di calcolare un test di radice unitaria per la serie dei residui $\hat\epsilon_t$, ad esempio il test **Dickey-Fuller per la Cointegrazione (CDF)**.
 >
-> La distribuzione asintotica della statistica CDF cambia a seconda che nella relazione di lungo periodo sia inserita l'intercetta oppure no, e differisce da quella dei test di radice unitaria classici. I principali software econometrici gestiscono automaticamente tali differenze.
+> La distribuzione asintotica della statistica CDF cambia a seconda che nella relazione di lungo periodo sia inserita l'intercetta oppure no, e differisce da quella dei test di radice unitaria classici, perché il test è applicato ai residui $\hat\epsilon_t$, calcolati con una stima di $\theta$, e non alla serie vera $\epsilon_t$. Applicare ai residui il test ADF usuale, con i suoi valori critici, darebbe perciò un p-value non corretto. I principali software econometrici gestiscono automaticamente tali differenze.
 
 ## Esempio applicato: cointegrazione tra tassi di interesse USA (r3 e r60)
 
@@ -160,6 +162,8 @@ Questa evenienza può verificarsi quando più variabili tendono a muoversi attor
 > - p-value asintotico: 0.03747
 >
 > Il p-value del test CDF sui residui è basso (0.03747, sotto il 5% ma non sotto l'1%), per cui si rifiuta l'ipotesi nulla di radice unitaria nei residui: $r3$ ed $r60$ risultano cointegrate.
+>
+> La relazione di cointegrazione stimata si interpreta come un effetto marginale di lungo periodo: a un aumento di un punto percentuale di $r3$ corrisponde un aumento di circa 0.95 punti percentuali di $r60$.
 
 ## Dal modello ADL(1,1) al Modello a Correzione dell'Errore (ECM)
 
@@ -204,6 +208,8 @@ Questa evenienza può verificarsi quando più variabili tendono a muoversi attor
 > $$\Delta Y_{t+j} = \alpha_y(1+\alpha_y)^j (Y_{t-1} - bX_{t-1})$$
 >
 > Quando $\Delta Y_{t+j} = 0$, il disequilibrio passato è stato riassorbito completamente dal sistema (non essendoci altre variabili che possono aver influenzato la dipendente, in particolare shock e regressori esogeni, che sono fissati).
+>
+> In termini del disequilibrio iniziale $D = Y_{t-1} - bX_{t-1}$, per $-1<\alpha_y<0$ la quantità $-\alpha_y$ è la frazione del disequilibrio ancora presente che viene assorbita a ogni periodo: al periodo $t+j$ si assorbe la quota $-\alpha_y(1+\alpha_y)^j$ di $D$ e dopo $j+1$ periodi ne resta la quota $(1+\alpha_y)^{j+1}$. Con $\alpha_y = -0.5$ le quote assorbite nei primi tre periodi sono il 50%, il 25% e il 12.5% di $D$. Il coefficiente $\alpha_y$ deve essere negativo: se fosse positivo, il fattore $1+\alpha_y$ supererebbe 1 e il disequilibrio crescerebbe a ogni periodo invece di ridursi, il che è incompatibile con una relazione di cointegrazione.
 
 ## Esempio applicato: ECM per i tassi di interesse USA
 
@@ -211,6 +217,8 @@ Questa evenienza può verificarsi quando più variabili tendono a muoversi attor
 > In precedenza è stato verificato come i tassi d'interesse USA a 3 mesi ed a 5 anni fossero legati da una relazione di cointegrazione. Si può quindi definire un modello a correzione dell'errore per descrivere tale relazione:
 >
 > $$\underbrace{\Delta r60_t}_{} = \beta_1 \underbrace{\Delta r3_t}_{\text{staz.}} + \alpha \underbrace{(r60_{t-1} - a - b\, r3_{t-1})}_{\text{staz. se coint.}} + \epsilon_t$$
+>
+> Il modello è bilanciato: anche $\Delta r60_t$, differenza prima di una serie integrata, è stazionaria, e i due membri sono quindi stazionari.
 >
 > Per stimare questo modello occorre conoscere $r60_{t-1} - a - br3_{t-1}$. Ma questi non sono altro che i residui della relazione di cointegrazione calcolati ad un ritardo. Quindi per stimare il modello a correzione dell'errore è sufficiente definire $\Delta r3_t$, $\Delta r60_t$ ed $\hat\epsilon_{t-1}$.
 >
