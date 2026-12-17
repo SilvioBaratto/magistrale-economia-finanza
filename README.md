@@ -17,9 +17,9 @@ Un PDF per insegnamento, generato dalle note Obsidian.
 
 | Insegnamento | Codice | Dispensa | Pagine | Note Obsidian |
 |---|---|---|---|---|
-| Econometria | EM0004 | [PDF](dispense/01-econometria.pdf) | 152 | [note](obsidian/01-Econometria/) |
+| Econometria | EM0004 | [PDF](dispense/01-econometria.pdf) | 153 | [note](obsidian/01-Econometria/) |
 | Legislazione Bancaria — modulo 1 | EM2101 | [PDF](dispense/03-legislazione-bancaria-1.pdf) | 197 | [note](obsidian/03-Legislazione-Bancaria-1/) |
-| Legislazione Bancaria — modulo 2 | EM2101 | [PDF](dispense/04-legislazione-bancaria-2.pdf) | 195 | [note](obsidian/04-Legislazione-Bancaria-2/) |
+| Legislazione Bancaria — modulo 2 | EM2101 | [PDF](dispense/04-legislazione-bancaria-2.pdf) | 196 | [note](obsidian/04-Legislazione-Bancaria-2/) |
 | Finanza Strategica | EM5005 | [PDF](dispense/11-finanza-strategica.pdf) | 182 | [note](obsidian/11-Finanza-Strategica/) |
 | 14-Economia-Rischio-Assicurazioni |  | [PDF](dispense/14-economia-rischio-assicurazioni.pdf) | 114 | [note](obsidian/14-Economia-Rischio-Assicurazioni/) |
 
@@ -36,8 +36,8 @@ tutte le lezioni di un insegnamento in ordine di data.
 
 | Insegnamento | Appunti | Sintesi |
 |---|---|---|
-| Econometria | [PDF](dispense/appunti/01-econometria.pdf) · 297 pp | [PDF](dispense/appunti-sintetici/01-econometria.pdf) · 161 pp |
-| Legislazione Bancaria — modulo 2 | [PDF](dispense/appunti/04-legislazione-bancaria-2.pdf) · 272 pp | [PDF](dispense/appunti-sintetici/04-legislazione-bancaria-2.pdf) · 147 pp |
+| Econometria | [PDF](dispense/appunti/01-econometria.pdf) · 325 pp | [PDF](dispense/appunti-sintetici/01-econometria.pdf) · 177 pp |
+| Legislazione Bancaria — modulo 2 | [PDF](dispense/appunti/04-legislazione-bancaria-2.pdf) · 298 pp | [PDF](dispense/appunti-sintetici/04-legislazione-bancaria-2.pdf) · 161 pp |
 | Finanza Strategica | [PDF](dispense/appunti/11-finanza-strategica.pdf) · 202 pp | [PDF](dispense/appunti-sintetici/11-finanza-strategica.pdf) · 116 pp |
 
 ### Econometria
@@ -57,6 +57,7 @@ tutte le lezioni di un insegnamento in ordine di data.
 | 04/12/2026 | Stazionarietà dell'AR(1), ARMA, Wold e break strutturali | [nota](obsidian/01-Econometria/appunti/2026-12-04%20Stazionariet%C3%A0%20dell%27AR%281%29%2C%20ARMA%2C%20Wold%20e%20break%20strutturali.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-12-04%20Stazionariet%C3%A0%20dell%27AR%281%29%2C%20ARMA%2C%20Wold%20e%20break%20strutturali.md) |
 | 10/12/2026 | Break strutturali, random walk e test di Dickey-Fuller | [nota](obsidian/01-Econometria/appunti/2026-12-10%20Break%20strutturali%2C%20random%20walk%20e%20test%20di%20Dickey-Fuller.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-12-10%20Break%20strutturali%2C%20random%20walk%20e%20test%20di%20Dickey-Fuller.md) |
 | 11/12/2026 | Test di Dickey-Fuller aumentato e componente deterministica | [nota](obsidian/01-Econometria/appunti/2026-12-11%20Test%20di%20Dickey-Fuller%20aumentato%20e%20componente%20deterministica.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-12-11%20Test%20di%20Dickey-Fuller%20aumentato%20e%20componente%20deterministica.md) |
+| 15/12/2026 | Cointegrazione, test di Engle-Granger e correzione dell'errore | [nota](obsidian/01-Econometria/appunti/2026-12-15%20Cointegrazione%2C%20test%20di%20Engle-Granger%20e%20correzione%20dell%27errore.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-12-15%20Cointegrazione%2C%20test%20di%20Engle-Granger%20e%20correzione%20dell%27errore.md) |
 
 ### Legislazione Bancaria — modulo 2
 
@@ -75,6 +76,7 @@ tutte le lezioni di un insegnamento in ordine di data.
 | 03/12/2026 | Sanzioni amministrative e articoli 56, 57, 58 del TUB | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-12-03%20Sanzioni%20amministrative%20e%20articoli%2056%2C%2057%2C%2058%20del%20TUB.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-12-03%20Sanzioni%20amministrative%20e%20articoli%2056%2C%2057%2C%2058%20del%20TUB.md) |
 | 04/12/2026 | Antitrust bancario e avvio della disciplina delle crisi | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-12-04%20Antitrust%20bancario%20e%20avvio%20della%20disciplina%20delle%20crisi.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-12-04%20Antitrust%20bancario%20e%20avvio%20della%20disciplina%20delle%20crisi.md) |
 | 10/12/2026 | Amministrazione straordinaria e liquidazione coatta delle banche | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-12-10%20Amministrazione%20straordinaria%20e%20liquidazione%20coatta%20delle%20banche.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-12-10%20Amministrazione%20straordinaria%20e%20liquidazione%20coatta%20delle%20banche.md) |
+| 15/12/2026 | Gestione delle crisi bancarie, risoluzione e fondi di garanzia | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-12-15%20Gestione%20delle%20crisi%20bancarie%2C%20risoluzione%20e%20fondi%20di%20garanzia.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-12-15%20Gestione%20delle%20crisi%20bancarie%2C%20risoluzione%20e%20fondi%20di%20garanzia.md) |
 
 ### Finanza Strategica
 
