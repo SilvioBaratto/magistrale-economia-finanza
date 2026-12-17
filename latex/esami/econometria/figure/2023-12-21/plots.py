@@ -155,12 +155,14 @@ def d04():
 
 
 # ===================================================================== D 5
-# Collinearity: ratio of the printed standard errors (Model 1 from the first
-# table, Model 2 from the comparison table) against sqrt(10), i.e. VIF = 10.
+# Collinearity: ratio of the standard errors of the two models as printed in
+# the comparison table of question 4 (the table the question says to use; its
+# Model 1 column is rounded to 3 decimals, unlike the robust-SE table of
+# question 1), against sqrt(10), i.e. VIF = 10.
 def d05():
     fig, ax = plt.subplots(figsize=(4.8, 2.9))
     reg = ["educ", "pareduc", "exper", "married"]
-    se1 = [0.00764027, 0.00277333, 0.00372447, 0.0462668]
+    se1 = [0.007, 0.003, 0.004, 0.046]
     se2 = [0.008, 0.002, 0.004, 0.045]
     ratio = [b / a for a, b in zip(se1, se2)]
     ys = np.arange(len(reg))[::-1]
@@ -177,9 +179,9 @@ def d05():
                     textcoords="offset points", fontsize=8.4, color=es.BLUE,
                     fontweight="bold")
     ax.set_yticks(ys); ax.set_yticklabels(reg, fontsize=8.4)
-    ax.set_xlim(0.4, 3.6); ax.set_ylim(-0.6, len(reg) - 0.2)
+    ax.set_xlim(0.1, 3.6); ax.set_ylim(-0.6, len(reg) - 0.2)
     ax.grid(axis="y", visible=False)
-    ax.set_xlabel("s.e. Mod. 2 / s.e. Mod. 1 (stampati)")
+    ax.set_xlabel("s.e. Mod. 2 / s.e. Mod. 1 (tabella al punto 4)")
     ax.set_title("Gli errori standard non esplodono", loc="left")
     es.commas(ax, "x", decimals=1)
     fig.tight_layout()
@@ -256,8 +258,10 @@ def d08():
             label="densità Dickey-Fuller\ncon costante (simulata)")
     ax.fill_between(grid, y, color=es.BLUEBG)
     m = grid <= crit
+    # The exam gives the p-value, not a critical value: the shaded tail comes
+    # from this simulation and must be labelled as illustrative.
     ax.fill_between(grid[m], y[m], color=es.RED, alpha=0.30,
-                    label="regione di rifiuto al 5%")
+                    label="regione di rifiuto al 5%\n(illustrativa: il testo non\ndà il valore critico)")
     ax.axvline(crit, color=es.RED, lw=1.1, ls="--")
     ax.axvline(t_obs, color=es.GREEN, lw=2.2)
     ax.annotate(r"$t^{oss}=0{,}3448$" "\n(p-value ADF = 0,9806)",
@@ -268,7 +272,7 @@ def d08():
     ax.set_yticks([])
     ax.set_xlabel("valore della statistica")
     ax.set_ylabel("densità")
-    ax.set_title(r"ADF su gold$_t$: la statistica non cade nella regione di rifiuto",
+    ax.set_title(r"ADF su gold$_t$: non si rifiuta $H_0$ (compatibile con $I(1)$)",
                  loc="left")
     ax.legend(loc="upper left", fontsize=8.4)
     es.commas(ax, "x", decimals=1)
@@ -281,8 +285,8 @@ def d09():
                              gridspec_kw={"height_ratios": [1.05, 1]})
 
     ax = axes[0]
-    labs = [r"ADF su gold$_t$" "\n(dom. 8)\nnon rifiuto: I(1)",
-            r"ADF su silver$_t$" "\n(dato dal testo)\nnon rifiuto: I(1)",
+    labs = [r"ADF su gold$_t$" "\n(dom. 8)\nnon rifiuto:\ncompatibile con $I(1)$",
+            r"ADF su silver$_t$" "\n(dato dal testo)\nnon rifiuto:\ncompatibile con $I(1)$",
             "Engle-Granger\nsui residui\nrifiuto: stazionari"]
     pv = [0.9806, 0.74, 0.00007]
     cols = [es.BLUE, es.BLUE, es.GREEN]

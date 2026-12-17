@@ -10,7 +10,7 @@ from esercitazioni.lib.figs import use_style
 
 
 class UseStyleTest(unittest.TestCase):
-    """The bank draws with the same style as the seven exam solutions."""
+    """The bank draws with the same style as the exam solutions."""
 
     def test_style_saves_a_pdf(self):
         """The returned module exposes the palette and writes a vector PDF."""

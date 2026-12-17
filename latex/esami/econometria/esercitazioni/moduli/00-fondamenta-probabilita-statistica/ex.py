@@ -12,6 +12,9 @@ TITOLO = "Fondamenta di probabilità e statistica"
 Z = 1.96
 Z_UNI = 1.64
 Z_99 = 2.57
+# Exam-level exercises state no quantile in the text, so their solutions use the
+# one-sided value of the official solutions rather than the 1.64 the basic ones are given.
+Z_UNI_APPELLO = 1.645
 
 
 def _cella(x, dec):
@@ -161,11 +164,17 @@ def ore_di_studio_e_voti(rng):
         """Return every answer from the printed hours and marks."""
         mx, my = xs.mean(), ys.mean()
         prodotti = (xs - mx) * (ys - my)
+        quadrati = (xs - mx) ** 2
         sxy = prodotti.sum() / len(xs)
         return {"cov": Numero(sxy, 2), "cov_t": Numero(scala * sxy, 0),
-                "cov_xx": Numero(((xs - mx) ** 2).sum() / len(xs), 2),
+                "cov_xx": Numero(quadrati.sum() / len(xs), 2),
                 "stesso": "sì" if sxy > 0 else "no",
-                "mx": Numero(mx, 0), "my": Numero(my, 0), "somma": Numero(prodotti.sum(), 0)}
+                "mx": Numero(mx, 0), "my": Numero(my, 0), "somma": Numero(prodotti.sum(), 0),
+                "somma_xx": Numero(quadrati.sum(), 0),
+                **{f"x{i + 1}": Numero(v, 0) for i, v in enumerate(xs)},
+                **{f"y{i + 1}": Numero(v, 0) for i, v in enumerate(ys)},
+                **{f"pr{i + 1}": Numero(v, 0) for i, v in enumerate(prodotti)},
+                **{f"qx{i + 1}": Numero(v, 0) for i, v in enumerate(quadrati)}}
 
     def studente(_tabelle):
         """Rebuild the answers from the printed pairs."""
@@ -256,10 +265,13 @@ def redditi_della_coppia(rng):
         z = x + y
         fig, ax = plt.subplots(figsize=(6.1, 3.0))
         griglia = np.linspace(1.2, 6.4, 27)
+        # The legend quotes the value the solution derives from the printed table; the shuffled
+        # sample's own standard deviation would only be a noisy copy of it.
         altezze, _, _ = ax.hist(z, bins=griglia, density=True, color=es.BLUEBG, edgecolor=es.BLUE,
-                                lw=0.6, label=f"$Z=X+Y$ osservata, dev. std. {_it(z.std(ddof=1))}")
+                                lw=0.6, label=f"$Z=X+Y$ osservata, dev. std. {_it(truth['sd_z'].valore)}")
         ax.hist(indip, bins=griglia, density=True, histtype="step", color=es.RED, lw=1.5,
-                label=f"coppie rimescolate (indipendenza), dev. std. {_it(indip.std(ddof=1))}")
+                label="coppie rimescolate (indipendenza), dev. std. teorica "
+                      f"{_it(np.sqrt(truth['var_ind'].valore))}")
         ax.set_ylim(0, altezze.max() * 1.6)
         ax.set_xlabel("reddito familiare (migliaia di euro al mese)")
         ax.set_ylabel("densità")
@@ -301,7 +313,8 @@ def rendimento_con_leva(rng):
                 "sd_y": Numero(a * np.sqrt(var), 2), "ex2": Numero(float((xs**2) @ ps), 1),
                 "a2": Numero(a**2, 0), "p_neg": Numero(float(ps[xs < 0].sum()), 2),
                 **{f"x{i + 1}": Numero(v, 0) for i, v in enumerate(xs)},
-                **{f"p{i + 1}": Numero(q, 1) for i, q in enumerate(ps)}}
+                **{f"p{i + 1}": Numero(q, 1) for i, q in enumerate(ps)},
+                **{f"q{i + 1}": Numero(v, 1) for i, v in enumerate(xs**2 * ps)}}
 
     def studente(_tabelle):
         """Rebuild the answers from the printed probability table."""
@@ -416,7 +429,9 @@ def peso_delle_confezioni(rng):
         t = (media - mu0) / (s / np.sqrt(n))
         if -3.3 <= t <= -2.7:
             break
-    p_sx = round(float(stats.norm.cdf(t)), 4)
+    # Five decimals: at four the printed p-value would be 0.0006 and its double 0.0012,
+    # while the exact two-sided p-value of this t rounds to 0.0011.
+    p_sx = round(float(stats.norm.cdf(t)), 5)
     tab = _tabella(["", "$n$", "media $\\bar y$", "dev. std. $s$"],
                    [["peso (grammi)", _cella(n, 0), _cella(media, 1), _cella(s, 1)]])
 
@@ -428,7 +443,7 @@ def peso_delle_confezioni(rng):
                 "dec_dx": "rifiuta" if t_obs > Z_UNI else "non rifiuta",
                 "dec_bi": "rifiuta" if abs(t_obs) > Z else "non rifiuta",
                 "p_bi": Numero(2 * p, 4), "vera": "no", "se": Numero(se, 3),
-                "diff": Numero(ybar - mu0, 1), "p_dx": Numero(1 - p, 4), "n": Numero(dim, 0),
+                "diff": Numero(ybar - mu0, 1), "p_dx": Numero(1 - p, 5), "n": Numero(dim, 0),
                 "t_abs": Numero(abs(t_obs), 2),
                 "ybar": Numero(ybar, 1), "s": Numero(sd, 1)}
 
@@ -463,13 +478,13 @@ def peso_delle_confezioni(rng):
 
     truth = answers(n, media, s, p_sx)
     return Draft(
-        dati=None, parametri={"mu0": Numero(mu0, 0), "p_sx": Numero(p_sx, 4)}, tabelle={"stat": tab},
+        dati=None, parametri={"mu0": Numero(mu0, 0), "p_sx": Numero(p_sx, 5)}, tabelle={"stat": tab},
         risposte=truth, studente=studente,
         quesiti={"a": Quesito("t"), "b": Quesito("dec_sx"), "c": Quesito("dec_dx"),
                  "d": Quesito("dec_bi"), "e": Quesito("p_bi", tolleranza=0.0002),
                  "f": Quesito("vera")},
         attese=[lambda r: r["dec_sx"] == "rifiuta", lambda r: r["dec_dx"] == "non rifiuta",
-                lambda r: r["dec_bi"] == "rifiuta", lambda r: abs(stats.norm.cdf(t) - p_sx) < 6e-5],
+                lambda r: r["dec_bi"] == "rifiuta", lambda r: abs(stats.norm.cdf(t) - p_sx) < 6e-6],
         margini=[Margin(stat=t, crit=Z), Margin(stat=t, crit=Z_UNI)], figure={"regioni": figura})
 
 
@@ -656,7 +671,9 @@ def flaconi_in_laboratorio(rng):
                 "lo": Numero(media - qt * se, 2), "hi": Numero(media + qt * se, 2),
                 "media": Numero(media, 3), "s": Numero(s, 3),
                 "se": Numero(se, 3), "t_abs": Numero(abs(t_obs), 2),
-                "lo_z": Numero(media - Z * se, 2), "hi_z": Numero(media + Z * se, 2)}
+                "lo_z": Numero(media - Z * se, 2), "hi_z": Numero(media + Z * se, 2),
+                "somma_q": Numero(((valori - media) ** 2).sum(), 3), "var_s": Numero(s**2, 3),
+                **{f"v{i + 1}": Numero(v, 1) for i, v in enumerate(valori)}}
 
     def studente(_tabelle):
         """Rebuild the answers from the four printed contents."""
@@ -902,9 +919,9 @@ def corso_di_formazione(rng):
         se, se_ind = np.sqrt(var / n), np.sqrt((s_pre**2 + s_post**2) / n)
         return {"d": Numero(d, 2), "r": Numero(c / (s_pre * s_post), 3),
                 "sd_d": Numero(np.sqrt(var), 3), "t": Numero(d / se, 2),
-                "dec": "rifiuta" if d / se > Z_UNI else "non rifiuta",
+                "dec": "rifiuta" if d / se > Z_UNI_APPELLO else "non rifiuta",
                 "t_ind": Numero(d / se_ind, 2),
-                "dec_ind": "rifiuta" if d / se_ind > Z_UNI else "non rifiuta",
+                "dec_ind": "rifiuta" if d / se_ind > Z_UNI_APPELLO else "non rifiuta",
                 "var_d": Numero(var, 3), "se": Numero(se, 3), "se_ind": Numero(se_ind, 3),
                 "var_pre": Numero(s_pre**2, 4), "var_post": Numero(s_post**2, 4),
                 "somma_var": Numero(s_pre**2 + s_post**2, 3), "m_pre": Numero(m_pre, 1),
@@ -940,7 +957,7 @@ def corso_di_formazione(rng):
         es.commas(a1)
         d = r["d"].valore
         for y0, errore, colore in ((1, r["se"].valore, es.BLUE), (0, r["se_ind"].valore, es.RED)):
-            a2.errorbar(d, y0, xerr=Z_UNI * errore, fmt="o", color=colore, capsize=4, lw=2)
+            a2.errorbar(d, y0, xerr=Z_UNI_APPELLO * errore, fmt="o", color=colore, capsize=4, lw=2)
         a2.axvline(0, color=es.GRAY, ls="--", lw=1.0)
         a2.set_yticks([0, 1], ["covarianza\nignorata", "con la\ncovarianza"])
         a2.set_ylim(-0.6, 1.6)
@@ -956,7 +973,8 @@ def corso_di_formazione(rng):
                  "e": Quesito("dec"), "f": Quesito("t_ind"), "g": Quesito("dec_ind")},
         attese=[lambda r: r["dec"] == "rifiuta", lambda r: r["dec_ind"] == "non rifiuta",
                 lambda r: r["r"].valore > 0.7, identita_e_varianza],
-        margini=[Margin(stat=truth["t"].valore, crit=Z_UNI), Margin(stat=truth["t_ind"].valore, crit=Z_UNI)],
+        margini=[Margin(stat=truth["t"].valore, crit=Z_UNI_APPELLO),
+                 Margin(stat=truth["t_ind"].valore, crit=Z_UNI_APPELLO)],
         figure={"appaiati": figura})
 
 
@@ -1001,7 +1019,9 @@ def errore_e_media_condizionale(rng):
                 "slope_p": Numero(b_vero + cov_p / varx, 2), "slope_q": Numero(b_vero + cov_q / varx, 3),
                 **{f"x{i + 1}": Numero(v, 0) for i, v in enumerate(x)},
                 **{f"p{i + 1}": Numero(v, 2) for i, v in enumerate(q)},
-                **{f"ep{i + 1}": Numero(v, 2) for i, v in enumerate(e_p)}}
+                **{f"ep{i + 1}": Numero(v, 2) for i, v in enumerate(e_p)},
+                **{f"pe{i + 1}": Numero(v, 3) for i, v in enumerate(q * e_p)},
+                **{f"xpe{i + 1}": Numero(v, 3) for i, v in enumerate(x * q * e_p)}}
 
     def studente(_tabelle):
         """Rebuild the answers from the printed table."""

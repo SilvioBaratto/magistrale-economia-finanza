@@ -32,6 +32,7 @@ def it(x, d=4):
 # --- Esercizio 1 -----------------------------------------------------
 ADF_USA, ADF_AUS, ADF_CRIT = -0.686, -0.401, -3.43
 EG_STAT, EG_P = -3.779, 0.014
+ALPHA = 0.05
 G0, SE_G0 = 0.181332, 0.0784053          # costante dell'ECM
 LAM, SE_LAM = -0.144386, 0.0431124       # coefficiente di ecm_1
 G1, SE_G1 = 0.557456, 0.101152           # coefficiente di d_usa
@@ -137,7 +138,9 @@ F4_POINTS = """
 
 
 # =====================================================================
-#  Simulazioni (seme fissato) usate dalle figure 1 e 2
+#  Simulazione (seme fissato) usata dalle figure 1 e 2: serve solo a mostrare la
+#  forma della distribuzione nulla; nessun valore critico proprio e' mai
+#  disegnato, l'unico e' quello dato dal testo (ADF_CRIT).
 # =====================================================================
 def df_null(kind, T=122, R=20000, seed=SEED):
     """Distribuzione nulla della t di Dickey-Fuller, per simulazione.
@@ -161,25 +164,6 @@ def df_null(kind, T=122, R=20000, seed=SEED):
         s2 = e @ e / (n - X.shape[1])
         V = s2 * np.linalg.inv(X.T @ X)
         out[r] = b[-1] / np.sqrt(V[-1, -1])
-    return out
-
-
-def eg_null(T=122, R=20000, seed=SEED + 1):
-    """Distribuzione nulla della statistica di Engle-Granger (2 variabili)."""
-    rng = np.random.default_rng(seed)
-    out = np.empty(R)
-    for r in range(R):
-        x = np.cumsum(rng.standard_normal(T))
-        y = np.cumsum(rng.standard_normal(T))
-        X = np.column_stack([np.ones(T), x])
-        b, *_ = np.linalg.lstsq(X, y, rcond=None)
-        u = y - X @ b
-        du, ul = np.diff(u), u[:-1]
-        Z = ul[:, None]
-        bb, *_ = np.linalg.lstsq(Z, du, rcond=None)
-        e = du - Z @ bb
-        s2 = e @ e / (len(du) - 1)
-        out[r] = bb[0] / np.sqrt(s2 / (Z.T @ Z)[0, 0])
     return out
 
 
@@ -229,34 +213,23 @@ def d01():
 
     ax = axes[1]
     grid = np.linspace(-6.0, 2.5, 500)
-    crit = {}
     specs = [("none", es.GRAY, r"$\Delta y_t=\delta y_{t-1}+u_t$"),
              ("const", es.AMBER, r"$\Delta y_t=\alpha+\delta y_{t-1}+u_t$"),
              ("trend", es.TEAL, r"$\Delta y_t=\alpha+\gamma t+\delta y_{t-1}+u_t$")]
     peak = 0.0
     for kind, col, lab in specs:
-        sim = df_null(kind)
-        crit[kind] = np.quantile(sim, 0.05)
-        dens = kde(sim, grid)
+        dens = kde(df_null(kind), grid)
         peak = max(peak, dens.max())
         ax.plot(grid, dens, color=col, lw=1.4, label=lab)
-        ax.axvline(crit[kind], color=col, ls=":", lw=1.0, ymax=0.46)
     # Le densita' restano nella meta' bassa: la fascia libera in alto ospita
-    # legenda e didascalie, che prima coprivano curve e rette verticali.
+    # legenda e didascalia, che altrimenti coprirebbero curve e retta verticale.
     ax.set_ylim(0, peak * 2.25)
-    nomi = {"none": "senza deterministica", "const": "con costante",
-            "trend": "con costante e trend"}
-    for i, (kind, col, _) in enumerate(specs):
-        ax.annotate(f"{nomi[kind]}:  " + it(crit[kind], 2),
-                    xy=(0.015, 0.74 - 0.08 * i), xycoords="axes fraction",
-                    fontsize=8, color=col, ha="left", va="center",
-                    fontweight="bold", zorder=6)
     ax.axvline(ADF_CRIT, color=es.RED, lw=1.8, ymax=0.46)
-    ax.annotate("critico dato dal testo:  " + it(ADF_CRIT, 2),
-                xy=(0.015, 0.50), xycoords="axes fraction",
+    ax.annotate("critico dato dal testo\n(costante e trend):  " + it(ADF_CRIT, 2),
+                xy=(0.015, 0.56), xycoords="axes fraction",
                 ha="left", va="center", fontsize=8, color=es.RED,
                 fontweight="bold", zorder=6)
-    ax.set_title("B. Valori critici al 5%", loc="left")
+    ax.set_title("B. Distribuzione nulla", loc="left")
     ax.set_xlabel("statistica di Dickey-Fuller")
     ax.set_ylabel("densità")
     ax.set_yticks([])
@@ -266,7 +239,6 @@ def d01():
 
     fig.tight_layout()
     es.save(fig, OUT / "d01-specificazione-df.pdf")
-    return crit
 
 
 # =====================================================================
@@ -299,39 +271,29 @@ def d02():
     ax.legend(loc="upper left", fontsize=8.4, framealpha=1.0)
     es.commas(ax, "x", decimals=0)
 
+    # The residual test is decided on the p-value printed in the exam: the
+    # Engle-Granger distribution is not simulated, so no critical value of
+    # our own can be shown.
     ax = axes[1]
-    s = eg_null()
-    grid = np.linspace(-6.5, 1.0, 600)
-    dens = kde(s, grid)
-    q05 = np.quantile(s, 0.05)
-    psim = (s < EG_STAT).mean()
-    ax.plot(grid, dens, color=es.BLUE, lw=1.4,
-            label="densità di Engle-Granger (residui)")
-    ax.fill_between(grid, dens, color=es.BLUEBG)
-    m = grid <= q05
-    ax.fill_between(grid[m], dens[m], color=es.RED, alpha=0.30,
-                    label="regione di rifiuto al 5%")
-    m2 = grid <= EG_STAT
-    ax.fill_between(grid[m2], dens[m2], color=es.GREEN, alpha=0.45,
-                    label="coda oltre la statistica")
-    ax.vlines(EG_STAT, 0, 0.60 * dens.max(), color=es.GREEN, lw=2.0)
-    ax.annotate("residui:  " + it(EG_STAT, 3) + "  (p-value 1,4%)",
-                xy=(EG_STAT, 0.55 * dens.max()),
-                xytext=(-8, 0), textcoords="offset points", fontsize=8.5,
-                color=es.GREEN, fontweight="bold", ha="right", va="center",
-                zorder=6, bbox=dict(facecolor="white", alpha=0.92, edgecolor="none", pad=1.3))
-    ax.set_title("B. Residui della relazione di lungo periodo: la statistica cade nella regione di rifiuto",
-                 loc="left")
-    ax.set_xlabel("statistica del test di radice unitaria")
-    ax.set_ylabel("densità")
+    ax.barh([0], [100 * EG_P], height=0.5, color=es.GREEN, alpha=0.9,
+            label="p-value del test sui residui (dato dal testo)")
+    ax.axvline(100 * ALPHA, color=es.RED, ls="--", lw=1.4,
+               label="livello di significatività 5%")
+    ax.annotate(it(100 * EG_P, 1) + "%", xy=(100 * EG_P, 0), xytext=(5, 0),
+                textcoords="offset points", fontsize=9, color=es.GREEN,
+                fontweight="bold", va="center")
+    ax.set_title("B. Residui della relazione di lungo periodo: statistica " + it(EG_STAT, 3)
+                 + ", p-value sotto il 5%", loc="left")
+    ax.set_xlabel("p-value (%)")
     ax.set_yticks([])
-    ax.set_xlim(-6.5, 1.0)
+    ax.set_xlim(0, 100 * 1.4 * ALPHA)
+    ax.set_ylim(-0.6, 0.9)
+    ax.grid(axis="y", visible=False)
     ax.legend(loc="upper left", fontsize=8.2, framealpha=1.0)
     es.commas(ax, "x", decimals=0)
 
     fig.tight_layout()
     es.save(fig, OUT / "d02-cointegrazione.pdf")
-    return q05, psim
 
 
 # =====================================================================
@@ -370,38 +332,42 @@ def d04():
     fig, axes = plt.subplots(1, 2, figsize=(6.6, 3.1))
 
     ax = axes[0]
-    # PS4: lo stesso disequilibrio unitario ha impatto lam, lam(1+lam),
-    # lam(1+lam)^2; la quota riassorbita e' la somma cumulata.
-    quote = [100 * (1 - (1 + LAM) ** (k + 1)) for k in range(3)]
-    ax.bar(range(3), quote, color=es.BLUE, alpha=0.88, width=0.55)
+    # Disequilibrio osservato in t: la prima reazione e' nell'equazione di t+1
+    # (convenzione delle soluzioni ufficiali), quindi entro t+h la quota
+    # riassorbita e' 1-(1+lam)^h.
+    horizons = (1, 2, 3)
+    quote = [100 * (1 - (1 + LAM) ** h) for h in horizons]
+    ax.bar(range(len(horizons)), quote, color=es.BLUE, alpha=0.88, width=0.55)
     for k, q in enumerate(quote):
-        ax.annotate(it(q, 1) + "%", xy=(k, q), xytext=(0, 4),
+        ax.annotate(it(q, 2) + "%", xy=(k, q), xytext=(0, 4),
                     textcoords="offset points", ha="center", fontsize=8.4,
                     color=es.BLUE, fontweight="bold")
-    ax.set_xticks(range(3))
-    ax.set_xticklabels(["subito", "entro 1 periodo", "entro 2 periodi"], fontsize=7.8)
+    ax.set_xticks(range(len(horizons)))
+    ax.set_xticklabels([f"entro $t+{h}$" for h in horizons], fontsize=7.8)
     ax.set_ylim(0, 48)
     ax.set_title("A. Disequilibrio riassorbito", loc="left")
     ax.set_ylabel("% del disequilibrio iniziale")
     es.commas(ax, "y", decimals=0)
 
     h = np.arange(0, 25)
-    z0 = -1.0                                   # disequilibrio iniziale unitario
-    z = z0 * (1 + LAM) ** h
-    dz = LAM * z0 * (1 + LAM) ** h              # contributo al tasso di crescita
+    z0 = -1.0                                   # disequilibrio osservato in t: ecm_t = -1
+    z = z0 * (1 + LAM) ** h                     # ecm_{t+h}
+    steps = np.arange(1, 25)
+    # La spinta sulla crescita di t+h e' lam * ecm_{t+h-1}.
+    push = LAM * z0 * (1 + LAM) ** (steps - 1)
     ax = axes[1]
     ax.axhline(0, color=es.GRAY, lw=0.8)
     ax.plot(h, z, "o-", color=es.BLUE, lw=1.5, ms=3.6,
-            label=r"disequilibrio $z_{t+h}$  (parte da $-1$)")
-    ax.plot(h, dz, "s--", color=es.GREEN, lw=1.4, ms=3.4,
-            label=r"spinta sulla crescita  $\hat\lambda\,z_{t+h-1}>0$")
+            label=r"disequilibrio $z_{t+h}$  (in $t$ vale $-1$)")
+    ax.plot(steps, push, "s--", color=es.GREEN, lw=1.4, ms=3.4,
+            label=r"spinta sulla crescita di $t+h$:  $\hat\lambda\,z_{t+h-1}>0$")
     ax.annotate("la spinta resta positiva:\nl'Australia cresce di più",
-                xy=(3, dz[3]), xytext=(5.5, -0.72), textcoords="data",
+                xy=(3, push[2]), xytext=(5.5, -0.62), textcoords="data",
                 fontsize=8, color=es.GREEN, fontweight="bold", zorder=6,
                 ha="left", va="center",
                 arrowprops=dict(arrowstyle="->", color=es.GREEN, lw=0.8))
     ax.set_title("B. Il segno del meccanismo di correzione", loc="left")
-    ax.set_xlabel("trimestri dopo lo shock ($h$)")
+    ax.set_xlabel("trimestri dopo il disequilibrio osservato in $t$ ($h$)")
     ax.set_ylabel("scostamento dall'equilibrio")
     ax.legend(loc="lower right", fontsize=7.6, framealpha=1.0)
     es.commas(ax, "y", decimals=1)
@@ -422,7 +388,7 @@ def d05():
         ax.set_xticks(range(0, K + 1, 5))
         ax.set_xlim(0.2, K + 0.8)
         ax.legend(loc="upper right", fontsize=7.4)
-    axes[0].annotate("ritardi 1 e 2 fuori banda,\npoi decadimento",
+    axes[0].annotate("ritardi 1 e 2 fuori banda,\npoi dentro le bande",
                      xy=(2, ACF_DUSA[1]), xytext=(26, 6),
                      textcoords="offset points", fontsize=8, color=es.RED,
                      fontweight="bold",
@@ -608,12 +574,18 @@ def d10():
     fig, axes = plt.subplots(1, 2, figsize=(6.8, 3.0))
     ax = axes[0]
     hrs = np.linspace(0, 12, 100)
-    ax.plot(hrs, b2 + 2 * b3 * hrs, color=es.GRAY, lw=1.3, ls="--",
+    ax.plot(hrs, b2 + 2 * b3 * hrs, color=es.BLUE, lw=1.8,
             label=r"stima puntuale $\hat\beta_2+2\hat\beta_3\,\mathrm{hrsemp}$")
-    ax.plot(hrs, np.full_like(hrs, b2), color=es.BLUE, lw=1.8,
-            label=r"effetto costante $\hat\beta_2=$ " + it(b2, 4))
+    # In the quadratic model b2 is the marginal effect at hrsemp = 0, not a
+    # constant slope: it is drawn as a single point on the curve.
+    ax.plot([0], [b2], "o", color=es.RED, ms=6, zorder=5,
+            label=r"$\hat\beta_2=$ " + it(b2, 4) + ": effetto a hrsemp = 0")
     ax.axhline(0, color=es.GRAY, lw=0.8)
-    ax.set_title("A. Effetto marginale di hrsemp", loc="left")
+    zero_effect = -b2 / (2 * b3)
+    ax.annotate("si annulla in hrsemp = " + it(zero_effect, 2), xy=(zero_effect, 0),
+                xytext=(14, -22), textcoords="offset points", fontsize=7.6,
+                color=es.GRAY, arrowprops=dict(arrowstyle="->", color=es.GRAY, lw=0.8))
+    ax.set_title("A. Effetto marginale stimato di hrsemp", loc="left")
     ax.set_xlabel("hrsemp (ore di formazione per addetto)")
     ax.set_ylabel("effetto marginale su scrap")
     ax.set_ylim(-0.013, 0.021)

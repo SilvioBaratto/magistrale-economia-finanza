@@ -20,8 +20,8 @@ from matplotlib.patches import Rectangle
 
 
 def it(v, d=4):
-    """Numero in formato italiano (virgola decimale)."""
-    return f"{v:.{d}f}".replace(".", ",")
+    """Format `v` with a decimal comma and a typographic minus sign."""
+    return f"{v:.{d}f}".replace(".", ",").replace("-", "−")
 
 
 # ====================================================================== dati
@@ -287,8 +287,8 @@ def d08():
 # ==================================== D9 -- ECM: assorbimento cumulato del disequilibrio
 def d09():
     phi = 1 + LAM
-    labels = ["subito", "dopo 1\nperiodo", "dopo 2\nperiodi", "dopo 3\nperiodi"]
-    cum = [100 * (1 - phi ** (k + 1)) for k in range(len(labels))]
+    labels = [f"$h={h}$" for h in range(1, 5)]
+    cum = [100 * (1 - phi ** h) for h in range(1, len(labels) + 1)]
     fig, ax = plt.subplots(figsize=(6.1, 3.0))
     bars = ax.bar(labels, cum, width=0.55, color=es.BLUE, alpha=0.8,
                   edgecolor=es.BLUE, lw=0.8)
@@ -301,7 +301,9 @@ def d09():
                 textcoords="offset points", ha="right", fontsize=8.5, color=es.RED)
     ax.set_ylim(0, 100)
     ax.set_ylabel("quota del disequilibrio assorbita (%)")
-    ax.set_title("assorbimento cumulato con $\\hat\\lambda$ = $-$0,5032", loc="left")
+    ax.set_xlabel("aggiustamenti dopo il disequilibrio in $t-1$ ($h=1$ è quello di $t$)")
+    ax.set_title("assorbimento cumulato $1-(1+\\hat\\lambda)^h$, con $\\hat\\lambda$ = $-$0,5032",
+                 loc="left")
     es.commas(ax, "y", decimals=0)
     ax.grid(axis="x", visible=False)
     fig.tight_layout()

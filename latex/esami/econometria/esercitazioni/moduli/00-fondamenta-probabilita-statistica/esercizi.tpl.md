@@ -143,39 +143,59 @@
 <!-- /ex -->
 
 <!-- ex e00_12 -->
-# Esercizio 12 — Prima e dopo il corso: dati appaiati e covarianza *(livello appello)*
+# Esercizio 12 — Prima e dopo il corso: dati appaiati e covarianza *(livello d'appello)*
 
 > [!abstract] Dati
-> Per $n={{e00_12.n}}$ operai si è misurata la produttività (pezzi all'ora) prima e dopo un corso di formazione. Le due misure riguardano gli stessi operai (dati appaiati). Le statistiche descrittive sono nella tabella; la covarianza campionaria fra le due misure vale ${{e00_12.cov|m}}$. Varianze e covarianza usano lo stesso divisore, $n-1$.
+> Per $n={{e00_12.n}}$ operai si è misurata la produttività (pezzi all'ora) prima e dopo un corso di formazione. Le due misure riguardano gli stessi operai (dati appaiati). Le statistiche descrittive sono nella tabella; la covarianza campionaria fra le due misure vale ${{e00_12.cov|m}}$. Varianze e covarianza usano lo stesso divisore, $n-1$. Salvo diversa indicazione i test sono al livello del 5\%.
 >
 > {{e00_12.tab.stat}}
->
-> Sia $D=\text{dopo}-\text{prima}$, con media $\bar d=\bar y_{\text{dopo}}-\bar y_{\text{prima}}$ e varianza $s_d^2=s_{\text{dopo}}^2+s_{\text{prima}}^2-2\,s_{\text{dopo},\text{prima}}$. La statistica è $t=\bar d/(s_d/\sqrt{n})$, approssimativamente $N(0,\,1)$ perché $n$ è grande.
 
 > [!question] Testo della domanda
-> **Domanda 12 *(4 punti)*.** **(a)** Quanto vale $\bar d$? **(b)** Quanto vale il coefficiente di correlazione fra le due misure? **(c)** Quanto vale la deviazione standard $s_d$ delle differenze? **(d)** Quanto vale la statistica $t$? **(e)** Al livello del 5\%, si decida se rifiutare o non rifiutare $H_0:\mu_D=0$ contro $H_1:\mu_D>0$ (il corso aumenta la produttività), con valore critico $1{,}64$. **(f)** Un collega tratta le due misure come campioni indipendenti, cioè pone la covarianza uguale a zero, e calcola la statistica $t$ con $s_d^2=s_{\text{dopo}}^2+s_{\text{prima}}^2$: quanto vale la sua $t$? **(g)** Con la statistica di (f), si decida se rifiutare o non rifiutare $H_0$ contro $H_1:\mu_D>0$ (valore critico $1{,}64$).
+> **Domanda 12 *(4 punti)*.** Possiamo affermare che il corso di formazione abbia aumentato la produttività media? Si definisca un opportuno sistema di ipotesi e si motivi la risposta. Si dica inoltre se la conclusione cambierebbe trattando le due misure come campioni indipendenti, cioè ignorando la covarianza.
+>
+> <!-- Sia $D=\text{dopo}-\text{prima}$, con media $\bar d=\bar y_{\text{dopo}}-\bar y_{\text{prima}}$ e varianza $s_d^2=s_{\text{dopo}}^2+s_{\text{prima}}^2-2\,s_{\text{dopo},\text{prima}}$. La statistica è $t=\bar d/(s_d/\sqrt{n})$, approssimativamente $N(0,\,1)$ perché $n$ è grande. -->
+> <!-- (a) Quanto vale $\bar d$? -->
+> <!-- (b) Quanto vale il coefficiente di correlazione fra le due misure? -->
+> <!-- (c) Quanto vale la deviazione standard $s_d$ delle differenze? -->
+> <!-- (d) Quanto vale la statistica $t$? -->
+> <!-- (e) Al livello del 5\%, si decida se rifiutare o non rifiutare $H_0:\mu_D=0$ contro $H_1:\mu_D>0$ (il corso aumenta la produttività), con valore critico $1{,}645$. -->
+> <!-- (f) Un collega tratta le due misure come campioni indipendenti, cioè pone la covarianza uguale a zero, e calcola la statistica $t$ con $s_d^2=s_{\text{dopo}}^2+s_{\text{prima}}^2$: quanto vale la sua $t$? -->
+> <!-- (g) Con la statistica di (f), si decida se rifiutare o non rifiutare $H_0$ contro $H_1:\mu_D>0$ (valore critico $1{,}645$). -->
 <!-- /ex -->
 
 <!-- ex e00_13 -->
-# Esercizio 13 — Errore e media condizionale: l'incorrelazione non basta *(livello appello)*
+# Esercizio 13 — Errore e media condizionale: l'incorrelazione non basta *(livello d'appello)*
 
 > [!abstract] Dati
 > Si considera il modello $Y=\alpha+\beta X+\epsilon$ con $\alpha={{e00_13.alpha|m}}$ e $\beta={{e00_13.beta|m}}$ (valori veri). La variabile $X$ ha la distribuzione della tabella. Per l'errore $\epsilon$ si confrontano due modelli, P e Q, che differiscono solo per la media condizionale $E[\epsilon\mid X=x]$.
 >
 > {{e00_13.tab.distr}}
->
-> Le medie condizionali permettono di calcolare $E[\epsilon]=\sum_x P(X=x)\,E[\epsilon\mid X=x]$ e $E[X\epsilon]=\sum_x x\,P(X=x)\,E[\epsilon\mid X=x]$; poi $\text{Cov}(X,\epsilon)=E[X\epsilon]-E[X]\,E[\epsilon]$. La pendenza della retta di regressione nella popolazione è $\text{Cov}(X,Y)/\text{Var}(X)$.
 
 > [!question] Testo della domanda
-> **Domanda 13 *(4 punti)*.** Nel modello P: **(a)** quanto vale $E[\epsilon]$? **(b)** Quanto vale $\text{Cov}(X,\epsilon)$? **(c)** L'errore ha media condizionale nulla, $E[\epsilon\mid X=x]=0$ per ogni $x$? Si risponda sì o no. **(d)** Di quanto varia $E[Y\mid X]$ quando $X$ passa da ${{e00_13.xa}}$ a ${{e00_13.xb}}$? Nel modello Q: **(e)** quanto vale $\text{Cov}(X,\epsilon)$? **(f)** Quanto vale la differenza $\text{Cov}(X,Y)/\text{Var}(X)-\beta$?
+> **Domanda 13 *(4 punti)*.** Nel modello P, l'errore è incorrelato con $X$? Possiamo concludere che $E[\epsilon\mid X]=0$ e che $\beta$ misuri l'effetto di $X$ su $Y$? Si motivi la risposta. Nel modello Q, possiamo affermare che la pendenza della retta di regressione nella popolazione sia uguale a $\beta$? Si motivi la risposta.
+>
+> <!-- Le medie condizionali permettono di calcolare $E[\epsilon]=\sum_x P(X=x)\,E[\epsilon\mid X=x]$ e $E[X\epsilon]=\sum_x x\,P(X=x)\,E[\epsilon\mid X=x]$; poi $\text{Cov}(X,\epsilon)=E[X\epsilon]-E[X]\,E[\epsilon]$. La pendenza della retta di regressione nella popolazione è $\text{Cov}(X,Y)/\text{Var}(X)$. -->
+> <!-- Nel modello P: (a) quanto vale $E[\epsilon]$? -->
+> <!-- (b) Quanto vale $\text{Cov}(X,\epsilon)$? -->
+> <!-- (c) L'errore ha media condizionale nulla, $E[\epsilon\mid X=x]=0$ per ogni $x$? Si risponda sì o no. -->
+> <!-- (d) Di quanto varia $E[Y\mid X]$ quando $X$ passa da ${{e00_13.xa}}$ a ${{e00_13.xb}}$? -->
+> <!-- Nel modello Q: (e) quanto vale $\text{Cov}(X,\epsilon)$? -->
+> <!-- (f) Quanto vale la differenza $\text{Cov}(X,Y)/\text{Var}(X)-\beta$? -->
 <!-- /ex -->
 
 <!-- ex e00_14 -->
-# Esercizio 14 — Alunni della stessa classe: osservazioni non indipendenti *(livello appello)*
+# Esercizio 14 — Alunni della stessa classe: osservazioni non indipendenti *(livello d'appello)*
 
 > [!abstract] Dati
-> Un insegnante vuole sapere se il punteggio medio $\mu$ della sua scuola in un test differisce dalla media nazionale $\mu_0={{e00_14.mu0|m}}$. Misura $n={{e00_14.n|m}}$ alunni della stessa classe, invece di alunni scelti a caso in tutta la scuola. Ogni punteggio $Y_i$ ha deviazione standard $\sigma={{e00_14.sigma|m}}$ e due alunni qualsiasi della stessa classe hanno punteggi con correlazione $\rho={{e00_14.rho|m}}$ (effetto classe). La media del campione è $\bar y={{e00_14.ybar|m}}$. Si consideri $\bar Y$ approssimativamente normale.
+> Un insegnante vuole sapere se il punteggio medio $\mu$ della sua scuola in un test differisce dalla media nazionale $\mu_0={{e00_14.mu0|m}}$. Misura $n={{e00_14.n|m}}$ alunni della stessa classe, invece di alunni scelti a caso in tutta la scuola. Ogni punteggio $Y_i$ ha valore atteso $\mu$ e deviazione standard $\sigma={{e00_14.sigma|m}}$, e due alunni qualsiasi della stessa classe hanno punteggi con correlazione $\rho={{e00_14.rho|m}}$ (effetto classe). La media del campione è $\bar y={{e00_14.ybar|m}}$. Si consideri $\bar Y$ approssimativamente normale. Salvo diversa indicazione i test sono al livello del 5\%.
 
 > [!question] Testo della domanda
-> **Domanda 14 *(4 punti)*.** **(a)** Se i punteggi fossero un campione casuale semplice, cioè indipendenti, quanto varrebbe l'errore standard di $\bar Y$, $\sigma/\sqrt{n}$? **(b)** Con la correlazione $\rho$, $\bar Y$ è ancora uno stimatore corretto di $\mu$? Si risponda sì o no. **(c)** Quanto vale $\text{Var}(Y_1+\dots+Y_n)$ con correlazione $\rho$ fra ogni coppia di alunni? **(d)** Quanto vale l'errore standard di $\bar Y$ con la correlazione? **(e)** Al livello del 5\%, con $H_0:\mu=\mu_0$ contro $H_1:\mu\neq\mu_0$ e valore critico $1{,}96$, si decida se rifiutare o non rifiutare $H_0$ usando l'errore standard di (a). **(f)** Si decida se rifiutare o non rifiutare $H_0$, alle stesse condizioni, usando l'errore standard di (d).
+> **Domanda 14 *(4 punti)*.** L'insegnante conclude, trattando i punteggi come un campione casuale semplice, che il punteggio medio della sua scuola differisce dalla media nazionale. Possiamo ritenere affidabile questa conclusione? Si definisca un opportuno sistema di ipotesi e si motivi la risposta.
+>
+> <!-- (a) Se i punteggi fossero un campione casuale semplice, cioè indipendenti, quanto varrebbe l'errore standard di $\bar Y$, $\sigma/\sqrt{n}$? -->
+> <!-- (b) Con la correlazione $\rho$, $\bar Y$ è ancora uno stimatore corretto di $\mu$? Si risponda sì o no. -->
+> <!-- (c) Quanto vale $\text{Var}(Y_1+\dots+Y_n)$ con correlazione $\rho$ fra ogni coppia di alunni? -->
+> <!-- (d) Quanto vale l'errore standard di $\bar Y$ con la correlazione? -->
+> <!-- (e) Al livello del 5\%, con $H_0:\mu=\mu_0$ contro $H_1:\mu\neq\mu_0$ e valore critico $1{,}96$, si decida se rifiutare o non rifiutare $H_0$ usando l'errore standard di (a). -->
+> <!-- (f) Si decida se rifiutare o non rifiutare $H_0$, alle stesse condizioni, usando l'errore standard di (d). -->
 <!-- /ex -->

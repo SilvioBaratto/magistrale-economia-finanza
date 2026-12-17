@@ -8,20 +8,21 @@ from scipy.special import expit
 from statsmodels.stats.diagnostic import het_breuschpagan
 from statsmodels.tsa.stattools import acf, adfuller, coint, pacf
 
-from esercitazioni.lib import figs
+from esercitazioni.lib import config, figs
 from esercitazioni.lib.bank import Draft, Margin, Numero, Quesito, exercise
 from esercitazioni.lib.gretl import ols_table, parse_table
 
 TITOLO = "Appello simulato 3"
 
-# Normal quantile the exam texts fix for a two-sided test at 5%.
+# Normal quantiles of the solutions: two-sided 5% and one-sided 5%. The exam text never states them.
 Z = 1.96
+Z_UNI = 1.645
 
 ALFA = 0.05
 
-# Dickey-Fuller critical values the exam texts hand out: constant only, constant and trend.
-DF_C = -2.38
-DF_T = -3.43
+# Dickey-Fuller critical values the exam text hands out: constant only, constant and trend.
+DF_C = config.ADF_CRIT_COSTANTE
+DF_T = config.ADF_CRIT_TREND
 
 # MacKinnon asymptotic 5% value with constant and trend: the margins are also checked against it,
 # so that the decision does not depend on which convention a reader applies.
@@ -41,6 +42,11 @@ def _decide(t):
     return "rifiuta" if abs(t) > Z else "non rifiuta"
 
 
+def _decide_sinistra(t):
+    """Return the left-tailed decision at 5% for a t ratio, in the words of the exam."""
+    return "rifiuta" if t < -Z_UNI else "non rifiuta"
+
+
 def _df(t, crit):
     """Return the one-sided Dickey-Fuller decision, in the words of the exam."""
     return "rifiuta" if t < crit else "non rifiuta"
@@ -54,16 +60,6 @@ def _dec_p(p):
 def _sig(x, cifre=6):
     """Return ``x`` as a Numero with ``cifre`` significant digits, as a printed table shows it."""
     return Numero(x, max(0, cifre - 1 - int(np.floor(np.log10(abs(x))))))
-
-
-def _cov4(c):
-    """Round a covariance to the four significant digits the text prints."""
-    return float(f"{c:.4g}")
-
-
-def _decimali(c, cifre=4):
-    """Return the decimals that show ``c`` with ``cifre`` significant digits."""
-    return max(0, cifre - 1 - int(np.floor(np.log10(abs(c)))))
 
 
 def _virgola(x, decimali):
@@ -101,13 +97,14 @@ def _campiona(g, genera, accetta, tentativi=4000):
     raise RuntimeError("nessun campione accettabile")
 
 
-def _fit_robusto(y, X, nomi):
+def _fit_robusto(y, X, nomi, dipendente):
     """Fit OLS with HC1 standard errors and t-based p-values; return the result and its table.
 
     HC1 is the variant gretl and Stata print by default, and the one of the exam texts.
+    ``dipendente`` is the name printed on the "Variabile dipendente" line of the table.
     """
     res = sm.OLS(y, X).fit(cov_type="HC1", use_t=True)
-    return res, ols_table(res, labels=nomi, stats=("n", "r2"))
+    return res, ols_table(res, labels=nomi, stats=("n", "r2"), dipendente=dipendente)
 
 
 def _sandwich(X, e):
@@ -205,7 +202,7 @@ def _figura_serie(path, serie, titoli, rette=False):
 
 def _formazione():
     """Return the settings of the first exercise: sample size, profiles, claims and units."""
-    return SimpleNamespace(n=400, ore_a=6, ore_b=20, ore3=10, riv3=25, s0=5, giornata=8, c6=0.30)
+    return SimpleNamespace(n=400, ore_a=6, ore_b=20, ore3=10, riv3=5, s0=5, giornata=8, c6=0.30)
 
 
 @exercise("a03_01", modulo=10, livello=3, punti=19,
@@ -233,35 +230,34 @@ def formazione_e_scarto(rng):
         # the clip keeps a defect rate of the order of the whole production out of the sample.
         y = mu + 0.15 * np.exp(3.0 * (mu - 1.25)) * np.clip(g.normal(0.0, 1.0, n), -2.5, 2.5)
         X1 = sm.add_constant(np.column_stack([fin, ore, ore * fin]))
-        m1, tab1 = _fit_robusto(y, X1, nomi1)
+        m1, tab1 = _fit_robusto(y, X1, nomi1, "l_scarto")
         X2 = np.column_stack([X1, lv])
-        m2, tab2 = _fit_robusto(y, X2, nomi2)
-        aux, tab_aux = _fit_robusto(lv, X1, nomi1)
+        m2, tab2 = _fit_robusto(y, X2, nomi2, "l_scarto")
+        aux, tab_aux = _fit_robusto(lv, X1, nomi1, "l_vendite")
         ols = sm.OLS(y, X1).fit()
         return SimpleNamespace(m1=m1, m2=m2, aux=aux, X1=X1, y=y, tab1=tab1, tab2=tab2,
                                tab_aux=tab_aux, ols=ols)
 
     def esito(s):
         """Return the answers of a draw from its full-precision rows, to filter the draws."""
-        return answers(_righe(s.m1, nomi1), _righe(s.m2, nomi2), _righe(s.aux, nomi1), covs_di(s))
+        return answers(_righe(s.m1, nomi1), _righe(s.m2, nomi2), _righe(s.aux, nomi1), se_comb_di(s))
 
-    def covs_di(s):
-        """Return the three covariances of the text, rounded as printed."""
-        v = s.m1.cov_params()
-        return {"12": _cov4(v[1, 2]), "13": _cov4(v[1, 3]), "23": _cov4(v[2, 3])}
+    def se_comb_di(s):
+        """Return the robust standard error of the A-minus-B log gap, rounded as the text prints it."""
+        pesi = np.array([0.0, 1.0, k.ore_a - k.ore_b, k.ore_a])
+        return round(float(np.sqrt(pesi @ s.m1.cov_params() @ pesi)), 4)
 
-    def answers(r1, r2, ra, c):
-        """Return every answer from the printed rows of the three tables and the text's covariances."""
+    def answers(r1, r2, ra, se_comb):
+        """Return every answer from the printed rows of the three tables and the text's standard error."""
         b1, b2, b3 = (r1[q]["coef"] for q in ("fin", "ore", "ore_fin"))
         s1, s2, s3 = (r1[q]["se"] for q in ("fin", "ore", "ore_fin"))
         dh = k.ore_a - k.ore_b
         diff = b1 + dh * b2 + k.ore_a * b3
-        var = ((s1 ** 2) + (dh * s2) ** 2 + (k.ore_a * s3) ** 2
-               + 2 * (dh * c["12"] + k.ore_a * c["13"] + dh * k.ore_a * c["23"]))
-        se = np.sqrt(var)
+        # The covariances are not printed, so a student who builds the standard error from the
+        # table alone gets this value instead of the combination's.
         se_ing = np.sqrt(s1 ** 2 + (dh * s2) ** 2 + (k.ore_a * s3) ** 2)
+        t_diff = diff / se_comb
         stima3 = 100 * k.ore3 * b2
-        se3 = 100 * k.ore3 * s2
         t3 = (k.ore3 * b2 + k.riv3 / 100) / (k.ore3 * s2)
         b2m, s2m = r2["ore"]["coef"], r2["ore"]["se"]
         b_lv, t_lv = r2["l_vendite"]["coef"], r2["l_vendite"]["t"]
@@ -272,19 +268,24 @@ def formazione_e_scarto(rng):
         return {
             "b1": _sig(b1), "b2": _sig(b2), "b3": _sig(b3), "s1": _sig(s1), "s2": _sig(s2),
             "s3": _sig(s3), "eff_fin": Numero(100 * (b2 + b3), 2), "eff_nofin": Numero(100 * b2, 2),
+            "eff_fin_esatto": Numero(100 * np.expm1(b2 + b3), 2),
+            "eff_nofin_esatto": Numero(100 * np.expm1(b2), 2),
             "t_b3": Numero(r1["ore_fin"]["t"], 2), "dec_b3": _decide(r1["ore_fin"]["t"]),
             "dh": Numero(dh, 0), "diff": _sig(diff, 4), "diff_pct": Numero(100 * diff, 2),
-            "var_diff": _sig(var, 4), "se_diff": Numero(100 * se, 2), "se_ing": Numero(100 * se_ing, 2),
-            "ic_lo": Numero(100 * (diff - Z * se), 2), "ic_hi": Numero(100 * (diff + Z * se), 2),
-            "t_diff": Numero(diff / se, 2), "dec_diff": _decide(diff / se),
-            "stima3": Numero(stima3, 2), "se3": Numero(se3, 2), "t3": Numero(t3, 2),
-            "dec3": _decide(t3), "beta2_riv": Numero(-k.riv3 / (100 * k.ore3), 4),
+            "se_ing": Numero(se_ing, 4),
+            "ic_lo": Numero(100 * (diff - Z * se_comb), 2), "ic_hi": Numero(100 * (diff + Z * se_comb), 2),
+            "t_diff": Numero(t_diff, 2), "dec_diff": _decide(t_diff),
+            "stima3": Numero(stima3, 2), "stima3_esatto": Numero(100 * np.expm1(k.ore3 * b2), 2),
+            "t3": Numero(t3, 2), "dec3": _decide_sinistra(t3),
+            "beta2_riv": Numero(-k.riv3 / (100 * k.ore3), 4),
             "b2_m1": _sig(b2), "b2_m2": _sig(b2m), "cambio": Numero(100 * (b2 - b2m), 2),
+            "ore_m2": Numero(100 * b2m, 2),
             "b_lv": _sig(b_lv), "t_lv": Numero(t_lv, 2), "dec_lv": _decide(t_lv),
             "delta": _sig(delta), "t_delta": Numero(t_delta, 2),
             "prodotto": Numero(100 * b_lv * delta, 2),
             "distorto": "sì" if abs(t_lv) > Z and abs(t_delta) > Z else "no",
             "b2p": _sig(b2m), "s2p": _sig(s2m), "eff6": Numero(eff6, 3), "se6": Numero(se6, 3),
+            "eff6_esatto": Numero(k.s0 * np.expm1(k.giornata * b2m), 3),
             "t6": Numero(t6, 2), "dec6": _decide(t6),
             "t6_ora": Numero((eff6 / k.giornata + k.c6) / (se6 / k.giornata), 1),
             "beta6_riv": Numero(-k.c6 / (k.giornata * k.s0), 5),
@@ -298,7 +299,7 @@ def formazione_e_scarto(rng):
         t6_ignora = (r["eff6"].valore / k.giornata + k.c6) / (r["se6"].valore / k.giornata)
         return (r["dec_b3"] == "rifiuta" and abs(r["t_b3"].valore) > 2.4
                 and r["dec_diff"] == "non rifiuta" and abs(r["t_diff"].valore) < 1.5
-                and r["dec3"] == "rifiuta" and abs(r["t3"].valore) > 2.4
+                and r["dec3"] == "rifiuta" and _lontano(r["t3"].valore, -Z_UNI)
                 and r["dec_lv"] == "rifiuta" and r["distorto"] == "sì"
                 and abs(r["t_delta"].valore) > 2.4 and abs(r["cambio"].valore) > 0.4
                 and r["dec6"] == "non rifiuta" and abs(r["t6"].valore) < 1.4
@@ -307,18 +308,17 @@ def formazione_e_scarto(rng):
                 and het_breuschpagan(s.ols.resid, s.X1)[1] < 1e-4)
 
     s = _campiona(rng, genera, accetta)
-    covs = covs_di(s)
+    se_comb = se_comb_di(s)
     r1, r2, ra = _righe(s.m1, nomi1), _righe(s.m2, nomi2), _righe(s.aux, nomi1)
     q = _quartili(s.ols.fittedvalues, s.ols.resid)
-    verita = answers(r1, r2, ra, covs)
-    verita.update({"omo": "no", "usuali": "no", "rapporto": Numero(q[3] / q[0], 1),
-                   "sd1": Numero(q[0], 3), "sd4": Numero(q[3], 3)})
+    verita = answers(r1, r2, ra, se_comb)
+    verita.update({"omo": "no", "esog": "no", "usuali": "no"})
     tabelle = {"m1": s.tab1, "m2": s.tab2, "aux": s.tab_aux}
 
     def studente(tab):
-        """Rebuild the answers from the three printed tables and the covariances of the text."""
-        out = answers(tab["m1"].rows, tab["m2"].rows, tab["aux"].rows, covs)
-        out.update({key: verita[key] for key in ("omo", "usuali", "rapporto", "sd1", "sd4")})
+        """Rebuild the answers from the three printed tables and the standard error of the text."""
+        out = answers(tab["m1"].rows, tab["m2"].rows, tab["aux"].rows, se_comb)
+        out.update({key: verita[key] for key in ("omo", "esog", "usuali")})
         return out
 
     def stampato():
@@ -364,11 +364,16 @@ def formazione_e_scarto(rng):
         esatto = k.s0 * (np.exp(k.giornata * s.m2.params[2]) - 1)
         return abs(esatto - verita["eff6"].valore) < 0.1 * abs(verita["eff6"].valore)
 
+    def soglie_esatte_concordano(_risposte):
+        """Check that converting each claim exactly, not to first order, leaves its decision unchanged."""
+        t3_esatto = (k.ore3 * s.m1.params[2] - np.log(1 - k.riv3 / 100)) / (k.ore3 * s.m1.bse[2])
+        t6_esatto = (k.giornata * s.m2.params[2] - np.log(1 - k.c6 / k.s0)) / (k.giornata * s.m2.bse[2])
+        return t3_esatto < -Z_UNI and abs(t6_esatto) < Z
+
     def ventaglio(_risposte):
         """Check that the residual spread grows with the fitted values, in every sense."""
         c = np.corrcoef(np.abs(s.ols.resid), s.ols.fittedvalues)[0, 1]
-        return (verita["rapporto"].valore > 2.5 and c > 0.3
-                and het_breuschpagan(s.ols.resid, s.X1)[1] < 1e-4)
+        return q[3] / q[0] > 2.5 and c > 0.3 and het_breuschpagan(s.ols.resid, s.X1)[1] < 1e-4
 
     def figura_residui(path):
         """Draw the residuals of Model 1 against its fitted values, as in the exam figure."""
@@ -428,25 +433,9 @@ def formazione_e_scarto(rng):
         es.save(fig, path)
 
     def figura_affermazione(path):
-        """Draw the interval for the effect of the extra hours, with the claim as the null value."""
+        """Draw the t ratio of the claim against the left rejection region of the one-sided test."""
         es, _ = _stile()
-        v = stampato()
-        err = v["se3"].valore
-        fig, _ax = es.ci_line(v["stima3"].valore, v["stima3"].valore - Z * err,
-                              v["stima3"].valore + Z * err, h0=-float(k.riv3), decimals=1,
-                              xlabel="variazione attesa dello scarto per le ore in più, in %")
-        es.save(fig, path)
-
-    def figura_quartili(path):
-        """Draw the spread of the residuals in each quartile of the fitted values."""
-        es, plt = _stile()
-        fig, ax = plt.subplots(figsize=(6.1, 2.6))
-        pos = np.arange(4)
-        ax.bar(pos, q, 0.5, color=[es.BLUE, es.BLUE, es.RED, es.RED])
-        ax.set_xticks(pos, ["1°", "2°", "3°", "4°"])
-        ax.set_xlabel(r"quartile dei valori predetti")
-        ax.set_ylabel("deviazione standard dei residui")
-        es.commas(ax)
+        fig, _ax = es.dist_test("z", stat=stampato()["t3"].valore, crit=Z_UNI, tail="left")
         es.save(fig, path)
 
     def figura_confronto(path):
@@ -469,37 +458,39 @@ def formazione_e_scarto(rng):
         es.save(fig, path)
 
     margini = [Margin(stat=r1["ore_fin"]["t"], crit=Z), Margin(stat=verita["t_diff"].valore, crit=Z),
-               Margin(stat=verita["t3"].valore, crit=Z), Margin(stat=r2["l_vendite"]["t"], crit=Z),
+               Margin(stat=verita["t3"].valore, crit=-Z_UNI), Margin(stat=r2["l_vendite"]["t"], crit=Z),
                Margin(stat=ra["ore"]["t"], crit=Z), Margin(stat=verita["t6"].valore, crit=Z)]
     return Draft(
         dati=None,
         parametri={"n": Numero(n, 0), "ore_a": Numero(k.ore_a, 0), "ore_b": Numero(k.ore_b, 0),
-                   "c12": Numero(covs["12"], _decimali(covs["12"])),
-                   "c13": Numero(covs["13"], _decimali(covs["13"])),
-                   "c23": Numero(covs["23"], _decimali(covs["23"])),
+                   "se_comb": Numero(se_comb, 4),
                    "ore3": Numero(k.ore3, 0), "riv3": Numero(k.riv3, 0), "s0": Numero(k.s0, 0),
                    "giornata": Numero(k.giornata, 0), "c6": Numero(k.c6, 2)},
         tabelle=tabelle, risposte=verita, studente=studente,
         quesiti={"d1a": Quesito("eff_fin"), "d1b": Quesito("eff_nofin"), "d1c": Quesito("dec_b3"),
-                 "d2a": Quesito("diff_pct"), "d2b": Quesito("se_diff"), "d2c": Quesito("dec_diff"),
+                 "d2a": Quesito("diff"), "d2b": Quesito("dec_diff"),
                  "d3a": Quesito("t3"), "d3b": Quesito("dec3"),
-                 "d4a": Quesito("omo"), "d4b": Quesito("usuali"),
+                 "d4a": Quesito("omo"), "d4b": Quesito("esog"), "d4c": Quesito("usuali"),
                  "d5a": Quesito("cambio"), "d5b": Quesito("dec_lv"), "d5c": Quesito("distorto"),
                  "d6a": Quesito("eff6"), "d6b": Quesito("dec6")},
-        attese=[sandwich_coerente, identita_omessa, derivata_coerente, conversioni_coerenti, ventaglio,
+        attese=[sandwich_coerente, identita_omessa, derivata_coerente, conversioni_coerenti,
+                soglie_esatte_concordano, ventaglio,
                 lambda r: r["eff_fin"].valore < r["eff_nofin"].valore < 0,
                 lambda r: abs(r["cambio"].valore - r["prodotto"].valore) < 0.006],
         margini=margini,
         figure={"residui": figura_residui, "effetto": figura_effetto, "profili": figura_profili,
-                "affermazione": figura_affermazione, "quartili": figura_quartili,
-                "confronto": figura_confronto, "giornata": figura_giornata})
+                "affermazione": figura_affermazione, "confronto": figura_confronto,
+                "giornata": figura_giornata})
 
 
 def _correlogramma(path, a, p, n):
-    """Draw the ACF (top) and PACF (bottom) with the 95% bands, as in the exam figures."""
+    """Draw the ACF (top) and PACF (bottom) with the 95% bands, as in the exam figures.
+
+    Every bar has the same colour: marking the ones outside the band would answer the question.
+    """
     es, plt = _stile()
     fig, axs = plt.subplots(2, 1, figsize=(6.1, 3.7), sharex=True)
-    es.acf_pacf(a, p, n=n, axes=[axs[0], axs[1]])
+    es.acf_pacf(a, p, n=n, axes=[axs[0], axs[1]], mark_outside_band=False)
     axs[1].set_xticks(np.arange(2, len(a) + 1, 2))
     fig.subplots_adjust(hspace=0.25)
     es.save(fig, path)
@@ -512,10 +503,10 @@ def _figura_test(path, nomi, valori, p_eg):
     lo, hi = min(min(valori), DF_T) - 0.8, max(max(valori), DF_C) + 1.2
     ax.axvspan(lo, DF_T, color=es.REDBG, label="rifiuto con costante e trend")
     ax.axvline(DF_T, color=es.RED, ls="-", lw=1.3)
-    ax.axvline(DF_C, color=es.GRAY, ls="--", lw=1.0, label="solo costante (non adatto)")
+    ax.axvline(DF_C, color=es.GRAY, ls="--", lw=1.0, label="solo costante")
     for i, (nome, v) in enumerate(zip(nomi, valori)):
         ax.plot([v], [i], "o", color=es.BLUE, ms=7, zorder=5)
-        ax.annotate(f"{nome}: {_virgola(v, 2)}", xy=(v, i), xytext=(0, 9), textcoords="offset points",
+        ax.annotate(f"{nome}: {_virgola(v, 3)}", xy=(v, i), xytext=(0, 9), textcoords="offset points",
                     ha="center", fontsize=8.5, color=es.BLUE)
     ax.set_xlim(lo, hi)
     ax.set_ylim(-0.7, len(valori) - 0.2)
@@ -570,21 +561,23 @@ def pil_due_paesi(rng):
         visto = np.round(s.acf, 2)
         picchi = abs(s.acf[0]) == np.max(np.abs(s.acf)) and abs(s.pacf[0]) == np.max(np.abs(s.pacf))
         nitido = np.all(np.abs(np.abs(visto) - banda) > 0.02)
-        radici = all(t > DF_T and _lontano(t, DF_T) and _lontano(t, MK_T) for t in (s.t_a, s.t_b))
+        # Neither specification may flip the decision, since the text lets the student pick the trend.
+        radici = all(t > DF_T and _lontano(t, DF_T) and _lontano(t, MK_T) and t > DF_C and _lontano(t, DF_C)
+                     for t in (s.t_a, s.t_b))
         return (radici and 2e-3 <= s.p < 0.02 and s.res.tvalues[2] < -3.0
                 and -0.4 < s.res.params[2] < -0.1 and picchi and nitido
                 and s.acf[0] > banda + 0.04 and abs(s.pacf[0]) > 1.5 * banda
-                and np.all(np.abs(s.acf[2:]) < banda) and np.all(np.abs(s.pacf[2:]) < banda))
+                and np.all(np.abs(s.acf[1:]) < banda) and np.all(np.abs(s.pacf[1:]) < banda))
 
     s = _campiona(rng, genera, accetta)
     n_ecm = int(s.res.nobs)
-    vis_a, vis_b = round(s.t_a, 2), round(s.t_b, 2)
+    vis_a, vis_b = round(s.t_a, 3), round(s.t_b, 3)
     visto = np.round(s.acf, 2)
-    res_ecm = ols_table(s.res, labels=["const", "d_pil_b", "ecm_1"], stats=("n", "r2"))
+    res_ecm = ols_table(s.res, labels=["const", "d_pil_b", "ecm_1"], stats=("n", "r2"), dipendente="d_pil_a")
     tab_adf = _tabella(["serie", "statistica $t$ del test ADF"],
-                       [["pil_a", _num(vis_a, 2)], ["pil_b", _num(vis_b, 2)]])
-    tabelle = {"adf": tab_adf, "lungo": ols_table(s.lungo, labels=["const", "pil_b"], stats=("n", "r2")),
-               "ecm": res_ecm}
+                       [["pil_a", _num(vis_a, 3)], ["pil_b", _num(vis_b, 3)]])
+    tab_lungo = ols_table(s.lungo, labels=["const", "pil_b"], stats=("n", "r2"), dipendente="pil_a")
+    tabelle = {"adf": tab_adf, "lungo": tab_lungo, "ecm": res_ecm}
 
     def answers(t_a, t_b, p, lam, t_lam, barre, n_obs):
         """Return every answer from the printed statistics, the p-value, the ECM row and the visible bars."""
@@ -597,7 +590,7 @@ def pil_due_paesi(rng):
         return {"trend": "sì", "ritardi": Numero(p_ar - 1, 0), "n_coef": Numero(3 + p_ar - 1, 0),
                 "crit": Numero(DF_T, 2),
                 "dec_a": dec_a, "dec_b": dec_b, "dec_eg": dec_eg, "coint": "sì" if coint_ok else "no",
-                "t_a": Numero(t_a, 2), "t_b": Numero(t_b, 2),
+                "t_a": Numero(t_a, 3), "t_b": Numero(t_b, 3),
                 "bilanciato": "sì" if ben else "no", "fuori": Numero(fuori, 0), "banda": Numero(b, 3),
                 "breve": "sì" if aut else "no", "lungo": "no" if ben else "sì",
                 "rho1": Numero(barre[0], 2), "lam": Numero(lam, 4), "t_lam": Numero(t_lam, 2),
@@ -681,7 +674,7 @@ def pil_due_paesi(rng):
         ax.axhline(0, color=es.GRAY, lw=0.8)
         ax.axvline(0, color=es.GRAY, lw=0.8)
         ax.plot([d_dis], [lam * d_dis], "o", color=es.RED, ms=7, zorder=5)
-        ax.annotate(f"ecm = {_virgola(d_dis, 1)}: {_virgola(v['delta'].valore, 3)}", xy=(d_dis, lam * d_dis),
+        ax.annotate(f"ecm = {_virgola(d_dis, 0)}: {_virgola(v['delta'].valore, 3)}", xy=(d_dis, lam * d_dis),
                     xytext=(8, 8), textcoords="offset points", fontsize=8.5, color=es.RED,
                     fontweight="bold")
         ax.set_xlabel(r"disequilibrio $\mathrm{ecm}_t$ (punti)")
@@ -694,7 +687,7 @@ def pil_due_paesi(rng):
         dati=None,
         parametri={"T": Numero(T, 0), "n_ecm": Numero(n_ecm, 0), "p": Numero(p_ar, 0),
                    "cv_c": Numero(DF_C, 2), "cv_t": Numero(DF_T, 2), "p_eg": Numero(s.p, 4),
-                   "d": Numero(d_dis, 1)},
+                   "d": Numero(d_dis, 0)},
         tabelle=tabelle, risposte=verita, studente=studente,
         quesiti={"d7a": Quesito("trend"), "d7b": Quesito("n_coef"), "d7c": Quesito("crit"),
                  "d8a": Quesito("dec_a"), "d8b": Quesito("dec_b"), "d8c": Quesito("dec_eg"),
@@ -706,7 +699,7 @@ def pil_due_paesi(rng):
                 lambda r: r["breve"] == "sì" and r["lungo"] == "no",
                 lambda r: r["piu_lenta"] == "sì", _p_lontano(s.p), adf_coerente, trend_visibile,
                 effetto_lineare, assorbimento_coerente],
-        margini=[Margin(stat=t, crit=DF_T) for t in (s.t_a, s.t_b)]
+        margini=[Margin(stat=t, crit=crit) for t in (s.t_a, s.t_b) for crit in (DF_T, DF_C)]
         + [Margin(stat=s.res.tvalues[2], crit=Z), Margin(stat=s.p, crit=ALFA, rel=0.6)],
         figure={"serie": figura_serie, "correlogramma": figura_correlogramma, "trend": figura_trend,
                 "test": figura_test, "ritardo": figura_ritardo, "effetto": figura_effetto})

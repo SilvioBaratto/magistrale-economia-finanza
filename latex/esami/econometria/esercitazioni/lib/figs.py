@@ -1,4 +1,4 @@
-"""Access to the plotting style shared with the seven exam solutions."""
+"""Access to the plotting style shared with the exam solutions."""
 
 from __future__ import annotations
 

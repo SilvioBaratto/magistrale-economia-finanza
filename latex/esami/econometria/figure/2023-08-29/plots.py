@@ -3,7 +3,8 @@
 
 Esercizio 1 — studenti-atleti (log-lin, interazione season x tothrs, White, VIF).
 Esercizio 2 — petrolio e occupazione in Texas (ADF, cointegrazione, due ECM).
-Il coefficiente di shrs e' beta_6, come nel manoscritto del docente.
+Il coefficiente di shrs e' beta_5, come numerato nel modello del punto 3
+del testo d'esame.
 
 Tutti i numeri provengono dagli output riportati nel testo d'esame
 (`../../Esami/ECON_Esame_2023-08-29.md`): nessun dataset e' disponibile per
@@ -21,6 +22,12 @@ es.use()
 OUT = pathlib.Path(__file__).resolve().parent
 
 import matplotlib.pyplot as plt
+
+Z_TWO_SIDED = 1.96
+Z_ONE_SIDED = 1.645
+# Height (axes fraction) at which the test panels stop their vertical lines,
+# so that the legend placed above is not crossed by them.
+TEST_LINE_TOP = 0.70
 
 # --------------------------------------------------------------- numeri esame
 # Modello 1 (senza shrs), n = 366
@@ -90,17 +97,35 @@ def ci_soglie(ax, est, lo, hi, marks, *, xlabel="", title="", decimals=4,
     ax.legend(loc="lower right", fontsize=8.3)
 
 
+def test_destro(ax, stat, statlabel, title):
+    """Pannello di un test z unilaterale a destra al 5%.
+
+    Le rette verticali si fermano sotto la legenda, che altrimenti le taglia
+    (stesso accorgimento del pannello bilaterale di `d04`).
+    """
+    es.dist_test("z", stat=stat, crit=Z_ONE_SIDED, tail="right", ax=ax,
+                 statlabel=statlabel, title=title)
+    ax.set_ylim(0, ax.get_ylim()[1] * 1.42)
+    for line in ax.lines[1:]:
+        line.set_ydata([0.0, TEST_LINE_TOP])
+    ax.legend(loc="upper left", fontsize=8.3)
+
+
 # ============================================================ D1 — soglia 2%
 def d01():
-    lo, hi = B_TOT1 - 1.96 * SE_TOT1, B_TOT1 + 1.96 * SE_TOT1
+    lo, hi = B_TOT1 - Z_TWO_SIDED * SE_TOT1, B_TOT1 + Z_TWO_SIDED * SE_TOT1
     soglia = 0.02 / 30
+    t_corso = (30 * B_TOT1 - 0.02) / (30 * SE_TOT1)
 
-    fig, ax = plt.subplots(figsize=(6.2, 2.5))
-    ci_soglie(ax, B_TOT1, lo, hi,
+    fig, (ax1, ax2) = plt.subplots(
+        2, 1, figsize=(6.2, 5.0), gridspec_kw={"height_ratios": [1.2, 1.0]})
+    test_destro(ax1, t_corso, "t = " + n(t_corso, 3),
+                r"(a) $H_0:30\beta_4\leq 0{,}02$ contro $H_1:30\beta_4> 0{,}02$")
+    ci_soglie(ax2, B_TOT1, lo, hi,
               [(soglia, r"$0{,}000667$" + "\nfuori dall'IC, a sinistra", es.RED, 0.45)],
               xlabel=r"$\beta_4$  (punti di log-gpa per ora)", pad=0.30,
               decimals=6,
-              title=r"IC al 95% per $\beta_4$ e soglia $0{,}02/30$")
+              title=r"(b) IC al 95% per $\beta_4$ e soglia $0{,}02/30$")
     fig.tight_layout()
     es.save(fig, OUT / "d01-soglia-due-percento.pdf")
 
@@ -151,13 +176,13 @@ def d03():
 
     fig, ax = plt.subplots(figsize=(6.2, 3.3))
     ax.plot(h, gap, color=es.BLUE, lw=1.7,
-            label=r"$100\,(\hat\beta_2 + \hat\beta_6\,\mathrm{tothrs})$")
+            label=r"$100\,(\hat\beta_2 + \hat\beta_5\,\mathrm{tothrs})$")
     ax.axhline(0, color=es.GRAY, lw=0.9)
     ax.fill_between(h, gap, 0, where=gap >= 0, color=es.GREENBG)
     ax.fill_between(h, gap, 0, where=gap < 0, color=es.REDBG)
 
     ax.plot([50], [at50], "*", color=es.TEAL, ms=15, zorder=7)
-    ax.annotate("tothrs = 50:  gap = +" + n(at50, 1) + r"%", xy=(50, at50),
+    ax.annotate("tothrs = 50:  gap = +" + n(at50, 2) + r"%", xy=(50, at50),
                 xytext=(12, -16), textcoords="offset points", va="top",
                 fontsize=9, color=es.TEAL, fontweight="bold")
 
@@ -191,10 +216,10 @@ def d04():
     ax1.plot(h, 100 * B_TOT2 * h, color=es.BLUE, lw=1.8,
              label=r"season = 0:  pendenza $\beta_4 = 0{,}00130725$")
     ax1.plot(h, 100 * (B_TOT2 + B_SHRS) * h, color=es.AMBER, lw=1.8,
-             label=r"season = 1:  pendenza $\beta_4+\beta_6 = 0{,}00328211$")
+             label=r"season = 1:  pendenza $\beta_4+\beta_5 = 0{,}00328211$")
     ax1.fill_between(h, 100 * B_TOT2 * h, 100 * (B_TOT2 + B_SHRS) * h,
                      color=es.BLUEBG, alpha=0.9)
-    ax1.annotate("la differenza fra le pendenze\n" + r"è $\beta_6 = 0{,}00197486$",
+    ax1.annotate("la differenza fra le pendenze\n" + r"è $\beta_5 = 0{,}00197486$",
                  xy=(88, 100 * (B_TOT2 + 0.5 * B_SHRS) * 88),
                  xytext=(0.27, 0.60), textcoords="axes fraction", va="top",
                  fontsize=8.5, color=es.GRAY,
@@ -202,15 +227,15 @@ def d04():
     es.commas(ax1, "both", decimals=1)
     ax1.set_xlabel("tothrs (ore frequentate)")
     ax1.set_ylabel(r"$100\,\Delta\mathrm{gpa}/\mathrm{gpa}$ rispetto a tothrs = 0")
-    ax1.set_title(r"(a) $\Delta\mathrm{gpa}/\mathrm{gpa} = (\beta_4 + \beta_6\,\mathrm{season})\,\Delta\mathrm{tothrs}$",
+    ax1.set_title(r"(a) $\Delta\mathrm{gpa}/\mathrm{gpa} = (\beta_4 + \beta_5\,\mathrm{season})\,\Delta\mathrm{tothrs}$",
                   loc="left")
     ax1.legend(loc="upper left")
     ax1.set_xlim(0, 120)
     ax1.set_ylim(0, 44)
 
     es.dist_test("z", stat=T_SHRS, crit=1.96, tail="two", ax=ax2,
-                 pvalue=0.0109, statlabel=r"$t$ su $\beta_6$ = 2,5443",
-                 title=r"(b) $H_0:\beta_6 = 0$ contro $H_1:\beta_6 \neq 0$")
+                 pvalue=0.0109, statlabel=r"$t$ su $\beta_5$ = 2,5443",
+                 title=r"(b) $H_0:\beta_5 = 0$ contro $H_1:\beta_5 \neq 0$")
     # nel test bilaterale la legenda finirebbe sul critico negativo: le rette
     # si fermano sotto la fascia che le lascio
     ax2.set_ylim(0, ax2.get_ylim()[1] * 1.42)
@@ -224,12 +249,16 @@ def d04():
 # ================================================== D5 — premio femminile 25%
 def d05():
     b, s = B_FEM2, SE_FEM2
-    lo, hi = b - 1.96 * s, b + 1.96 * s
-    fig, ax = plt.subplots(figsize=(6.2, 2.5))
-    ci_soglie(ax, b, lo, hi,
+    lo, hi = b - Z_TWO_SIDED * s, b + Z_TWO_SIDED * s
+    t_donne = (b - 0.25) / s
+    fig, (ax1, ax2) = plt.subplots(
+        2, 1, figsize=(6.2, 5.0), gridspec_kw={"height_ratios": [1.2, 1.0]})
+    test_destro(ax1, t_donne, "t = " + n(t_donne, 2),
+                r"(a) $H_0:\beta_3\leq 0{,}25$ contro $H_1:\beta_3> 0{,}25$")
+    ci_soglie(ax2, b, lo, hi,
               [(0.25, r"$0{,}25$" + "\ndentro l'IC", es.AMBER, 0.45)],
               xlabel=r"$\beta_3$  (punti di log-gpa)", pad=0.30,
-              title=r"IC al 95% per $\beta_3$ e valore $0{,}25$")
+              title=r"(b) IC al 95% per $\beta_3$ e valore $0{,}25$")
     fig.tight_layout()
     es.save(fig, OUT / "d05-premio-femminile.pdf")
 
@@ -304,24 +333,23 @@ def d08():
 
 # ======================================================= D9 — assorbimento ECM
 def d09():
-    k = np.arange(0, 6)
-    cum = 1 - (1 + LAM_TX) ** (k + 1)
+    adjustments = np.arange(1, 7)
+    cum = 1 - (1 + LAM_TX) ** adjustments
     fig, ax = plt.subplots(figsize=(6.2, 3.0))
     cols = [es.BLUE if c < 0.5 else es.GREEN for c in cum]
-    ax.bar(k, 100 * cum, width=0.55, color=cols, alpha=0.85)
-    for ki, ci in zip(k, cum):
-        ax.annotate(n(100 * ci, 2) + r"%", xy=(ki, 100 * ci), xytext=(0, 4),
+    ax.bar(adjustments, 100 * cum, width=0.55, color=cols, alpha=0.85)
+    for step, share in zip(adjustments, cum):
+        ax.annotate(n(100 * share, 2) + r"%", xy=(step, 100 * share), xytext=(0, 4),
                     textcoords="offset points", ha="center", fontsize=8.5,
                     fontweight="bold", color=es.INK)
     ax.axhline(50, color=es.RED, ls="--", lw=1.3, label="50% del disequilibrio")
-    ax.set_xticks(k)
-    ax.set_xticklabels(["subito", "+1", "+2", "+3", "+4", "+5"])
+    ax.set_xticks(adjustments)
     es.commas(ax, "y", decimals=0)
     ax.set_ylim(0, 92)
     ax.grid(axis="x", visible=False)
-    ax.set_xlabel("trimestri dopo l'impatto")
+    ax.set_xlabel("aggiustamenti (trimestri) dopo il disequilibrio, $h$")
     ax.set_ylabel("disequilibrio assorbito (%)")
-    ax.set_title(r"Quota cumulata assorbita, $1-(1+\hat\lambda)^{k+1}$ con $\hat\lambda = -0{,}21868$",
+    ax.set_title(r"Quota assorbita $1-(1+\hat\lambda)^{h}$, $\hat\lambda = -0{,}21868$ (condizionata alla cointegrazione)",
                  loc="left")
     ax.legend(loc="upper left")
     fig.tight_layout()

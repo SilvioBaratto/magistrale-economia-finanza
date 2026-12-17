@@ -1,5 +1,6 @@
 """Module 05 - heteroskedasticity: residual plots, tests, robust standard errors, implications."""
 
+import math
 from types import SimpleNamespace
 
 import numpy as np
@@ -7,9 +8,9 @@ import statsmodels.api as sm
 from scipy import stats
 from statsmodels.stats.diagnostic import het_breuschpagan, het_white
 
-from esercitazioni.lib import figs
+from esercitazioni.lib import config, figs
 from esercitazioni.lib.bank import Draft, Margin, Numero, Quesito, exercise
-from esercitazioni.lib.gretl import fmt_p, fmt_sig, ols_table
+from esercitazioni.lib.gretl import fmt_p, fmt_sig, fmt_sig_padded, ols_table
 
 TITOLO = "Eteroschedasticità"
 
@@ -22,21 +23,34 @@ ALFA = 0.05
 MARGINE_P = 0.5
 
 
-def _fit(y, columns):
-    """Fit OLS of ``y`` on a constant and the named columns; return result, design matrix and table."""
+def _piene(x, cifre=config.SIG_COEF):
+    """Return ``x`` as a Numero with the decimals of a table cell printed with ``cifre`` significant figures.
+
+    A substitution into a formula must show the digits the student reads in the table: with
+    fewer decimals the rounded operands would not reproduce the printed result.
+    """
+    return Numero(x, max(0, cifre - 1 - math.floor(math.log10(abs(x)))))
+
+
+def _fit(y, columns, dipendente=None):
+    """Fit OLS of ``y`` on a constant and the named columns; return result, design matrix and table.
+
+    The table opens with the dependent variable when it is named and prints no SSR, as the
+    exam outputs do.
+    """
     names = list(columns)
     X = sm.add_constant(np.column_stack([columns[k] for k in names]))
     res = sm.OLS(y, X).fit()
-    return res, X, ols_table(res, labels=["const", *names])
+    return res, X, ols_table(res, labels=["const", *names], stats=("n", "r2"), dipendente=dipendente)
 
 
-def _fit_robusto(y, X, names):
+def _fit_robusto(y, X, names, dipendente):
     """Fit OLS with HC1 standard errors and t-based p-values; return result and table.
 
     HC1 is the variant gretl and Stata print by default, and the one of the exam texts.
     """
     res = sm.OLS(y, X).fit(cov_type="HC1", use_t=True)
-    return res, ols_table(res, labels=["const", *names])
+    return res, ols_table(res, labels=["const", *names], stats=("n", "r2"), dipendente=dipendente)
 
 
 def _sandwich(X, e):
@@ -73,6 +87,29 @@ def _decide_p(p_testo):
     return "rifiuta" if p_testo < ALFA else "non rifiuta"
 
 
+def _risposte_standard_error(naive, robusta, decimali_ic):
+    """Return the answers on one coefficient shared by the usual-versus-robust exercises.
+
+    Args:
+        naive: Printed ``coef``, ``se`` of the row with the usual standard errors.
+        robusta: Printed ``coef``, ``se`` of the row with the HC1 standard errors.
+        decimali_ic: Decimals of the interval ends.
+
+    Returns:
+        Every figure is rebuilt from the printed coefficient and standard errors, the digits
+        a student substitutes, so that a written substitution reproduces the printed result.
+    """
+    t_usuale = naive["coef"] / naive["se"]
+    t_robusto = robusta["coef"] / robusta["se"]
+    return {"fattore": Numero(robusta["se"] / naive["se"], 2),
+            "dec_usuale": _decide(t_usuale), "dec_robusto": _decide(t_robusto),
+            "b": _piene(naive["coef"]), "se_usuale": _piene(naive["se"]),
+            "se_robusto": _piene(robusta["se"]), "t_usuale": Numero(t_usuale, 2),
+            "t_robusto": Numero(t_robusto, 2),
+            "ic_lo": Numero(robusta["coef"] - Z * robusta["se"], decimali_ic),
+            "ic_hi": Numero(robusta["coef"] + Z * robusta["se"], decimali_ic)}
+
+
 def _lm_test(resid, columns, white=False):
     """Run the auxiliary regression of the squared residuals and return LM = n R^2.
 
@@ -100,8 +137,8 @@ def _lm_test(resid, columns, white=False):
 
 def _blocco(nome, lm, gl, p):
     """Return the printed output of a heteroskedasticity test, in the layout of gretl."""
-    stat = fmt_sig(lm, 6).replace(",", "{,}")
-    return (f"**{nome} per l'eteroschedasticità.** Ipotesi nulla: omoschedasticità. "
+    stat = fmt_sig_padded(lm, 6).replace(",", "{,}")
+    return (f"**{nome} per l'eteroschedasticità.** Ipotesi nulla: eteroschedasticità non presente. "
             f"Statistica test: $LM = {stat}$, con p-value $P(\\chi^2({gl}) > {stat}) =$ "
             f"{fmt_p(p)}.")
 
@@ -211,17 +248,20 @@ def breusch_pagan_lm(rng):
     sd = 5.0 * np.exp(0.006 * (sup - 95) + 0.008 * (eta - 30))
     y = 40 + 2.2 * sup - 3.5 * dist - 0.5 * eta + sd * rng.normal(0, 1, n)
     cols = {"sup": sup, "dist": dist, "eta": eta}
-    res, X, tab = _fit(y, cols)
+    res, X, tab = _fit(y, cols, "prezzo")
     bp = _lm_test(res.resid, cols)
-    tab_aux = ols_table(bp.res, labels=["const", *cols], stats=("n", "r2"), p=False)
+    tab_aux = ols_table(bp.res, labels=["const", *cols], stats=("n", "r2"), p=False,
+                        dipendente="res_sq")
     crit = float(stats.chi2.ppf(1 - ALFA, bp.gl))
     crit_stampato = float(f"{crit:.3f}")
 
     def answers(n_oss, r2):
         """Return every answer from the sample size and the R-squared of the auxiliary regression."""
         lm = n_oss * r2
+        # The line under the table prints R^2 without trailing zeros, so the solution copies those digits.
         return {"lm": Numero(lm, 2), "dec": "rifiuta" if lm > crit_stampato else "non rifiuta",
-                "robusti": "sì" if lm > crit_stampato else "no", "r2": Numero(r2, 4)}
+                "robusti": "sì" if lm > crit_stampato else "no",
+                "r2": Numero(r2, len(fmt_sig(r2, config.SIG_COEF).partition(",")[2]))}
 
     def studente(tabelle):
         """Rebuild the answers from the line under the auxiliary table."""
@@ -257,20 +297,14 @@ def usuali_contro_robusti(rng):
     mu = 20 + 1.2 * sup + 2.0 * giard + 2.0 * cam
     y = mu + (4 + 5.0 * giard + 0.05 * sup) * rng.normal(0, 1, n)
     cols = {"sup": sup, "giardino": giard, "camere": cam}
-    res, X, tab = _fit(y, cols)
-    rob, tab_rob = _fit_robusto(y, X, list(cols))
+    res, X, tab = _fit(y, cols, "prezzo")
+    rob, tab_rob = _fit_robusto(y, X, list(cols), "prezzo")
     j = 2
 
     def answers(naive, robusta):
         """Return every answer from the printed ``giardino`` rows of the two tables."""
-        return {"fattore": Numero(robusta["se"] / naive["se"], 2),
-                "dec_usuale": _decide(naive["t"]), "dec_robusto": _decide(robusta["t"]),
-                "cambiano": "no" if naive["coef"] == robusta["coef"] else "sì",
-                "b": Numero(naive["coef"], 4), "se_usuale": Numero(naive["se"], 4),
-                "se_robusto": Numero(robusta["se"], 4), "t_usuale": Numero(naive["t"], 2),
-                "t_robusto": Numero(robusta["t"], 2),
-                "ic_lo": Numero(robusta["coef"] - Z * robusta["se"], 3),
-                "ic_hi": Numero(robusta["coef"] + Z * robusta["se"], 3)}
+        return {**_risposte_standard_error(naive, robusta, decimali_ic=3),
+                "cambiano": "no" if naive["coef"] == robusta["coef"] else "sì"}
 
     def studente(tabelle):
         """Rebuild the answers from the ``giardino`` row of both printed tables."""
@@ -318,23 +352,26 @@ def residui_quadrati_su_previsti(rng):
     ore = rng.uniform(2, 40, n)
     media = rng.normal(24, 2.5, n)
     mu = 15 + 1.5 * ore + 1.2 * (media - 24)
-    y = mu + np.clip(8 - 0.09 * mu, 1.0, None) * rng.normal(0, 1, n)
-    res, X, tab = _fit(y, {"ore": ore, "media": media})
+    # The variance is linear in the mean, as the auxiliary line assumes: a convex variance would
+    # put the fitted line below zero inside the sample.
+    y = mu + np.sqrt(np.clip(90 - 1.1 * mu, 1.0, None)) * rng.normal(0, 1, n)
+    res, X, tab = _fit(y, {"ore": ore, "media": media}, "punteggio")
     previsti, e = res.fittedvalues, res.resid
     aux = sm.OLS(e ** 2, sm.add_constant(previsti)).fit()
-    tab_aux = ols_table(aux, labels=["const", "y_pred"], stats=("n", "r2"))
+    tab_aux = ols_table(aux, labels=["const", "y_pred"], stats=("n", "r2"), dipendente="res_sq")
 
-    def answers(a, b, ratio):
-        """Return every answer from the intercept, slope and t ratio of the auxiliary regression."""
+    def answers(a, b, se_b):
+        """Return every answer from the intercept, slope and slope error of the auxiliary regression."""
+        ratio, var = b / se_b, a + b * y0
         return {"cresce": "sì" if b > 0 else "no", "dec": _decide(ratio),
-                "sd": Numero(np.sqrt(a + b * y0), 2), "robusti": "sì" if abs(ratio) > Z else "no",
-                "a": Numero(a, 3), "b": Numero(b, 4), "t": Numero(ratio, 2),
-                "var": Numero(a + b * y0, 2)}
+                "sd": Numero(np.sqrt(var), 2), "robusti": "sì" if abs(ratio) > Z else "no",
+                "a": _piene(a), "b": _piene(b), "se_b": _piene(se_b), "t": Numero(ratio, 2),
+                "var": Numero(var, 3), "soglia": Numero(-a / b, 1)}
 
     def studente(tabelle):
         """Rebuild the answers from the printed rows of the auxiliary regression."""
         rows = tabelle["aus"].rows
-        return answers(rows["const"]["coef"], rows["y_pred"]["coef"], rows["y_pred"]["t"])
+        return answers(rows["const"]["coef"], rows["y_pred"]["coef"], rows["y_pred"]["se"])
 
     def figura_dati(path):
         """Draw the residuals against the fitted values."""
@@ -360,7 +397,7 @@ def residui_quadrati_su_previsti(rng):
         ax.legend(loc="upper right")
         es.save(fig, path)
 
-    truth = answers(aux.params[0], aux.params[1], aux.tvalues[1])
+    truth = answers(aux.params[0], aux.params[1], aux.bse[1])
     return Draft(
         dati=None, parametri={"n": Numero(n, 0), "y0": Numero(y0, 0)},
         tabelle={"ols": tab, "aus": tab_aux}, risposte=truth, studente=studente,
@@ -369,6 +406,7 @@ def residui_quadrati_su_previsti(rng):
         attese=[lambda r: r["cresce"] == "no", lambda r: r["dec"] == "rifiuta",
                 lambda r: np.corrcoef(np.abs(e), previsti)[0, 1] < -0.3,
                 lambda r: r["var"].valore > 1.0, lambda r: previsti.min() < y0 < previsti.max(),
+                lambda r: r["soglia"].valore > previsti.max(),
                 lambda r: abs(float(aux.predict([[1.0, y0]])[0]) - r["var"].valore) < 1e-2],
         margini=[Margin(stat=aux.tvalues[1], crit=Z)],
         figure={"residui": figura_dati, "ausiliaria": figura})
@@ -384,7 +422,7 @@ def white_contro_breusch_pagan(rng):
     y = 10 + z[0] + 0.8 * z[1] - 0.6 * z[2] + 0.4 * z[3] + sd * rng.normal(0, 1, n)
     cols = {"istr": 13 + 2.5 * z[0], "esper": 12 + 7 * z[1], "ore": 38 + 5 * z[2],
             "anz": 8 + 5 * z[3]}
-    res, X, _ = _fit(y, cols)
+    res, X, _ = _fit(y, cols, "salario")
     bp, wh = _lm_test(res.resid, cols), _lm_test(res.resid, cols, white=True)
     p_bp, p_w = _p_stampato(bp.p), _p_stampato(wh.p)
 
@@ -562,23 +600,14 @@ def errori_robusti_piu_piccoli(rng):
     sd = 0.3 + 3.0 * np.exp(-z2 ** 2)
     y = 50 + z1 + 0.1 * z2 + 0.5 * irrig + sd * rng.normal(0, 1, n)
     cols = {"azoto": 120 + 25 * z1, "scarto": 4 * z2, "irrig": irrig}
-    res, X, tab = _fit(y, cols)
-    rob, tab_rob = _fit_robusto(y, X, list(cols))
+    res, X, tab = _fit(y, cols, "resa")
+    rob, tab_rob = _fit_robusto(y, X, list(cols), "resa")
     j = 2
-
-    def answers(naive, robusta):
-        """Return every answer from the printed ``scarto`` rows of the two tables."""
-        return {"fattore": Numero(robusta["se"] / naive["se"], 2),
-                "dec_usuale": _decide(naive["t"]), "dec_robusto": _decide(robusta["t"]),
-                "ic_lo": Numero(robusta["coef"] - Z * robusta["se"], 4),
-                "ic_hi": Numero(robusta["coef"] + Z * robusta["se"], 4),
-                "b": Numero(naive["coef"], 4), "se_usuale": Numero(naive["se"], 4),
-                "se_robusto": Numero(robusta["se"], 4), "t_usuale": Numero(naive["t"], 2),
-                "t_robusto": Numero(robusta["t"], 2)}
 
     def studente(tabelle):
         """Rebuild the answers from the ``scarto`` row of both printed tables."""
-        return answers(tabelle["ols"].rows["scarto"], tabelle["rob"].rows["scarto"])
+        return _risposte_standard_error(tabelle["ols"].rows["scarto"], tabelle["rob"].rows["scarto"],
+                                        decimali_ic=4)
 
     def riga(fit):
         """Return the ``scarto`` row of a fit as the dictionary the table parser would give."""
@@ -603,7 +632,7 @@ def errori_robusti_piu_piccoli(rng):
         fig.subplots_adjust(wspace=0.25)
         es.save(fig, path)
 
-    truth = answers(riga(res), riga(rob))
+    truth = _risposte_standard_error(riga(res), riga(rob), decimali_ic=4)
     return Draft(
         dati=None, parametri={"n": Numero(n, 0)}, tabelle={"ols": tab, "rob": tab_rob},
         risposte=truth, studente=studente,
@@ -628,8 +657,8 @@ def grafico_pulito_test_rifiuta(rng):
     sd = 3.0 * np.exp(0.45 * z2)
     y = 20 + 1.5 * cap + 1.0 * z2 + 0.5 * z3 + sd * rng.normal(0, 1, n)
     cols = {"capitale": cap, "formazione": 20 + 5 * z2, "anzianita": 10 + 4 * z3}
-    res, X, tab = _fit(y, cols)
-    rob, tab_rob = _fit_robusto(y, X, list(cols))
+    res, X, tab = _fit(y, cols, "prod")
+    rob, tab_rob = _fit_robusto(y, X, list(cols), "prod")
     bp = _lm_test(res.resid, cols)
     p_bp = _p_stampato(bp.p)
     previsti, e = res.fittedvalues, res.resid
@@ -638,10 +667,11 @@ def grafico_pulito_test_rifiuta(rng):
 
     def answers(riga_rob):
         """Return every answer from the printed p-value and the robust row of ``formazione``."""
+        t_rob = riga_rob["coef"] / riga_rob["se"]
         return {"coerente": "sì" if p_previsti > ALFA else "no", "dec_bp": _decide_p(p_bp),
-                "basta": "no", "t_rob": Numero(riga_rob["t"], 2),
-                "dec_rob": _decide(riga_rob["t"]), "p_bp": fmt_p(bp.p),
-                "b": Numero(riga_rob["coef"], 4), "se_rob": Numero(riga_rob["se"], 4)}
+                "basta": "no", "t_rob": Numero(t_rob, 2), "dec_rob": _decide(t_rob),
+                "p_bp": fmt_p(bp.p), "b": _piene(riga_rob["coef"]),
+                "se_rob": _piene(riga_rob["se"])}
 
     def studente(tabelle):
         """Rebuild the answers from the robust row of ``formazione``."""
@@ -695,6 +725,29 @@ def _wald_f(cov, params, restr):
     return float(scarto @ np.linalg.solve(restr @ cov @ restr.T, scarto) / restr.shape[0])
 
 
+_F_USUALE = "errori standard usuali"
+_F_ROBUSTA = "errori standard robusti (HC1)"
+
+
+def _tabella_f(voci, q, gl):
+    """Render joint F tests as a table of statistic, degrees of freedom and p-value.
+
+    Args:
+        voci: ``(label, F, p-value)`` triples, one table row each.
+        q: Numerator degrees of freedom, the number of restrictions.
+        gl: Denominator degrees of freedom.
+
+    Returns:
+        The Markdown table, one row per test.
+    """
+    # parse_table reads the first four numeric cells of a row as coef, se, t and p: here F, the
+    # two degrees of freedom and the p-value, so the p-value lands in the "p" slot.
+    righe = ["| | statistica $F$ | gl numeratore | gl denominatore | p-value |", "|---|---|---|---|---|"]
+    righe += [f"| {etichetta} | {fmt_sig_padded(f, 6)} | {q} | {gl} | {fmt_p(p)} |"
+              for etichetta, f, p in voci]
+    return "\n".join(righe)
+
+
 @exercise("e05_09", modulo=5, livello=3, punti=4,
           tipo=("test-eteroschedasticita", "errori-standard-robusti"))
 def f_usuale_contro_f_robusta(rng):
@@ -704,156 +757,102 @@ def f_usuale_contro_f_robusta(rng):
     sd = 0.3 * np.exp(0.5 * np.abs(z[1]) + 0.5 * np.abs(z[2]))
     y = 1 + z[0] + 0.22 * z[1] + 0.22 * z[2] + sd * rng.normal(0, 1, n)
     cols = {"capitale": 40 + 8 * z[0], "formazione": 20 + 5 * z[1], "ricerca": 10 + 4 * z[2]}
-    res, X, tab = _fit(y, cols)
-    rid, _, tab_rid = _fit(y, {"capitale": cols["capitale"]})
+    res, X, tab = _fit(y, cols, "prod")
     wh = _lm_test(res.resid, cols, white=True)
     p_w = _p_stampato(wh.p)
     gl = n - X.shape[1]
     crit = float(stats.f.ppf(1 - ALFA, q, gl))
-    crit_stampato = float(f"{crit:.3f}")
     restr = np.array([[0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]])
+    usuale = res.f_test(restr)
+    f_us, p_us = float(usuale.fvalue), float(usuale.pvalue)
     f_rob = _wald_f(_sandwich(X, res.resid), res.params, restr)
-    f_rob_stampato = float(fmt_sig(f_rob, 5).replace(",", "."))
     p_rob = float(stats.f.sf(f_rob, q, gl))
-    blocco_f = (f"**Test $F$ con errori standard robusti (HC1)** per $H_0:\\beta_2=\\beta_3=0$: "
-                f"$F({q},\\,{gl}) = {fmt_sig(f_rob, 5).replace(',', '{,}')}$, "
-                f"p-value = {fmt_p(p_rob)}.")
+    tab_f = _tabella_f([(_F_USUALE, f_us, p_us), (_F_ROBUSTA, f_rob, p_rob)], q, gl)
 
-    def answers(ssr_u, ssr_r, n_oss, f_stampato):
-        """Return every answer from the two printed SSR, the sample size and the printed robust F."""
-        f_us = (ssr_r - ssr_u) / q / (ssr_u / (n_oss - X.shape[1]))
-        return {"dec_w": _decide_p(p_w), "F": Numero(f_us, 2),
-                "dec_f": "rifiuta" if f_us > crit_stampato else "non rifiuta",
-                "dec_f_rob": "rifiuta" if f_stampato > crit_stampato else "non rifiuta",
-                "cambia": "sì" if (f_us > crit_stampato) != (f_stampato > crit_stampato) else "no",
-                "p_w": fmt_p(wh.p), "ssr_u": Numero(ssr_u, 3), "ssr_r": Numero(ssr_r, 3)}
+    def answers(f_usuale, p_usuale, f_robusta, p_robusta):
+        """Return every answer from the printed F statistics and p-values of the two tests."""
+        dec_f, dec_f_rob = _decide_p(p_usuale), _decide_p(p_robusta)
+        return {"dec_w": _decide_p(p_w), "dec_f": dec_f, "dec_f_rob": dec_f_rob,
+                "cambia": "sì" if dec_f != dec_f_rob else "no", "p_w": fmt_p(wh.p),
+                "F_us": _piene(f_usuale), "p_us": fmt_p(p_usuale),
+                "F_rob": _piene(f_robusta), "p_rob": fmt_p(p_robusta)}
 
     def studente(tabelle):
-        """Rebuild the answers from the two printed SSR and the printed robust F."""
-        return answers(tabelle["ols"].stats["ssr"], tabelle["rid"].stats["ssr"],
-                       tabelle["ols"].stats["n"], f_rob_stampato)
+        """Rebuild the answers from the printed rows of the two F tests."""
+        us, rob = tabelle["f"].rows[_F_USUALE], tabelle["f"].rows[_F_ROBUSTA]
+        return answers(us["coef"], us["p"], rob["coef"], rob["p"])
 
     def wald_coerente(_risposte):
-        """Check the robust F against statsmodels and the usual F against its SSR form."""
-        rob = sm.OLS(y, X).fit(cov_type="HC1", use_t=True)
-        usuale = res.f_test(restr)
-        return (abs(float(rob.f_test(restr).fvalue) - f_rob) < 1e-8
-                and abs(float(usuale.fvalue) - truth["F"].valore) < 1e-8
-                and abs(float(stats.f.sf(float(usuale.fvalue), q, gl)) - usuale.pvalue) < 1e-12)
+        """Check the printed robust F and p-value against statsmodels and the usual F against its SSR form."""
+        rob = sm.OLS(y, X).fit(cov_type="HC1", use_t=True).f_test(restr)
+        ridotto = sm.OLS(y, X[:, :2]).fit()
+        f_ssr = (ridotto.ssr - res.ssr) / q / (res.ssr / gl)
+        return (abs(float(rob.fvalue) - f_rob) < 1e-8 and abs(float(rob.pvalue) - p_rob) < 1e-12
+                and abs(f_us - f_ssr) < 1e-8)
 
     def figura(path):
         """Draw the usual and the robust F against the 5% critical value."""
         es, plt = _stile()
         fig, (a1, a2) = plt.subplots(1, 2, figsize=(6.1, 3.4))
-        for ax, stat, nome in ((a1, truth["F"].valore, "F usuale"), (a2, f_rob, "F robusta")):
+        for ax, stat, nome in ((a1, f_us, "F usuale"), (a2, f_rob, "F robusta")):
             es.dist_test("F", (q, gl), stat=stat, crit=crit, tail="right", ax=ax, title=nome)
             ax.legend(fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.28))
         fig.subplots_adjust(wspace=0.2, bottom=0.34)
         es.save(fig, path)
 
-    truth = answers(res.ssr, rid.ssr, n, f_rob_stampato)
+    truth = answers(f_us, p_us, f_rob, p_rob)
     return Draft(
         dati=None,
         parametri={"n": Numero(n, 0), "q": Numero(q, 0), "gl": Numero(gl, 0),
-                   "crit": Numero(crit, 3), "F_rob": Numero(f_rob_stampato, 2)},
-        tabelle={"ols": tab, "rid": tab_rid,
-                 "white": _blocco("Test di White", wh.lm, wh.gl, wh.p), "frob": blocco_f},
+                   "crit": Numero(crit, 3)},
+        tabelle={"ols": tab, "white": _blocco("Test di White", wh.lm, wh.gl, wh.p), "f": tab_f},
         risposte=truth, studente=studente,
-        quesiti={"a": Quesito("dec_w"), "b": Quesito("F"), "c": Quesito("dec_f"),
-                 "d": Quesito("dec_f_rob"), "e": Quesito("cambia")},
+        quesiti={"a": Quesito("dec_w"), "b": Quesito("dec_f"), "c": Quesito("dec_f_rob"),
+                 "d": Quesito("cambia")},
         attese=[lambda r: r["dec_w"] == "rifiuta", lambda r: r["dec_f"] == "rifiuta",
                 lambda r: r["dec_f_rob"] == "non rifiuta", lambda r: r["cambia"] == "sì",
                 wald_coerente],
         margini=[Margin(stat=p_w, crit=ALFA, rel=MARGINE_P),
-                 Margin(stat=truth["F"].valore, crit=crit_stampato),
-                 Margin(stat=f_rob_stampato, crit=crit_stampato)],
+                 Margin(stat=p_us, crit=ALFA, rel=MARGINE_P),
+                 Margin(stat=p_rob, crit=ALFA, rel=MARGINE_P)],
         figure={"f": figura})
 
 
 @exercise("e05_10", modulo=5, livello=3, punti=4,
           tipo=("eteroschedasticita-implicazioni", "errori-standard-robusti"))
 def eteroschedasticita_non_e_endogeneita(rng):
-    """Separate heteroskedasticity from an error correlated with the regressor, in a Monte Carlo."""
-    reps, n, beta, tol, rho, gamma = 5000, 200, 2.0, 1.5, 0.5, 0.3
-    x_i = rng.normal(0, 1, (reps, n))
-    e_i = rng.normal(0, 1, (reps, n))
-    x_ii = rng.normal(0, 1, (reps, n))
-    e_ii = np.abs(x_ii) * rng.normal(0, 1, (reps, n))
-    w = rng.normal(0, 1, (reps, n))
-    x_iii = rho * w + np.sqrt(1 - rho ** 2) * rng.normal(0, 1, (reps, n))
-    e_iii = gamma * w + np.sqrt(1 - gamma ** 2) * rng.normal(0, 1, (reps, n))
-    sim = [_monte_carlo(x_i, e_i, beta), _monte_carlo(x_ii, e_ii, beta),
-           _monte_carlo(x_iii, e_iii, beta)]
-    spec = [("media delle stime di $\\beta_1$", "media", 3),
-            ("deviazione standard delle stime", "dev", 5),
-            ("errore di simulazione della media", "mcse", 5),
-            ("media dell'errore standard usuale", "mse_u", 5),
-            ("media dell'errore standard robusto (HC1)", "mse_r", 5),
-            ("rifiuti di $H_0:\\beta_1=\\beta_1^{\\text{vero}}$ con il $t$ usuale (\\%)", "rif_u", 1),
-            ("rifiuti di $H_0:\\beta_1=\\beta_1^{\\text{vero}}$ con il $t$ robusto (\\%)", "rif_r", 1)]
-    righe, letti = [], {}
-    for etichetta, campo, dec in spec:
-        celle, valori = _celle([getattr(s, campo) for s in sim], dec)
-        righe.append((etichetta, celle))
-        letti[campo] = valori
-    tab = _tabella(["scenario I", "scenario II", "scenario III"], righe)
-    xs = rng.normal(0, 1, n)
-    ys = 1.0 + beta * xs + np.abs(xs) * rng.normal(0, 1, n)
-    res_s, _, _ = _fit(ys, {"x": xs})
-    wh = _lm_test(res_s.resid, {"x": xs}, white=True)
-    p_w = _p_stampato(wh.p)
-
-    def answers(v):
-        """Return every answer from the printed table and the printed White p-value."""
-        z2 = abs(v["media"][1] - beta) / v["mcse"][1]
-        return {"distorto": "sì" if z2 > 2 else "no",
-                "distorsione": Numero(v["media"][2] - beta, 3),
-                "bias_se": Numero((v["media"][2] - beta) / v["dev"][2], 1),
-                "risolvono": "sì" if abs(v["rif_r"][2] - 5) <= tol else "no",
-                "esogeno": "no", "z_ii": Numero(z2, 2), "p_w": fmt_p(wh.p),
-                "rif_u_ii": Numero(v["rif_u"][1], 1), "rif_r_ii": Numero(v["rif_r"][1], 1),
-                "rif_r_iii": Numero(v["rif_r"][2], 1), "rif_u_iii": Numero(v["rif_u"][2], 1),
-                "teorica": Numero(rho * gamma, 2)}
+    """Read two rejecting tests without inferring anything about E[e|X], and keep robust errors apart from bias."""
+    n = 250
+    z0, z1 = rng.normal(0, 1, n), rng.normal(0, 1, n)
+    reddito, ricchezza = 30 + 8 * z0, 150 + 40 * z1
+    # The errors have zero mean given X by construction: both tests reject on the variance alone,
+    # which is exactly what they cannot tell apart from a mean that depends on X.
+    y = 5 + 0.6 * reddito + 0.02 * ricchezza + np.exp(0.4 * z0) * rng.normal(0, 1, n)
+    cols = {"reddito": reddito, "ricchezza": ricchezza}
+    res, X, tab = _fit(y, cols, "consumo")
+    bp, wh = _lm_test(res.resid, cols), _lm_test(res.resid, cols, white=True)
+    p_bp, p_w = _p_stampato(bp.p), _p_stampato(wh.p)
 
     def studente(_tabelle):
-        """Rebuild the answers from the values printed in the table."""
-        return answers(letti)
+        """Return the answers read from the two printed tests."""
+        return truth
 
-    def teoria_coerente(_risposte):
-        """Check that the bias is Cov(x, e) / Var(x) = rho * gamma and that II shows no bias beyond noise."""
-        return (abs(sim[2].media - beta - rho * gamma) < 4 * sim[2].mcse
-                and abs(sim[1].media - beta) < 4 * sim[1].mcse)
+    def coerente_con_statsmodels(_risposte):
+        """Check both statistics and their degrees of freedom against statsmodels."""
+        return (abs(het_breuschpagan(res.resid, X)[0] - bp.lm) < 1e-8
+                and abs(het_white(res.resid, X)[0] - wh.lm) < 1e-8 and bp.gl == 2 and wh.gl == 5)
 
-    def figura(path):
-        """Draw the average bias and the robust rejection frequency of the true null by scenario."""
-        es, plt = _stile()
-        fig, (a1, a2) = plt.subplots(1, 2, figsize=(6.1, 2.8))
-        nomi = ["I", "II", "III"]
-        a1.bar(nomi, [s.media - beta for s in sim], color=[es.BLUE, es.BLUE, es.RED])
-        a1.set_xlabel("scenario")
-        a1.set_ylabel(r"media delle stime meno $\beta_1$")
-        a2.bar(nomi, [s.rif_r for s in sim], color=[es.BLUE, es.BLUE, es.RED])
-        a2.axhline(100 * ALFA, color=es.GRAY, ls="--", lw=1.0)
-        a2.set_xlabel("scenario")
-        a2.set_ylabel("rifiuti della $H_0$ vera, $t$ robusto (%)")
-        for ax in (a1, a2):
-            es.commas(ax, "y")
-        fig.subplots_adjust(wspace=0.35)
-        es.save(fig, path)
-
-    truth = answers(letti)
+    truth = {"dec_w": _decide_p(p_w), "dec_bp": _decide_p(p_bp), "esogeno": "no",
+             "correggono": "no", "p_w": fmt_p(wh.p), "p_bp": fmt_p(bp.p),
+             "gl_w": Numero(wh.gl, 0), "gl_bp": Numero(bp.gl, 0)}
     return Draft(
-        dati=None,
-        parametri={"R": Numero(reps, 0), "n": Numero(n, 0), "beta": Numero(beta, 0),
-                   "tol": Numero(tol, 1), "rho": Numero(rho, 1), "gamma": Numero(gamma, 1),
-                   "gl_w": Numero(wh.gl, 0)},
-        tabelle={"mc": tab, "white": _blocco("Test di White", wh.lm, wh.gl, wh.p)},
+        dati=None, parametri={"n": Numero(n, 0)},
+        tabelle={"ols": tab, "bp": _blocco("Test di Breusch-Pagan", bp.lm, bp.gl, bp.p),
+                 "white": _blocco("Test di White", wh.lm, wh.gl, wh.p)},
         risposte=truth, studente=studente,
-        quesiti={"a": Quesito("distorto"), "b": Quesito("distorsione"),
-                 "c": Quesito("risolvono"), "d": Quesito("esogeno")},
-        attese=[lambda r: r["distorto"] == "no", lambda r: r["risolvono"] == "no",
-                lambda r: r["distorsione"].valore > 0.1, lambda r: wh.p < 0.01, teoria_coerente],
-        margini=[Margin(stat=truth["z_ii"].valore, crit=2.0),
-                 Margin(stat=letti["rif_r"][2] - 5, crit=tol),
-                 Margin(stat=p_w, crit=ALFA, rel=MARGINE_P)],
-        figure={"scenari": figura})
+        quesiti={"a": Quesito("dec_w"), "b": Quesito("dec_bp"), "c": Quesito("esogeno"),
+                 "d": Quesito("correggono")},
+        attese=[lambda r: r["dec_w"] == "rifiuta", lambda r: r["dec_bp"] == "rifiuta",
+                coerente_con_statsmodels],
+        margini=[Margin(stat=p_w, crit=ALFA, rel=MARGINE_P),
+                 Margin(stat=p_bp, crit=ALFA, rel=MARGINE_P)])

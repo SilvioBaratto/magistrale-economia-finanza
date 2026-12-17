@@ -30,11 +30,11 @@
 > [!example] Svolgimento
 > **Impostazione.** Si calcolano le medie, le deviazioni dalla media e la somma dei loro prodotti; poi le proprietà della covarianza evitano di ricalcolare tutto per le variabili trasformate.
 >
-> **(a)** Le medie sono $\bar x={{e00_02.mx|m}}$ e $\bar y={{e00_02.my|m}}$. La somma dei prodotti $(x_i-\bar x)(y_i-\bar y)$ vale ${{e00_02.somma|m}}$, quindi $s_{xy}=\dfrac{ {{e00_02.somma|m}} }{ {{e00_02.n|m}} }={{e00_02.cov|m}}$.
+> **(a)** Le medie sono $\bar x={{e00_02.mx|m}}$ e $\bar y={{e00_02.my|m}}$. I prodotti $(x_i-\bar x)(y_i-\bar y)$ sono $({{e00_02.x1|m}}-{{e00_02.mx|m}})({{e00_02.y1|m}}-{{e00_02.my|m}})={{e00_02.pr1|m}}$, $({{e00_02.x2|m}}-{{e00_02.mx|m}})({{e00_02.y2|m}}-{{e00_02.my|m}})={{e00_02.pr2|m}}$, $({{e00_02.x3|m}}-{{e00_02.mx|m}})({{e00_02.y3|m}}-{{e00_02.my|m}})={{e00_02.pr3|m}}$, $({{e00_02.x4|m}}-{{e00_02.mx|m}})({{e00_02.y4|m}}-{{e00_02.my|m}})={{e00_02.pr4|m}}$, $({{e00_02.x5|m}}-{{e00_02.mx|m}})({{e00_02.y5|m}}-{{e00_02.my|m}})={{e00_02.pr5|m}}$, $({{e00_02.x6|m}}-{{e00_02.mx|m}})({{e00_02.y6|m}}-{{e00_02.my|m}})={{e00_02.pr6|m}}$. La loro somma vale $({{e00_02.pr1|m}})+({{e00_02.pr2|m}})+({{e00_02.pr3|m}})+({{e00_02.pr4|m}})+({{e00_02.pr5|m}})+({{e00_02.pr6|m}})={{e00_02.somma|m}}$, quindi $s_{xy}=\dfrac{ {{e00_02.somma|m}} }{ {{e00_02.n|m}} }={{e00_02.cov|m}}$.
 >
 > **(b)** $\text{Cov}({{e00_02.scala|m}}X,\,Y+{{e00_02.bonus|m}})={{e00_02.scala|m}}\times\text{Cov}(X,Y)={{e00_02.scala|m}}\times\dfrac{ {{e00_02.somma|m}} }{ {{e00_02.n|m}} }={{e00_02.cov_t|m}}$: il fattore moltiplica la covarianza, la costante aggiunta non conta.
 >
-> **(c)** $\text{Cov}(X,X)=\text{Var}(X)=\dfrac{1}{n}\sum_i(x_i-\bar x)^2={{e00_02.cov_xx|m}}$.
+> **(c)** I quadrati $(x_i-\bar x)^2$ sono ${{e00_02.qx1|m}}$, ${{e00_02.qx2|m}}$, ${{e00_02.qx3|m}}$, ${{e00_02.qx4|m}}$, ${{e00_02.qx5|m}}$, ${{e00_02.qx6|m}}$, con somma ${{e00_02.somma_xx|m}}$. Quindi $\text{Cov}(X,X)=\text{Var}(X)=\dfrac{1}{n}\sum_i(x_i-\bar x)^2=\dfrac{ {{e00_02.somma_xx|m}} }{ {{e00_02.n|m}} }={{e00_02.cov_xx|m}}$.
 >
 > **(d)** Sì: $s_{xy}={{e00_02.cov|m}}>0$.
 
@@ -70,7 +70,7 @@
 > [!success] Risposta
 > **(a)** La media del reddito familiare è ${{e00_03.media_z|m}}$ migliaia di euro. **(b)** $\text{Var}(Z)={{e00_03.var_z|m}}$. **(c)** $\rho_{XY}={{e00_03.rho|m}}$: correlazione positiva e moderata. **(d)** $\text{Var}(X-Y)={{e00_03.var_d|m}}$. **(e)** Sì: con redditi indipendenti sarebbe ${{e00_03.var_ind|m}}$, perché la covarianza positiva aumenta la varianza della somma.
 
-![Distribuzione del reddito familiare $Z=X+Y$ osservata (barre blu) e quella che si avrebbe se i redditi dei coniugi fossero indipendenti (linea rossa). La covarianza positiva allarga la distribuzione: la deviazione standard di $Z$ è ${{e00_03.sd_z|m}}$.]({{e00_03.fig.somma}}){width=85%}
+![Distribuzione del reddito familiare $Z=X+Y$ osservata (barre blu) e quella che si avrebbe se i redditi dei coniugi fossero indipendenti (linea rossa). La covarianza positiva allarga la distribuzione: la deviazione standard di $Z$ è ${{e00_03.sd_z|m}}$, contro $\sqrt{ {{e00_03.var_ind|m}} }$ (deviazione standard teorica della linea rossa) con l'indipendenza.]({{e00_03.fig.somma}}){width=85%}
 
 {{testo:e00_04}}
 
@@ -82,7 +82,7 @@
 >
 > **(a)** $E[X]=({{e00_04.x1|m}})({{e00_04.p1|m}})+({{e00_04.x2|m}})({{e00_04.p2|m}})+({{e00_04.x3|m}})({{e00_04.p3|m}})+({{e00_04.x4|m}})({{e00_04.p4|m}})+({{e00_04.x5|m}})({{e00_04.p5|m}})={{e00_04.mu|m}}$.
 >
-> **(b)** $E[X^2]={{e00_04.ex2|m}}$, quindi $\text{Var}(X)=E[X^2]-\mu^2={{e00_04.ex2|m}}-({{e00_04.mu|m}})^2={{e00_04.var|m}}$.
+> **(b)** $E[X^2]=({{e00_04.x1|m}})^2({{e00_04.p1|m}})+({{e00_04.x2|m}})^2({{e00_04.p2|m}})+({{e00_04.x3|m}})^2({{e00_04.p3|m}})+({{e00_04.x4|m}})^2({{e00_04.p4|m}})+({{e00_04.x5|m}})^2({{e00_04.p5|m}})={{e00_04.q1|m}}+{{e00_04.q2|m}}+{{e00_04.q3|m}}+{{e00_04.q4|m}}+{{e00_04.q5|m}}={{e00_04.ex2|m}}$, quindi $\text{Var}(X)=E[X^2]-\mu^2={{e00_04.ex2|m}}-({{e00_04.mu|m}})^2={{e00_04.var|m}}$.
 >
 > **(c)** $E[Y]={{e00_04.a|m}}\times{{e00_04.mu|m}}-{{e00_04.c|m}}={{e00_04.mu_y|m}}$.
 >
@@ -127,7 +127,7 @@
 {{testo:e00_06}}
 
 > [!tip] Richiamo
-> Sotto $H_0:\mu=\mu_0$ la statistica $t=(\bar y-\mu_0)/(s/\sqrt{n})$ è approssimativamente $N(0,\,1)$. L'alternativa decide dove si rifiuta. Contro $H_1:\mu<\mu_0$ si rifiuta se $t<-1{,}64$ e il p-value è $P(Z\le t_{\text{oss}})$; contro $H_1:\mu>\mu_0$ si rifiuta se $t>1{,}64$ e il p-value è $P(Z\ge t_{\text{oss}})$; contro $H_1:\mu\neq\mu_0$ si rifiuta se $|t|>1{,}96$ e il p-value è $2\,P(Z\ge|t_{\text{oss}}|)$. Si rifiuta quando il p-value è minore del livello. Il p-value è la probabilità, sotto $H_0$, di un risultato almeno così contrario a $H_0$ come quello osservato: non è la probabilità che $H_0$ sia vera.
+> Sotto $H_0:\mu=\mu_0$ la statistica $t=(\bar y-\mu_0)/(s/\sqrt{n})$ è approssimativamente $N(0,\,1)$. L'alternativa decide dove si rifiuta. Contro $H_1:\mu<\mu_0$ si rifiuta se $t<-1{,}64$ e il p-value è $P(Z\le t_{\text{oss}})$; contro $H_1:\mu>\mu_0$ si rifiuta se $t>1{,}64$ e il p-value è $P(Z\ge t_{\text{oss}})$; contro $H_1:\mu\neq\mu_0$ si rifiuta se $|t|>1{,}96$ e il p-value è $2\,P(Z\ge|t_{\text{oss}}|)$. Si rifiuta quando il p-value è minore del livello. Il p-value è la probabilità, sotto $H_0$, di un risultato almeno così contrario a $H_0$ come quello osservato: non è la probabilità che $H_0$ sia vera. Qui le ipotesi nulle unilaterali sono scritte in forma semplice, con l'uguaglianza, come nelle slide. Dal modulo 02 si usa la forma composta: l'affermazione da provare va in $H_1$ (per esempio $H_1:\mu<\mu_0$ contro $H_0:\mu\ge\mu_0$) e si decide sul valore di frontiera $\mu_0$, con la stessa statistica e la stessa regione di rifiuto.
 
 > [!example] Svolgimento
 > **Impostazione.** Con gli stessi dati le tre alternative danno regioni di rifiuto diverse; conta anche il segno di $t$.
@@ -136,7 +136,7 @@
 >
 > **(b)** ${{e00_06.t|m}}<-1{,}64$: si rifiuta $H_0$ (p-value ${{e00_06.p_sx|m}}<0{,}05$).
 >
-> **(c)** ${{e00_06.t|m}}$ è negativo, quindi non supera $1{,}64$: non si rifiuta $H_0$ (p-value $1-{{e00_06.p_sx|m}}={{e00_06.p_dx|m}}$).
+> **(c)** ${{e00_06.t|m}}$ è negativo, quindi non supera $1{,}64$: non si rifiuta $H_0$ (p-value $1-{{e00_06.p_sx|m}}={{e00_06.p_dx|m}}$). Non rifiutare non prova che $\mu=\mu_0$: i dati vanno nel verso opposto a $H_1:\mu>\mu_0$ e non la sostengono.
 >
 > **(d)** $|t|={{e00_06.t_abs|m}}$ è maggiore di $1{,}96$: si rifiuta $H_0$.
 >
@@ -212,20 +212,20 @@
 > Se la popolazione è normale e $n$ è piccolo (sotto 25–30 osservazioni), $t=(\bar y-\mu_0)/(s/\sqrt{n})$ ha distribuzione $t$ di Student con $n-1$ gradi di libertà. La $t$ ha code più pesanti della normale: il valore critico è più grande e l'intervallo $\bar y\pm t_{n-1}\,s/\sqrt{n}$ è più largo di quello con $1{,}96$. Al crescere di $n$ la $t$ si avvicina alla normale. Con troppo pochi dati la normale rifiuta $H_0$ troppo spesso.
 
 > [!example] Svolgimento
-> **Impostazione.** Dai quattro valori: $\bar y={{e00_09.media|m}}$, $s={{e00_09.s|m}}$ e $s/\sqrt{n}={{e00_09.se|m}}$.
+> **Impostazione.** Dai quattro valori: $\bar y=({{e00_09.v1|m}}+{{e00_09.v2|m}}+{{e00_09.v3|m}}+{{e00_09.v4|m}})/{{e00_09.n|m}}={{e00_09.media|m}}$. La somma dei quadrati degli scarti dalla media è ${{e00_09.somma_q|m}}$, quindi $s^2={{e00_09.somma_q|m}}/(n-1)={{e00_09.somma_q|m}}/{{e00_09.gdl|m}}={{e00_09.var_s|m}}$, $s={{e00_09.s|m}}$ e $s/\sqrt{n}={{e00_09.s|m}}/\sqrt{ {{e00_09.n|m}} }={{e00_09.se|m}}$.
 >
 > **(a)** $t=\dfrac{ {{e00_09.media|m}}-{{e00_09.mu0|m}} }{ {{e00_09.se|m}} }={{e00_09.t|m}}$.
 >
 > **(b)** Gradi di libertà: $n-1={{e00_09.gdl|m}}$.
 >
-> **(c)** $|t|={{e00_09.t_abs|m}}$ è minore del valore critico ${{e00_09.qt|m}}$: non si rifiuta $H_0$.
+> **(c)** $|t|={{e00_09.t_abs|m}}$ è minore del valore critico ${{e00_09.qt|m}}$: non si rifiuta $H_0$. Il risultato è compatibile con i dati, ma il mancato rifiuto non prova che $\mu=\mu_0$: con quattro osservazioni il test ha poca potenza.
 >
 > **(d)** Con $1{,}96$ si avrebbe ${{e00_09.t_abs|m}}>1{,}96$ e si rifiuterebbe $H_0$: conclusione opposta, ma sbagliata con soli quattro dati.
 >
 > **(e)–(f)** $\bar y\pm{{e00_09.qt|m}}\times{{e00_09.se|m}}=[{{e00_09.lo|m}};\,{{e00_09.hi|m}}]$, che contiene ${{e00_09.mu0|m}}$. Con $1{,}96$ l'intervallo sarebbe $[{{e00_09.lo_z|m}};\,{{e00_09.hi_z|m}}]$, troppo stretto, e lascerebbe fuori ${{e00_09.mu0|m}}$.
 
 > [!warning] Errore tipico
-> Usare $1{,}96$ per ogni $n$. Con $3$ gradi di libertà la probabilità che $|t|$ superi $1{,}96$ sotto $H_0$ è quasi il 15\%, non il 5\%: usare la normale vorrebbe dire rifiutare per errore in circa un caso su sette in cui $H_0$ è vera. Un altro errore è contare $n$ invece di $n-1$ per i gradi di libertà.
+> Usare $1{,}96$ per ogni $n$. Con $3$ gradi di libertà la probabilità che $|t|$ superi $1{,}96$ sotto $H_0$ è quasi il 15\%, non il 5\%: usare la normale vorrebbe dire rifiutare per errore in circa un caso su sette in cui $H_0$ è vera. Un altro errore è contare $n$ invece di $n-1$ per i gradi di libertà. Il quantile della $t$ serve qui perché $n={{e00_09.n|m}}$ è piccolo e la popolazione è supposta normale: con campioni grandi, come negli altri esercizi e nei test d'appello, i valori critici sono quelli della normale ($1{,}96$, $1{,}645$), che la $t$ approssima sempre meglio al crescere di $n$.
 
 > [!success] Risposta
 > **(a)** $t={{e00_09.t|m}}$. **(b)** I gradi di libertà sono ${{e00_09.gdl|m}}$. **(c)** Non si rifiuta $H_0$: ${{e00_09.t_abs|m}}<{{e00_09.qt|m}}$. **(d)** Con $1{,}96$ si rifiuterebbe $H_0$, ma il valore critico giusto per quattro dati è ${{e00_09.qt|m}}$. **(e)–(f)** L'intervallo di confidenza al 95\% è $[{{e00_09.lo|m}};\,{{e00_09.hi|m}}]$ e comprende ${{e00_09.mu0|m}}$ ml.
@@ -246,7 +246,7 @@
 >
 > **(c)** $|t|={{e00_10.t|m}}>1{,}96$: si rifiuta $H_0:\mu_1=\mu_2$.
 >
-> **(d)** Gli intervalli sono $[{{e00_10.lo1|m}};\,{{e00_10.hi1|m}}]$ per A e $[{{e00_10.lo2|m}};\,{{e00_10.hi2|m}}]$ per B: si sovrappongono, perché il limite inferiore di A, ${{e00_10.lo1|m}}$, sta sotto il limite superiore di B, ${{e00_10.hi2|m}}$.
+> **(d)** Gli intervalli sono $[{{e00_10.lo1|m}};\,{{e00_10.hi1|m}}]$ per A e $[{{e00_10.lo2|m}};\,{{e00_10.hi2|m}}]$ per B: si sovrappongono, perché il limite inferiore di A, ${{e00_10.lo1|m}}$, sta sotto il limite superiore di B, ${{e00_10.hi2|m}}$. Il confronto fra gli intervalli è una strategia approssimata: se non si sovrappongono la differenza è significativa, se si sovrappongono i dati non bastano a decidere e serve il test sulla differenza di (b)–(c), che qui rifiuta.
 >
 > **(e)–(f)** $({{e00_10.diff|m}})\pm1{,}96\times{{e00_10.se_d|m}}=[{{e00_10.lo|m}};\,{{e00_10.hi|m}}]$: lo zero è fuori, in accordo con (c).
 
@@ -287,7 +287,7 @@
 {{testo:e00_12}}
 
 > [!tip] Richiamo
-> Con dati appaiati si lavora sulle differenze $d_i=\text{dopo}_i-\text{prima}_i$: la media delle differenze è la differenza delle medie e la loro varianza è $s_d^2=s_{\text{dopo}}^2+s_{\text{prima}}^2-2\,s_{\text{dopo},\text{prima}}$, dalla varianza di una combinazione lineare. La covarianza positiva, perché le due misure riguardano lo stesso operaio, riduce la varianza delle differenze e quindi l'errore standard $s_d/\sqrt{n}$. Il coefficiente di correlazione è $r=s_{xy}/(s_x\,s_y)$. Trattare le due misure come indipendenti, cioè ignorare la covarianza, usa una varianza troppo grande e fa perdere potenza al test.
+> Con dati appaiati si lavora sulle differenze $D_i=\text{dopo}_i-\text{prima}_i$: la media delle differenze è la differenza delle medie, $\bar d=\bar y_{\text{dopo}}-\bar y_{\text{prima}}$, e la loro varianza è $s_d^2=s_{\text{dopo}}^2+s_{\text{prima}}^2-2\,s_{\text{dopo},\text{prima}}$, dalla varianza di una combinazione lineare. La statistica è $t=\bar d/(s_d/\sqrt{n})$, approssimativamente $N(0,\,1)$ perché $n$ è grande. Per provare che il corso ha aumentato la produttività media l'affermazione va nell'ipotesi alternativa: $H_0:\mu_D=0$ contro $H_1:\mu_D>0$, con $\mu_D=\mu_{\text{dopo}}-\mu_{\text{prima}}$, e si rifiuta $H_0$ al 5\% se $t>1{,}645$. La covarianza positiva, perché le due misure riguardano lo stesso operaio, riduce la varianza delle differenze e quindi l'errore standard $s_d/\sqrt{n}$. Il coefficiente di correlazione è $r=s_{xy}/(s_x\,s_y)$. Trattare le due misure come indipendenti, cioè ignorare la covarianza, usa una varianza troppo grande e fa perdere potenza al test.
 
 > [!example] Svolgimento
 > **Impostazione.** Dalla tabella: prima $\bar y={{e00_12.m_pre|m}}$, $s={{e00_12.s_pre|m}}$; dopo $\bar y={{e00_12.m_post|m}}$, $s={{e00_12.s_post|m}}$; covarianza ${{e00_12.cov|m}}$.
@@ -296,35 +296,39 @@
 >
 > **(b)** $r=\dfrac{ {{e00_12.cov|m}} }{ {{e00_12.s_pre|m}}\times{{e00_12.s_post|m}} }={{e00_12.r|m}}$: le due misure sono fortemente correlate.
 >
-> **(c)** $s_d^2={{e00_12.var_pre|m}}+{{e00_12.var_post|m}}-2\times{{e00_12.cov|m}}={{e00_12.var_d|m}}$, quindi $s_d={{e00_12.sd_d|m}}$.
+> **(c)** $s_d^2={{e00_12.s_pre|m}}^2+{{e00_12.s_post|m}}^2-2\times{{e00_12.cov|m}}={{e00_12.var_pre|m}}+{{e00_12.var_post|m}}-{{e00_12.due_cov|m}}={{e00_12.var_d|m}}$, quindi $s_d={{e00_12.sd_d|m}}$.
 >
 > **(d)** $t=\dfrac{ {{e00_12.d|m}} }{ {{e00_12.sd_d|m}}/\sqrt{ {{e00_12.n|m}} } }=\dfrac{ {{e00_12.d|m}} }{ {{e00_12.se|m}} }={{e00_12.t|m}}$.
 >
-> **(e)** ${{e00_12.t|m}}>1{,}64$: si rifiuta $H_0:\mu_D=0$ a favore di $H_1:\mu_D>0$.
+> **(e)** ${{e00_12.t|m}}>1{,}645$: al 5\% si rifiuta $H_0:\mu_D=0$ a favore di $H_1:\mu_D>0$.
 >
 > **(f)** Con $\text{Cov}=0$ si avrebbe $s_d^2={{e00_12.var_pre|m}}+{{e00_12.var_post|m}}={{e00_12.somma_var|m}}$, errore standard ${{e00_12.se_ind|m}}$ e $t={{e00_12.d|m}}/{{e00_12.se_ind|m}}={{e00_12.t_ind|m}}$.
 >
-> **(g)** ${{e00_12.t_ind|m}}<1{,}64$: con quella statistica non si rifiuterebbe $H_0$.
+> **(g)** ${{e00_12.t_ind|m}}<1{,}645$: con quella statistica non si rifiuterebbe $H_0$. Il mancato rifiuto non prova che il corso sia inefficace: dipende dall'errore standard gonfiato, non dai dati.
 
 > [!warning] Errore tipico
-> Confrontare le due medie come se venissero da due campioni indipendenti, con $\text{se}=\sqrt{(s_{\text{dopo}}^2+s_{\text{prima}}^2)/n}={{e00_12.se_ind|m}}$: si ignora il termine $-2\,s_{\text{dopo},\text{prima}}={{e00_12.due_cov|m}}$ con il segno meno e l'errore standard viene ${{e00_12.rapporto|m}} volte quello giusto (${{e00_12.se|m}}$). La conclusione si ribalta: l'aumento sembra non significativo mentre la produttività media è aumentata in modo significativo. Attribuirlo al corso richiede di escludere altre cause, e un confronto prima/dopo senza gruppo di controllo non lo permette. Con dati appaiati la variabilità fra operai si cancella nelle differenze.
+> Confrontare le due medie come se venissero da due campioni indipendenti, con $\text{se}=\sqrt{(s_{\text{dopo}}^2+s_{\text{prima}}^2)/n}={{e00_12.se_ind|m}}$: si ignora il termine $-2\,s_{\text{dopo},\text{prima}}=-{{e00_12.due_cov|m}}$ con il segno meno e l'errore standard viene ${{e00_12.rapporto|m}}$ volte quello giusto (${{e00_12.se|m}}$). La conclusione si ribalta: l'aumento sembra non significativo mentre la produttività media è aumentata in modo significativo. Con dati appaiati la variabilità fra operai si cancella nelle differenze.
 
 > [!success] Risposta
-> **(a)** $\bar d={{e00_12.d|m}}$. **(b)** $r={{e00_12.r|m}}$. **(c)** $s_d={{e00_12.sd_d|m}}$. **(d)** $t={{e00_12.t|m}}$. **(e)** Si rifiuta $H_0$: al 5\% la produttività media è aumentata in modo significativo; attribuirlo al corso richiede di escludere altre cause, e un confronto prima/dopo senza gruppo di controllo non lo permette. **(f)** Ignorando la covarianza si ottiene $t={{e00_12.t_ind|m}}$. **(g)** Con quella statistica non si rifiuta $H_0$: è la conclusione sbagliata, dovuta a un errore standard gonfiato.
+> Sistema di ipotesi: $H_0:\mu_D=0$ contro $H_1:\mu_D>0$, con $D=\text{dopo}-\text{prima}$. Si ha $\bar d={{e00_12.m_post|m}}-{{e00_12.m_pre|m}}={{e00_12.d|m}}$ e $s_d^2={{e00_12.var_pre|m}}+{{e00_12.var_post|m}}-{{e00_12.due_cov|m}}={{e00_12.var_d|m}}$, cioè $s_d={{e00_12.sd_d|m}}$, quindi $t={{e00_12.d|m}}/({{e00_12.sd_d|m}}/\sqrt{ {{e00_12.n|m}} })={{e00_12.t|m}}$. Poiché ${{e00_12.t|m}}>1{,}645$, al 5\% si rifiuta $H_0$: la produttività media risulta aumentata di ${{e00_12.d|m}}$ pezzi all'ora, un aumento statisticamente significativo.
+>
+> Ignorando la covarianza si avrebbe $s_d^2={{e00_12.somma_var|m}}$, errore standard ${{e00_12.se_ind|m}}$ e $t={{e00_12.t_ind|m}}<1{,}645$: non si rifiuterebbe $H_0$. La conclusione cambia, ma per un errore standard ${{e00_12.rapporto|m}}$ volte troppo grande, non perché i dati siano diversi.
+>
+> *Precisazione.* Il test mostra un aumento, non che il corso ne sia la causa: senza un gruppo di controllo le altre cause che agiscono fra la prima e la seconda misura non si escludono.
 
-![A sinistra le coppie (prima, dopo) stanno vicino alla retta tratteggiata e tendono a stare sopra: le due misure sono molto correlate. A destra la differenza media ${{e00_12.d|m}}$ con l'intervallo $\bar d\pm1{,}64\,\text{se}$: con la covarianza l'estremo inferiore sta sopra lo zero (rifiuto), ignorandola l'intervallo comprende lo zero.]({{e00_12.fig.appaiati}}){width=85%}
+![A sinistra le coppie (prima, dopo) stanno vicino alla bisettrice dopo=prima (linea rossa) e tendono a stare sopra: le due misure sono molto correlate. A destra la differenza media ${{e00_12.d|m}}$ con l'intervallo $\bar d\pm1{,}645\,\text{se}$: con la covarianza l'estremo inferiore sta sopra lo zero (rifiuto), ignorandola l'intervallo comprende lo zero.]({{e00_12.fig.appaiati}}){width=85%}
 
 {{testo:e00_13}}
 
 > [!tip] Richiamo
-> $E[\epsilon\mid X=x]$ è la media dell'errore fra le unità con $X=x$. Se $E[\epsilon\mid X=x]=0$ per ogni $x$, allora $E[\epsilon]=0$, $\text{Cov}(X,\epsilon)=0$ e $E[Y\mid X]=\alpha+\beta X$, quindi $\Delta E[Y\mid X]=\beta\,\Delta X$. Non vale il contrario: un errore può essere incorrelato con $X$ ed avere comunque media condizionale non nulla (dipendenza non lineare). Allora $E[Y\mid X=x]=\alpha+\beta x+E[\epsilon\mid X=x]$ non è la retta e $\Delta E[Y\mid X]=\beta\,\Delta X+\Delta E[\epsilon\mid X]$. Se invece $\text{Cov}(X,\epsilon)\neq0$, la pendenza della regressione è $\text{Cov}(X,Y)/\text{Var}(X)=\beta+\text{Cov}(X,\epsilon)/\text{Var}(X)\neq\beta$.
+> $E[\epsilon\mid X=x]$ è la media dell'errore fra le unità con $X=x$; dalle medie condizionali si ottengono $E[\epsilon]=\sum_x P(X=x)\,E[\epsilon\mid X=x]$, $E[X\epsilon]=\sum_x x\,P(X=x)\,E[\epsilon\mid X=x]$ e $\text{Cov}(X,\epsilon)=E[X\epsilon]-E[X]\,E[\epsilon]$. Se $E[\epsilon\mid X=x]=0$ per ogni $x$, allora $E[\epsilon]=0$, $\text{Cov}(X,\epsilon)=0$ e $E[Y\mid X]=\alpha+\beta X$, quindi $\Delta E[Y\mid X]=\beta\,\Delta X$. Non vale il contrario: un errore può essere incorrelato con $X$ ed avere comunque media condizionale non nulla (dipendenza non lineare). Allora $E[Y\mid X=x]=\alpha+\beta x+E[\epsilon\mid X=x]$ non è la retta e $\Delta E[Y\mid X]=\beta\,\Delta X+\Delta E[\epsilon\mid X]$. Se invece $\text{Cov}(X,\epsilon)\neq0$, la pendenza della regressione è $\text{Cov}(X,Y)/\text{Var}(X)=\beta+\text{Cov}(X,\epsilon)/\text{Var}(X)\neq\beta$.
 
 > [!example] Svolgimento
 > **Impostazione.** Dalla distribuzione di $X$: $E[X]={{e00_13.ex|m}}$ e $\text{Var}(X)={{e00_13.varx|m}}$.
 >
-> **(a)** $E[\epsilon]=({{e00_13.p1|m}})({{e00_13.ep1|m}})+({{e00_13.p2|m}})({{e00_13.ep2|m}})+({{e00_13.p3|m}})({{e00_13.ep3|m}})+({{e00_13.p4|m}})({{e00_13.ep4|m}})+({{e00_13.p5|m}})({{e00_13.ep5|m}})={{e00_13.e_eps_p|m}}$.
+> **(a)** $E[\epsilon]=({{e00_13.p1|m}})({{e00_13.ep1|m}})+({{e00_13.p2|m}})({{e00_13.ep2|m}})+({{e00_13.p3|m}})({{e00_13.ep3|m}})+({{e00_13.p4|m}})({{e00_13.ep4|m}})+({{e00_13.p5|m}})({{e00_13.ep5|m}})=({{e00_13.pe1|m}})+({{e00_13.pe2|m}})+({{e00_13.pe3|m}})+({{e00_13.pe4|m}})+({{e00_13.pe5|m}})={{e00_13.e_eps_p|m}}$.
 >
-> **(b)** $E[X\epsilon]=\sum_x x\,P(X=x)\,E[\epsilon\mid X=x]={{e00_13.exe_p|m}}$, quindi $\text{Cov}(X,\epsilon)={{e00_13.exe_p|m}}-{{e00_13.ex|m}}\times{{e00_13.e_eps_p|m}}={{e00_13.cov_p|m}}$.
+> **(b)** $E[X\epsilon]=({{e00_13.x1|m}})({{e00_13.p1|m}})({{e00_13.ep1|m}})+({{e00_13.x2|m}})({{e00_13.p2|m}})({{e00_13.ep2|m}})+({{e00_13.x3|m}})({{e00_13.p3|m}})({{e00_13.ep3|m}})+({{e00_13.x4|m}})({{e00_13.p4|m}})({{e00_13.ep4|m}})+({{e00_13.x5|m}})({{e00_13.p5|m}})({{e00_13.ep5|m}})=({{e00_13.xpe1|m}})+({{e00_13.xpe2|m}})+({{e00_13.xpe3|m}})+({{e00_13.xpe4|m}})+({{e00_13.xpe5|m}})={{e00_13.exe_p|m}}$, quindi $\text{Cov}(X,\epsilon)={{e00_13.exe_p|m}}-{{e00_13.ex|m}}\times{{e00_13.e_eps_p|m}}={{e00_13.cov_p|m}}$.
 >
 > **(c)** No: le medie condizionali valgono ${{e00_13.ep1|m}}$, ${{e00_13.ep2|m}}$, ${{e00_13.ep3|m}}$, ${{e00_13.ep4|m}}$, ${{e00_13.ep5|m}}$, non sono tutte nulle. Covarianza nulla non implica media condizionale nulla: nel modello P l'errore dipende da $X$ attraverso $(X-{{e00_13.ex|m}})^2$, una relazione non lineare che la covarianza non vede.
 >
@@ -338,7 +342,11 @@
 > Concludere dalla covarianza nulla del modello P che $E[\epsilon\mid X]=0$ e quindi che $\beta$ misuri ovunque l'effetto di $X$ su $Y$: l'incorrelazione è solo una conseguenza di $E[\epsilon\mid X]=0$, non equivale ad essa. Nel modello P la pendenza della regressione è ancora ${{e00_13.slope_p|m}}$, ma l'effetto di un passo di $X$ cambia con $x$. Nel modello Q, invece, anche la pendenza è sbagliata di ${{e00_13.bias_q|m}}$.
 
 > [!success] Risposta
-> **(a)** Nel modello P $E[\epsilon]={{e00_13.e_eps_p|m}}$. **(b)** $\text{Cov}(X,\epsilon)={{e00_13.cov_p|m}}$. **(c)** No: l'errore ha medie condizionali non nulle, benché incorrelato con $X$. **(d)** $E[Y\mid X]$ varia di ${{e00_13.delta|m}}$, non di $\beta={{e00_13.beta|m}}$. **(e)** Nel modello Q $\text{Cov}(X,\epsilon)={{e00_13.cov_q|m}}$. **(f)** La pendenza della regressione supera $\beta$ di ${{e00_13.bias_q|m}}$.
+> Modello P: $E[\epsilon]={{e00_13.e_eps_p|m}}$ e $E[X\epsilon]={{e00_13.exe_p|m}}$, quindi $\text{Cov}(X,\epsilon)={{e00_13.exe_p|m}}-{{e00_13.ex|m}}\times{{e00_13.e_eps_p|m}}={{e00_13.cov_p|m}}$: l'errore è incorrelato con $X$. Questo non permette di concludere che $E[\epsilon\mid X]=0$: le medie condizionali valgono ${{e00_13.ep1|m}}$, ${{e00_13.ep2|m}}$, ${{e00_13.ep3|m}}$, ${{e00_13.ep4|m}}$, ${{e00_13.ep5|m}}$, non tutte nulle. Di conseguenza $\beta$ non misura l'effetto di $X$ su $Y$: quando $X$ passa da ${{e00_13.xa|m}}$ a ${{e00_13.xb|m}}$, $E[Y\mid X]$ varia di ${{e00_13.delta|m}}$ e non di $\beta={{e00_13.beta|m}}$.
+>
+> Modello Q: $\text{Cov}(X,\epsilon)={{e00_13.cov_q|m}}$, quindi la pendenza della retta di regressione è $\beta+\text{Cov}(X,\epsilon)/\text{Var}(X)={{e00_13.beta|m}}+{{e00_13.cov_q|m}}/{{e00_13.varx|m}}={{e00_13.slope_q|m}}$. No: la pendenza non è uguale a $\beta$ ma lo supera di ${{e00_13.bias_q|m}}$, perché l'errore è correlato con $X$.
+>
+> *Precisazione.* Nel modello P la pendenza della regressione resta ${{e00_13.slope_p|m}}$: l'incorrelazione basta per la pendenza, non per l'effetto causale di $X$ su $Y$.
 
 ![Medie condizionali $E[Y\mid X=x]$ (punti) contro la retta $\alpha+\beta x$ (tratteggio grigio) e la retta di regressione (rossa). Nel modello P i punti formano una curva attorno alla retta, che ha però pendenza $\beta$: covarianza nulla ma media condizionale non nulla. Nel modello Q i punti stanno su una retta più ripida, di pendenza ${{e00_13.slope_q|m}}$.]({{e00_13.fig.medie}}){width=85%}
 
@@ -352,7 +360,7 @@
 >
 > **(a)** $\sigma/\sqrt{n}={{e00_14.sigma|m}}/\sqrt{ {{e00_14.n|m}} }={{e00_14.se_ing|m}}$.
 >
-> **(b)** $E[\bar Y]=\dfrac{1}{n}\sum_iE[Y_i]=\mu$: sì, la correlazione non incide sul valore atteso.
+> **(b)** Ogni $Y_i$ ha $E[Y_i]=\mu$, quindi $E[\bar Y]=\dfrac{1}{n}\sum_iE[Y_i]=\dfrac{1}{n}\,n\,\mu=\mu$: sì, la correlazione non incide sul valore atteso.
 >
 > **(c)** I termini con $i\neq j$ sono $n(n-1)={{e00_14.n_coppie|m}}$, ciascuno con covarianza $\rho\sigma^2={{e00_14.var_coppie|m}}$. Quindi $\text{Var}(Y_1+\dots+Y_n)={{e00_14.n|m}}\times{{e00_14.sigma|m}}^2+{{e00_14.n_coppie|m}}\times{{e00_14.var_coppie|m}}={{e00_14.var_somma|m}}$, contro ${{e00_14.var_ind|m}}$ con osservazioni indipendenti.
 >
@@ -360,12 +368,16 @@
 >
 > **(e)** $t=({{e00_14.ybar|m}}-{{e00_14.mu0|m}})/{{e00_14.se_ing|m}}={{e00_14.t_ing|m}}$, in valore assoluto maggiore di $1{,}96$: si rifiuta $H_0$.
 >
-> **(f)** $t=({{e00_14.ybar|m}}-{{e00_14.mu0|m}})/{{e00_14.se_vero|m}}={{e00_14.t_vero|m}}$, in valore assoluto minore di $1{,}96$: non si rifiuta $H_0$. L'intervallo di confidenza al 95\% è $[{{e00_14.lo|m}};\,{{e00_14.hi|m}}]$ e contiene ${{e00_14.mu0|m}}$, mentre con l'errore standard ingenuo sarebbe $[{{e00_14.lo_ing|m}};\,{{e00_14.hi_ing|m}}]$.
+> **(f)** $t=({{e00_14.ybar|m}}-{{e00_14.mu0|m}})/{{e00_14.se_vero|m}}={{e00_14.t_vero|m}}$, in valore assoluto minore di $1{,}96$: non si rifiuta $H_0$. L'intervallo di confidenza al 95\% è $[{{e00_14.lo|m}};\,{{e00_14.hi|m}}]$ e contiene ${{e00_14.mu0|m}}$, mentre con l'errore standard ingenuo sarebbe $[{{e00_14.lo_ing|m}};\,{{e00_14.hi_ing|m}}]$. Il mancato rifiuto non prova che $\mu=\mu_0$: dice che, tenuto conto dell'effetto classe, i dati non bastano a distinguere la scuola dalla media nazionale.
 
 > [!warning] Errore tipico
 > Usare $\sigma/\sqrt{n}$ come se gli alunni fossero un campione casuale semplice. La correlazione non distorce $\bar Y$ ma ne cambia la varianza: l'errore standard ingenuo è ${{e00_14.fattore|m}}$ volte troppo piccolo e porta a rifiutare $H_0$ per un effetto che può essere solo l'effetto classe. Le ${{e00_14.n|m}}$ osservazioni correlate valgono come ${{e00_14.neff|m}}$ osservazioni indipendenti.
 
 > [!success] Risposta
-> **(a)** L'errore standard con osservazioni indipendenti sarebbe ${{e00_14.se_ing|m}}$. **(b)** Sì: $\bar Y$ resta corretto. **(c)** $\text{Var}(Y_1+\dots+Y_n)={{e00_14.var_somma|m}}$. **(d)** L'errore standard è ${{e00_14.se_vero|m}}$. **(e)** Con l'errore standard ingenuo si rifiuta $H_0$. **(f)** Con quello corretto non si rifiuta $H_0$: la differenza dalla media nazionale non è significativa.
+> Sistema di ipotesi: $H_0:\mu=\mu_0$ contro $H_1:\mu\neq\mu_0$. Con l'errore standard ingenuo $\sigma/\sqrt{n}={{e00_14.se_ing|m}}$ si ha $t=({{e00_14.ybar|m}}-{{e00_14.mu0|m}})/{{e00_14.se_ing|m}}={{e00_14.t_ing|m}}$, in valore assoluto maggiore di $1{,}96$: al 5\% si rifiuterebbe $H_0$. Ma i punteggi sono correlati: $\bar Y$ resta corretto, perché $E[Y_i]=\mu$ per ogni $i$, però $\text{Var}(Y_1+\dots+Y_n)={{e00_14.n|m}}\times{{e00_14.sigma|m}}^2+{{e00_14.n_coppie|m}}\times{{e00_14.var_coppie|m}}={{e00_14.var_somma|m}}$ e l'errore standard corretto è ${{e00_14.se_vero|m}}$, ${{e00_14.fattore|m}}$ volte quello ingenuo. Con esso $t=({{e00_14.ybar|m}}-{{e00_14.mu0|m}})/{{e00_14.se_vero|m}}={{e00_14.t_vero|m}}$, in valore assoluto minore di $1{,}96$: al 5\% non si rifiuta $H_0$.
+>
+> La conclusione dell'insegnante non è affidabile: la differenza dalla media nazionale non è significativa, e quella apparente può essere solo l'effetto classe.
+>
+> *Precisazione.* Non rifiutare $H_0$ non prova che la scuola abbia la stessa media nazionale: dice solo che questi ${{e00_14.n|m}}$ alunni della stessa classe non bastano per distinguerla.
 
 ![Distribuzione di $\bar Y$ sotto $H_0$ con l'errore standard ingenuo (blu) e con quello corretto per la correlazione (rosso); le linee tratteggiate sono $\mu_0\pm1{,}96\,\text{se}$. La media osservata, ${{e00_14.ybar|m}}$, sta fuori dalle linee blu e dentro quelle rosse.]({{e00_14.fig.densita}}){width=85%}

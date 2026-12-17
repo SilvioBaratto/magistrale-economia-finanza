@@ -76,14 +76,29 @@ def bump(fig, width_in, tick=8.5, label=9.5):
     return fig
 
 
+def shade_pvalue(ax, statistic):
+    """Shade the null density to the right of the observed statistic.
+
+    The area is the p-value: the exam decides with p-values, so the figure
+    needs no critical value of our own.
+    """
+    x, y = (np.asarray(v) for v in ax.get_lines()[0].get_data())
+    right = x >= statistic
+    ax.fill_between(x[right], y[right], color=es.RED, alpha=0.30,
+                    label="area a destra di LM = p-value")
+    return ax
+
+
 # ---------------------------------------------------------------- D1: forward
-fig, axes = plt.subplots(2, 1, figsize=(6.3, 5.0),
+# Height kept low enough that figure and caption fit under the longer answer on
+# the same page; a taller figure floats to the next page and leaves a half-empty one.
+fig, axes = plt.subplots(2, 1, figsize=(6.3, 4.4),
                          gridspec_kw={"height_ratios": [1.55, 1]})
 t_obs = B["forward"] / SE["forward"]
 es.dist_test("z", stat=t_obs, crit=T_1, tail="left", ax=axes[0],
              statlabel=f"$t$ osservata = {it(t_obs, 4)}",
              pvalue=stats.norm.cdf(t_obs),
-             title=r"(a) $H_0:\beta_2=0$ contro $H_1:\beta_2<0$  —  "
+             title=r"(a) $H_0:\beta_2\geq 0$ contro $H_1:\beta_2<0$  —  "
                    r"rifiuto in coda sinistra")
 axes[0].set_xlim(-4.2, 4.2)
 lo = B["forward"] - T_2 * SE["forward"]
@@ -95,11 +110,21 @@ fig.tight_layout()
 es.save(fig, OUT / "d01-forward-vs-centro.pdf")
 
 # ---------------------------------------------------------- D2: F congiunta
+# The exam gives neither the F statistic nor a critical value, so the figure is
+# a sketch: DF and Fcrit only place the shading and no number derived from them
+# may appear (legend and tick labels are rewritten below).
 fig, ax = plt.subplots(figsize=(6.3, 3.0))
 Fcrit = stats.f.ppf(0.95, 2, DF)
 es.dist_test("F", (2, DF), crit=Fcrit, tail="right", ax=ax,
-             title=r"$H_0:\beta_1=\beta_2=0$  —  regione di rifiuto del test $F$ al 5%")
+             critlabel="regione di rifiuto (coda destra, 5%)",
+             title=r"$H_0:\beta_1=\beta_2=0$  —  regione di rifiuto del test $F$ al 5% "
+                   r"(illustrativa)")
 ax.set_xlim(0, 8)
+ax.get_lines()[0].set_label("densità del test $F$ con 2 vincoli")
+ax.legend(loc="upper right")
+ax.set_xticks([])
+ax.set_xlabel("valore della statistica $F$ (scala illustrativa: il testo non dà "
+              "né la statistica né il valore critico)")
 fig.tight_layout()
 es.save(fig, OUT / "d02-dummy-congiunta.pdf")
 
@@ -143,12 +168,14 @@ es.save(fig, OUT / "d03-esperienza-nonlineare.pdf")
 LM_W, DF_W, P_W = 42.5928, 40, 0.360144
 LM_B, DF_B, P_B = 24.6878, 8, 0.00175558
 fig, axes = plt.subplots(1, 2, figsize=(7.1, 3.1))
-es.dist_test("chi2", DF_W, stat=LM_W, crit=stats.chi2.ppf(0.95, DF_W), tail="right",
+es.dist_test("chi2", DF_W, stat=LM_W, tail="right",
              ax=axes[0], statlabel=f"LM = {it(LM_W, 4)}", pvalue=P_W,
              title=r"(a) White: $\chi^2_{40}$")
-es.dist_test("chi2", DF_B, stat=LM_B, crit=stats.chi2.ppf(0.95, DF_B), tail="right",
+es.dist_test("chi2", DF_B, stat=LM_B, tail="right",
              ax=axes[1], statlabel=f"LM = {it(LM_B, 4)}", pvalue=P_B,
              title=r"(b) Breusch-Pagan: $\chi^2_{8}$")
+shade_pvalue(axes[0], LM_W)
+shade_pvalue(axes[1], LM_B)
 for ax in axes:
     headroom(ax, 1.62)               # fascia libera in cima per la legenda
     cap_vlines(ax, 0.55)             # statistica e valore critico si fermano sotto

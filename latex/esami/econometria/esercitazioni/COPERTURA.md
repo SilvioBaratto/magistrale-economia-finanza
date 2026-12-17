@@ -12,7 +12,7 @@ Generato da `esercitazioni.build --all`.
 | sistema-ipotesi-f-dummy-congiunte | 4 | appello | 3 | 2,3 | e04_04, e04_10, a02_01 |
 | differenza-tra-profili-combinazione-lineare | 4 | appello | 4 | 2,3 | e04_06, e04_09, e04_11, a03_01 |
 | termine-quadratico-nonlinearita | 3 | appello | 4 | 2,3 | e03_06, e03_10, a01_01, a02_01 |
-| punto-di-svolta-quadratico | 3 | appello | 3 | 2,3 | e03_06, e03_10, a01_01 |
+| punto-di-svolta-quadratico | 3 | appello | 4 | 2,3 | e03_06, e03_10, a01_01, a02_01 |
 | interazione-effetto-marginale-condizionato | 4 | appello | 5 | 2,3 | e04_05, e04_08, e04_09, a03_01, a04_01 |
 | elasticita-log-log | 3 | appello | 3 | 1,3 | e03_02, e03_11, a04_01 |
 | unita-di-misura-e-scala | 3 | appello | 4 | 2,3 | e03_04, e03_05, e03_10, a03_01 |
@@ -20,21 +20,21 @@ Generato da `esercitazioni.build --all`.
 | vif-inflazione-errore-standard | 3 | appello | 3 | 1,3 | e03_03, e03_12, a01_01 |
 | endogeneita-variabile-omessa | 3 | appello | 3 | 2,3 | e03_07, e03_13, a03_01 |
 | eteroschedasticita-grafico-residui | 5 | appello | 4 | 1,2,3 | e05_01, e05_04, e05_08, a03_01 |
-| test-eteroschedasticita | 5 | appello | 6 | 1,2,3 | e05_02, e05_04, e05_05, e05_08, e05_09, a02_01 |
-| eteroschedasticita-implicazioni | 5 | appello | 4 | 2,3 | e05_06, e05_08, e05_10, a04_01 |
-| adf-specificazione-regressione | 6 | appello | 3 | 2,3 | e06_04, e06_11, a03_02 |
+| test-eteroschedasticita | 5 | appello | 7 | 1,2,3 | e05_02, e05_04, e05_05, e05_08, e05_09, a01_01, a02_01 |
+| eteroschedasticita-implicazioni | 5 | appello | 6 | 2,3 | e05_06, e05_08, e05_10, a01_01, a02_01, a04_01 |
+| adf-specificazione-regressione | 6 | appello | 4 | 2,3 | e06_04, e06_11, a02_02, a03_02 |
 | adf-lettura-output-regressione | 6 | appello | 4 | 1,2,3 | e06_03, e06_05, e06_11, a01_02 |
 | adf-decisione-statistica-o-pvalue | 6 | appello | 5 | 2,3 | e06_05, e06_08, e06_11, a02_02, a04_02 |
-| stazionarieta-da-correlogramma | 6 | appello | 4 | 1,2,3 | e06_02, e06_07, e06_12, a04_02 |
-| identificazione-ar-ma-arma | 6 | appello | 3 | 2,3 | e06_07, e06_12, a02_02 |
+| stazionarieta-da-correlogramma | 6 | appello | 7 | 1,2,3 | e06_02, e06_07, e06_12, e06_14, a01_02, a02_02, a04_02 |
+| identificazione-ar-ma-arma | 6 | appello | 6 | 2,3 | e06_07, e06_12, e06_14, a01_02, a02_02, a04_02 |
 | break-strutturale-qlr | 6 | appello | 3 | 2,3 | e06_10, e06_13, a02_02 |
-| cointegrazione-decisione | 7 | appello | 8 | 1,2,3 | e07_01, e07_05, e07_09, e07_10, e07_12, e07_13, a01_02, a03_02 |
+| cointegrazione-decisione | 7 | appello | 10 | 1,2,3 | e07_01, e07_05, e07_09, e07_10, e07_12, e07_13, a01_02, a02_02, a03_02, a04_02 |
 | regressione-statica-ben-definita | 7 | appello | 3 | 1,3 | e07_02, e07_10, a02_02 |
 | inferenza-coefficiente-lungo-periodo | 7 | appello | 3 | 2,3 | e07_07, e07_09, a04_02 |
-| ecm-ben-definito | 7 | appello | 5 | 1,3 | e07_03, e07_11, e07_12, e07_13, a01_02 |
+| ecm-ben-definito | 7 | appello | 7 | 1,3 | e07_03, e07_11, e07_12, e07_13, e07_14, a01_02, a04_02 |
 | ecm-rispecificazione-da-residui | 7 | appello | 3 | 2,3 | e07_06, e07_12, a03_02 |
-| ecm-direzione-aggiustamento | 7 | appello | 3 | 1,3 | e07_03, e07_11, a03_02 |
-| ecm-velocita-assorbimento | 7 | appello | 4 | 2,3 | e07_04, e07_12, a01_02, a04_02 |
+| ecm-direzione-aggiustamento | 7 | appello | 4 | 1,3 | e07_03, e07_11, e07_14, a03_02 |
+| ecm-velocita-assorbimento | 7 | appello | 5 | 2,3 | e07_04, e07_12, e07_14, a01_02, a04_02 |
 | associazione-variabili-categoriche | 0 | ripasso | 1 | 1 | e00_01 |
 | covarianza-e-sue-proprieta | 0 | ripasso | 3 | 1,3 | e00_02, e00_12, e00_13 |
 | correlazione-e-indipendenza | 0 | ripasso | 3 | 1,3 | e00_03, e00_12, e00_13 |
@@ -55,7 +55,7 @@ Generato da `esercitazioni.build --all`.
 | tipi-di-dato-e-cause-di-problemi | 1 | corso | 5 | 1,2,3 | e01_02, e01_03, e01_04, e01_05, e01_06 |
 | stima-ols-semplice | 2 | corso | 1 | 1 | e02_01 |
 | proprieta-ols-gauss-markov | 2 | corso | 2 | 1,2 | e02_04, e02_08 |
-| varianza-errore-standard | 2 | corso | 3 | 1,2,3 | e02_02, e02_09, e02_11 |
+| varianza-errore-standard | 2 | corso | 2 | 1,2 | e02_02, e02_09 |
 | r2-anova | 2 | corso | 2 | 1,2 | e02_03, e02_09 |
 | errore-di-misura-endogeneita | 3 | corso | 1 | 2 | e03_08 |
 | frisch-waugh-lovell | 3 | corso | 1 | 2 | e03_09 |

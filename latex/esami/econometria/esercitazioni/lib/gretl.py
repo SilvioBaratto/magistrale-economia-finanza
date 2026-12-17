@@ -33,6 +33,27 @@ def fmt_sig(x: float, sig: int) -> str:
     return f"{x:.{sig}g}".replace(".", ",")
 
 
+def fmt_sig_padded(x: float, sig: int) -> str:
+    """Format ``x`` with exactly ``sig`` significant figures and a decimal comma.
+
+    Trailing zeros are kept, as gretl prints them: ``32,0000`` and
+    ``-0,181300`` where :func:`fmt_sig` gives ``32`` and ``-0,1813``. The digits
+    are those of :func:`fmt_sig`, so parsing the text back gives the same value.
+    Magnitudes below 1e-4 or from ``10**sig`` up use scientific notation
+    (``1,00000e-05``), as :func:`fmt_sig` does.
+
+    Args:
+        x: The number to format.
+        sig: Number of significant figures to print, zeros included.
+
+    Returns:
+        The text of the number, never ending in a bare decimal comma.
+    """
+    mantissa, marker, exponent = f"{x:#.{sig}g}".partition("e")
+    # The "#" flag also leaves a dangling point on integers such as 123456.
+    return (mantissa.rstrip(".") + marker + exponent).replace(".", ",")
+
+
 def fmt_p(p: float) -> str:
     """Format a p-value as the exam texts do.
 
@@ -45,30 +66,43 @@ def fmt_p(p: float) -> str:
 
 
 def _cell(x: float, sig: int) -> str:
-    text = fmt_sig(x, sig)
+    text = fmt_sig_padded(x, sig)
     # Scientific notation does not survive the {,} math form, so it stays plain text.
     return text if "e" in text else f"${text.replace(',', '{,}')}$"
 
 
 def ols_table(res, *, labels: Sequence[str] | None = None,
-              stats: Sequence[str] = ("n", "r2", "ssr"), p: bool = True) -> str:
+              stats: Sequence[str] = ("n", "r2", "ssr"), p: bool = True,
+              dipendente: str | None = None) -> str:
     """Render a fitted statsmodels OLS result as a Markdown table.
+
+    Coefficients and standard errors carry six significant figures and the
+    ``t`` ratio four, trailing zeros included, as gretl prints them.
 
     Args:
         res: A ``statsmodels`` ``RegressionResults``.
         labels: Row names in the order of the regressors; defaults to the
             model's own names.
-        stats: Fit statistics printed on the line under the table.
+        stats: Fit statistics printed on the line under the table. The default
+            keeps the SSR for the callers that rely on it, but the real exam
+            tables never print it: pass ``("n", "r2")`` (or ``("n",)``) in an
+            exercise.
         p: Whether to print the p-value column. Turn it off for a Dickey-Fuller
             regression, where the t-based p-value of the lagged level is not the
             test's p-value.
+        dipendente: Name of the dependent variable. When given, a line
+            "Variabile dipendente:" followed by the name as inline code opens
+            the output, as in gretl; :func:`parse_table` skips it. Without it
+            no line is printed.
 
     Returns:
-        The table followed by a line such as ``n = 50; $R^2$ = 0,512345; SSR = 12,3456``.
+        The optional dependent-variable line, the table, then a line such as
+        ``n = 50; $R^2$ = 0,512345; SSR = 12,3456``.
     """
     names = list(labels) if labels is not None else list(res.model.exog_names)
     coef, se, tv, pv = (list(map(float, v)) for v in (res.params, res.bse, res.tvalues, res.pvalues))
-    lines = [HEADER if p else HEADER_NO_P]
+    lines = [f"Variabile dipendente: `{dipendente}`\n"] if dipendente else []
+    lines.append(HEADER if p else HEADER_NO_P)
     for i, name in enumerate(names):
         row = (f"| {name} | {_cell(coef[i], config.SIG_COEF)} | {_cell(se[i], config.SIG_COEF)} "
                f"| {_cell(tv[i], config.SIG_T)} |")

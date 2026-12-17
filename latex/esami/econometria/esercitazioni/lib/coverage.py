@@ -16,7 +16,8 @@ def load_tassonomia(path: Path) -> list[dict]:
     Each type has ``id``, ``modulo``, ``origine``, ``descrizione`` and
     ``occorrenze``. ``origine`` is ``appello`` (asked in the past exams),
     ``ripasso`` (one of the statistics reviews) or ``corso`` (taught by the
-    notes or the official 2024-01-16 solution but never asked in the 70 questions).
+    notes or the official 2024-01-16 solution but not asked in the 70 questions
+    the taxonomy was drawn from).
     """
     block = _JSON_BLOCK.search(path.read_text(encoding="utf-8"))
     if block is None:
