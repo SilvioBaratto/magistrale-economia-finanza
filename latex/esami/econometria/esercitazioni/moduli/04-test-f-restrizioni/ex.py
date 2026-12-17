@@ -4,9 +4,9 @@ import numpy as np
 import statsmodels.api as sm
 from scipy.stats import f as f_dist
 
-from esercitazioni.lib import figs
+from esercitazioni.lib import config, figs
 from esercitazioni.lib.bank import Draft, Margin, Numero, Quesito, exercise
-from esercitazioni.lib.gretl import ols_table, parse_table
+from esercitazioni.lib.gretl import fmt_p, fmt_sig, fmt_sig_padded, ols_table, parse_table
 
 TITOLO = "Test F e restrizioni multiple"
 
@@ -19,12 +19,17 @@ ALFA = 0.05
 class _Fit:
     """An OLS fit together with the labels of its regressors and its printed table."""
 
-    def __init__(self, y, columns, *, const=True, stats=("n", "r2", "ssr")):
-        """Fit ``y`` on the named columns, with a constant unless ``const`` is false."""
+    def __init__(self, y, columns, *, const=True, stats=("n", "r2"), dipendente=None):
+        """Fit ``y`` on the named columns, with a constant unless ``const`` is false.
+
+        The printed table carries only the statistics in ``stats`` (the exam texts never
+        print the SSR) and opens with the dependent-variable line when ``dipendente`` is given.
+        """
         self.labels = ["const", *columns] if const else list(columns)
         x = np.column_stack([columns[k] for k in columns])
         self.res = sm.OLS(y, sm.add_constant(x) if const else x).fit()
-        self.tab = ols_table(self.res, labels=self.labels, stats=stats)
+        self.tab = ols_table(self.res, labels=self.labels, stats=stats, dipendente=dipendente)
+        self.ssr_line = f"SSR = {fmt_sig(float(self.res.ssr), config.SIG_COEF)}"
 
     def i(self, name):
         """Return the position of the coefficient ``name``."""
@@ -57,6 +62,14 @@ class _Fit:
             r[row, self.i(k)] = 1.0
         return float(self.res.f_test(r).fvalue)
 
+    def f_robusta(self, names):
+        """Return the HC1 robust F statistic and its p-value for the joint null that ``names`` are all zero."""
+        r = np.zeros((len(names), len(self.labels)))
+        for row, k in enumerate(names):
+            r[row, self.i(k)] = 1.0
+        test = self.res.get_robustcov_results(cov_type="HC1").f_test(r)
+        return float(test.fvalue), float(test.pvalue)
+
 
 def _decide(t):
     """Return the two-sided decision at 5% for a t ratio, in the words of the exam."""
@@ -73,26 +86,23 @@ def _sig(x, cifre=6):
     return Numero(x, max(0, cifre - 1 - int(np.floor(np.log10(abs(x))))))
 
 
+def _differenza(minuendo, sottraendo):
+    """Return the difference of two printed numbers, with the decimals of the coarser one.
+
+    The student's difference of two rounded numbers stays within one unit of the last digit of
+    the exact difference only up to the coarser operand's precision.
+    """
+    return Numero(minuendo.valore - sottraendo.valore, min(minuendo.decimali, sottraendo.decimali))
+
+
+def _pct_esatta(x):
+    """Return the exact percentage change 100*(exp(x)-1) when the log of the variable moves by ``x``."""
+    return 100 * float(np.expm1(x))
+
+
 def _virgola(x, decimali):
     """Return ``x`` for a figure label, with the decimal comma."""
     return f"{x:.{decimali}f}".replace(".", ",")
-
-
-def _var_comb(pesi, se, cov):
-    """Return the variance of ``sum(w * beta)`` from standard errors and pairwise covariances.
-
-    Args:
-        pesi: Coefficient name to its weight.
-        se: Coefficient name to its standard error.
-        cov: ``(a, b)`` to the covariance of the two estimators, in either order.
-    """
-    nomi = list(pesi)
-    var = sum((pesi[k] * se[k]) ** 2 for k in nomi)
-    for i, a in enumerate(nomi):
-        for b in nomi[i + 1:]:
-            c = cov[(a, b)] if (a, b) in cov else cov[(b, a)]
-            var += 2 * pesi[a] * pesi[b] * c
-    return var
 
 
 def _stampato(studente, tabelle):
@@ -141,14 +151,16 @@ def ruolo_salario(rng):
     esper = rng.integers(0, 16, n).astype(float)
     y = (6.0 - 0.24 * guardia - 0.03 * ala + 0.055 * punti + 0.045 * esper
          + rng.normal(0, 0.55, n))
-    m = _Fit(y, {"guardia": guardia, "ala": ala, "punti": punti, "esper": esper})
+    m = _Fit(y, {"guardia": guardia, "ala": ala, "punti": punti, "esper": esper},
+             dipendente="l_salario")
 
     def answers(rows):
         """Return every answer from the printed rows of ``guardia`` and ``ala``."""
         g, a = rows["guardia"], rows["ala"]
         return {"pct_g": Numero(100 * g["coef"], 1), "pct_c": Numero(-100 * g["coef"], 1),
+                "pct_g_es": Numero(_pct_esatta(g["coef"]), 1), "pct_c_es": Numero(_pct_esatta(-g["coef"]), 1),
                 "dec_a": _decide(a["t"]), "dec_g": _decide(g["t"]),
-                "bg": Numero(g["coef"], 4), "ba": Numero(a["coef"], 4),
+                "bg": _sig(g["coef"]), "ba": _sig(a["coef"]),
                 "tg": Numero(g["t"], 2), "ta": Numero(a["t"], 2),
                 "g_lo": Numero(g["coef"] - Z * g["se"], 4), "g_hi": Numero(g["coef"] + Z * g["se"], 4),
                 "a_lo": Numero(a["coef"] - Z * a["se"], 4), "a_hi": Numero(a["coef"] + Z * a["se"], 4)}
@@ -176,7 +188,8 @@ def ruolo_salario(rng):
         quesiti={"a": Quesito("pct_g"), "b": Quesito("pct_c"), "c": Quesito("dec_a"),
                  "d": Quesito("dec_g")},
         attese=[lambda r: r["dec_a"] == "non rifiuta", lambda r: r["dec_g"] == "rifiuta",
-                lambda r: r["pct_g"].valore < 0 and r["pct_c"].valore > 0],
+                lambda r: r["pct_g"].valore < 0 and r["pct_c"].valore > 0,
+                lambda r: r["pct_g_es"].valore > r["pct_g"].valore and r["pct_c_es"].valore > r["pct_c"].valore],
         margini=[Margin(stat=m.rows()["ala"]["t"], crit=Z), Margin(stat=m.rows()["guardia"]["t"], crit=Z)],
         figure={"ruoli": figura})
 
@@ -193,8 +206,10 @@ def servizi_prezzo(rng):
     y = (3.0 + 0.85 * np.log(mq) - 0.006 * eta + 0.07 * asc + 0.012 * balcone
          + 0.008 * box + rng.normal(0, 0.25, n))
     base = {"l_mq": np.log(mq), "eta": eta, "ascensore": asc}
-    comp = _Fit(y, {**base, "balcone": balcone, "box": box})
-    rist = _Fit(y, base)
+    # The question asks for F from the SSR, so these tables keep the SSR line the exam tables never print.
+    comp = _Fit(y, {**base, "balcone": balcone, "box": box}, stats=("n", "r2", "ssr"),
+                dipendente="l_prezzo")
+    rist = _Fit(y, base, stats=("n", "r2", "ssr"), dipendente="l_prezzo")
     s, df = 2, n - 5 - 1
     fcrit = _crit(s, df)
 
@@ -203,10 +218,11 @@ def servizi_prezzo(rng):
         s_, df_ = c[2] - r[2], n - c[2] - 1
         f_ssr = ((r[0] - c[0]) / s_) / (c[0] / df_)
         f_r2 = ((c[1] - r[1]) / s_) / ((1 - c[1]) / df_)
+        ssr_c, ssr_r = _sig(c[0]), _sig(r[0])
         return {"s": Numero(s_, 0), "df": Numero(df_, 0), "k": Numero(c[2], 0), "F": Numero(f_ssr, 2),
                 "F_r2": Numero(f_r2, 2), "dec": "rifiuta" if f_ssr > fcrit else "non rifiuta",
-                "ssr_c": _sig(c[0]), "ssr_r": _sig(r[0]), "r2_c": _sig(c[1]), "r2_r": _sig(r[1]),
-                "dssr": _sig(r[0] - c[0], 3)}
+                "ssr_c": ssr_c, "ssr_r": ssr_r, "r2_c": _sig(c[1]), "r2_r": _sig(r[1]),
+                "dssr": _differenza(ssr_r, ssr_c)}
 
     def studente(tabelle):
         """Rebuild the answers from the statistics line and the row count of the two tables."""
@@ -249,7 +265,7 @@ def rendimenti_di_scala(rng):
     ll = 1.0 + 0.7 * lk + rng.normal(0, 0.45, n)
     esporta = rng.binomial(1, 0.4, n).astype(float)
     y = 0.8 + 0.35 * lk + 0.48 * ll + 0.10 * esporta + rng.normal(0, 0.30, n)
-    m = _Fit(y, {"l_cap": lk, "l_lav": ll, "esporta": esporta})
+    m = _Fit(y, {"l_cap": lk, "l_lav": ll, "esporta": esporta}, dipendente="l_prod")
     cov = round(m.cov("l_cap", "l_lav"), 8)
 
     def answers(rows, c12):
@@ -259,13 +275,12 @@ def rendimenti_di_scala(rng):
         se = np.sqrt(a["se"] ** 2 + b["se"] ** 2 + 2 * c12)
         se_ing = np.hypot(a["se"], b["se"])
         t = (stima - 1) / se
-        return {"somma": Numero(stima, 3), "se": Numero(se, 4), "t": Numero(t, 2),
-                "dec": _decide(t), "F": Numero(t ** 2, 2),
+        return {"somma": Numero(stima, 3), "somma_p": Numero(stima, 6), "se": Numero(se, 4), "se_p": Numero(se, 6),
+                "t": Numero(t, 4), "dec": _decide(t), "F": Numero(t ** 2, 2),
                 "ic_lo": Numero(stima - Z * se, 3), "ic_hi": Numero(stima + Z * se, 3),
                 "se_ing": Numero(se_ing, 4), "dec_ing": _decide((stima - 1) / se_ing),
                 "t_ing": Numero((stima - 1) / se_ing, 2),
-                "b1": Numero(a["coef"], 4), "b2": Numero(b["coef"], 4),
-                "s1": Numero(a["se"], 5), "s2": Numero(b["se"], 5)}
+                "b1": _sig(a["coef"]), "b2": _sig(b["coef"]), "s1": _sig(a["se"]), "s2": _sig(b["se"])}
 
     def studente(tabelle):
         """Rebuild the answers from the printed table and the covariance of the text."""
@@ -294,7 +309,7 @@ def rendimenti_di_scala(rng):
     return Draft(
         dati=None, parametri={"n": Numero(n, 0), "cov": Numero(cov, 8)}, tabelle=tabelle,
         risposte=truth, studente=studente,
-        quesiti={"a": Quesito("somma"), "b": Quesito("se"), "c": Quesito("t"),
+        quesiti={"a": Quesito("somma"), "b": Quesito("se"), "c": Quesito("t", 0.01),
                  "d": Quesito("dec"), "e": Quesito("F")},
         attese=[lambda r: r["dec"] == "rifiuta", lambda r: r["dec_ing"] == "non rifiuta",
                 lambda r: r["somma"].valore < 1, coerente],
@@ -314,10 +329,16 @@ def titolo_di_studio(rng):
     anz = np.minimum(rng.integers(0, 16, n), esper).astype(float)
     y = (6.9 - 0.34 * obbl - 0.17 * dipl + 0.015 * esper + 0.010 * anz + rng.normal(0, 0.45, n))
     cols = {"obbligo": obbl, "diploma": dipl, "esper": esper, "anz": anz}
-    comp = _Fit(y, cols, stats=("n", "r2"))
-    rist = _Fit(y, {"esper": esper, "anz": anz}, stats=("n", "r2"))
+    comp = _Fit(y, cols, dipendente="l_salario")
+    rist = _Fit(y, {"esper": esper, "anz": anz}, dipendente="l_salario")
     s, df = 2, n - 4 - 1
     fcrit = _crit(s, df)
+    f_rob, p_rob = comp.f_robusta(["obbligo", "diploma"])
+    riga_robusta = (f"Statistica test: F robusta({s}, {df}) = {fmt_sig_padded(f_rob, config.SIG_COEF)}, "
+                    f"con p-value = {fmt_p(p_rob)}")
+    # The student reads the robust line as printed, so the answers use its rounded values.
+    f_rob_stampata = float(fmt_sig(f_rob, config.SIG_COEF).replace(",", "."))
+    p_rob_stampato = float(fmt_p(p_rob).replace(",", "."))
 
     def answers(rows, r2_c, k_c, r2_r, k_r):
         """Return every answer from the full rows, the two R-squared and the regressor counts."""
@@ -325,8 +346,10 @@ def titolo_di_studio(rng):
         f = ((r2_c - r2_r) / s_) / ((1 - r2_c) / df_)
         return {"s": Numero(s_, 0), "df": Numero(df_, 0), "k": Numero(k_c, 0), "F": Numero(f, 2),
                 "dec": "rifiuta" if f > fcrit else "non rifiuta", "inv": "no",
-                "r2_c": _sig(r2_c), "r2_r": _sig(r2_r), "dr2": _sig(r2_c - r2_r, 3),
-                "d1": Numero(rows["obbligo"]["coef"], 4), "d2": Numero(rows["diploma"]["coef"], 4),
+                "F_rob": _sig(f_rob_stampata), "p_rob": fmt_p(p_rob_stampato),
+                "dec_rob": "rifiuta" if p_rob_stampato < ALFA else "non rifiuta",
+                "r2_c": _sig(r2_c), "r2_r": _sig(r2_r), "dr2": _differenza(_sig(r2_c), _sig(r2_r)),
+                "d1": _sig(rows["obbligo"]["coef"]), "d2": _sig(rows["diploma"]["coef"]),
                 "t1": Numero(rows["obbligo"]["t"], 2), "t2": Numero(rows["diploma"]["t"], 2)}
 
     def studente(tabelle):
@@ -352,14 +375,16 @@ def titolo_di_studio(rng):
         es.save(fig, path)
 
     truth = answers(comp.rows(), comp.res.rsquared, 4, rist.res.rsquared, 2)
-    tabelle = {"completo": comp.tab, "ristretto": rist.tab}
+    tabelle = {"completo": comp.tab, "ristretto": rist.tab, "robusto": riga_robusta}
     return Draft(
         dati=None, parametri={"n": Numero(n, 0), "fcrit": Numero(fcrit, 2)},
         tabelle=tabelle, risposte=truth, studente=studente,
         quesiti={"c": Quesito("s"), "d": Quesito("df"), "e": Quesito("F"), "f": Quesito("dec"),
-                 "g": Quesito("inv")},
-        attese=[lambda r: r["dec"] == "rifiuta", lambda r: r["s"].valore == 2, invarianza],
-        margini=[Margin(stat=truth["F"].valore, crit=fcrit)], figure={"f": figura})
+                 "g": Quesito("inv"), "h": Quesito("dec_rob")},
+        attese=[lambda r: r["dec"] == "rifiuta", lambda r: r["s"].valore == 2,
+                lambda r: r["dec_rob"] == "rifiuta", invarianza],
+        margini=[Margin(stat=truth["F"].valore, crit=fcrit), Margin(stat=f_rob, crit=fcrit)],
+        figure={"f": figura})
 
 
 @exercise("e04_05", modulo=4, livello=2, tipo="interazione-effetto-marginale-condizionato")
@@ -371,15 +396,19 @@ def istruzione_genere(rng):
     donna = rng.binomial(1, 0.5, n).astype(float)
     y = (1.20 + 0.078 * istr - 0.10 * donna + 0.012 * esper - 0.015 * donna * istr
          + rng.normal(0, 0.40, n))
-    m = _Fit(y, {"istr": istr, "donna": donna, "esper": esper, "d_istr": donna * istr})
+    m = _Fit(y, {"istr": istr, "donna": donna, "esper": esper, "d_istr": donna * istr},
+             dipendente="l_salario")
 
     def answers(rows):
         """Return every answer from the printed rows of ``istr``, ``donna`` and ``d_istr``."""
         b1, b2, b4 = rows["istr"], rows["donna"], rows["d_istr"]
+        gap = b2["coef"] + e0 * b4["coef"]
         return {"eff_u": Numero(100 * b1["coef"], 1), "eff_d": Numero(100 * (b1["coef"] + b4["coef"]), 1),
-                "dec": _decide(b4["t"]), "gap": Numero(100 * (b2["coef"] + e0 * b4["coef"]), 1),
-                "solo": "no", "b1": Numero(b1["coef"], 4), "b2": Numero(b2["coef"], 4),
-                "b4": Numero(b4["coef"], 4), "t4": Numero(b4["t"], 2),
+                "eff_u_es": Numero(_pct_esatta(b1["coef"]), 1),
+                "eff_d_es": Numero(_pct_esatta(b1["coef"] + b4["coef"]), 1),
+                "dec": _decide(b4["t"]), "gap": Numero(100 * gap, 1), "gap_es": Numero(_pct_esatta(gap), 1),
+                "solo": "no", "b1": _sig(b1["coef"]), "b2": _sig(b2["coef"]),
+                "b4": _sig(b4["coef"]), "t4": Numero(b4["t"], 2),
                 "lo4": Numero(b4["coef"] - Z * b4["se"], 4), "hi4": Numero(b4["coef"] + Z * b4["se"], 4)}
 
     def studente(tabelle):
@@ -443,7 +472,7 @@ def profili_lavoratori(rng):
     sp_nl, si_l, sp_l = sposato * (1 - laureato), (1 - sposato) * laureato, sposato * laureato
     esper = np.clip(np.round(rng.normal(8 + 10 * sposato - 2 * laureato, 6)), 0, 35)
     y = (6.8 + 0.08 * sp_nl + 0.25 * si_l + 0.33 * sp_l + 0.018 * esper + rng.normal(0, 0.45, n))
-    m = _Fit(y, {"sp_nl": sp_nl, "si_l": si_l, "sp_l": sp_l, "esper": esper})
+    m = _Fit(y, {"sp_nl": sp_nl, "si_l": si_l, "sp_l": sp_l, "esper": esper}, dipendente="l_salario")
     cov = round(m.cov("sp_l", "esper"), 9)
     d = ea - eb
 
@@ -453,13 +482,14 @@ def profili_lavoratori(rng):
         stima = a["coef"] + d * b["coef"]
         se = np.sqrt(a["se"] ** 2 + d ** 2 * b["se"] ** 2 + 2 * d * c)
         se_ing = np.sqrt(a["se"] ** 2 + d ** 2 * b["se"] ** 2)
-        return {"diff": Numero(100 * stima, 1), "se": Numero(100 * se, 2),
+        return {"diff": Numero(100 * stima, 1), "diff_es": Numero(_pct_esatta(stima), 1),
+                "se": Numero(100 * se, 2),
                 "lo": Numero(100 * (stima - Z * se), 1), "hi": Numero(100 * (stima + Z * se), 1),
                 "dec": _decide(stima / se), "t": Numero(stima / se, 2),
                 "se_ing": Numero(100 * se_ing, 2), "dex": Numero(d, 0),
-                "b1": Numero(a["coef"], 4), "b2": Numero(b["coef"], 4),
-                "s1": Numero(a["se"], 5), "s2": Numero(b["se"], 6),
-                "stima": Numero(stima, 4), "var": Numero(se ** 2, 6)}
+                "b1": _sig(a["coef"]), "b2": _sig(b["coef"]),
+                "s1": _sig(a["se"]), "s2": _sig(b["se"]),
+                "stima": Numero(stima, 6), "var": Numero(se ** 2, 6), "se_log": Numero(se, 6)}
 
     def studente(tabelle):
         """Rebuild the answers from the printed table and the covariance of the text."""
@@ -484,8 +514,8 @@ def profili_lavoratori(rng):
         dati=None,
         parametri={"n": Numero(n, 0), "ea": Numero(ea, 0), "eb": Numero(eb, 0), "cov": Numero(cov, 9)},
         tabelle=tabelle, risposte=truth, studente=studente,
-        quesiti={"b": Quesito("diff"), "c": Quesito("se"), "d": Quesito("lo"), "e": Quesito("hi"),
-                 "f": Quesito("dec")},
+        quesiti={"b": Quesito("diff"), "c": Quesito("se"), "d1": Quesito("lo"), "d2": Quesito("hi"),
+                 "e": Quesito("dec")},
         attese=[lambda r: r["dec"] == "rifiuta", lambda r: r["diff"].valore > 0, coerente],
         margini=[Margin(stat=truth["diff"].valore / truth["se"].valore, crit=Z)],
         figure={"ic": figura})
@@ -500,7 +530,7 @@ def punteggi_collineari(rng):
     logica = 50 + 10 * abil + rng.normal(0, 3.5, n)
     lingua = 50 + 10 * abil + rng.normal(0, 3.5, n)
     y = 7.2 + 0.016 * mat + 0.010 * logica + 0.010 * lingua + rng.normal(0, 0.35, n)
-    m = _Fit(y, {"p_mat": mat, "p_logica": logica, "p_lingua": lingua}, stats=("n", "r2"))
+    m = _Fit(y, {"p_mat": mat, "p_logica": logica, "p_lingua": lingua}, dipendente="l_salario")
     s, df = 3, n - 3 - 1
     fcrit = _crit(s, df)
     nomi = ["p_mat", "p_logica", "p_lingua"]
@@ -565,7 +595,8 @@ def istruzione_esperienza(rng):
     donna = rng.binomial(1, 0.45, n).astype(float)
     y = (1.20 - 0.015 * istr + 0.008 * esper + 0.00245 * istr * esper - 0.11 * donna
          + rng.normal(0, 0.60, n))
-    m = _Fit(y, {"istr": istr, "esper": esper, "istr_esp": istr * esper, "donna": donna})
+    m = _Fit(y, {"istr": istr, "esper": esper, "istr_esp": istr * esper, "donna": donna},
+             dipendente="l_salario")
     cov = round(m.cov("istr", "istr_esp"), 9)
 
     def answers(rows, c):
@@ -575,13 +606,15 @@ def istruzione_esperienza(rng):
         se = np.sqrt(b1["se"] ** 2 + x0 ** 2 * b3["se"] ** 2 + 2 * x0 * c)
         se_ing = np.hypot(b1["se"], x0 * b3["se"])
         return {"dec_b3": _decide(b3["t"]), "dec_b1": _decide(b1["t"]),
-                "eff": Numero(100 * eff, 2), "se": Numero(100 * se, 2), "dec_eff": _decide(eff / se),
+                "eff": Numero(100 * eff, 2), "eff_es": Numero(_pct_esatta(eff), 2),
+                "eff_l": Numero(eff, 6), "se_l": Numero(se, 6),
+                "se": Numero(100 * se, 2), "dec_eff": _decide(eff / se),
                 "t_eff": Numero(eff / se, 2), "lo": Numero(100 * (eff - Z * se), 2),
                 "hi": Numero(100 * (eff + Z * se), 2), "se_ing": Numero(100 * se_ing, 2),
                 "dec_ing": _decide(eff / se_ing), "t_ing": Numero(eff / se_ing, 2),
-                "b1": Numero(b1["coef"], 5),
-                "b3": Numero(b3["coef"], 6), "t1": Numero(b1["t"], 2), "t3": Numero(b3["t"], 2),
-                "s1": Numero(b1["se"], 5), "s3": Numero(b3["se"], 6)}
+                "b1": _sig(b1["coef"]), "b3": _sig(b3["coef"]),
+                "t1": Numero(b1["t"], 2), "t3": Numero(b3["t"], 2),
+                "s1": _sig(b1["se"]), "s3": _sig(b3["se"])}
 
     def studente(tabelle):
         """Rebuild the answers from the printed table and the covariance of the text."""
@@ -653,34 +686,37 @@ def promozione_pubblicita(rng):
     promo = rng.binomial(1, 0.5, n).astype(float)
     pub = rng.gamma(3.0, 1.5, n)
     y = (8.0 + 0.18 * promo + 0.052 * pub - 0.030 * pub * promo + rng.normal(0, 0.25, n))
-    m = _Fit(y, {"promo": promo, "pub": pub, "pub_promo": pub * promo})
-    nomi = ("promo", "pub", "pub_promo")
-    covs = {(a, b): round(m.cov(a, b), 9) for i, a in enumerate(nomi) for b in nomi[i + 1:]}
+    m = _Fit(y, {"promo": promo, "pub": pub, "pub_promo": pub * promo}, dipendente="l_vendite")
     w = {"promo": 1.0, "pub": pa - pb, "pub_promo": pa}
+    # The text gives one covariance for the two-term claim and the standard error of the three-term
+    # gap, as the 21/01/2025 and 17/09/2026 exams do: the exam never asks for a six-term variance.
+    cov = round(m.cov("pub", "pub_promo"), 9)
+    se_ab = round(m.combo(w)[1], 4)
 
     def answers(rows, c):
-        """Return every answer from the printed rows and the three covariances of the text."""
-        se = {k: rows[k]["se"] for k in nomi}
+        """Return every answer from the printed rows and the covariance of the text."""
         eff = rows["pub"]["coef"] + rows["pub_promo"]["coef"]
-        se_eff = np.sqrt(_var_comb({"pub": 1.0, "pub_promo": 1.0}, se, c))
-        diff = sum(w[k] * rows[k]["coef"] for k in nomi)
-        se_diff = np.sqrt(_var_comb(w, se, c))
+        se_eff = np.sqrt(rows["pub"]["se"] ** 2 + rows["pub_promo"]["se"] ** 2 + 2 * c)
+        diff = sum(w[k] * rows[k]["coef"] for k in w)
         t_riv = (eff - kappa) / se_eff
-        return {"eff": Numero(100 * eff, 2), "dec_riv": _decide(t_riv), "t_riv": Numero(t_riv, 2),
+        return {"eff": Numero(100 * eff, 2), "eff_es": Numero(_pct_esatta(eff), 2),
+                "dec_riv": _decide(t_riv), "t_riv": Numero(t_riv, 2),
                 "eff_lo": Numero(eff - Z * se_eff, 4), "eff_hi": Numero(eff + Z * se_eff, 4),
-                "se_eff": Numero(se_eff, 4), "diff": Numero(100 * diff, 1),
-                "se_diff": Numero(100 * se_diff, 2), "dec_diff": _decide(diff / se_diff),
-                "lo": Numero(100 * (diff - Z * se_diff), 1), "hi": Numero(100 * (diff + Z * se_diff), 1),
-                "t_diff": Numero(diff / se_diff, 2), "b_eff": Numero(eff, 4),
-                "dpub": Numero(pa - pb, 0), "var_diff": Numero(se_diff ** 2, 6),
-                "var_eff": Numero(se_eff ** 2, 6), "diff_u": Numero(diff, 4),
-                "b1": Numero(rows["promo"]["coef"], 4), "b2": Numero(rows["pub"]["coef"], 4),
-                "b3": Numero(rows["pub_promo"]["coef"], 4), "s1": Numero(se["promo"], 6),
-                "s2": Numero(se["pub"], 6), "s3": Numero(se["pub_promo"], 6)}
+                "eff_lo_pct": Numero(100 * (eff - Z * se_eff), 1),
+                "eff_hi_pct": Numero(100 * (eff + Z * se_eff), 1),
+                "se_eff": Numero(se_eff, 6), "b_eff": Numero(eff, 6),
+                "diff": Numero(100 * diff, 1), "diff_es": Numero(_pct_esatta(diff), 1),
+                "diff_u": Numero(diff, 6),
+                "se_diff": Numero(100 * se_ab, 2), "dec_diff": _decide(diff / se_ab),
+                "lo": Numero(100 * (diff - Z * se_ab), 1), "hi": Numero(100 * (diff + Z * se_ab), 1),
+                "t_diff": Numero(diff / se_ab, 2), "dpub": Numero(pa - pb, 0),
+                "b1": _sig(rows["promo"]["coef"]), "b2": _sig(rows["pub"]["coef"]),
+                "b3": _sig(rows["pub_promo"]["coef"]),
+                "s2": _sig(rows["pub"]["se"]), "s3": _sig(rows["pub_promo"]["se"])}
 
     def studente(tabelle):
-        """Rebuild the answers from the printed table and the covariances of the text."""
-        return answers(tabelle["ols"].rows, covs)
+        """Rebuild the answers from the printed table and the covariance of the text."""
+        return answers(tabelle["ols"].rows, cov)
 
     def coerente(r):
         """Check both combinations against the library's linear-combination standard errors."""
@@ -725,14 +761,13 @@ def promozione_pubblicita(rng):
         fig.subplots_adjust(wspace=0.3)
         es.save(fig, path)
 
-    truth = answers(m.rows(), covs)
+    truth = answers(m.rows(), cov)
     tabelle = {"ols": m.tab}
     return Draft(
         dati=None,
         parametri={"n": Numero(n, 0), "pa": Numero(pa, 0), "pb": Numero(pb, 0),
-                   "kappa": Numero(kappa, 2), "c_pp": Numero(covs[("pub", "pub_promo")], 9),
-                   "c_ap": Numero(covs[("promo", "pub")], 9),
-                   "c_ai": Numero(covs[("promo", "pub_promo")], 9)},
+                   "kappa": Numero(kappa, 2), "kappa_pct": Numero(100 * kappa, 0),
+                   "cov": Numero(cov, 9), "se_ab": Numero(se_ab, 4)},
         tabelle=tabelle, risposte=truth, studente=studente,
         quesiti={"a": Quesito("eff"), "b": Quesito("dec_riv"), "c": Quesito("diff"),
                  "d": Quesito("se_diff"), "e": Quesito("dec_diff")},
@@ -753,8 +788,11 @@ def zone_senza_costante(rng):
     rooms = rng.normal(6.2, 0.7, n)
     livelli = np.array([8.40, 8.15, 8.70, 8.52])
     y = livelli[zona] - 0.015 * crime + 0.12 * rooms + rng.normal(0, 0.30, n)
-    comp = _Fit(y, {**zs, "crime": crime, "rooms": rooms}, const=False, stats=("n", "ssr"))
-    rist = _Fit(y, {"crime": crime, "rooms": rooms}, stats=("n", "ssr"))
+    # The exam prints neither the SSR nor the restricted model for this question, so the exercise
+    # text shows the complete table only; the SSR line and the restricted fit are printed in the
+    # solution, to show how the F statistic is built.
+    comp = _Fit(y, {**zs, "crime": crime, "rooms": rooms}, const=False, stats=("n",), dipendente="l_prezzo")
+    rist = _Fit(y, {"crime": crime, "rooms": rooms}, stats=("n", "ssr"), dipendente="l_prezzo")
     s, df = 3, n - 6
     fcrit = _crit(s, df)
 
@@ -765,20 +803,22 @@ def zone_senza_costante(rng):
         d = [rows[f"zona{j}"]["coef"] for j in (1, 2, 3, 4)]
         return {"s": Numero(s_, 0), "df": Numero(df_, 0), "F": Numero(f, 2),
                 "dec": "rifiuta" if f > fcrit else "non rifiuta",
-                "coef1": Numero(100 * (d[0] - d[3]), 1), "cost": Numero(d[3], 3),
-                "ssr_c": _sig(ssr_c), "ssr_r": _sig(ssr_r), "dssr": _sig(ssr_r - ssr_c, 3),
-                "d1": Numero(d[0], 3), "d2": Numero(d[1], 3), "d3": Numero(d[2], 3),
-                "d4": Numero(d[3], 3), "p": Numero(p_c, 0), "p_r": Numero(p_r, 0)}
+                "coef1": Numero(100 * (d[0] - d[3]), 1), "coef1_es": Numero(_pct_esatta(d[0] - d[3]), 1),
+                "cost": Numero(d[3], 3),
+                "ssr_c": _sig(ssr_c), "ssr_r": _sig(ssr_r),
+                "dssr": _differenza(_sig(ssr_r), _sig(ssr_c)),
+                "d1": _sig(d[0]), "d2": _sig(d[1]), "d3": _sig(d[2]), "d4": _sig(d[3]),
+                "p": Numero(p_c, 0), "p_r": Numero(p_r, 0)}
 
     def studente(tabelle):
-        """Rebuild the answers from the two printed tables."""
-        c, r = tabelle["completo"], tabelle["ristretto"]
-        return answers(c.rows, c.stats["ssr"], len(c.rows), r.stats["ssr"], len(r.rows))
+        """Rebuild the answers from the printed tables and the SSR line of the complete model."""
+        c, riga_ssr, r = tabelle["completo"], tabelle["ssr_c"], tabelle["ristretto"]
+        return answers(c.rows, riga_ssr.stats["ssr"], len(c.rows), r.stats["ssr"], len(r.rows))
 
     def riparametrizzazione(r):
         """Check that a constant plus three zone dummies gives the same fit, F and re-read coefficients."""
         alt = _Fit(y, {"zona1": zs["zona1"], "zona2": zs["zona2"], "zona3": zs["zona3"],
-                       "crime": crime, "rooms": rooms}, stats=("n", "ssr"))
+                       "crime": crime, "rooms": rooms})
         stesso = (np.allclose(alt.res.fittedvalues, comp.res.fittedvalues, atol=1e-9)
                   and abs(alt.res.ssr - comp.res.ssr) < 1e-9)
         f_lib = alt.f_zero(["zona1", "zona2", "zona3"])
@@ -814,9 +854,9 @@ def zone_senza_costante(rng):
     truth = answers(comp.rows(), comp.res.ssr, 6, rist.res.ssr, 3)
     return Draft(
         dati=None, parametri={"n": Numero(n, 0), "fcrit": Numero(fcrit, 2)},
-        tabelle={"completo": comp.tab, "ristretto": rist.tab}, risposte=truth, studente=studente,
-        quesiti={"c": Quesito("s"), "d": Quesito("df"), "e": Quesito("F"), "f": Quesito("dec"),
-                 "g": Quesito("cost"), "h": Quesito("coef1")},
+        tabelle={"completo": comp.tab, "ssr_c": comp.ssr_line, "ristretto": rist.tab},
+        risposte=truth, studente=studente,
+        quesiti={"c": Quesito("s"), "d": Quesito("df"), "g": Quesito("cost"), "h": Quesito("coef1")},
         attese=[lambda r: r["dec"] == "rifiuta", lambda r: r["s"].valore == 3, riparametrizzazione],
         margini=[Margin(stat=truth["F"].valore, crit=fcrit)], figure={"livelli": figura})
 
@@ -831,7 +871,7 @@ def area_geografica(rng):
     istr = rng.integers(8, 21, n).astype(float)
     eta = rng.integers(25, 66, n).astype(float)
     y = 9.0 + 0.04 * nord - 0.08 * sud + 0.045 * istr + 0.010 * eta + rng.normal(0, 0.50, n)
-    m = _Fit(y, {"nord": nord, "sud": sud, "istr": istr, "eta": eta})
+    m = _Fit(y, {"nord": nord, "sud": sud, "istr": istr, "eta": eta}, dipendente="l_reddito")
     cov = round(m.cov("nord", "sud"), 9)
 
     def answers(rows, c):
@@ -841,12 +881,14 @@ def area_geografica(rng):
         se = np.sqrt(a["se"] ** 2 + b["se"] ** 2 - 2 * c)
         se_ing = np.hypot(a["se"], b["se"])
         return {"dec_nc": _decide(a["t"]), "dec_sc": _decide(b["t"]),
-                "centro": Numero(-100 * b["coef"], 1), "nord": Numero(100 * diff, 1),
+                "centro": Numero(-100 * b["coef"], 1), "centro_es": Numero(_pct_esatta(-b["coef"]), 1),
+                "nord": Numero(100 * diff, 1), "nord_es": Numero(_pct_esatta(diff), 1),
                 "se": Numero(100 * se, 2), "dec_ns": _decide(diff / se), "t_ns": Numero(diff / se, 2),
+                "diff_l": Numero(diff, 6), "se_l": Numero(se, 6),
                 "inv": "no", "lo": Numero(100 * (diff - Z * se), 1),
                 "hi": Numero(100 * (diff + Z * se), 1), "se_ing": Numero(100 * se_ing, 2),
-                "dec_ing": _decide(diff / se_ing), "bn": Numero(a["coef"], 4),
-                "bs": Numero(b["coef"], 4), "sn": Numero(a["se"], 5), "ss": Numero(b["se"], 5),
+                "dec_ing": _decide(diff / se_ing), "bn": _sig(a["coef"]),
+                "bs": _sig(b["coef"]), "sn": _sig(a["se"]), "ss": _sig(b["se"]),
                 "tn": Numero(a["t"], 2), "ts": Numero(b["t"], 2)}
 
     def studente(tabelle):
@@ -910,8 +952,10 @@ def restrizioni_miste(rng):
     anz = np.minimum(rng.integers(0, 16, n), esper).astype(float)
     donna = rng.binomial(1, 0.45, n).astype(float)
     y = (1.0 + 0.062 * istr + 0.024 * esper + 0.014 * anz - 0.11 * donna + rng.normal(0, 0.40, n))
-    comp = _Fit(y, {"istr": istr, "esper": esper, "anz": anz, "donna": donna})
-    rist = _Fit(y, {"istr_esper": istr + esper, "donna": donna})
+    # As in Ex. 10, the exercise text shows the complete model only; the SSR line and the restricted
+    # fit appear in the solution, to show how F is built.
+    comp = _Fit(y, {"istr": istr, "esper": esper, "anz": anz, "donna": donna}, dipendente="l_salario")
+    rist = _Fit(y, {"istr_esper": istr + esper, "donna": donna}, stats=("n", "ssr"), dipendente="l_salario")
     cov = round(comp.cov("istr", "esper"), 9)
     s, df = 2, n - 4 - 1
     fcrit = _crit(s, df)
@@ -925,16 +969,17 @@ def restrizioni_miste(rng):
         t = (a["coef"] - b["coef"]) / se_dif
         return {"s": Numero(s_, 0), "df": Numero(df_, 0), "k": Numero(k_c, 0), "F": Numero(f, 2),
                 "dec": "rifiuta" if f > fcrit else "non rifiuta", "F1": Numero(t ** 2, 2),
-                "dec1": _decide(t), "t1": Numero(t, 2), "ssr_c": _sig(ssr_c), "ssr_r": _sig(ssr_r),
-                "dssr": _sig(ssr_r - ssr_c, 3), "b1": Numero(a["coef"], 4), "b2": Numero(b["coef"], 4),
-                "s1": Numero(a["se"], 6), "s2": Numero(b["se"], 6),
-                "dif": Numero(a["coef"] - b["coef"], 4), "se_dif": Numero(se_dif, 5),
+                "dec1": _decide(t), "t1": Numero(t, 4), "ssr_c": _sig(ssr_c), "ssr_r": _sig(ssr_r),
+                "dssr": _differenza(_sig(ssr_r), _sig(ssr_c)),
+                "b1": _sig(a["coef"]), "b2": _sig(b["coef"]),
+                "s1": _sig(a["se"]), "s2": _sig(b["se"]),
+                "dif": Numero(a["coef"] - b["coef"], 6), "se_dif": Numero(se_dif, 6),
                 "t_anz": Numero(rows["anz"]["t"], 2)}
 
     def studente(tabelle):
-        """Rebuild the answers from the two printed tables and the covariance of the text."""
-        c, r = tabelle["completo"], tabelle["ristretto"]
-        return answers(c.rows, c.stats["ssr"], len(c.rows) - 1, r.stats["ssr"], len(r.rows) - 1, cov)
+        """Rebuild the answers from the printed tables, the SSR line of the complete model and the covariance."""
+        c, riga_ssr, r = tabelle["completo"], tabelle["ssr_c"], tabelle["ristretto"]
+        return answers(c.rows, riga_ssr.stats["ssr"], len(c.rows) - 1, r.stats["ssr"], len(r.rows) - 1, cov)
 
     def identita(r):
         """Check F against the library, and F = t^2 for the single restriction via its own restricted fit."""
@@ -965,13 +1010,12 @@ def restrizioni_miste(rng):
         es.save(fig, path)
 
     truth = answers(comp.rows(), comp.res.ssr, 4, rist.res.ssr, 2, cov)
-    tabelle = {"completo": comp.tab, "ristretto": rist.tab}
+    tabelle = {"completo": comp.tab, "ssr_c": comp.ssr_line, "ristretto": rist.tab}
     return Draft(
         dati=None,
         parametri={"n": Numero(n, 0), "fcrit": Numero(fcrit, 2), "cov": Numero(cov, 9)},
         tabelle=tabelle, risposte=truth, studente=studente,
-        quesiti={"a": Quesito("s"), "b": Quesito("df"), "c": Quesito("F"), "d": Quesito("dec"),
-                 "e": Quesito("F1"), "f": Quesito("dec1")},
+        quesiti={"a": Quesito("s"), "b": Quesito("df"), "e": Quesito("F1"), "f": Quesito("dec1")},
         attese=[lambda r: r["dec"] == "rifiuta", lambda r: r["dec1"] == "rifiuta",
                 lambda r: r["s"].valore == 2, identita],
         margini=[Margin(stat=truth["F"].valore, crit=fcrit), Margin(stat=truth["t1"].valore, crit=Z)],

@@ -292,7 +292,7 @@ COURSES = {c.slug: c for c in (
         subtitle="Soluzione svolta e commentata",
         volume="ECON_Soluzioni_Raccolta",
         volume_title="Econometria \u2014 soluzioni dei temi d\u2019esame",
-        volume_subtitle="Sette appelli svolti, con derivazioni e grafici",
+        volume_subtitle="Dieci appelli svolti, con derivazioni e grafici",
         parts=True,
         question_re=r"^## ",
         unit="appelli",
@@ -598,7 +598,8 @@ def render(course: Course, slug: str, body: str, meta: dict[str, str],
         "coursecode": meta.get("coursecode", course.coursecode),
         "stats": meta.get("stats", f"{n} domande d\u2019esame" if n else ""),
         "disclaimer": meta.get("disclaimer", course.disclaimer),
-        "graphicspath": f"{course.sources_dir}/",
+        # LaTeX reads backslashes in \graphicspath as control sequences, which breaks every figure on Windows.
+        "graphicspath": f"{course.sources_dir.as_posix()}/",
     }
 
     cmd = [

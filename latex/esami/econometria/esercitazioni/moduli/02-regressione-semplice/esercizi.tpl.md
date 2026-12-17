@@ -79,7 +79,7 @@
 <!-- /ex -->
 
 <!-- ex e02_06 -->
-# Esercizio 6 — Formazione e produttività: «almeno» *(livello intermedio)*
+# Esercizio 6 — Formazione e produttività: «meno di» *(livello intermedio)*
 
 > [!abstract] Dati
 > Su $n = {{e02_06.n|m}}$ operai si è stimato il modello
@@ -91,7 +91,7 @@
 > {{e02_06.tab.ols}}
 
 > [!question] Testo della domanda
-> **Domanda 6 *(3 punti)*.** Un'azienda sostiene che ogni ${{e02_06.dx|m}}$ ore di formazione in più fanno salire la produttività di almeno ${{e02_06.dy|m}}$ pezzi all'ora. Si indichi con $k$ il valore di $\beta$ per cui ${{e02_06.dx|m}}$ ore valgono esattamente ${{e02_06.dy|m}}$ pezzi. Il quantile unilaterale al 5\% della normale standard è $1{,}64$. **(a)** Quanto vale $k$? **(b)** Si calcoli il rapporto $t=(\hat\beta-k)/\widehat{\text{se}}(\hat\beta)$. **(c)** Al livello del 5\%, si decida se rifiutare o non rifiutare $H_0:\beta\ge k$ contro $H_1:\beta<k$. **(d)** L'affermazione dell'azienda è compatibile con i dati? Si risponda sì o no (l'affermazione è l'ipotesi nulla).
+> **Domanda 6 *(3 punti)*.** Un sindacato sostiene che ${{e02_06.dx|m}}$ ore di formazione in più facciano salire la produttività di meno di ${{e02_06.dy|m}}$ pezzi all'ora. Si indichi con $k$ il valore di $\beta$ per cui ${{e02_06.dx|m}}$ ore valgono esattamente ${{e02_06.dy|m}}$ pezzi. Il quantile unilaterale al 5\% della normale standard è $1{,}645$. **(a)** Quanto vale $k$? **(b)** Si calcoli il rapporto $t=(\hat\beta-k)/\widehat{\text{se}}(\hat\beta)$. **(c)** Si definisca un opportuno sistema di ipotesi e, al livello del 5\%, si decida se rifiutare o non rifiutare l'ipotesi nulla. **(d)** Possiamo affermare, al livello del 5\%, che ${{e02_06.dx|m}}$ ore di formazione in più facciano salire la produttività di meno di ${{e02_06.dy|m}}$ pezzi all'ora? Si motivi la risposta.
 <!-- /ex -->
 
 <!-- ex e02_07 -->
@@ -150,39 +150,48 @@
 >
 > $$\log(\text{vendite}) = \alpha + \beta\,\text{visite} + \epsilon ,$$
 >
-> dove `visite` è il numero di visite settimanali ai clienti. Le variazioni percentuali si calcolano con l'approssimazione $\Delta\%\,y\approx 100\,\Delta\log(y)$. Le stime OLS sono le seguenti.
+> dove `visite` è il numero di visite settimanali ai clienti. Le stime OLS sono le seguenti.
 >
 > {{e02_10.tab.ols}}
 
 > [!question] Testo della domanda
-> **Domanda 10 *(4 punti)*.** Il direttore commerciale sostiene che ${{e02_10.dx|m}}$ visite in più alla settimana fanno salire le vendite del ${{e02_10.soglia|m}}\%$. Si indichi con $\kappa$ il valore di $\beta$ per cui ${{e02_10.dx|m}}$ visite valgono esattamente il ${{e02_10.soglia|m}}\%$. Il quantile unilaterale al 5\% della normale standard è $1{,}64$. **(a)** Di quanto varia in percentuale, secondo la stima, il valore atteso delle vendite per ${{e02_10.dx|m}}$ visite in più? **(b)** Si calcoli il rapporto $t=(\hat\beta-\kappa)/\widehat{\text{se}}(\hat\beta)$. **(c)** Se l'affermazione fosse «almeno il ${{e02_10.soglia|m}}\%$», al livello del 5\% si decida se rifiutare o non rifiutare $H_0:\beta\ge\kappa$ contro $H_1:\beta<\kappa$. **(d)** Se l'affermazione fosse «più del ${{e02_10.soglia|m}}\%$», al livello del 5\% si decida se rifiutare o non rifiutare $H_0:\beta\le\kappa$ contro $H_1:\beta>\kappa$. **(e)** Si può affermare, al livello del 5\%, che ${{e02_10.dx|m}}$ visite in più fanno salire le vendite di più del ${{e02_10.soglia|m}}\%$? Si affermi soltanto ciò che i dati permettono di dedurre rifiutando l'ipotesi nulla contraria. Si risponda sì o no.
+> **Domanda 10 *(4 punti)*.** Il direttore commerciale sostiene che ${{e02_10.dx|m}}$ visite in più alla settimana facciano aumentare le vendite di almeno il ${{e02_10.soglia|m}}\%$. Possiamo affermarlo al livello del 5\%? Si definisca un opportuno sistema di ipotesi e si motivi la risposta.
+>
+> <!-- (a) Di quanto varia in percentuale, secondo la stima e con l'approssimazione $\Delta\%\,y\approx 100\,\Delta\log(y)$, il valore atteso delle vendite per ${{e02_10.dx|m}}$ visite in più? -->
+> <!-- (b) Si indichi con $\kappa$ il valore di $\beta$ per cui ${{e02_10.dx|m}}$ visite valgono esattamente il ${{e02_10.soglia|m}}\%$: si calcoli il rapporto $t=(\hat\beta-\kappa)/\widehat{\text{se}}(\hat\beta)$. -->
+> <!-- (c) Se l'affermazione fosse «meno del ${{e02_10.soglia|m}}\%$», al livello del 5\% si decida se rifiutare o non rifiutare $H_0:\beta\ge\kappa$ contro $H_1:\beta<\kappa$. -->
+> <!-- (d) Se l'affermazione fosse «almeno il ${{e02_10.soglia|m}}\%$», al livello del 5\% si decida se rifiutare o non rifiutare $H_0:\beta\le\kappa$ contro $H_1:\beta>\kappa$. -->
+> <!-- (e) Si può affermare, al livello del 5\%, che ${{e02_10.dx|m}}$ visite in più fanno aumentare le vendite di almeno il ${{e02_10.soglia|m}}\%$? Si affermi soltanto ciò che i dati permettono di dedurre rifiutando l'ipotesi nulla contraria. Si risponda sì o no. -->
 <!-- /ex -->
 
 <!-- ex e02_11 -->
-# Esercizio 11 — Costi di produzione: errori standard e due test *(livello appello)*
+# Esercizio 11 — Costi di produzione: due dichiarazioni dell'impresa *(livello appello)*
 
 > [!abstract] Dati
-> Su $n = {{e02_11.n|m}}$ mesi di attività di un'impresa si è stimato il modello
+> Su $n = {{e02_11.n|m}}$ stabilimenti di un'impresa si sono osservati il costo totale mensile (`costo`, in migliaia di euro) e la produzione mensile (`prod`, in migliaia di pezzi) e si è stimato il modello
 >
 > $$\text{costo} = \alpha + \beta\,\text{prod} + \epsilon ,$$
 >
-> dove `costo` è il costo totale mensile in migliaia di euro e `prod` la produzione mensile in migliaia di pezzi: $\alpha$ misura i costi fissi e $\beta$ il costo variabile per migliaio di pezzi. Gli errori sono omoschedastici. I coefficienti stimati sono i seguenti.
+> dove $\alpha$ misura i costi fissi e $\beta$ il costo variabile per migliaio di pezzi. Le stime OLS sono le seguenti.
 >
-> {{e02_11.tab.coef}}
->
-> Si conoscono inoltre la somma dei quadrati dei residui, $\text{SSR}={{e02_11.ssr|m}}$, la somma dei quadrati degli scarti della produzione dalla sua media, $\sum_i(x_i-\bar x)^2={{e02_11.ssx|m}}$, e la produzione media, $\bar x={{e02_11.mx|m}}$. L'errore standard dell'intercetta è $\widehat{\text{se}}(\hat\alpha)=\sqrt{\hat\sigma^2\,\bigl(\tfrac1n\sum_i x_i^2\bigr)\big/\sum_i(x_i-\bar x)^2}$, con $\sum_i x_i^2=\sum_i(x_i-\bar x)^2+n\bar x^2$.
+> {{e02_11.tab.ols}}
 
 > [!question] Testo della domanda
-> **Domanda 11 *(4 punti)*.** L'impresa dichiara che il costo variabile è di ${{e02_11.riv_b|m}}$ euro per ogni migliaio di pezzi e che i costi fissi sono di ${{e02_11.riv_a|m}}$ euro al mese. Si usi il quantile $1{,}96$. **(a)** Si calcoli $\hat\sigma$, l'errore standard della regressione. **(b)** Si calcoli l'errore standard stimato di $\hat\beta$. **(c)** Si indichi con $\beta_0$ il costo variabile dichiarato, espresso nelle unità del modello: si calcoli il rapporto $t=(\hat\beta-\beta_0)/\widehat{\text{se}}(\hat\beta)$ per $H_0:\beta=\beta_0$ contro $H_1:\beta\neq\beta_0$. **(d)** Al livello del 5\%, si decida se rifiutare o non rifiutare tale $H_0$. **(e)** Si calcoli l'errore standard stimato di $\hat\alpha$. **(f)** Si indichi con $\alpha_0$ il costo fisso dichiarato, espresso nelle unità del modello: al livello del 5\%, si decida se rifiutare o non rifiutare $H_0:\alpha=\alpha_0$ contro $H_1:\alpha\neq\alpha_0$.
+> **Domanda 11 *(4 punti)*.** L'impresa dichiara che il costo variabile è di ${{e02_11.riv_b|m}}$ euro per ogni migliaio di pezzi e che i costi fissi sono di ${{e02_11.riv_a|m}}$ euro al mese. Si dica se le due dichiarazioni dell'impresa sono compatibili con i dati al livello del 5\%, definendo per ciascuna un opportuno sistema di ipotesi. Si motivi la risposta.
+>
+> <!-- (a) Si indichi con $\beta_0$ il costo variabile dichiarato, espresso nelle unità del modello: si calcoli il rapporto $t=(\hat\beta-\beta_0)/\widehat{\text{se}}(\hat\beta)$ per $H_0:\beta=\beta_0$ contro $H_1:\beta\neq\beta_0$. -->
+> <!-- (b) Al livello del 5\%, si decida se rifiutare o non rifiutare tale $H_0$. -->
+> <!-- (c) Si indichi con $\alpha_0$ il costo fisso dichiarato, espresso nelle unità del modello: si calcoli il rapporto $t=(\hat\alpha-\alpha_0)/\widehat{\text{se}}(\hat\alpha)$ per $H_0:\alpha=\alpha_0$ contro $H_1:\alpha\neq\alpha_0$. -->
+> <!-- (d) Al livello del 5\%, si decida se rifiutare o non rifiutare tale $H_0$. -->
 <!-- /ex -->
 
 <!-- ex e02_12 -->
-# Esercizio 12 — Nord e Sud: la differenza fra due pendenze *(livello appello)*
+# Esercizio 12 — Nord e Sud: il prezzo marginale del metro quadrato *(livello appello)*
 
 > [!abstract] Dati
 > Un'agenzia stima separatamente, su $n_N={{e02_12.nn|m}}$ appartamenti del Nord e su $n_S={{e02_12.ns|m}}$ del Sud, il modello
 >
-> $$\text{prezzo} = \alpha + \beta\,\text{sup} + \epsilon ,$$
+> $$\text{prezzo} = \alpha_j + \beta_j\,\text{sup} + \epsilon ,\qquad j\in\{N,S\},$$
 >
 > dove `prezzo` è in migliaia di euro e `sup` è la superficie in metri quadrati; $\beta_N$ e $\beta_S$ sono i prezzi marginali (migliaia di euro per metro quadrato) delle due aree. I due campioni sono indipendenti, quindi le due stime sono incorrelate: $\widehat{\text{Cov}}(\hat\beta_N,\hat\beta_S)=0$.
 >
@@ -195,5 +204,12 @@
 > {{e02_12.tab.sud}}
 
 > [!question] Testo della domanda
-> **Domanda 12 *(4 punti)*.** Si usi il quantile $1{,}96$. **(a)** Gli intervalli di confidenza al 95\% per $\beta_N$ e per $\beta_S$ si sovrappongono? Si risponda sì o no. **(b)** Si calcoli l'errore standard stimato della differenza $\hat\beta_N-\hat\beta_S$. **(c)** Qual è l'estremo inferiore dell'intervallo di confidenza al 95\% per $\beta_N-\beta_S$? **(d)** E l'estremo superiore? **(e)** Al livello del 5\%, la differenza fra i due prezzi marginali è significativa, cioè si rifiuta $H_0:\beta_N=\beta_S$ contro $H_1:\beta_N\neq\beta_S$? Si risponda sì o no. **(f)** La risposta di (a) basta a decidere su (e)? Si spieghi.
+> **Domanda 12 *(4 punti)*.** Possiamo affermare che il prezzo marginale del metro quadrato sia diverso fra Nord e Sud? Si proponga prima una strategia approssimata basata sugli intervalli di confidenza dei coefficienti, poi un test, definendo il sistema di ipotesi. Si motivi la risposta.
+>
+> <!-- (a) Gli intervalli di confidenza al 95\% per $\beta_N$ e per $\beta_S$ si sovrappongono? Si risponda sì o no. -->
+> <!-- (b) Si calcoli l'errore standard stimato della differenza $\hat\beta_N-\hat\beta_S$. -->
+> <!-- (c) Qual è l'estremo inferiore dell'intervallo di confidenza al 95\% per $\beta_N-\beta_S$? -->
+> <!-- (d) E l'estremo superiore? -->
+> <!-- (e) Al livello del 5\%, la differenza fra i due prezzi marginali è significativa, cioè si rifiuta $H_0:\beta_N=\beta_S$ contro $H_1:\beta_N\neq\beta_S$? Si risponda sì o no. -->
+> <!-- (f) La risposta di (a) basta a decidere su (e)? Si spieghi. -->
 <!-- /ex -->

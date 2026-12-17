@@ -6,19 +6,19 @@
 > [!example] Svolgimento
 > **Impostazione.** Le statistiche campionarie bastano per le due stime; la (c) e la (d) usano la retta stimata.
 >
-> **(a)** $\hat\beta=\dfrac{\widehat{\text{Cov}}(X,Y)}{\widehat{\text{Var}}(X)}=\dfrac{ {{e02_01.cov|m}} }{ {{e02_01.vx|m}} }={{e02_01.b|m}}$.
+> **(a)** $\hat\beta=\dfrac{\widehat{\text{Cov}}(X,Y)}{\widehat{\text{Var}}(X)}=\dfrac{ {{e02_01.cov|m}} }{ {{e02_01.vx|m}} }={{e02_01.b_esteso|m}}\approx{{e02_01.b|m}}$.
 >
-> **(b)** $\hat\alpha=\bar y-\hat\beta\,\bar x={{e02_01.my|m}}-{{e02_01.b|m}}\times{{e02_01.mx|m}}={{e02_01.a|m}}$.
+> **(b)** $\hat\alpha=\bar y-\hat\beta\,\bar x={{e02_01.my|m}}-{{e02_01.b_esteso|m}}\times{{e02_01.mx|m}}={{e02_01.a|m}}$.
 >
-> **(c)** $\Delta Y=\hat\beta\,\Delta X={{e02_01.b|m}}\times{{e02_01.dx|m}}={{e02_01.dy|m}}$ punti.
+> **(c)** $\Delta Y=\hat\beta\,\Delta X={{e02_01.b_esteso|m}}\times{{e02_01.dx|m}}={{e02_01.dy|m}}$ punti.
 >
-> **(d)** $\hat\alpha+\hat\beta\,x_0={{e02_01.a|m}}+{{e02_01.b|m}}\times{{e02_01.x0|m}}={{e02_01.yhat|m}}$.
+> **(d)** $\hat\alpha+\hat\beta\,x_0={{e02_01.a|m}}+{{e02_01.b_esteso|m}}\times{{e02_01.x0|m}}={{e02_01.yhat|m}}$.
 
 > [!warning] Errore tipico
 > Dividere la covarianza per la varianza di `punteggio` (${{e02_01.vy|m}}$) invece che per quella di `ore`: nella pendenza di $Y$ su $X$ il denominatore è la varianza del regressore. Un altro errore è dimenticare l'intercetta nella previsione di (d): $\hat\beta\,x_0$ da solo non è il punteggio atteso.
 
 > [!success] Risposta
-> **(a)** $\hat\beta={{e02_01.b|m}}$: un'ora di studio in più si associa a circa ${{e02_01.b|m}}$ punti in più, a parità di tutte le altre condizioni. **(b)** $\hat\alpha={{e02_01.a|m}}$, il punteggio atteso con zero ore di studio: zero ore è probabilmente fuori dall'intervallo dei dati (estrapolazione), quindi l'intercetta va letta con cautela. **(c)** Per ${{e02_01.dx|m}}$ ore in più il punteggio atteso cresce di circa ${{e02_01.dy|m}}$ punti. **(d)** Con ${{e02_01.x0|m}}$ ore a settimana il punteggio atteso è circa ${{e02_01.yhat|m}}$.
+> **(a)** $\hat\beta={{e02_01.b|m}}$: un'ora di studio in più si associa in media a circa ${{e02_01.b|m}}$ punti in più. **(b)** $\hat\alpha={{e02_01.a|m}}$, il punteggio atteso con zero ore di studio: zero ore è probabilmente fuori dall'intervallo dei dati (estrapolazione), quindi l'intercetta va letta con cautela. **(c)** Per ${{e02_01.dx|m}}$ ore in più il punteggio atteso cresce di circa ${{e02_01.dy|m}}$ punti. **(d)** Con ${{e02_01.x0|m}}$ ore a settimana il punteggio atteso è circa ${{e02_01.yhat|m}}$.
 
 ![Nuvola dei dati e retta OLS, che passa per il punto delle medie $(\bar x,\bar y)$: ${{e02_01.dx|m}}$ ore in più spostano la retta di ${{e02_01.dy|m}}$ punti.]({{e02_01.fig.retta}}){width=85%}
 
@@ -32,9 +32,9 @@
 >
 > **(a)** I gradi di libertà sono $n-2={{e02_02.gdl|m}}$ e $\hat\sigma^2=\text{SSR}/(n-2)={{e02_02.ssr|m}}/{{e02_02.gdl|m}}={{e02_02.s2|m}}$.
 >
-> **(b)** $\hat\sigma=\sqrt{\hat\sigma^2}=\sqrt{ {{e02_02.s2|m}} }={{e02_02.s|m}}$.
+> **(b)** $\hat\sigma=\sqrt{\hat\sigma^2}=\sqrt{ {{e02_02.s2_esteso|m}} }={{e02_02.s|m}}$.
 >
-> **(c)** $\widehat{\text{se}}(\hat\beta)=\sqrt{\hat\sigma^2\big/\sum_i(x_i-\bar x)^2}=\sqrt{ {{e02_02.s2|m}}/{{e02_02.ssx|m}} }={{e02_02.se|m}}$.
+> **(c)** $\widehat{\text{se}}(\hat\beta)=\sqrt{\hat\sigma^2\big/\sum_i(x_i-\bar x)^2}=\sqrt{ {{e02_02.s2_esteso|m}}/{{e02_02.ssx|m}} }={{e02_02.se|m}}$.
 >
 > **(d)** Con numerosità ${{e02_02.m|m}}$ volte più grande, a parità di $\hat\sigma$ e di varianza di `sup`, $\sum_i(x_i-\bar x)^2$ diventa ${{e02_02.m|m}}$ volte più grande, quindi $\widehat{\text{se}}(\hat\beta)$ si moltiplica per $1\big/\sqrt{ {{e02_02.m|m}} }={{e02_02.fattore|m}}$.
 
@@ -60,7 +60,7 @@
 >
 > **(c)** $\hat\sigma=\sqrt{\text{SSR}/(n-2)}=\sqrt{ {{e02_03.ssr|m}}/{{e02_03.gdl|m}} }={{e02_03.s|m}}$, la radice della media delle devianze dei residui in tabella.
 >
-> **(d)** $\hat\beta={{e02_03.b|m}}$ è negativo, quindi $r=-\sqrt{R^2}=-\sqrt{ {{e02_03.r2|m}} }={{e02_03.corr|m}}$.
+> **(d)** $\hat\beta={{e02_03.b|m}}$ è negativo, quindi $r=-\sqrt{R^2}=-\sqrt{ {{e02_03.r2_esteso|m}} }={{e02_03.corr|m}}$.
 
 > [!warning] Errore tipico
 > Rispondere ${{e02_03.radice|m}}$ in (d): la radice di $R^2$ è sempre positiva e dà solo il valore assoluto della correlazione. Il segno è quello di $\hat\beta$, e qui più distanza dal centro significa affitto più basso. Un altro errore è calcolare $R^2=\text{SSR}/\text{SST}$, che è la quota di variabilità **non** spiegata.
@@ -116,33 +116,33 @@
 > Usare il rapporto $t$ della tabella (${{e02_05.t0|m}}$), che verifica $H_0:\beta=0$, e non quello con $k$ al numeratore: porterebbe a rifiutare per il motivo sbagliato. Un altro errore è confrontare ${{e02_05.claim|m}}$ euro con $\hat\beta$, che è l'effetto di un solo anno, senza dividere per ${{e02_05.dx|m}}$ (o, all'inverso, senza moltiplicare $\hat\beta$ e il suo errore standard per ${{e02_05.dx|m}}$).
 
 > [!success] Risposta
-> **(a)** $k={{e02_05.k|m}}$ euro per anno. **(b)** $t={{e02_05.t|m}}$. **(c)** Si rifiuta $H_0$: l'affermazione non è compatibile con i dati al 5\%. **(d)** No: ${{e02_05.claim|m}}$ euro cade fuori dall'intervallo di confidenza al 95\% $[{{e02_05.ic_lo|m}};\,{{e02_05.ic_hi|m}}]$ dell'effetto di ${{e02_05.dx|m}}$ anni; l'effetto stimato, a parità di tutte le altre condizioni, è ${{e02_05.eff|m}}$ euro, più basso di quello dichiarato.
+> **(a)** $k={{e02_05.k|m}}$ euro per anno. **(b)** $t={{e02_05.t|m}}$. **(c)** Si rifiuta $H_0$: l'affermazione non è compatibile con i dati al 5\%. **(d)** No: ${{e02_05.claim|m}}$ euro cade fuori dall'intervallo di confidenza al 95\% $[{{e02_05.ic_lo|m}};\,{{e02_05.ic_hi|m}}]$ dell'effetto di ${{e02_05.dx|m}}$ anni; l'effetto stimato è in media di ${{e02_05.eff|m}}$ euro, più basso di quello dichiarato.
 
 ![Intervallo di confidenza al 95\% per l'effetto atteso di ${{e02_05.dx|m}}$ anni di istruzione, $[{{e02_05.ic_lo|m}};\,{{e02_05.ic_hi|m}}]$: il valore dichiarato è fuori.]({{e02_05.fig.ic}}){width=85%}
 
 {{testo:e02_06}}
 
 > [!tip] Richiamo
-> Un'affermazione «almeno $k$» è l'ipotesi nulla: $H_0:\beta\ge k$ contro $H_1:\beta<k$, alternativa unilaterale a sinistra. Con una soglia $k\neq 0$ la statistica è $t=(\hat\beta-k)/\widehat{\text{se}}(\hat\beta)$ e al 5\% si rifiuta $H_0$ se $t<-1{,}64$, dove $1{,}64$ è il quantile unilaterale della normale standard. Se $H_0$ è rifiutata l'affermazione non è compatibile con i dati; se non lo è, è compatibile.
+> Un'affermazione «almeno $k$» o «più di $k$» si verifica con $H_0:\beta\le k$ contro $H_1:\beta>k$; un'affermazione «meno di $k$» con $H_0:\beta\ge k$ contro $H_1:\beta<k$: si afferma solo ciò che sta in $H_1$, e solo se $H_0$ è rifiutata. Con una soglia $k\neq 0$ la statistica è $t=(\hat\beta-k)/\widehat{\text{se}}(\hat\beta)$ e, con alternativa a sinistra, al 5\% si rifiuta $H_0$ se $t<-1{,}645$, dove $1{,}645$ è il quantile unilaterale della normale standard. Se $H_0$ non è rifiutata non si può affermare nulla: il mancato rifiuto non prova che l'affermazione sia falsa.
 
 > [!example] Svolgimento
-> **Impostazione.** Si riporta la soglia su $\beta$ ($k=\Delta Y/\Delta X$), poi si fa un test a una coda a sinistra.
+> **Impostazione.** Si riporta la soglia su $\beta$ ($k=\Delta Y/\Delta X$) e si mette l'affermazione «meno di» nell'alternativa: test a una coda a sinistra.
 >
 > **(a)** $k=\Delta Y/\Delta X={{e02_06.dy|m}}/{{e02_06.dx|m}}={{e02_06.k|m}}$ pezzi all'ora per ogni ora di formazione.
 >
 > **(b)** $t=\dfrac{\hat\beta-k}{\widehat{\text{se}}(\hat\beta)}=\dfrac{ {{e02_06.b|m}}-{{e02_06.k|m}} }{ {{e02_06.se|m}} }={{e02_06.t|m}}$.
 >
-> **(c)** $t={{e02_06.t|m}}<-1{,}64$: si rifiuta $H_0:\beta\ge k$ a favore di $H_1:\beta<k$.
+> **(c)** $H_0:\beta\ge k$ contro $H_1:\beta<k$ (l'affermazione va in $H_1$). $t={{e02_06.t|m}}<-1{,}645$: si rifiuta $H_0$.
 >
-> **(d)** L'affermazione è l'ipotesi nulla e viene rifiutata: non è compatibile con i dati.
+> **(d)** Al 5\% i dati indicano che ${{e02_06.dx|m}}$ ore di formazione in più valgono meno di ${{e02_06.dy|m}}$ pezzi all'ora: l'effetto stimato è ${{e02_06.dx|m}}\times{{e02_06.b|m}}={{e02_06.eff|m}}$ pezzi.
 
 > [!warning] Errore tipico
-> Guardare il rapporto $t$ della tabella (${{e02_06.t0|m}}$), che verifica $H_0:\beta=0$: è grande e positivo, ma risponde a un'altra domanda. Un altro errore è cercare la regione di rifiuto dalla parte sbagliata, $t>1{,}64$: con l'alternativa $\beta<k$ si rifiuta per valori molto negativi di $t$.
+> Guardare il rapporto $t$ della tabella (${{e02_06.t0|m}}$), che verifica $H_0:\beta=0$: è grande e positivo, ma risponde a un'altra domanda. Un altro errore è cercare la regione di rifiuto dalla parte sbagliata, $t>1{,}645$: con l'alternativa $\beta<k$ si rifiuta per valori molto negativi di $t$. Un terzo errore è mettere l'affermazione «meno di» nell'ipotesi nulla: un test al 5\% non dimostra mai $H_0$, quindi l'affermazione si sostiene solo se sta in $H_1$ ed $H_0$ viene rifiutata.
 
 > [!success] Risposta
-> **(a)** $k={{e02_06.k|m}}$. **(b)** $t={{e02_06.t|m}}$. **(c)** Si rifiuta $H_0$ al 5\%, perché $t<-1{,}64$. **(d)** No: la stima ${{e02_06.b|m}}$ è significativamente più bassa della soglia ${{e02_06.k|m}}$, quindi «almeno ${{e02_06.dy|m}}$ pezzi ogni ${{e02_06.dx|m}}$ ore» non è sostenibile.
+> **(a)** $k={{e02_06.k|m}}$. **(b)** $t={{e02_06.t|m}}$. **(c)** $H_0:\beta\ge{{e02_06.k|m}}$ contro $H_1:\beta<{{e02_06.k|m}}$, con $t=({{e02_06.b|m}}-{{e02_06.k|m}})/{{e02_06.se|m}}={{e02_06.t|m}}<-1{,}645$: al 5\% si rifiuta $H_0$. **(d)** Sì: al 5\% i dati indicano che ${{e02_06.dx|m}}$ ore di formazione in più fanno salire la produttività di meno di ${{e02_06.dy|m}}$ pezzi all'ora, in media circa ${{e02_06.eff|m}}$ pezzi.
 
-![Regione di rifiuto a sinistra al 5\% (sotto $-1{,}64$) e rapporto $t={{e02_06.t|m}}$ osservato: cade nella regione di rifiuto.]({{e02_06.fig.test}}){width=85%}
+![Regione di rifiuto a sinistra al 5\% (sotto $-1{,}645$) e rapporto $t={{e02_06.t|m}}$ osservato: cade nella regione di rifiuto.]({{e02_06.fig.test}}){width=85%}
 
 {{testo:e02_07}}
 
@@ -156,13 +156,15 @@
 >
 > **(c)** e **(d)** Moltiplicando per $100\,\Delta x=100\times{{e02_07.dx|m}}$ si ottiene $[{{e02_07.plo|m}};\,{{e02_07.phi|m}}]\%$.
 >
-> **(e)** Perdere il ${{e02_07.claim|m}}\%$ in ${{e02_07.dx|m}}$ anni equivale a $\beta=-{{e02_07.claim|m}}/(100\times{{e02_07.dx|m}})={{e02_07.k|m}}$, che sta in $[{{e02_07.lo|m}};\,{{e02_07.hi|m}}]$. Lo stesso dice $t=(\hat\beta-\beta_0)/\widehat{\text{se}}={{e02_07.t|m}}$, in valore assoluto minore di $1{,}96$.
+> **(e)** Perdere il ${{e02_07.claim|m}}\%$ in ${{e02_07.dx|m}}$ anni equivale a $\beta_0=-{{e02_07.claim|m}}/(100\times{{e02_07.dx|m}})={{e02_07.k|m}}$, che sta in $[{{e02_07.lo|m}};\,{{e02_07.hi|m}}]$. Lo stesso dice $t=(\hat\beta-\beta_0)/\widehat{\text{se}}=\dfrac{ {{e02_07.b|m}}-({{e02_07.k|m}}) }{ {{e02_07.se|m}} }={{e02_07.t|m}}$, in valore assoluto minore di $1{,}96$.
+>
+> **Precisazione.** La variazione percentuale esatta è $100\,[\exp(\Delta x\,\beta)-1]$ e non $100\,\Delta x\,\beta$: con la stima vale $100\,\bigl[\exp\bigl({{e02_07.dx|m}}\times({{e02_07.b|m}})\bigr)-1\bigr]={{e02_07.pct_esatto|m}}\%$ invece di ${{e02_07.pct|m}}\%$, e l'intervallo diventa $[{{e02_07.plo_esatto|m}};\,{{e02_07.phi_esatto|m}}]\%$. Il valore $-{{e02_07.claim|m}}\%$ cade ancora dentro. Lo stesso dice la soglia esatta $\beta_0=\ln(1-{{e02_07.claim|m}}/100)/{{e02_07.dx|m}}={{e02_07.k_esatto|m}}$, con $t={{e02_07.t_esatto|m}}$: la conclusione non cambia.
 
 > [!warning] Errore tipico
 > Dimenticare il fattore $100\,\Delta x$ e leggere gli estremi di $\beta$ come percentuali, oppure moltiplicare per $100\,\Delta x$ soltanto la stima e non l'errore standard (o un solo estremo). Un altro errore è dedurre dalla compatibilità del ${{e02_07.claim|m}}\%$ che l'affermazione sia vera: l'intervallo contiene molti altri valori.
 
 > [!success] Risposta
-> **(a)** ${{e02_07.lo|m}}$. **(b)** ${{e02_07.hi|m}}$. **(c)** ${{e02_07.plo|m}}\%$. **(d)** ${{e02_07.phi|m}}\%$. **(e)** Sì: il valore $-{{e02_07.claim|m}}\%$ cade nell'intervallo $[{{e02_07.plo|m}};\,{{e02_07.phi|m}}]\%$, quindi l'affermazione non si può escludere al 5\%. La stima puntuale è ${{e02_07.pct|m}}\%$ per ${{e02_07.dx|m}}$ anni di età in più, a parità di tutte le altre condizioni.
+> **(a)** ${{e02_07.lo|m}}$. **(b)** ${{e02_07.hi|m}}$. **(c)** ${{e02_07.plo|m}}\%$. **(d)** ${{e02_07.phi|m}}\%$. **(e)** Sì: il valore $-{{e02_07.claim|m}}\%$ cade nell'intervallo $[{{e02_07.plo|m}};\,{{e02_07.phi|m}}]\%$, quindi al 5\% l'affermazione è compatibile con i dati; il mancato rifiuto non prova che la perdita sia proprio del ${{e02_07.claim|m}}\%$, perché l'intervallo contiene molti altri valori. La stima puntuale è in media ${{e02_07.pct|m}}\%$ per ${{e02_07.dx|m}}$ anni di età in più. *Precisazione:* il valore esatto è ${{e02_07.pct_esatto|m}}\%$, con intervallo $[{{e02_07.plo_esatto|m}};\,{{e02_07.phi_esatto|m}}]\%$, e il verdetto non cambia.
 
 ![Intervallo di confidenza al 95\% per $\beta$ (sopra) e per la variazione percentuale del prezzo dopo ${{e02_07.dx|m}}$ anni (sotto): il valore del rivenditore cade dentro entrambi.]({{e02_07.fig.ic}}){width=85%}
 
@@ -204,9 +206,9 @@
 >
 > **(a)** $R^2=\text{SSE}/\text{SST}={{e02_09.sse|m}}/{{e02_09.sst|m}}={{e02_09.r2|m}}$.
 >
-> **(b)** $\hat\sigma=\sqrt{\text{SSR}/(n-2)}=\sqrt{ {{e02_09.ssr|m}}/{{e02_09.gdl|m}} }={{e02_09.s|m}}$ e $\widehat{\text{se}}(\hat\beta)=\hat\sigma/\sqrt{\sum_i(x_i-\bar x)^2}={{e02_09.s|m}}/\sqrt{ {{e02_09.ssx|m}} }={{e02_09.se|m}}$.
+> **(b)** $\hat\sigma=\sqrt{\text{SSR}/(n-2)}=\sqrt{ {{e02_09.ssr|m}}/{{e02_09.gdl|m}} }={{e02_09.s_esteso|m}}$ e $\widehat{\text{se}}(\hat\beta)=\hat\sigma/\sqrt{\sum_i(x_i-\bar x)^2}={{e02_09.s_esteso|m}}/\sqrt{ {{e02_09.ssx|m}} }={{e02_09.se_esteso|m}}\approx{{e02_09.se|m}}$.
 >
-> **(c)** $t=\hat\beta/\widehat{\text{se}}(\hat\beta)={{e02_09.b|m}}/{{e02_09.se|m}}={{e02_09.t|m}}$.
+> **(c)** $t=\hat\beta/\widehat{\text{se}}(\hat\beta)={{e02_09.b|m}}/{{e02_09.se_esteso|m}}={{e02_09.t|m}}$.
 >
 > **(d)** $|t|={{e02_09.t|m}}$ supera $1{,}96$: si rifiuta $H_0$.
 >
@@ -225,61 +227,61 @@
 {{testo:e02_10}}
 
 > [!tip] Richiamo
-> Con la dipendente in logaritmo $\Delta\%\,y\approx 100\,\beta\,\Delta x$: «$\Delta x$ visite valgono il $s$\%» (con $s$ la percentuale dichiarata) equivale a $\beta=\kappa=s/(100\,\Delta x)$. Con $t=(\hat\beta-\kappa)/\widehat{\text{se}}(\hat\beta)$, l'affermazione «almeno» è $H_0:\beta\ge\kappa$ contro $H_1:\beta<\kappa$ e si rifiuta se $t<-1{,}64$; l'affermazione «più di» si verifica con $H_0:\beta\le\kappa$ contro $H_1:\beta>\kappa$ e si rifiuta se $t>1{,}64$. Si può affermare $H_1$ solo se $H_0$ è rifiutata: una stima puntuale oltre la soglia non basta.
+> Con la dipendente in logaritmo $\Delta\%\,y\approx 100\,\beta\,\Delta x$: «$\Delta x$ visite valgono il $s$\%» (con $s$ la percentuale dichiarata) equivale a $\beta=\kappa=s/(100\,\Delta x)$. Un'affermazione «almeno» o «più di» si verifica con $H_0:\beta\le\kappa$ contro $H_1:\beta>\kappa$; un'affermazione «meno di» con $H_0:\beta\ge\kappa$ contro $H_1:\beta<\kappa$: si afferma solo ciò che sta in $H_1$. Con $t=(\hat\beta-\kappa)/\widehat{\text{se}}(\hat\beta)$ al 5\% si rifiuta $H_0$ se $t>1{,}645$ (alternativa a destra) o se $t<-1{,}645$ (alternativa a sinistra): una stima puntuale oltre la soglia non basta. Il valore esatto della variazione percentuale è $100\,[\exp(\Delta x\,\beta)-1]$ e va in una Precisazione.
 
 > [!example] Svolgimento
-> **Impostazione.** Si porta la soglia su $\beta$, si calcola un'unica statistica $t$ e la si confronta con le due code.
+> **Impostazione.** Si porta la soglia su $\beta$, si calcola un'unica statistica $t$ e la si confronta con la coda che l'affermazione richiede.
 >
 > **(a)** $100\times{{e02_10.dx|m}}\times\hat\beta=100\times{{e02_10.dx|m}}\times{{e02_10.b|m}}={{e02_10.pct|m}}\%$, sopra la soglia del ${{e02_10.soglia|m}}\%$.
 >
 > **(b)** $\kappa={{e02_10.soglia|m}}/(100\times{{e02_10.dx|m}})={{e02_10.k|m}}$ e $t=\dfrac{\hat\beta-\kappa}{\widehat{\text{se}}(\hat\beta)}=\dfrac{ {{e02_10.b|m}}-{{e02_10.k|m}} }{ {{e02_10.se|m}} }={{e02_10.t|m}}$.
 >
-> **(c)** «Almeno»: $t={{e02_10.t|m}}>-1{,}64$, non si rifiuta $H_0:\beta\ge\kappa$.
+> **(c)** «Meno del ${{e02_10.soglia|m}}\%$»: $H_0:\beta\ge\kappa$ contro $H_1:\beta<\kappa$. $t={{e02_10.t|m}}>-1{,}645$: non si rifiuta $H_0$.
 >
-> **(d)** «Più di»: $t={{e02_10.t|m}}<1{,}64$, non si rifiuta $H_0:\beta\le\kappa$.
+> **(d)** «Almeno il ${{e02_10.soglia|m}}\%$»: $H_0:\beta\le\kappa$ contro $H_1:\beta>\kappa$. $t={{e02_10.t|m}}<1{,}645$: non si rifiuta $H_0$.
 >
-> **(e)** Per affermare «più del ${{e02_10.soglia|m}}\%$» si dovrebbe rifiutare $H_0:\beta\le\kappa$, e non succede: no.
+> **(e)** Per affermare «almeno il ${{e02_10.soglia|m}}\%$» si dovrebbe rifiutare $H_0:\beta\le\kappa$, e non succede: no.
+>
+> **Precisazione.** Con la stima la variazione esatta è $100\,[\exp({{e02_10.dx|m}}\times{{e02_10.b|m}})-1]={{e02_10.pct_esatto|m}}\%$ e la soglia esatta è $\kappa=\ln(1+{{e02_10.soglia|m}}/100)/{{e02_10.dx|m}}={{e02_10.k_esatto|m}}$: con questa $t={{e02_10.t_esatto|m}}<1{,}645$, la conclusione non cambia.
 
 > [!warning] Errore tipico
-> Concludere dalla stima puntuale (${{e02_10.pct|m}}\%$ contro ${{e02_10.soglia|m}}\%$) che l'effetto superi la soglia. Lo scarto è di soli ${{e02_10.t|m}}$ errori standard: i dati sono compatibili sia con $\beta\ge\kappa$ sia con $\beta<\kappa$, nessuna delle due ipotesi si rifiuta. Un altro errore è usare il rapporto $t$ della tabella (${{e02_10.t0|m}}$), che verifica $\beta=0$, o confrontare con la coda sbagliata.
+> Concludere dalla stima puntuale (${{e02_10.pct|m}}\%$ contro ${{e02_10.soglia|m}}\%$) che l'effetto superi la soglia. Lo scarto è di soli ${{e02_10.t|m}}$ errori standard: i dati sono compatibili sia con $\beta\le\kappa$ sia con $\beta\ge\kappa$, nessuna delle due ipotesi si rifiuta. Un altro errore è mettere l'affermazione «almeno» nell'ipotesi nulla e concludere dal mancato rifiuto che sia vera. Un altro ancora è usare il rapporto $t$ della tabella (${{e02_10.t0|m}}$), che verifica $\beta=0$, o confrontare con la coda sbagliata.
 
 > [!success] Risposta
-> **(a)** Circa ${{e02_10.pct|m}}\%$ in più di vendite attese per ${{e02_10.dx|m}}$ visite in più, a parità di tutte le altre condizioni. **(b)** $t={{e02_10.t|m}}$. **(c)** Non si rifiuta $H_0$. **(d)** Non si rifiuta $H_0$. **(e)** No: la stima supera la soglia ma non in modo statisticamente significativo, quindi non si può affermare che le vendite crescano di più del ${{e02_10.soglia|m}}\%$ e non si può nemmeno escludere che crescano di meno.
+> Con la dipendente in logaritmo ${{e02_10.dx|m}}$ visite valgono il ${{e02_10.soglia|m}}\%$ se $\beta=\kappa={{e02_10.soglia|m}}/(100\times{{e02_10.dx|m}})={{e02_10.k|m}}$. L'affermazione «almeno il ${{e02_10.soglia|m}}\%$» va in $H_1$: $H_0:\beta\le{{e02_10.k|m}}$ contro $H_1:\beta>{{e02_10.k|m}}$. Statistica: $t=({{e02_10.b|m}}-{{e02_10.k|m}})/{{e02_10.se|m}}={{e02_10.t|m}}<1{,}645$, quindi al 5\% non si rifiuta $H_0$. Non possiamo affermare che ${{e02_10.dx|m}}$ visite in più facciano aumentare le vendite di almeno il ${{e02_10.soglia|m}}\%$: la stima, in media circa ${{e02_10.pct|m}}\%$, supera la soglia ma non in modo significativo, e il mancato rifiuto non prova che l'effetto sia inferiore al ${{e02_10.soglia|m}}\%$. *Precisazione:* il valore esatto è ${{e02_10.pct_esatto|m}}\%$ e con la soglia esatta $t={{e02_10.t_esatto|m}}$, conclusione invariata.
+>
+> Le altre richieste: **(a)** circa ${{e02_10.pct|m}}\%$. **(b)** $t={{e02_10.t|m}}$. **(c)** «meno del ${{e02_10.soglia|m}}\%$» ($H_0:\beta\ge\kappa$, $H_1:\beta<\kappa$): non si rifiuta $H_0$. **(d)** «almeno il ${{e02_10.soglia|m}}\%$» ($H_0:\beta\le\kappa$, $H_1:\beta>\kappa$): non si rifiuta $H_0$. **(e)** No.
 
 ![Lo stesso rapporto $t={{e02_10.t|m}}$ nelle due regioni di rifiuto unilaterali al 5\%: in nessuno dei due test cade nella regione.]({{e02_10.fig.test}}){width=85%}
 
 {{testo:e02_11}}
 
 > [!tip] Richiamo
-> Con errori omoschedastici $\hat\sigma^2=\text{SSR}/(n-2)$, $\widehat{\text{se}}(\hat\beta)=\sqrt{\hat\sigma^2\big/\sum_i(x_i-\bar x)^2}$ e $\widehat{\text{se}}(\hat\alpha)=\sqrt{\hat\sigma^2\,\bigl(\tfrac1n\sum_i x_i^2\bigr)\big/\sum_i(x_i-\bar x)^2}$, con $\sum_i x_i^2=\sum_i(x_i-\bar x)^2+n\bar x^2$. Per un valore puntuale non nullo, $H_0:\theta=\theta_0$ contro $H_1:\theta\neq\theta_0$, la statistica è $t=(\hat\theta-\theta_0)/\widehat{\text{se}}(\hat\theta)$ e al 5\% si rifiuta se $|t|>1{,}96$. Il valore dichiarato va espresso nelle unità del modello.
+> Per un valore dichiarato non nullo, «è di $X$», «sono pari a $X$», il sistema è $H_0:\theta=\theta_0$ contro $H_1:\theta\neq\theta_0$, con $\theta_0$ espresso nelle unità del modello. La statistica è $t=(\hat\theta-\theta_0)/\widehat{\text{se}}(\hat\theta)$, con la stima e l'errore standard della tabella, e al 5\% si rifiuta se $|t|>1{,}96$; equivalentemente, se $\theta_0$ cade fuori dall'intervallo $\hat\theta\pm 1{,}96\,\widehat{\text{se}}(\hat\theta)$. Il test riguarda il parametro, non la stima: la stima è quasi sempre diversa dal valore dichiarato. Se $H_0$ non è rifiutata la dichiarazione è compatibile con i dati, ma il mancato rifiuto non prova che sia vera.
 
 > [!example] Svolgimento
-> **Impostazione.** Gli errori standard non sono dati: si costruiscono da SSR e dalla dispersione di `prod`. I valori dichiarati sono in euro, il modello è in migliaia di euro: si dividono per mille.
+> **Impostazione.** Le stime e gli errori standard sono nella tabella; i valori dichiarati sono in euro e il modello è in migliaia di euro, quindi si dividono per mille.
 >
-> **(a)** $n-2={{e02_11.gdl|m}}$, $\hat\sigma^2={{e02_11.ssr|m}}/{{e02_11.gdl|m}}={{e02_11.s2|m}}$ e $\hat\sigma=\sqrt{ {{e02_11.s2|m}} }={{e02_11.s|m}}$.
+> **(a)** Il costo variabile dichiarato è ${{e02_11.riv_b|m}}/{{e02_11.scala|m}}={{e02_11.kb|m}}$ migliaia di euro per migliaio di pezzi: $\beta_0={{e02_11.kb|m}}$. Il sistema è $H_0:\beta={{e02_11.kb|m}}$ contro $H_1:\beta\neq{{e02_11.kb|m}}$ e $t=\dfrac{\hat\beta-\beta_0}{\widehat{\text{se}}(\hat\beta)}=\dfrac{ {{e02_11.b|m}}-{{e02_11.kb|m}} }{ {{e02_11.se_b|m}} }={{e02_11.tb|m}}$.
 >
-> **(b)** $\widehat{\text{se}}(\hat\beta)=\sqrt{ {{e02_11.s2|m}}/{{e02_11.ssx|m}} }={{e02_11.se_b|m}}$.
+> **(b)** $|t|={{e02_11.tb|m}}$ è minore di $1{,}96$: non si rifiuta $H_0$. L'intervallo al 95\% per $\beta$ è $[{{e02_11.ic_b_lo|m}};\,{{e02_11.ic_b_hi|m}}]$ e contiene ${{e02_11.kb|m}}$.
 >
-> **(c)** Il costo variabile dichiarato è ${{e02_11.riv_b|m}}/{{e02_11.scala|m}}={{e02_11.kb|m}}$ migliaia di euro per migliaio di pezzi. $t=\dfrac{ {{e02_11.b|m}}-{{e02_11.kb|m}} }{ {{e02_11.se_b|m}} }={{e02_11.tb|m}}$.
+> **(c)** I costi fissi dichiarati sono ${{e02_11.riv_a|m}}/{{e02_11.scala|m}}={{e02_11.ka|m}}$ migliaia di euro: $\alpha_0={{e02_11.ka|m}}$. Il sistema è $H_0:\alpha={{e02_11.ka|m}}$ contro $H_1:\alpha\neq{{e02_11.ka|m}}$ e $t=\dfrac{\hat\alpha-\alpha_0}{\widehat{\text{se}}(\hat\alpha)}=\dfrac{ {{e02_11.a|m}}-{{e02_11.ka|m}} }{ {{e02_11.se_a|m}} }={{e02_11.ta|m}}$.
 >
-> **(d)** $|t|={{e02_11.tb|m}}$ è minore di $1{,}96$: non si rifiuta $H_0$.
->
-> **(e)** $\sum_i x_i^2={{e02_11.ssx|m}}+{{e02_11.n|m}}\times{{e02_11.mx|m}}^2={{e02_11.somma_x2|m}}$ e $\widehat{\text{se}}(\hat\alpha)=\sqrt{ {{e02_11.s2|m}}\times\dfrac{ {{e02_11.somma_x2|m}} }{ {{e02_11.n|m}} }\Big/{{e02_11.ssx|m}} }={{e02_11.se_a|m}}$.
->
-> **(f)** I costi fissi dichiarati sono ${{e02_11.riv_a|m}}/{{e02_11.scala|m}}={{e02_11.ka|m}}$ migliaia di euro. $t=\dfrac{ {{e02_11.a|m}}-{{e02_11.ka|m}} }{ {{e02_11.se_a|m}} }={{e02_11.ta|m}}$, maggiore di $1{,}96$: si rifiuta $H_0$.
+> **(d)** $|t|={{e02_11.ta|m}}$ è maggiore di $1{,}96$: si rifiuta $H_0$. L'intervallo al 95\% per $\alpha$ è $[{{e02_11.ic_a_lo|m}};\,{{e02_11.ic_a_hi|m}}]$ e non contiene ${{e02_11.ka|m}}$.
 
 > [!warning] Errore tipico
-> Confrontare ${{e02_11.riv_b|m}}$ con $\hat\beta={{e02_11.b|m}}$ senza convertire in migliaia di euro: il rapporto $t$ verrebbe enorme e si rifiuterebbe sempre. Altri errori: dividere SSR per $n$ invece che per $n-2$, e usare per l'intercetta l'errore standard della pendenza (${{e02_11.se_b|m}}$ invece di ${{e02_11.se_a|m}}$), che ignora il termine $\bar x^2$: l'intercetta è stimata molto meno precisamente perché la retta è estrapolata fino a produzione zero.
+> Confrontare ${{e02_11.riv_b|m}}$ con $\hat\beta={{e02_11.b|m}}$ senza convertire in migliaia di euro: il rapporto $t$ verrebbe enorme e si rifiuterebbe sempre. Un altro errore è usare i rapporti $t$ della tabella, che verificano $H_0:\theta=0$ e non il valore dichiarato. Per $\beta$, poi, non si deve concludere dal mancato rifiuto che il costo variabile «sia» proprio di ${{e02_11.riv_b|m}}$ euro: lo stesso intervallo contiene molti altri valori. L'intercetta è stimata molto meno precisamente (errore standard ${{e02_11.se_a|m}}$ contro ${{e02_11.se_b|m}}$) perché la retta è estrapolata fino a produzione zero.
 
 > [!success] Risposta
-> **(a)** $\hat\sigma={{e02_11.s|m}}$. **(b)** $\widehat{\text{se}}(\hat\beta)={{e02_11.se_b|m}}$. **(c)** $t={{e02_11.tb|m}}$. **(d)** Non si rifiuta $H_0$: il costo variabile dichiarato è compatibile con i dati. **(e)** $\widehat{\text{se}}(\hat\alpha)={{e02_11.se_a|m}}$. **(f)** Si rifiuta $H_0$: i costi fissi dichiarati sono significativamente diversi dalla stima ${{e02_11.a|m}}$ migliaia di euro (rapporto $t={{e02_11.ta|m}}$).
+> Costo variabile: ${{e02_11.riv_b|m}}$ euro sono $\beta_0={{e02_11.kb|m}}$ nelle unità del modello. $H_0:\beta={{e02_11.kb|m}}$ contro $H_1:\beta\neq{{e02_11.kb|m}}$; $t=({{e02_11.b|m}}-{{e02_11.kb|m}})/{{e02_11.se_b|m}}={{e02_11.tb|m}}$, in valore assoluto minore di $1{,}96$: al 5\% non si rifiuta $H_0$. La dichiarazione è compatibile con i dati, ma il mancato rifiuto non prova che il costo variabile valga esattamente ${{e02_11.riv_b|m}}$ euro. Costi fissi: ${{e02_11.riv_a|m}}$ euro sono $\alpha_0={{e02_11.ka|m}}$. $H_0:\alpha={{e02_11.ka|m}}$ contro $H_1:\alpha\neq{{e02_11.ka|m}}$; $t=({{e02_11.a|m}}-{{e02_11.ka|m}})/{{e02_11.se_a|m}}={{e02_11.ta|m}}>1{,}96$: al 5\% si rifiuta $H_0$. La dichiarazione sui costi fissi non è compatibile con i dati: il parametro $\alpha$ risulta diverso da ${{e02_11.ka|m}}$ migliaia di euro (stima ${{e02_11.a|m}}$).
 
 ![Intervalli di confidenza al 95\% di $\beta$ (sopra) e $\alpha$ (sotto) con i valori dichiarati: il costo variabile è dentro l'intervallo, i costi fissi sono fuori.]({{e02_11.fig.intervalli}}){width=85%}
 
 {{testo:e02_12}}
 
 > [!tip] Richiamo
-> L'intervallo di confidenza al 95\% per una pendenza è $\hat\beta\pm 1{,}96\,\widehat{\text{se}}(\hat\beta)$. Per la differenza di due stime da campioni indipendenti la covarianza è nulla, quindi $\text{Var}(\hat\beta_N-\hat\beta_S)=\text{Var}(\hat\beta_N)+\text{Var}(\hat\beta_S)$ e $\widehat{\text{se}}(\hat\beta_N-\hat\beta_S)=\sqrt{\widehat{\text{se}}_N^2+\widehat{\text{se}}_S^2}$, che è minore di $\widehat{\text{se}}_N+\widehat{\text{se}}_S$. L'intervallo della differenza è $(\hat\beta_N-\hat\beta_S)\pm 1{,}96\,\widehat{\text{se}}(\hat\beta_N-\hat\beta_S)$ e la differenza è significativa al 5\% se lo zero ne sta fuori.
+> L'intervallo di confidenza al 95\% per una pendenza è $\hat\beta_j\pm 1{,}96\,\widehat{\text{se}}(\hat\beta_j)$. Come strategia approssimata, se i due intervalli non si sovrappongono si conclude che le pendenze sono diverse; se si sovrappongono la strategia non basta a decidere, e serve il test sulla differenza. Per la differenza di due stime da campioni indipendenti la covarianza è nulla, quindi $\text{Var}(\hat\beta_N-\hat\beta_S)=\text{Var}(\hat\beta_N)+\text{Var}(\hat\beta_S)$ e $\widehat{\text{se}}(\hat\beta_N-\hat\beta_S)=\sqrt{\widehat{\text{se}}_N^2+\widehat{\text{se}}_S^2}$, che è minore di $\widehat{\text{se}}_N+\widehat{\text{se}}_S$. Il sistema è $H_0:\beta_N=\beta_S$ contro $H_1:\beta_N\neq\beta_S$ e si rifiuta al 5\% se $|t|>1{,}96$, cioè se lo zero cade fuori dall'intervallo $(\hat\beta_N-\hat\beta_S)\pm 1{,}96\,\widehat{\text{se}}(\hat\beta_N-\hat\beta_S)$.
 
 > [!example] Svolgimento
 > **Impostazione.** Si confrontano prima i due intervalli, poi si costruisce l'intervallo della differenza con l'errore standard giusto.
@@ -298,6 +300,6 @@
 > Concludere dalla sovrapposizione degli intervalli che la differenza non sia significativa. Sommando gli errori standard, ${{e02_12.sn|m}}+{{e02_12.ss|m}}={{e02_12.somma_se|m}}$ invece di sommare le varianze, si ottiene un intervallo troppo largo, con limite inferiore ${{e02_12.lo_somma|m}}$, che include lo zero: ma per due stime indipendenti si sommano le varianze, non gli errori standard, e l'errore standard della differenza è ${{e02_12.sd|m}}$.
 
 > [!success] Risposta
-> **(a)** Sì, i due intervalli si sovrappongono. **(b)** ${{e02_12.sd|m}}$. **(c)** ${{e02_12.lo|m}}$. **(d)** ${{e02_12.hi|m}}$. **(e)** Sì: lo zero è fuori dall'intervallo $[{{e02_12.lo|m}};\,{{e02_12.hi|m}}]$, quindi si rifiuta $H_0$ e il prezzo marginale del Nord è significativamente più alto. **(f)** No: due intervalli singoli possono sovrapporsi anche quando la differenza è significativa, perché l'errore standard della differenza è minore della somma dei due.
+> Strategia approssimata: gli intervalli al 95\% sono $[{{e02_12.lo_n|m}};\,{{e02_12.hi_n|m}}]$ per $\beta_N$ e $[{{e02_12.lo_s|m}};\,{{e02_12.hi_s|m}}]$ per $\beta_S$. Si sovrappongono, quindi questa strategia non permette di concludere (la sovrapposizione non implica che la differenza non sia significativa). Test: $H_0:\beta_N=\beta_S$ contro $H_1:\beta_N\neq\beta_S$. I campioni sono indipendenti, quindi $\widehat{\text{se}}(\hat\beta_N-\hat\beta_S)=\sqrt{ {{e02_12.sn|m}}^2+{{e02_12.ss|m}}^2 }={{e02_12.sd|m}}$ e $t=({{e02_12.bn|m}}-{{e02_12.bs|m}})/{{e02_12.sd|m}}={{e02_12.t|m}}>1{,}96$: al 5\% si rifiuta $H_0$. L'intervallo della differenza, $[{{e02_12.lo|m}};\,{{e02_12.hi|m}}]$, non contiene lo zero. Possiamo affermare che il prezzo marginale del metro quadrato è diverso fra Nord e Sud: stimato più alto al Nord di ${{e02_12.d|m}}$ migliaia di euro per metro quadrato, in media.
 
 ![In alto i due intervalli singoli, che si sovrappongono; in basso l'intervallo della differenza $\beta_N-\beta_S$, che non contiene lo zero.]({{e02_12.fig.differenza}}){width=85%}

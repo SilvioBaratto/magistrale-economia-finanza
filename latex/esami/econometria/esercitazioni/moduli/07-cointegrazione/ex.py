@@ -1,12 +1,13 @@
 """Module 07 - cointegration: Engle-Granger, DOLS and error-correction models."""
 
+from decimal import ROUND_HALF_UP, Decimal
 from types import SimpleNamespace
 
 import numpy as np
 import statsmodels.api as sm
 from statsmodels.tsa.stattools import acf, adfuller, coint, pacf
 
-from esercitazioni.lib import figs
+from esercitazioni.lib import config, figs
 from esercitazioni.lib.bank import Draft, Margin, Numero, Quesito, exercise
 from esercitazioni.lib.gretl import ols_table
 
@@ -15,9 +16,10 @@ TITOLO = "Cointegrazione e correzione dell'errore"
 # Normal quantile the exam texts fix for a two-sided test at 5%.
 Z = 1.96
 
-# Dickey-Fuller critical values the exam texts hand out: constant only, constant and trend.
-DF_C = -2.38
-DF_T = -3.43
+# Local names for the bank-wide critical values, so the whole bank moves together.
+DF_C = config.ADF_CRIT_COSTANTE
+DF_T = config.ADF_CRIT_TREND
+EG_C = config.EG_CRIT
 
 # Level of the unit-root and Engle-Granger tests.
 ALFA = 0.05
@@ -31,9 +33,19 @@ def _stile():
     return es, plt
 
 
+def _numero(x, d):
+    """Return ``x`` as a :class:`Numero` rounded half up to ``d`` decimals, as a person rounds it.
+
+    ``format`` rounds the binary float, so a printed ``-3,945`` would read ``-3,94`` in the
+    solution while the reader, and the true value ``-3,9451``, give ``-3,95``.
+    """
+    quantum = Decimal(1).scaleb(-d)
+    return Numero(float(Decimal(repr(float(x))).quantize(quantum, rounding=ROUND_HALF_UP)), d)
+
+
 def _num(x, d):
     """Format ``x`` as a math-mode table cell with ``d`` decimals and a decimal comma."""
-    return f"${Numero(x, d).tex()}$"
+    return f"${_numero(x, d).tex()}$"
 
 
 def _tabella(intestazioni, righe):
@@ -49,7 +61,7 @@ def _lontano(stat, crit, rel=0.15):
 
 
 def _df(t, crit=DF_C):
-    """Return the one-sided Dickey-Fuller decision, in the words of the exam."""
+    """Return the left-tailed decision of a unit-root test against ``crit``, in the words of the exam."""
     return "rifiuta" if t < crit else "non rifiuta"
 
 
@@ -126,7 +138,8 @@ def _adf(s, nome, ritardi=1, trend=False):
         cols.append(d[ritardi - j:len(d) - j])
         nomi.append(f"d_{nome}_{j}")
     res = sm.OLS(d[ritardi:], np.column_stack(cols)).fit()
-    return ols_table(res, labels=nomi, p=False, stats=("n",)), float(res.tvalues[nomi.index(f"{nome}_1")])
+    return (ols_table(res, labels=nomi, p=False, stats=("n",), dipendente=f"d_{nome}"),
+            float(res.tvalues[nomi.index(f"{nome}_1")]))
 
 
 def _adf_p(s):
@@ -139,24 +152,30 @@ def _eg_p(y, x):
     return round(float(coint(y, x, trend="c")[1]), 4)
 
 
-def _ecm(y, x, nx):
+def _eg_stat(y, x):
+    """Return the Engle-Granger statistic of ``y`` on ``x`` with a constant: the ADF t ratio of the residuals."""
+    return float(coint(y, x, trend="c")[0])
+
+
+def _ecm(y, x, ny, nx):
     """Estimate the two-step error-correction model of ``y`` on ``x``.
 
     The long-run regression gives the residual that enters the ECM lagged once.
 
     Returns:
-        The long-run fit, the ECM fit and the ECM table.
+        The long-run fit, the ECM fit and the ECM table, headed by its dependent ``d_<ny>``.
     """
     lungo = sm.OLS(y, sm.add_constant(x)).fit()
     X = np.column_stack([np.ones(len(y) - 1), np.diff(x), lungo.resid[:-1]])
     res = sm.OLS(np.diff(y), X).fit()
-    return lungo, res, ols_table(res, labels=["const", f"d_{nx}", "ecm_1"], stats=("n", "r2"))
+    return lungo, res, ols_table(res, labels=["const", f"d_{nx}", "ecm_1"], stats=("n", "r2"),
+                                 dipendente=f"d_{ny}")
 
 
-def _statica(y, x, nx):
-    """Fit the static regression of ``y`` on ``x`` and return the fit and its table."""
+def _statica(y, x, ny, nx):
+    """Fit the static regression of ``y`` on ``x`` and return the fit and its table, headed by ``ny``."""
     res = sm.OLS(y, sm.add_constant(x)).fit()
-    return res, ols_table(res, labels=["const", nx])
+    return res, ols_table(res, labels=["const", nx], stats=("n", "r2"), dipendente=ny)
 
 
 def _dols(y, x, ell, banda):
@@ -246,12 +265,16 @@ def _periodi(lam, q):
 
 
 def _correlogramma(path, pannelli, n):
-    """Draw the ACF and PACF of each panel ``(title, acf, pacf)`` with the 95% bands."""
+    """Draw the ACF and PACF of each panel ``(title, acf, pacf)`` with the 95% bands.
+
+    Every bar has the same colour: the figure sits in the exercise text, and bars drawn red
+    beyond the bands would hand over the answer.
+    """
     es, plt = _stile()
     k = len(pannelli)
     fig, axs = plt.subplots(2, k, figsize=(6.1, 3.7), sharex=True, squeeze=False)
     for j, (titolo, a, p) in enumerate(pannelli):
-        es.acf_pacf(a, p, n=n, axes=[axs[0, j], axs[1, j]])
+        es.acf_pacf(a, p, n=n, axes=[axs[0, j], axs[1, j]], mark_outside_band=False)
         if k > 1:
             axs[0, j].set_title(titolo)
     for ax in axs[1]:
@@ -260,27 +283,46 @@ def _correlogramma(path, pannelli, n):
     es.save(fig, path)
 
 
-def _figura_test(path, nomi_t, valori_t, crit, nomi_p=(), valori_p=()):
-    """Draw Dickey-Fuller t ratios against their critical value and p-values against 5%."""
-    es, plt = _stile()
-    due = len(valori_p) > 0
-    fig, axs = plt.subplots(1, 2 if due else 1, figsize=(6.1, 2.3), squeeze=False,
-                            gridspec_kw={"width_ratios": [1.6, 1.0]} if due else None)
-    ax = axs[0, 0]
-    lo, hi = min(min(valori_t), crit) - 1.0, max(max(valori_t), 0.0) + 1.0
+def _regione_rifiuto(ax, es, nomi, valori, crit, etichetta):
+    """Mark statistics against the left-tailed rejection region below the critical value ``crit``."""
+    lo, hi = min(min(valori), crit) - 1.0, max(max(valori), 0.0) + 1.0
     ax.axvspan(lo, crit, color=es.REDBG, label="regione di rifiuto")
     ax.axvline(crit, color=es.RED, ls="--", lw=1.1)
-    for i, (nome, v) in enumerate(zip(nomi_t, valori_t)):
+    for i, (nome, v) in enumerate(zip(nomi, valori)):
         ax.plot([v], [i], "o", color=es.BLUE, ms=7, zorder=5)
         ax.annotate(f"{nome}: {v:.2f}".replace(".", ","), xy=(v, i), xytext=(0, 9),
                     textcoords="offset points", ha="center", fontsize=8.5, color=es.BLUE)
     ax.set_xlim(lo, hi)
-    ax.set_ylim(-0.7, len(valori_t) - 0.3 + 0.4)
+    ax.set_ylim(-0.7, len(valori) - 0.3 + 0.4)
     ax.set_yticks([])
-    ax.set_xlabel("statistica $t$ (valore critico $" + f"{crit:.2f}".replace(".", "{,}") + "$)")
+    ax.set_xlabel(f"{etichetta} (valore critico $" + f"{crit:.2f}".replace(".", "{,}") + "$)")
     es.commas(ax, "x")
     ax.legend(loc="upper right")
-    if due:
+
+
+def _figura_test(path, nomi_t, valori_t, crit, nomi_p=(), valori_p=(), eg=None):
+    """Draw Dickey-Fuller t ratios against their critical value, with an Engle-Granger panel.
+
+    The second panel shows either p-values against 5% or one Engle-Granger statistic.
+
+    Args:
+        path: Where the figure is written.
+        nomi_t: Labels of the Dickey-Fuller statistics.
+        valori_t: The statistics, compared with ``crit``.
+        crit: Dickey-Fuller critical value.
+        nomi_p: Labels of the Engle-Granger p-values, drawn in a second panel.
+        valori_p: The p-values, compared with the 5% level.
+        eg: ``(label, statistic)`` of an Engle-Granger test given with its statistic, drawn in
+            a second panel against :data:`EG_C`; used instead of the p-values.
+    """
+    es, plt = _stile()
+    due = len(valori_p) > 0 or eg is not None
+    fig, axs = plt.subplots(1, 2 if due else 1, figsize=(6.1, 2.3), squeeze=False,
+                            gridspec_kw={"width_ratios": [1.6, 1.0]} if due else None)
+    _regione_rifiuto(axs[0, 0], es, nomi_t, valori_t, crit, "statistica $t$")
+    if eg is not None:
+        _regione_rifiuto(axs[0, 1], es, [eg[0]], [eg[1]], EG_C, "statistica EG")
+    elif due:
         bx = axs[0, 1]
         for i, (nome, v) in enumerate(zip(nomi_p, valori_p)):
             bx.plot([v], [i], "o", color=es.GREEN, ms=7, zorder=5)
@@ -294,6 +336,25 @@ def _figura_test(path, nomi_t, valori_t, crit, nomi_p=(), valori_p=()):
         bx.set_xlabel("p-value EG (soglia $0{,}05$)")
         es.commas(bx, "x")
     fig.subplots_adjust(wspace=0.25)
+    es.save(fig, path)
+
+
+def _assorbimento(path, lam, orizzonte, quote):
+    """Draw the share of disequilibrium left after each adjustment period and write it to ``path``.
+
+    ``econstyle.decay`` calls the periods ``h``, the letter of the past-exam solutions; the
+    exercises count adjustment periods as ``k``, so the labels are renamed to match their text.
+    """
+    es, _ = _stile()
+    fig, ax, _ = es.decay(lam, horizon=orizzonte, targets=quote)
+    ax.set_xlabel("periodi di aggiustamento ($k$)")
+    for testo in ax.texts:
+        testo.set_text(testo.get_text().replace("h = ", "k = "))
+    legenda = ax.get_legend()
+    legenda.get_texts()[0].set_text(f"$(1{lam:+.4f})^k$".replace(".", "{,}"))
+    if lam > 0:
+        # An exploding curve ends in the top-right corner, where ``decay`` puts the legend.
+        legenda.set_loc("upper left")
     es.save(fig, path)
 
 
@@ -312,7 +373,7 @@ def _intervalli(ax, es, voci, xlabel, riferimento=None, etichetta=None):
 
 @exercise("e07_01", modulo=7, livello=1, tipo="cointegrazione-decisione")
 def grano_chicago_rotterdam(rng):
-    """Decide cointegration from two Dickey-Fuller regressions and an Engle-Granger p-value."""
+    """Decide cointegration from two Dickey-Fuller regressions and an Engle-Granger statistic against its own critical value."""
     n = 120
 
     def genera(g):
@@ -320,39 +381,43 @@ def grano_chicago_rotterdam(rng):
         x, y = _coppia(g, n, a=18.0, b=1.05, phi=0.7, su=2.0, x0=190.0, drift=0.3, sx=3.0)
         tab_x, tx = _adf(x, "chi")
         tab_y, ty = _adf(y, "rot")
-        return SimpleNamespace(tab_x=tab_x, tab_y=tab_y, tx=tx, ty=ty, p=_eg_p(y, x))
+        return SimpleNamespace(tab_x=tab_x, tab_y=tab_y, tx=tx, ty=ty, t_eg=_eg_stat(y, x))
 
     def accetta(s):
         """Accept a draw that keeps both unit roots clearly and rejects no cointegration clearly."""
-        return (all(_lontano(t, DF_C) and t > DF_C for t in (s.tx, s.ty)) and 0.0001 <= s.p < 0.02)
+        return (all(_lontano(t, DF_C) and t > DF_C for t in (s.tx, s.ty))
+                and s.t_eg < EG_C and _lontano(s.t_eg, EG_C))
 
     s = _campiona(rng, genera, accetta)
+    # The text prints the Engle-Granger statistic to two decimals, and the student reads it so.
+    t_eg = _numero(s.t_eg, 2).valore
 
-    def answers(ty, tx, p):
-        """Return every answer from the two Dickey-Fuller t ratios and the printed p-value."""
-        dec_y, dec_x, dec_eg = _df(ty), _df(tx), _dec_p(p)
+    def answers(ty, tx):
+        """Return every answer from the two Dickey-Fuller t ratios and the printed Engle-Granger statistic."""
+        dec_y, dec_x, dec_eg = _df(ty), _df(tx), _df(t_eg, EG_C)
         coint_ok = (dec_y, dec_x, dec_eg) == ("non rifiuta", "non rifiuta", "rifiuta")
         return {"dec_y": dec_y, "dec_x": dec_x, "dec_eg": dec_eg,
-                "coint": "sì" if coint_ok else "no", "t_y": Numero(ty, 2), "t_x": Numero(tx, 2)}
+                "coint": "sì" if coint_ok else "no", "t_y": _numero(ty, 2), "t_x": _numero(tx, 2)}
 
     def studente(tabelle):
-        """Rebuild the answers from the two printed lagged-level rows and the printed p-value."""
-        return answers(tabelle["adf_y"].rows["rot_1"]["t"], tabelle["adf_x"].rows["chi_1"]["t"], s.p)
+        """Rebuild the answers from the two printed lagged-level rows."""
+        return answers(tabelle["adf_y"].rows["rot_1"]["t"], tabelle["adf_x"].rows["chi_1"]["t"])
 
     def figura(path):
-        """Draw the two Dickey-Fuller statistics and the Engle-Granger p-value against their thresholds."""
-        _figura_test(path, ["rot", "chi"], [s.ty, s.tx], DF_C, ["EG"], [s.p])
+        """Draw the two Dickey-Fuller statistics and the Engle-Granger statistic against their critical values."""
+        _figura_test(path, ["rot", "chi"], [s.ty, s.tx], DF_C, eg=("EG", t_eg))
 
-    truth = answers(s.ty, s.tx, s.p)
+    truth = answers(s.ty, s.tx)
     return Draft(
         dati=None,
-        parametri={"n": Numero(n, 0), "cv": Numero(DF_C, 2), "p_eg": Numero(s.p, 4)},
+        parametri={"n": Numero(n, 0), "cv": Numero(DF_C, 2), "t_eg": Numero(t_eg, 2),
+                   "cv_eg": Numero(EG_C, 2)},
         tabelle={"adf_y": s.tab_y, "adf_x": s.tab_x}, risposte=truth, studente=studente,
         quesiti={"a": Quesito("dec_y"), "b": Quesito("dec_x"), "c": Quesito("dec_eg"),
                  "d": Quesito("coint")},
-        attese=[lambda r: r["coint"] == "sì", _p_lontano(s.p)],
+        attese=[lambda r: r["coint"] == "sì"],
         margini=[Margin(stat=s.ty, crit=DF_C), Margin(stat=s.tx, crit=DF_C),
-                 Margin(stat=s.p, crit=ALFA, rel=0.6)],
+                 Margin(stat=t_eg, crit=EG_C)],
         figure={"test": figura})
 
 
@@ -367,7 +432,7 @@ def spread_bund(rng):
         y = 1.6 + _ar1(g, n, 0.7, 0.25)
         tab_x, tx = _adf(x, "bund")
         tab_y, ty = _adf(y, "spread")
-        stat, tab = _statica(y, x, "bund")
+        stat, tab = _statica(y, x, "spread", "bund")
         return SimpleNamespace(x=x, y=y, tab_x=tab_x, tab_y=tab_y, tx=tx, ty=ty, tab=tab,
                                t_beta=float(stat.tvalues[1]))
 
@@ -384,7 +449,7 @@ def spread_bund(rng):
         return {"dec_y": dec_y, "dec_x": dec_x,
                 "ben_def": "sì" if dec_y == dec_x == "rifiuta" else "no",
                 "coint_possibile": "sì" if dec_y == dec_x == "non rifiuta" else "no",
-                "t_y": Numero(ty, 2), "t_x": Numero(tx, 2), "t_beta": Numero(t_beta, 2)}
+                "t_y": _numero(ty, 2), "t_x": _numero(tx, 2), "t_beta": _numero(t_beta, 2)}
 
     def studente(tabelle):
         """Rebuild the answers from the two printed lagged-level rows and the static row of ``bund``."""
@@ -428,7 +493,7 @@ def consumi_reddito_ecm(rng):
     def genera(g):
         """Draw a cointegrated consumption-income pair and estimate its error-correction model."""
         x, y = _coppia(g, 120, a=40.0, b=0.9, phi=0.75, su=0.5, x0=450.0, drift=0.6, sx=1.0)
-        lungo, res, tab = _ecm(y, x, "red")
+        lungo, res, tab = _ecm(y, x, "cons", "red")
         return SimpleNamespace(res=res, tab=tab, p=_eg_p(y, x))
 
     def accetta(s):
@@ -443,7 +508,7 @@ def consumi_reddito_ecm(rng):
         buono = t_lam < -Z and lam < 0 and p < ALFA
         return {"dec_lam": "rifiuta" if abs(t_lam) > Z else "non rifiuta",
                 "ben_def": "sì" if buono else "no", "piu_alta": "sì" if lam * d > 0 else "no",
-                "delta": Numero(lam * d, 3), "lam": Numero(lam, 4), "t_lam": Numero(t_lam, 2)}
+                "delta": _numero(lam * d, 3), "lam": _numero(lam, 4), "t_lam": _numero(t_lam, 2)}
 
     def studente(tabelle):
         """Rebuild the answers from the printed row of ``ecm_1``."""
@@ -490,21 +555,27 @@ def consumi_reddito_ecm(rng):
 @exercise("e07_04", modulo=7, livello=2, tipo="ecm-velocita-assorbimento")
 def benzina_assorbimento(rng):
     """Count the periods an error-correction model needs to absorb two given shares of a disequilibrium."""
-    n, q1, q2, x_fisso = 150, 0.60, 0.90, 70.0
+    n, q1, q2, x_fisso = 150, 0.50, 0.90, 70.0
 
     def genera(g):
         """Draw a cointegrated pump-price and crude-price pair and estimate its error-correction model."""
         x, y = _coppia(g, n, a=60.0, b=0.45, phi=0.7, su=1.5, x0=x_fisso, drift=0.1, sx=2.0)
-        lungo, res, tab = _ecm(y, x, "petr")
+        lungo, res, tab = _ecm(y, x, "benz", "petr")
         return SimpleNamespace(lungo=lungo, res=res, tab=tab)
 
     def accetta(s):
-        """Accept a draw with a clear adjustment, an insignificant constant and non-borderline horizons."""
+        """Accept a draw with a clear adjustment, an insignificant constant and non-borderline horizons.
+
+        The naive ``ceil(q / |lambda|)`` must give a horizon different from the right one for both
+        shares, or the typical mistake in the solution would go unpunished.
+        """
         lam, t_c = s.res.params[2], s.res.tvalues[0]
         if not (s.res.tvalues[2] < -3.0 and abs(t_c) < 1.6 and 0.55 < 1 + lam < 0.85):
             return False
-        return all(_lontano((1 + lam) ** k, 1 - q, 0.04)
-                   for q in (q1, q2) for k in (_periodi(lam, q), _periodi(lam, q) - 1) if k > 0)
+        distinti = all(int(np.ceil(q / -lam)) != _periodi(lam, q) for q in (q1, q2))
+        return distinti and all(
+            _lontano((1 + lam) ** k, 1 - q, 0.04)
+            for q in (q1, q2) for k in (_periodi(lam, q), _periodi(lam, q) - 1) if k > 0)
 
     s = _campiona(rng, genera, accetta)
 
@@ -513,15 +584,16 @@ def benzina_assorbimento(rng):
         k1, k2 = _periodi(lam, q1), _periodi(lam, q2)
         phi = 1.0 + lam
         return {"dec_lam": "rifiuta" if abs(t_lam) > Z else "non rifiuta",
-                "primo": Numero(-100 * lam, 2), "k1": Numero(k1, 0), "k2": Numero(k2, 0),
-                "assorbito": Numero(100 * (1 - phi**k2), 2), "lam": Numero(lam, 4),
-                "t_lam": Numero(t_lam, 2), "phi": Numero(phi, 4),
-                "resto1": Numero(phi**k1, 4), "resto1_prima": Numero(phi ** (k1 - 1), 4),
-                "resto2": Numero(phi**k2, 4), "resto2_prima": Numero(phi ** (k2 - 1), 4),
-                "obiettivo1": Numero(1 - q1, 2), "obiettivo2": Numero(1 - q2, 2),
-                "k1m": Numero(k1 - 1, 0), "k2m": Numero(k2 - 1, 0),
-                "log1": Numero(np.log(1 - q1) / np.log(phi), 2),
-                "log2": Numero(np.log(1 - q2) / np.log(phi), 2)}
+                "primo": _numero(-100 * lam, 2), "k1": _numero(k1, 0), "k2": _numero(k2, 0),
+                "assorbito": _numero(100 * (1 - phi**k2), 2), "lam": _numero(lam, 4),
+                "t_lam": _numero(t_lam, 2), "phi": _numero(phi, 4),
+                "resto1": _numero(phi**k1, 4), "resto1_prima": _numero(phi ** (k1 - 1), 4),
+                "resto2": _numero(phi**k2, 4), "resto2_prima": _numero(phi ** (k2 - 1), 4),
+                "resto2_perc": _numero(100 * phi**k2, 2),
+                "obiettivo1": _numero(1 - q1, 2), "obiettivo2": _numero(1 - q2, 2),
+                "k1m": _numero(k1 - 1, 0), "k2m": _numero(k2 - 1, 0),
+                "log1": _numero(np.log(1 - q1) / np.log(phi), 2),
+                "log2": _numero(np.log(1 - q2) / np.log(phi), 2)}
 
     def studente(tabelle):
         """Rebuild the answers from the printed row of ``ecm_1``."""
@@ -535,10 +607,7 @@ def benzina_assorbimento(rng):
 
     def figura(path):
         """Draw the share of disequilibrium left after each period, with the two horizons marked."""
-        es, plt = _stile()
-        fig, _, _ = es.decay(float(s.res.params[2]), horizon=int(truth["k2"].valore) + 3,
-                               targets=(q1, q2))
-        es.save(fig, path)
+        _assorbimento(path, float(s.res.params[2]), int(truth["k2"].valore) + 3, (q1, q2))
 
     truth = answers(float(s.res.params[2]), float(s.res.tvalues[2]))
     return Draft(
@@ -562,8 +631,8 @@ def correlogrammi_due_coppie(rng):
         xa, ya = _coppia(g, n, a=1.0, b=0.95, phi=0.5, su=0.30, x0=6.0, drift=0.02, sx=0.35)
         xb = _passeggiata(g, n, 5.0, 0.03, 0.35)
         yb = _passeggiata(g, n, 4.0, 0.03, 0.35)
-        ra, taba = _statica(ya, xa, "r3")
-        rb, tabb = _statica(yb, xb, "ind")
+        ra, taba = _statica(ya, xa, "r12", "r3")
+        rb, tabb = _statica(yb, xb, "caffe", "ind")
         (acf_a, pacf_a), (acf_b, pacf_b) = _acf_pacf(ra.resid), _acf_pacf(rb.resid)
         return SimpleNamespace(ra=ra, rb=rb, taba=taba, tabb=tabb, acf_a=acf_a, pacf_a=pacf_a,
                                acf_b=acf_b, pacf_b=pacf_b)
@@ -585,9 +654,9 @@ def correlogrammi_due_coppie(rng):
         """Return every answer from the ACF values read off the figure."""
         fuori_a, fuori_b = int(np.sum(np.abs(acf_a) > banda)), int(np.sum(np.abs(acf_b) > banda))
         staz_a, staz_b = fuori_a <= 6, fuori_b <= 6
-        return {"fuori_a": Numero(fuori_a, 0), "fuori_b": Numero(fuori_b, 0),
+        return {"fuori_a": _numero(fuori_a, 0), "fuori_b": _numero(fuori_b, 0),
                 "staz_a": "sì" if staz_a else "no", "staz_b": "sì" if staz_b else "no",
-                "coint_b": "sì" if staz_b else "no", "banda": Numero(banda, 3)}
+                "coint_b": "sì" if staz_b else "no", "banda": _numero(banda, 3)}
 
     def studente(_tabelle):
         """Rebuild the answers from the rounded bars of the two ACF panels."""
@@ -638,7 +707,7 @@ def importazioni_residui(rng):
         for t in range(2, 250):
             z[t] = (1 + lam_vero + rho_vero) * z[t - 1] - rho_vero * z[t - 2] + e[t]
         y = 20.0 + 0.8 * x + z[100:]
-        lungo, res, tab = _ecm(y, x, "pil")
+        lungo, res, tab = _ecm(y, x, "imp", "pil")
         a, p = _acf_pacf(res.resid)
         return SimpleNamespace(res=res, tab=tab, acf=a, pacf=p, p=_eg_p(y, x))
 
@@ -663,8 +732,8 @@ def importazioni_residui(rng):
         return {"aut1": "sì" if aut else "no", "breve": "sì" if aut else "no",
                 "lungo": "no" if lungo_ok else "sì",
                 "dec_lam": "rifiuta" if abs(t_lam) > Z else "non rifiuta",
-                "banda": Numero(banda, 3), "lam": Numero(lam, 4), "t_lam": Numero(t_lam, 2),
-                "rho1": Numero(rho1, 2)}
+                "banda": _numero(banda, 3), "lam": _numero(lam, 4), "t_lam": _numero(t_lam, 2),
+                "rho1": _numero(rho1, 2)}
 
     def studente(tabelle):
         """Rebuild the answers from the printed row of ``ecm_1`` and the bar of the first ACF lag."""
@@ -729,9 +798,9 @@ def benzina_petrolio_dols(rng):
         """Return every answer from the printed ``petr`` row and the three printed p-values."""
         lo, hi = delta * (b - Z * se), delta * (b + Z * se)
         return {"coint": "sì" if p_y > ALFA and p_x > ALFA and p < ALFA else "no",
-                "stima": Numero(delta * b, 2), "ic_lo": Numero(lo, 2), "ic_hi": Numero(hi, 2),
-                "compat": "sì" if lo <= s.riv <= hi else "no", "b": Numero(b, 4),
-                "se": Numero(se, 4), "beta_riv": Numero(s.riv / delta, 2)}
+                "stima": _numero(delta * b, 2), "ic_lo": _numero(lo, 2), "ic_hi": _numero(hi, 2),
+                "compat": "sì" if lo <= s.riv <= hi else "no", "b": _numero(b, 4),
+                "se": _numero(se, 4), "beta_riv": _numero(s.riv / delta, 2)}
 
     def studente(tabelle):
         """Rebuild the answers from the printed row of ``petr``."""
@@ -755,7 +824,8 @@ def benzina_petrolio_dols(rng):
         parametri={"n": Numero(int(s.res.nobs), 0), "delta": Numero(delta, 0),
                    "riv": Numero(s.riv, 0), "p_y": Numero(s.p_y, 4), "p_x": Numero(s.p_x, 4),
                    "p_eg": Numero(s.p, 4), "ell": Numero(ell, 0), "banda": Numero(banda, 0)},
-        tabelle={"dols": ols_table(s.res, labels=["const", "petr"], stats=("n", "r2"))},
+        tabelle={"dols": ols_table(s.res, labels=["const", "petr"], stats=("n", "r2"),
+                                   dipendente="benz")},
         risposte=truth, studente=studente,
         quesiti={"a": Quesito("coint"), "b": Quesito("stima"), "c": Quesito("ic_lo"),
                  "d": Quesito("ic_hi"), "e": Quesito("compat")},
@@ -787,11 +857,13 @@ def _pendenze(x, y):
 def superconsistenza_simulata(rng):
     """Read a simulation that shows superconsistency of OLS and the failure of the usual t ratio."""
     simulazioni, durate, durata_cop, beta, banda, ell = 1000, (50, 100, 200), 200, 1.5, 8, 2
-    deriva, phi_a, phi_b = 0.1, 0.7, 0.5
+    phi_a, phi_b = 0.7, 0.5
 
+    # No drift in x: with a drift the OLS slope converges at T**1.5, so the sd would shrink by
+    # about 0.35 when T doubles, not the 1/2 that the plain superconsistency rate predicts.
     sd_a, sd_b = {}, {}
     for T in durate:
-        x = np.cumsum(rng.normal(deriva, 1.0, (simulazioni, T)), axis=1)
+        x = np.cumsum(rng.normal(0.0, 1.0, (simulazioni, T)), axis=1)
         y = 2.0 + beta * x + _ar1_righe(rng, simulazioni, T, phi_a, 1.0)
         sd_a[T] = float(np.std(_pendenze(x, y)))
         xs = _ar1_righe(rng, simulazioni, T, phi_b, 1.0)
@@ -800,7 +872,7 @@ def superconsistenza_simulata(rng):
 
     dentro_ols = dentro_dols = 0
     for _ in range(simulazioni):
-        x = np.cumsum(rng.normal(deriva, 1.0, durata_cop))
+        x = np.cumsum(rng.normal(0.0, 1.0, durata_cop))
         y = 2.0 + beta * x + _ar1(rng, durata_cop, phi_a, 1.0)
         usuale = sm.OLS(y, sm.add_constant(x)).fit()
         dentro_ols += abs(usuale.params[1] - beta) <= Z * usuale.bse[1]
@@ -821,14 +893,14 @@ def superconsistenza_simulata(rng):
     def answers(sd_a_, sd_b_, cop):
         """Return every answer from the printed standard deviations and coverages."""
         ra, rb = sd_a_[200] / sd_a_[100], sd_b_[200] / sd_b_[100]
-        return {"rapp_a": Numero(ra, 2), "rapp_b": Numero(rb, 2),
-                "piu_veloce": "sì" if ra < rb else "no", "manca": Numero(95.0 - cop[0], 1),
+        return {"rapp_a": _numero(ra, 2), "rapp_b": _numero(rb, 2),
+                "piu_veloce": "sì" if ra < rb else "no", "manca": _numero(95.0 - cop[0], 1),
                 "affidabile": "sì" if abs(cop[0] - 95.0) <= 3.0 else "no",
                 "dols_meglio": "sì" if abs(cop[1] - 95.0) < abs(cop[0] - 95.0) else "no",
-                "manca_dols": Numero(95.0 - cop[1], 1), "cop_ols": Numero(cop[0], 1),
-                "cop_dols": Numero(cop[1], 1), "a100": Numero(sd_a_[100], 4),
-                "a200": Numero(sd_a_[200], 4), "b100": Numero(sd_b_[100], 4),
-                "b200": Numero(sd_b_[200], 4)}
+                "manca_dols": _numero(95.0 - cop[1], 1), "cop_ols": _numero(cop[0], 1),
+                "cop_dols": _numero(cop[1], 1), "a100": _numero(sd_a_[100], 4),
+                "a200": _numero(sd_a_[200], 4), "b100": _numero(sd_b_[100], 4),
+                "b200": _numero(sd_b_[200], 4)}
 
     def studente(_tabelle):
         """Rebuild the answers from the rounded figures of the two tables."""
@@ -869,7 +941,7 @@ def superconsistenza_simulata(rng):
         dati=None,
         parametri={"sim": Numero(simulazioni, 0), "beta": Numero(beta, 1),
                    "durata_cop": Numero(durata_cop, 0), "tolleranza": Numero(3, 0),
-                   "deriva": Numero(deriva, 1), "phi_a": Numero(phi_a, 1), "phi_b": Numero(phi_b, 1),
+                   "phi_a": Numero(phi_a, 1), "phi_b": Numero(phi_b, 1),
                    "ell": Numero(ell, 0), "banda": Numero(banda, 0)},
         tabelle={"sd": tab_sd, "cop": tab_cop}, risposte=truth, studente=studente,
         quesiti={"a": Quesito("rapp_a"), "b": Quesito("rapp_b"), "c": Quesito("piu_veloce"),
@@ -911,10 +983,10 @@ def indici_borsa_dols(rng):
         t_o, t_d = (b_o - s.b0) / se_o, (b_d - s.b0) / se_d
         return {"coint": "sì" if p_y > ALFA and p_x > ALFA and p < ALFA else "no",
                 "dec_ols": "rifiuta" if abs(t_o) > Z else "non rifiuta",
-                "t_dols": Numero(t_d, 2), "compat": "sì" if abs(t_d) < Z else "no",
-                "t_ols": Numero(t_o, 2), "b_ols": Numero(b_o, 5), "b_dols": Numero(b_d, 5),
-                "se_dols": Numero(se_d, 6), "se_ols": Numero(se_o, 6),
-                "rapporto": Numero(se_d / se_o, 1)}
+                "t_dols": _numero(t_d, 2), "compat": "sì" if abs(t_d) < Z else "no",
+                "t_ols": _numero(t_o, 2), "b_ols": _numero(b_o, 5), "b_dols": _numero(b_d, 5),
+                "se_dols": _numero(se_d, 6), "se_ols": _numero(se_o, 6),
+                "rapporto": _numero(se_d / se_o, 1)}
 
     def studente(tabelle):
         """Rebuild the answers from the printed rows of ``dax`` in the two tables."""
@@ -937,8 +1009,9 @@ def indici_borsa_dols(rng):
         parametri={"n": Numero(n, 0), "b0": Numero(s.b0, 2), "p_y": Numero(s.p_y, 4),
                    "p_x": Numero(s.p_x, 4), "p_eg": Numero(s.p, 4), "ell": Numero(ell, 0),
                    "banda": Numero(banda, 0)},
-        tabelle={"ols": ols_table(s.ols, labels=["const", "dax"]),
-                 "dols": ols_table(s.dols, labels=["const", "dax"], stats=("n", "r2"))},
+        tabelle={"ols": ols_table(s.ols, labels=["const", "dax"], stats=("n", "r2"), dipendente="mib"),
+                 "dols": ols_table(s.dols, labels=["const", "dax"], stats=("n", "r2"),
+                                   dipendente="mib")},
         risposte=truth, studente=studente,
         quesiti={"a": Quesito("coint"), "b": Quesito("dec_ols"), "c": Quesito("t_dols"),
                  "d": Quesito("compat")},
@@ -973,7 +1046,7 @@ def margine_benzina_petrolio(rng):
 
     s = _campiona(rng, genera, accetta)
     # The student reads the statistics printed in the tables, rounded to two decimals.
-    vis = [round(t, 2) for t in (s.t_m, s.t_p, s.t_b)]
+    vis = [_numero(t, 2).valore for t in (s.t_m, s.t_p, s.t_b)]
     tab_adf = _tabella(["serie", "statistica $t$ del test ADF"],
                        [["margine", _num(vis[0], 2)], ["petr", _num(vis[1], 2)], ["benz", _num(vis[2], 2)]])
     tab_eg = _tabella(["relazione (dipendente su regressore)", "p-value di Engle-Granger"],
@@ -988,8 +1061,8 @@ def margine_benzina_petrolio(rng):
         bene_b = (dec_b == dec_p == "rifiuta") or coint_b
         return {"dec_m": dec_m, "coint_a": "sì" if coint_a else "no", "coint_b": "sì" if coint_b else "no",
                 "ben_a": "sì" if bene_a else "no", "ben_b": "sì" if bene_b else "no",
-                "t_m": Numero(t_m, 2), "t_p": Numero(t_p, 2), "t_b": Numero(t_b, 2),
-                "p1": Numero(p1, 4), "p2": Numero(p2, 4)}
+                "t_m": _numero(t_m, 2), "t_p": _numero(t_p, 2), "t_b": _numero(t_b, 2),
+                "p1": _numero(p1, 4), "p2": _numero(p2, 4)}
 
     def studente(_tabelle):
         """Rebuild the answers from the rounded statistics and p-values of the two tables."""
@@ -1023,7 +1096,7 @@ def investimenti_pil_scenario(rng):
     def genera(g):
         """Draw a cointegrated investment-output pair and estimate its error-correction model."""
         x, y = _coppia(g, 140, a=-200.0, b=1.4, phi=0.75, su=1.2, x0=450.0, drift=0.7, sx=1.0)
-        lungo, res, tab = _ecm(y, x, "pil")
+        lungo, res, tab = _ecm(y, x, "inv", "pil")
         return SimpleNamespace(res=res, tab=tab, p_y=_adf_p(y), p_x=_adf_p(x), p=_eg_p(y, x))
 
     def accetta(s):
@@ -1039,10 +1112,10 @@ def investimenti_pil_scenario(rng):
         """Return every answer from the printed rows of ``d_pil`` and ``ecm_1`` and the three p-values."""
         buono = p_y > ALFA and p_x > ALFA and p < ALFA and lam < 0 and t_lam < -Z
         crescita = gam * g_x + lam * d
-        return {"ben_def": "sì" if buono else "no", "crescita": Numero(crescita, 3),
-                "effetto": Numero(lam * d, 3), "minore": "sì" if lam * d < 0 else "no",
-                "negativa": "sì" if crescita < 0 else "no", "equilibrio": Numero(gam * g_x, 3),
-                "gam": Numero(gam, 4), "lam": Numero(lam, 4), "t_lam": Numero(t_lam, 2)}
+        return {"ben_def": "sì" if buono else "no", "crescita": _numero(crescita, 3),
+                "effetto": _numero(lam * d, 3), "minore": "sì" if lam * d < 0 else "no",
+                "negativa": "sì" if crescita < 0 else "no", "equilibrio": _numero(gam * g_x, 3),
+                "gam": _numero(gam, 4), "lam": _numero(lam, 4), "t_lam": _numero(t_lam, 2)}
 
     def studente(tabelle):
         """Rebuild the answers from the printed rows of ``d_pil`` and ``ecm_1``."""
@@ -1100,7 +1173,7 @@ def vendite_reddito_ecm(rng):
     def genera(g):
         """Draw a trending cointegrated pair, run the tests with trend and estimate the ECM."""
         x, y = _coppia(g, 160, a=20.0, b=0.7, phi=0.8, su=1.0, x0=100.0, drift=0.8, sx=2.0)
-        lungo, res, tab = _ecm(y, x, "red")
+        lungo, res, tab = _ecm(y, x, "vend", "red")
         a, p = _acf_pacf(res.resid)
         return SimpleNamespace(lungo=lungo, res=res, tab=tab, acf=a, pacf=p,
                                t_x=_adf(x, "red", trend=True)[1],
@@ -1120,7 +1193,7 @@ def vendite_reddito_ecm(rng):
 
     s = _campiona(rng, genera, accetta)
     n = int(s.res.nobs)
-    vis = (round(s.t_y, 2), round(s.t_x, 2))
+    vis = (_numero(s.t_y, 2).valore, _numero(s.t_x, 2).valore)
     tab_adf = _tabella(["serie", "statistica $t$ del test ADF con costante e trend"],
                        [["vend", _num(vis[0], 2)], ["red", _num(vis[1], 2)]])
     # The correlogram is only a figure, so the count of bars outside the bands is what the student reads.
@@ -1134,12 +1207,13 @@ def vendite_reddito_ecm(rng):
         k = _periodi(lam, q) if -1 < lam < 0 else 0
         phi = 1.0 + lam
         return {"coint": "sì" if coint_ok else "no", "ben_def": "sì" if ben else "no",
-                "breve": "sì" if n_fuori > 0 else "no", "k": Numero(k, 0),
-                "lam": Numero(lam, 4), "t_lam": Numero(t_lam, 2), "phi": Numero(phi, 4),
-                "t_y": Numero(t_y, 2), "t_x": Numero(t_x, 2), "resto": Numero(phi**k, 4), "resto_prima": Numero(phi ** (k - 1), 4),
-                "assorbito": Numero(100 * (1 - phi**k), 1), "obiettivo": Numero(1 - q, 2),
-                "km": Numero(k - 1, 0),
-                "log": Numero(np.log(1 - q) / np.log(phi) if phi > 0 else 0.0, 2)}
+                "breve": "sì" if n_fuori > 0 else "no", "k": _numero(k, 0),
+                "lam": _numero(lam, 4), "t_lam": _numero(t_lam, 2), "phi": _numero(phi, 4),
+                "t_y": _numero(t_y, 2), "t_x": _numero(t_x, 2), "resto": _numero(phi**k, 4),
+                "resto_prima": _numero(phi ** (k - 1), 4),
+                "assorbito": _numero(100 * (1 - phi**k), 2), "obiettivo": _numero(1 - q, 2),
+                "km": _numero(k - 1, 0),
+                "log": _numero(np.log(1 - q) / np.log(phi) if phi > 0 else 0.0, 2)}
 
     def studente(tabelle):
         """Rebuild the answers from the printed statistics, the p-value and the row of ``ecm_1``."""
@@ -1152,9 +1226,7 @@ def vendite_reddito_ecm(rng):
 
     def figura(path):
         """Draw the share of disequilibrium left after each period, with the horizon of the target."""
-        es, plt = _stile()
-        fig, _, _ = es.decay(float(s.res.params[2]), horizon=int(truth["k"].valore) + 4, targets=(q,))
-        es.save(fig, path)
+        _assorbimento(path, float(s.res.params[2]), int(truth["k"].valore) + 4, (q,))
 
     truth = answers(vis[0], vis[1], s.p, float(s.res.params[2]), float(s.res.tvalues[2]), fuori)
     return Draft(
@@ -1181,7 +1253,7 @@ def vendite_pubblicita_ecm_spurio(rng):
         """Draw two independent random walks and estimate the ECM built on their static residual."""
         x = _passeggiata(g, n, 50.0, 0.2, 1.5)
         y = _passeggiata(g, n, 80.0, 0.2, 1.5)
-        lungo, res, tab = _ecm(y, x, "pub")
+        lungo, res, tab = _ecm(y, x, "fatt", "pub")
         return SimpleNamespace(res=res, tab=tab, t_x=_adf(x, "pub")[1], t_y=_adf(y, "fatt")[1],
                                p=_eg_p(y, x))
 
@@ -1191,7 +1263,7 @@ def vendite_pubblicita_ecm_spurio(rng):
                 and s.p > 0.10 and s.res.tvalues[2] < -2.6)
 
     s = _campiona(rng, genera, accetta)
-    vis = (round(s.t_y, 2), round(s.t_x, 2))
+    vis = (_numero(s.t_y, 2).valore, _numero(s.t_x, 2).valore)
     tab_adf = _tabella(["serie", "statistica $t$ del test ADF"],
                        [["fatt", _num(vis[0], 2)], ["pub", _num(vis[1], 2)]])
 
@@ -1202,8 +1274,8 @@ def vendite_pubblicita_ecm_spurio(rng):
         return {"coint": "sì" if coint_ok else "no",
                 "dec_lam": "rifiuta" if abs(t_lam) > Z else "non rifiuta",
                 "ben_def": "sì" if coint_ok and lam < 0 and t_lam < -Z else "no",
-                "lam": Numero(lam, 4), "t_lam": Numero(t_lam, 2), "t_y": Numero(t_y, 2),
-                "t_x": Numero(t_x, 2)}
+                "lam": _numero(lam, 4), "t_lam": _numero(t_lam, 2), "t_y": _numero(t_y, 2),
+                "t_x": _numero(t_x, 2)}
 
     def studente(tabelle):
         """Rebuild the answers from the printed statistics, the p-value and the row of ``ecm_1``."""
@@ -1249,3 +1321,55 @@ def vendite_pubblicita_ecm_spurio(rng):
         margini=[Margin(stat=t, crit=DF_C) for t in vis]
         + [Margin(stat=s.res.tvalues[2], crit=Z), Margin(stat=s.p, crit=ALFA, rel=0.6)],
         figure={"contrasto": figura})
+
+
+@exercise("e07_14", modulo=7, livello=3, punti=4,
+          tipo=("ecm-velocita-assorbimento", "ecm-direzione-aggiustamento", "ecm-ben-definito"))
+def consumi_ecm_formula(_rng):
+    """Read an ECM written as a formula with a positive adjustment coefficient: no absorption is possible."""
+    # The coefficients are given, as in the exam text, so nothing is drawn from the generator.
+    parametri = {"alfa": Numero(0.40, 3), "beta": Numero(0.90, 3), "a": Numero(0.002, 3),
+                 "b": Numero(0.30, 3), "lam": Numero(0.18, 3), "c1": Numero(4.30, 2),
+                 "y1": Numero(4.20, 2), "dy": Numero(0.01, 2), "q": Numero(50, 0)}
+    stampati = {chiave: numero.valore for chiave, numero in parametri.items()}
+
+    def answers(v):
+        """Return every answer from the numbers printed in the text."""
+        diseq = v["c1"] - v["alfa"] - v["beta"] * v["y1"]
+        fattore = 1.0 + v["lam"]
+        return {"bilanciato": "sì", "diseq": _numero(diseq, 2),
+                "previsione": _numero(v["a"] + v["b"] * v["dy"] + v["lam"] * diseq, 4),
+                "breve": _numero(v["b"] * v["dy"], 4), "correzione": _numero(v["lam"] * diseq, 4),
+                "corregge": "sì" if v["lam"] < 0 else "no",
+                "possibile": "sì" if 0.0 < fattore < 1.0 else "no",
+                "fattore": _numero(fattore, 2), "fattore2": _numero(fattore**2, 4),
+                "fattore3": _numero(fattore**3, 4), "aumento": _numero(100 * v["lam"], 0),
+                "quota1": _numero(1.0 - fattore, 2),
+                "log_assurdo": _numero(np.log(1.0 - v["q"] / 100.0) / np.log(fattore), 2)}
+
+    def studente(_tabelle):
+        """Rebuild the answers from the numbers printed in the formula and in the text."""
+        return answers(stampati)
+
+    def disequilibrio_cresce(_risposte):
+        """Check on the equation itself that the disequilibrium never shrinks, whatever the horizon."""
+        z = stampati["c1"] - stampati["alfa"] - stampati["beta"] * stampati["y1"]
+        for _ in range(50):
+            successivo = z + stampati["lam"] * z
+            if abs(successivo) <= abs(z):
+                return False
+            z = successivo
+        return True
+
+    def figura(path):
+        """Draw the share of the initial disequilibrium left after each period: it grows past the 50% line."""
+        _assorbimento(path, stampati["lam"], 8, (stampati["q"] / 100.0,))
+
+    truth = answers(stampati)
+    return Draft(
+        dati=None, parametri=parametri, tabelle={}, risposte=truth, studente=studente,
+        quesiti={"a": Quesito("bilanciato"), "b": Quesito("diseq"), "c": Quesito("previsione"),
+                 "d": Quesito("corregge"), "e": Quesito("possibile")},
+        attese=[lambda r: r["possibile"] == "no", lambda r: r["corregge"] == "no",
+                disequilibrio_cresce],
+        margini=[], figure={"assorbimento": figura})

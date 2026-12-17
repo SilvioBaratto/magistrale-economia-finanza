@@ -22,6 +22,10 @@ def it(v, d=4):
 # Esercizio 1 - modello base (n = 72)
 B_AGE, SE_AGE = -0.0179855, 0.0190728
 B_DEROG, SE_DEROG = 0.163679, 0.033544
+# "almeno il 5%" con due segnalazioni in piu': 2*beta_2 >= 0,05, cioe' beta_2 >= 0,025
+DEROG_THRESHOLD = 0.025
+# quantile dato dal testo della domanda 1 per il test unilaterale al 5%
+Z_CRIT_ONE_SIDED = 1.64
 # Esercizio 1 - modello con dummy di istruzione (HC1)
 D1, SE_D1 = -2.66015, 0.218020
 D2, SE_D2 = -1.17185, 0.174619
@@ -112,17 +116,14 @@ def d01():
 
 # ================================================= D2 - derog, test unilaterale
 def d02():
-    t = (B_DEROG - 0.025) / SE_DEROG
-    fig, axes = plt.subplots(2, 1, figsize=(6.3, 5.0))
-    es.dist_test("z", stat=t, crit=1.64, tail="left", ax=axes[0], xlim=(-9, 6),
-                 title="a) $H_0:\\ \\beta_2 \\geq 0{,}025$ contro $H_1:\\ \\beta_2 < 0{,}025$",
+    t = (B_DEROG - DEROG_THRESHOLD) / SE_DEROG
+    fig, ax = plt.subplots(figsize=(6.3, 2.9))
+    # A single panel: a two-sided confidence interval is not the decision rule of a
+    # one-sided test, so it must not be drawn next to it.
+    es.dist_test("z", stat=t, crit=Z_CRIT_ONE_SIDED, tail="right", ax=ax, xlim=(-4, 6),
+                 title="$H_0:\\ \\beta_2 \\leq 0{,}025$ contro $H_1:\\ \\beta_2 > 0{,}025$",
                  statlabel="statistica osservata = " + it(t, 3),
-                 critlabel="regione di rifiuto: $z$ < $-1{,}64$")
-    lo, hi = B_DEROG - 1.96 * SE_DEROG, B_DEROG + 1.96 * SE_DEROG
-    ci_plot(axes[1], B_DEROG, lo, hi, label="IC 95% per $\\beta_2$", mark=0.025,
-            marklab="$0{,}025$ (a sinistra dell'intervallo)", markcol=es.GREEN,
-            xlabel="coefficiente di derog", dec=4, markha="left",
-            title="b) la soglia sta fuori dall'intervallo, a sinistra")
+                 critlabel="regione di rifiuto: $z$ > 1,64")
     fig.tight_layout()
     es.save(fig, OUT / "d02-derog-test.pdf")
 
@@ -269,13 +270,14 @@ def d09():
 def d10():
     fig, ax, table = es.decay(LAM, horizon=10, targets=(0.8,),
                               title="Quota di disequilibrio ancora presente dopo $h$ mesi")
-    ax.set_xlabel("mesi dopo il disequilibrio ($h$)")
+    ax.set_xlabel("mesi dopo il disequilibrio osservato in $t$ ($h$)")
     phi = 1 + LAM
     for h in (1, 2, 3):
         ax.annotate(it(phi ** h, 4), xy=(h, phi ** h), xytext=(-8, -7),
                     textcoords="offset points", ha="right", va="top", fontsize=8,
                     color=es.GRAY)
-    ax.annotate("assorbito dopo 1, 2, 3 mesi:\n51,2%, 76,2%, 88,4%",
+    absorbed = ", ".join(it(100 * (1 - phi ** h), 2) + "%" for h in (1, 2, 3))
+    ax.annotate("assorbito entro $t+1$, $t+2$, $t+3$:\n" + absorbed,
                 xy=(0.40, 0.70), xycoords="axes fraction", fontsize=8.5,
                 color=es.INK)
     fig.tight_layout()

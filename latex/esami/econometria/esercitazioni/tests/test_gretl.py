@@ -1,12 +1,15 @@
 """Tests for the gretl-style regression table printer and parser."""
 
 import unittest
+from types import SimpleNamespace
 
 import numpy as np
 import statsmodels.api as sm
 
 from esercitazioni.lib import config
-from esercitazioni.lib.gretl import fmt_p, fmt_sig, ols_table, parse_table, parse_vif, vif_table
+from esercitazioni.lib.gretl import (
+    fmt_p, fmt_sig, fmt_sig_padded, ols_table, parse_table, parse_vif, vif_table,
+)
 
 EXAM_ROW = "| crime | $-0{,}0127792$ | $0{,}00248715$ | $-5{,}138$ | 3,99e-07 |"
 HEADER = "| | coefficiente | errore std. | rapporto $t$ | p-value |\n|---|---|---|---|---|\n"
@@ -17,6 +20,15 @@ def _fit(seed: int = 0, n: int = 50):
     x = rng.normal(size=(n, 2))
     y = 1.0 + 0.5 * x[:, 0] - 0.3 * x[:, 1] + rng.normal(size=n)
     return sm.OLS(y, sm.add_constant(x)).fit()
+
+
+def _round_values_fit():
+    """A stand-in result whose printed cells end in zeros under ``%g`` formatting."""
+    return SimpleNamespace(
+        model=SimpleNamespace(exog_names=["const", "x1"]),
+        params=[32.0, -0.1813], bse=[0.5, 0.01], tvalues=[64.0, -18.13], pvalues=[0.0, 0.0125],
+        nobs=50, rsquared=0.5, ssr=12.5,
+    )
 
 
 class FmtTest(unittest.TestCase):
@@ -37,6 +49,43 @@ class FmtTest(unittest.TestCase):
     def test_tiny_coefficient_never_prints_negative_zero(self):
         """A tiny negative coefficient is never rounded to a signed zero."""
         self.assertNotIn("0,0000", fmt_sig(-0.00000004, config.SIG_COEF))
+
+
+class PaddedFmtTest(unittest.TestCase):
+    """``fmt_sig_padded`` prints the zeros that gretl prints and ``fmt_sig`` drops."""
+
+    def test_keeps_trailing_zeros(self):
+        """The digit count is exact: integers and short decimals are padded."""
+        self.assertEqual(fmt_sig_padded(32.0, 4), "32,00")
+        self.assertEqual(fmt_sig_padded(32.0, 6), "32,0000")
+        self.assertEqual(fmt_sig_padded(-0.1813, 6), "-0,181300")
+        self.assertEqual(fmt_sig_padded(0.5, 6), "0,500000")
+
+    def test_matches_exam_rows(self):
+        """Values that already use every digit read as in the real exam rows."""
+        self.assertEqual(fmt_sig_padded(-0.0127792, 6), "-0,0127792")
+        self.assertEqual(fmt_sig_padded(88.52, 4), "88,52")
+        self.assertEqual(fmt_sig_padded(12.1767, 6), "12,1767")
+
+    def test_integer_with_as_many_digits_as_figures_has_no_dangling_comma(self):
+        """A six-digit integer at six figures is printed without a trailing comma."""
+        self.assertEqual(fmt_sig_padded(123456.7, 6), "123457")
+        self.assertEqual(fmt_sig_padded(1234.4, 4), "1234")
+
+    def test_scientific_notation_outside_the_fixed_range(self):
+        """Below 1e-4 and from 10**sig up the notation is the one of ``fmt_sig``."""
+        self.assertEqual(fmt_sig_padded(1e-5, 6), "1,00000e-05")
+        self.assertEqual(fmt_sig_padded(-4e-8, config.SIG_COEF), "-4,00000e-08")
+        self.assertEqual(fmt_sig_padded(1234567.0, 6), "1,23457e+06")
+        self.assertEqual(fmt_sig_padded(0.0001, 6), "0,000100000")
+
+    def test_same_value_as_fmt_sig(self):
+        """Padding never changes the printed value, only how many zeros follow it."""
+        rng = np.random.default_rng(3)
+        for x in np.concatenate([rng.normal(size=40), rng.normal(size=40) * 1e-3, rng.normal(size=40) * 1e3]):
+            for sig in (config.SIG_COEF, config.SIG_T):
+                self.assertEqual(float(fmt_sig_padded(x, sig).replace(",", ".")),
+                                 float(fmt_sig(x, sig).replace(",", ".")))
 
 
 class ParseTest(unittest.TestCase):
@@ -94,6 +143,53 @@ class NoPValueTest(unittest.TestCase):
     def test_default_keeps_the_p_value_column(self):
         """Without the option the table is unchanged."""
         self.assertIn("p-value", ols_table(_fit(), labels=["const", "x1", "x2"]))
+
+
+class TableLayoutTest(unittest.TestCase):
+    """Trailing zeros and the dependent-variable line, printed and read back."""
+
+    def test_cells_keep_trailing_zeros(self):
+        """Coefficients and standard errors show six figures, the t ratio four."""
+        text = ols_table(_round_values_fit())
+        self.assertIn("| const | $32{,}0000$ | $0{,}500000$ | $64{,}00$ | 0,0000 |", text)
+        self.assertIn("| x1 | $-0{,}181300$ | $0{,}0100000$ | $-18{,}13$ | 0,0125 |", text)
+
+    def test_zeros_do_not_change_the_parsed_values(self):
+        """Reading the padded table back gives exactly the printed numbers."""
+        rows = parse_table(ols_table(_round_values_fit())).rows
+        self.assertEqual(rows["const"], {"coef": 32.0, "se": 0.5, "t": 64.0, "p": 0.0})
+        self.assertEqual(rows["x1"], {"coef": -0.1813, "se": 0.01, "t": -18.13, "p": 0.0125})
+
+    def test_tiny_cell_stays_plain_text_and_parses(self):
+        """Scientific notation is left outside math mode and still parses back."""
+        res = _round_values_fit()
+        res.params = [1e-5, 1234567.0]
+        text = ols_table(res)
+        self.assertIn("| const | 1,00000e-05 |", text)
+        self.assertEqual(parse_table(text).rows["x1"]["coef"], 1234570.0)
+
+    def test_dependent_variable_line_precedes_the_table(self):
+        """The line sits above the table, separated from it by a blank line."""
+        text = ols_table(_fit(), labels=["const", "x1", "x2"], dipendente="l_salario")
+        self.assertTrue(text.startswith("Variabile dipendente: `l_salario`\n\n| |"))
+
+    def test_dependent_variable_line_is_ignored_by_the_parser(self):
+        """With or without the line the parser returns the same rows and statistics."""
+        res = _fit()
+        plain = parse_table(ols_table(res, labels=["const", "x1", "x2"]))
+        named = parse_table(ols_table(res, labels=["const", "x1", "x2"], dipendente="y"))
+        self.assertEqual(named, plain)
+
+    def test_default_prints_no_dependent_variable_line(self):
+        """Without the option the output starts with the table header."""
+        self.assertTrue(ols_table(_fit()).startswith("| |"))
+        self.assertNotIn("Variabile dipendente", ols_table(_fit()))
+
+    def test_ssr_is_dropped_by_the_exam_statistics(self):
+        """The real tables print n and R^2 only; the SSR is opt-out through ``stats``."""
+        text = ols_table(_fit(), labels=["const", "x1", "x2"], stats=("n", "r2"))
+        self.assertNotIn("SSR", text)
+        self.assertIn("SSR", ols_table(_fit()))
 
 
 class VifTest(unittest.TestCase):

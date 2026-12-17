@@ -112,6 +112,22 @@ def commas(ax, axis="both", decimals=None):
     return ax
 
 
+def math_number(value, spec) -> str:
+    """Format ``value`` for use inside mathtext with a decimal comma.
+
+    A bare comma in mathtext is punctuation and is followed by a space
+    ("0, 113"); the braces make matplotlib set it as a decimal separator.
+
+    Args:
+        value: Number to format.
+        spec: Format specification accepted by ``format``, for example ``"+.4f"``.
+
+    Returns:
+        The formatted number with its decimal point replaced by ``{,}``.
+    """
+    return format(value, spec).replace(".", "{,}")
+
+
 def save(fig, path) -> None:
     """Write `fig` to `path` as PDF and close it."""
     import matplotlib.pyplot as plt
@@ -278,7 +294,7 @@ def decay(lam, *, horizon=24, targets=(0.5, 0.8), ax=None, title=None,
     h = np.arange(0, horizon + 1)
     share = phi ** h
     ax.plot(h, share, "o-", color=BLUE, lw=1.5, ms=4,
-            label=rf"$(1{lam:+.4f})^h$".replace(".", ","))
+            label=rf"$(1{math_number(lam, '+.4f')})^h$")
     ax.axhline(0, color=GRAY, lw=0.7)
 
     table = {}
@@ -323,7 +339,8 @@ def quadratic_effect(b1, b2, *, xmax, xmin=0.0, ax=None, varname="x",
     x = np.linspace(xmin, xmax, 400)
     me = b1 + 2 * b2 * x
     ax.plot(x, me, color=BLUE, lw=1.6,
-            label=rf"$\partial y/\partial {varname} = {b1:.4f}{2*b2:+.4f}\,{varname}$".replace(".", ","))
+            label=(rf"$\partial y/\partial {varname} = {math_number(b1, '.4f')}"
+                   rf"{math_number(2 * b2, '+.4f')}\,{varname}$"))
     ax.axhline(0, color=RED, ls="--", lw=1.1)
 
     turn = -b1 / (2 * b2) if b2 else None
@@ -347,8 +364,13 @@ def quadratic_effect(b1, b2, *, xmax, xmin=0.0, ax=None, varname="x",
 
 
 def acf_pacf(acf_vals, pacf_vals, *, n, alpha=0.05, axes=None, title=None,
-             labels=("ACF", "PACF")):
-    """Stem plots of ACF and PACF with +/- z_{alpha/2}/sqrt(n) bands."""
+             labels=("ACF", "PACF"), mark_outside_band=True):
+    """Stem plots of ACF and PACF with +/- z_{alpha/2}/sqrt(n) bands.
+
+    mark_outside_band: draw the bars beyond the band in red. Pass False for a
+    figure given to a student, where marking them would hand over the answer
+    (gretl draws every bar in the same colour).
+    """
     import matplotlib.pyplot as plt
     fig = None
     if axes is None:
@@ -357,11 +379,11 @@ def acf_pacf(acf_vals, pacf_vals, *, n, alpha=0.05, axes=None, title=None,
 
     for ax, vals, lab in zip(axes, (acf_vals, pacf_vals), labels):
         lags = np.arange(1, len(vals) + 1)
-        sig = np.abs(vals) > band
+        outside = np.abs(vals) > band if mark_outside_band else np.zeros(len(vals), dtype=bool)
         ax.axhspan(-band, band, color=BLUEBG, zorder=0,
-                   label=rf"$\pm{band:.3f}$".replace(".", ","))
+                   label=rf"$\pm{math_number(band, '.3f')}$")
         ax.axhline(0, color=GRAY, lw=0.8)
-        ax.vlines(lags, 0, vals, color=[RED if s else BLUE for s in sig], lw=2.4)
+        ax.vlines(lags, 0, vals, color=[RED if s else BLUE for s in outside], lw=2.4)
         ax.plot(lags, vals, "o", ms=4,
                 color=BLUE, mfc="white", mec=BLUE, zorder=5)
         ax.set_ylabel(lab)

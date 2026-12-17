@@ -3,7 +3,7 @@
 import numpy as np
 import statsmodels.api as sm
 
-from esercitazioni.lib import figs
+from esercitazioni.lib import config, figs
 from esercitazioni.lib.bank import Draft, Margin, Numero, Quesito, exercise
 from esercitazioni.lib.gretl import ols_table
 
@@ -20,12 +20,30 @@ _NOMI_TIPO = {"cross": "cross section", "serie": "serie storica", "panel": "pane
               "ripetute": "cross section ripetuta"}
 
 
-def _fit(y, columns, stats=("n", "r2", "ssr")):
-    """Fit OLS of ``y`` on a constant and the named columns; return the result and its table."""
+def _fit(y, columns, dipendente, stats=("n", "r2")):
+    """Fit OLS of ``y`` on a constant and the named columns; return the result and its table.
+
+    ``dipendente`` is the name printed on the "Variabile dipendente" line. The SSR is
+    left out unless a question needs it, as in the exam tables.
+    """
     names = list(columns)
     X = sm.add_constant(np.column_stack([columns[k] for k in names]))
     res = sm.OLS(y, X).fit()
-    return res, ols_table(res, labels=["const", *names], stats=stats)
+    return res, ols_table(res, labels=["const", *names], stats=stats, dipendente=dipendente)
+
+
+def _pieno(x):
+    """Return ``x`` with the significant digits gretl prints, so a substitution shows the full output."""
+    return Numero(x, max(config.SIG_COEF - 1 - int(np.floor(np.log10(abs(x)))), 0))
+
+
+def _t(riga):
+    """Return coefficient over standard error of a printed row.
+
+    The 4-digit ``t`` of the table can round one unit away from the ratio the
+    solution writes out, so the solution and the decision use the ratio.
+    """
+    return riga["coef"] / riga["se"]
 
 
 def _decide(t):
@@ -241,15 +259,15 @@ def polizia_reati(rng):
     n, dpol = 120, 0.5
     reati = rng.normal(40.0, 10.0, n)
     poli = 2.0 + 0.04 * (reati - 40.0) + rng.normal(0.0, 0.3, n)
-    ra, taba = _fit(reati, {"poliziotti": poli})
-    rb, tabb = _fit(poli, {"reati": reati})
+    ra, taba = _fit(reati, {"poliziotti": poli}, "reati")
+    rb, tabb = _fit(poli, {"reati": reati}, "poliziotti")
 
     def answers(a, b, r2a, r2b):
         """Return every answer from the printed rows of the two regressions and their R-squared."""
         simmetrici = abs(a["t"] - b["t"]) < 1e-9 and abs(r2a - r2b) < 1e-9
         return {"decA": _decide(a["t"]), "effA": Numero(dpol * a["coef"], 1), "decB": _decide(b["t"]),
                 "simm": "sì" if simmetrici else "no", "dir": "no",
-                "bA": Numero(a["coef"], 3), "bB": Numero(b["coef"], 4), "tA": Numero(a["t"], 2),
+                "bA": _pieno(a["coef"]), "bB": _pieno(b["coef"]), "tA": Numero(a["t"], 2),
                 "tB": Numero(b["t"], 2), "r2": Numero(r2a, 4),
                 "prod": Numero(a["coef"] * b["coef"], 4), "inv": Numero(1 / a["coef"], 4)}
 
@@ -304,6 +322,7 @@ def polizia_reati(rng):
 def spesa_riportata(rng):
     """Show that a regressor measured with error biases the slope and that more data does not cure it."""
     n, grande, beta, sd_vera, sd_err = 200, 20000, 1.5, 40.0, 30.0
+    var_vera, var_err = sd_vera**2, sd_err**2
 
     def campione(m):
         """Draw ``m`` households: true weekly spending, reported spending and monthly spending."""
@@ -313,9 +332,9 @@ def spesa_riportata(rng):
 
     vera, rip, y = campione(n)
     vera_g, rip_g, y_g = campione(grande)
-    r_vera, tab_vera = _fit(y, {"spesa_vera": vera})
-    r_rip, tab_rip = _fit(y, {"spesa_rip": rip})
-    r_gr, tab_gr = _fit(y_g, {"spesa_rip": rip_g}, stats=("n", "r2"))
+    r_vera, tab_vera = _fit(y, {"spesa_vera": vera}, "y")
+    r_rip, tab_rip = _fit(y, {"spesa_rip": rip}, "y")
+    r_gr, tab_gr = _fit(y_g, {"spesa_rip": rip_g}, "y")
     medie = [vera.mean(), rip.mean()]
     sd = [vera.std(ddof=1), rip.std(ddof=1)]
     desc = "\n".join(["| variabile | media | deviazione standard |", "|---|---|---|",
@@ -325,12 +344,15 @@ def spesa_riportata(rng):
     def answers(mv, mr, bv, br, bg, sg, sdv, sdr):
         """Return every answer from the printed means, deviations and slopes and the large-sample se."""
         t_g = (bg - beta) / sg
+        fattore = var_vera / (var_vera + var_err)
         return {"mv": Numero(mv, 3), "mr": Numero(mr, 3), "sd_v": Numero(sdv, 3),
                 "sd_r": Numero(sdr, 3), "dm": Numero(100 * (mr - mv) / mv, 2), "r_pic": Numero(br / bv, 2),
                 "r_gr": Numero(bg / beta, 2), "dec": _decide(t_g),
                 "elimina": "sì" if abs(t_g) < Z else "no", "t_g": Numero(t_g, 1),
-                "b_vera": Numero(bv, 4), "b_rip": Numero(br, 4), "b_gr": Numero(bg, 4),
-                "s_gr": Numero(sg, 5)}
+                "b_vera": _pieno(bv), "b_rip": _pieno(br), "b_gr": _pieno(bg), "s_gr": _pieno(sg),
+                "attenua": "sì" if br / bv < 1 and bg / beta < 1 else "no",
+                "var_tot": Numero(var_vera + var_err, 0), "fattore": Numero(fattore, 2),
+                "limite": Numero(beta * fattore, 2), "r_sd": Numero((sdv / sdr) ** 2, 2)}
 
     def studente(tabelle):
         """Rebuild the answers from the printed means and the three printed regressions."""
@@ -341,7 +363,7 @@ def spesa_riportata(rng):
 
     def limite_coerente(r):
         """Check that the large-sample slope sits at the attenuated value and the small one close to it."""
-        fattore = sd_vera**2 / (sd_vera**2 + sd_err**2)
+        fattore = r["fattore"].valore
         return (abs(r["r_gr"].valore - fattore) < 0.03 and abs(r["r_pic"].valore - fattore) < 0.15
                 and abs(r["r_pic"].valore - r["r_gr"].valore) < 0.15)
 
@@ -370,13 +392,15 @@ def spesa_riportata(rng):
                     sd[0], sd[1])
     return Draft(
         dati=None,
-        parametri={"n": Numero(n, 0), "grande": Numero(grande, 0), "beta": Numero(beta, 1)},
+        parametri={"n": Numero(n, 0), "grande": Numero(grande, 0), "beta": Numero(beta, 1),
+                   "var_vera": Numero(var_vera, 0), "var_err": Numero(var_err, 0)},
         tabelle={"desc": desc, "vera": tab_vera, "rip": tab_rip, "grande": tab_gr},
         risposte=truth, studente=studente,
         quesiti={"a": Quesito("dm"), "b": Quesito("r_pic"), "c": Quesito("r_gr"),
-                 "d": Quesito("dec"), "e": Quesito("elimina")},
+                 "d": Quesito("dec"), "e": Quesito("elimina"), "f": Quesito("attenua")},
         attese=[lambda r: abs(r["dm"].valore) < 3, lambda r: r["r_pic"].valore < 0.85,
-                lambda r: r["dec"] == "rifiuta", lambda r: r["elimina"] == "no", limite_coerente],
+                lambda r: r["dec"] == "rifiuta", lambda r: r["elimina"] == "no",
+                lambda r: r["attenua"] == "sì", limite_coerente],
         margini=[Margin(stat=truth["t_g"].valore, crit=Z)], figure={"errore": figura})
 
 
@@ -388,21 +412,24 @@ def gelati_incidenti(rng):
     temp = rng.normal(27.0, 2.0, n)
     gel = 4.0 + 0.5 * (temp - 27.0) + rng.normal(0.0, 0.6, n)
     inc = 10.0 + 1.2 * (temp - 27.0) + rng.normal(0.0, 1.3, n)
-    r1, tab1 = _fit(inc, {"gelati": gel})
-    r2, tab2 = _fit(inc, {"gelati": gel, "temperatura": temp})
-    ra, taba = _fit(gel, {"temperatura": temp})
+    r1, tab1 = _fit(inc, {"gelati": gel}, "incidenti")
+    r2, tab2 = _fit(inc, {"gelati": gel, "temperatura": temp}, "incidenti")
+    ra, taba = _fit(gel, {"temperatura": temp}, "gelati")
 
     def answers(m1, m2, aux):
         """Return every answer from the printed rows of the two models and the auxiliary regression."""
-        t_naive = (m2["gelati"]["coef"] - m1["gelati"]["coef"]) / m2["gelati"]["se"]
-        return {"dec1": _decide(m1["gelati"]["t"]), "eff1": Numero(dg * m1["gelati"]["coef"], 2),
-                "dec2": _decide(m2["gelati"]["t"]), "effT": Numero(dt * m2["temperatura"]["coef"], 2),
-                "decT": _decide(aux["temperatura"]["t"]), "naive": _decide(t_naive),
-                "t_naive": Numero(t_naive, 1), "t1": Numero(m1["gelati"]["t"], 2),
-                "t2": Numero(m2["gelati"]["t"], 2), "tT": Numero(aux["temperatura"]["t"], 2),
-                "b1": Numero(m1["gelati"]["coef"], 4), "b2": Numero(m2["gelati"]["coef"], 4),
-                "s2": Numero(m2["gelati"]["se"], 5), "bT": Numero(m2["temperatura"]["coef"], 4),
-                "dT": Numero(aux["temperatura"]["coef"], 4)}
+        b1, b2 = m1["gelati"]["coef"], m2["gelati"]["coef"]
+        t_naive = (b2 - b1) / m2["gelati"]["se"]
+        return {"dec1": _decide(_t(m1["gelati"])), "eff1": Numero(dg * b1, 2),
+                "dec2": _decide(_t(m2["gelati"])), "effT": Numero(dt * m2["temperatura"]["coef"], 2),
+                "decT": _decide(_t(aux["temperatura"])), "naive": _decide(t_naive),
+                "causa": "no", "sovrastima": "sì" if b1 > b2 else "no",
+                "t_naive": Numero(t_naive, 2), "t1": Numero(_t(m1["gelati"]), 2),
+                "t2": Numero(_t(m2["gelati"]), 2), "tT": Numero(_t(aux["temperatura"]), 2),
+                "b1": _pieno(b1), "b2": _pieno(b2), "s1": _pieno(m1["gelati"]["se"]),
+                "s2": _pieno(m2["gelati"]["se"]), "bT": _pieno(m2["temperatura"]["coef"]),
+                "dT": _pieno(aux["temperatura"]["coef"]), "sT": _pieno(aux["temperatura"]["se"]),
+                "dist": Numero(b1 - b2, 4)}
 
     def righe(res, nomi):
         """Return the rows of a fit as the dictionaries the table parser would give."""
@@ -412,6 +439,10 @@ def gelati_incidenti(rng):
     def studente(tabelle):
         """Rebuild the answers from the three printed tables."""
         return answers(tabelle["m1"].rows, tabelle["m2"].rows, tabelle["aux"].rows)
+
+    def distorsione_positiva(r):
+        """Check that the omitted temperature pushes the Model 1 slope up: both of its links are positive."""
+        return r["sovrastima"] == "sì" and r["bT"].valore > 0 and r["dT"].valore > 0
 
     def residuo_parziale(_risposte):
         """Check that the slope of ``inc`` net of the temperature effect on ``gel`` is the Model 2 slope."""
@@ -443,10 +474,12 @@ def gelati_incidenti(rng):
         dati=None, parametri={"n": Numero(n, 0), "dg": Numero(dg, 0), "dt": Numero(dt, 0)},
         tabelle={"m1": tab1, "m2": tab2, "aux": taba}, risposte=truth, studente=studente,
         quesiti={"a": Quesito("dec1"), "b": Quesito("eff1"), "c": Quesito("dec2"),
-                 "d": Quesito("effT"), "e": Quesito("decT"), "f": Quesito("naive")},
+                 "d": Quesito("effT"), "e": Quesito("decT"), "f": Quesito("naive"),
+                 "g": Quesito("causa"), "h": Quesito("sovrastima")},
         attese=[lambda r: r["dec1"] == "rifiuta", lambda r: r["dec2"] == "non rifiuta",
                 lambda r: r["decT"] == "rifiuta", lambda r: r["naive"] == "rifiuta",
-                lambda r: r["eff1"].valore > 2, lambda r: r["effT"].valore > 2, residuo_parziale],
+                lambda r: r["eff1"].valore > 2, lambda r: r["effT"].valore > 2,
+                distorsione_positiva, residuo_parziale],
         margini=[Margin(stat=r1.tvalues[1], crit=Z), Margin(stat=r2.tvalues[1], crit=Z),
                  Margin(stat=ra.tvalues[1], crit=Z), Margin(stat=r2.tvalues[2], crit=Z),
                  Margin(stat=truth["t_naive"].valore, crit=Z)],
@@ -460,16 +493,17 @@ def capm_fondo(rng):
     n, dm = 240, 3.0
     mercato = rng.normal(0.6, 4.4, n)
     fondo = 0.10 + 1.12 * mercato + rng.normal(0.0, 2.4, n)
-    res, tab = _fit(fondo, {"mercato": mercato})
+    res, tab = _fit(fondo, {"mercato": mercato}, "fondo", stats=("n", "r2", "ssr"))
 
     def answers(const, mkt, n_oss, ssr):
         """Return every answer from the printed rows of ``const`` and ``mercato`` and the SSR line."""
         t_beta = (mkt["coef"] - 1.0) / mkt["se"]
-        return {"serie": "sì", "decA": _decide(const["t"]), "prova": "no", "decB": _decide(t_beta),
+        return {"serie": "sì", "decA": _decide(_t(const)), "prova": "no", "decB": _decide(t_beta),
                 "eff": Numero(dm * mkt["coef"], 2), "sigma": Numero(np.sqrt(ssr / (n_oss - 2)), 3),
-                "ssr": Numero(ssr, 2), "a": Numero(const["coef"], 4), "ta": Numero(const["t"], 2),
-                "t0": Numero(mkt["t"], 2), "b": Numero(mkt["coef"], 4), "sb": Numero(mkt["se"], 5),
-                "tb": Numero(t_beta, 2), "ic_lo": Numero(mkt["coef"] - Z * mkt["se"], 3),
+                "ssr": _pieno(ssr), "ssr_gdl": Numero(ssr / (n_oss - 2), 4), "a": _pieno(const["coef"]),
+                "sa": _pieno(const["se"]), "ta": Numero(_t(const), 2), "t0": Numero(_t(mkt), 2),
+                "b": _pieno(mkt["coef"]), "sb": _pieno(mkt["se"]), "tb": Numero(t_beta, 2),
+                "ic_lo": Numero(mkt["coef"] - Z * mkt["se"], 3),
                 "ic_hi": Numero(mkt["coef"] + Z * mkt["se"], 3)}
 
     def studente(tabelle):

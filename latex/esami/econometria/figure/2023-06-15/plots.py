@@ -30,6 +30,7 @@ B6, S6 = 0.0577240, 0.141590      # d_nox
 N, K = 506, 6
 YBAR, YSD = 9.941057, 0.409255
 Z = 1.96
+Z_ONE_SIDED = 1.645
 
 # --------------------------------------------------------------- Esercizio 2
 # Figura 1 del testo (p. 4), digitalizzata.  T = 81 mesi, 2001:03 - 2007:11.
@@ -89,6 +90,11 @@ def d01():
     ax.plot(r, me, color=es.BLUE, lw=1.7,
             label="effetto marginale  -0,9067 + 0,1838 x rooms")
     ax.axhline(0, color=es.GRAY, lw=0.8)
+    zero_crossing = -B3 / (2 * B4)
+    ax.plot([zero_crossing], [0], "o", color=es.RED, ms=6.5, zorder=6)
+    ax.annotate("effetto nullo per rooms = " + IT(zero_crossing, 2),
+                xy=(zero_crossing, 0), xytext=(10, -18), textcoords="offset points",
+                fontsize=8.6, color=es.RED, fontweight="bold", va="top")
     es.commas(ax)
     ax.set_xlabel("rooms (numero medio di stanze)")
     ax.set_ylabel(r"$\partial\,\mathrm{E}[\log(price)]/\partial\,rooms$")
@@ -98,9 +104,9 @@ def d01():
     ax.legend(loc="upper left")
 
     t4 = B4 / S4
-    es.dist_test("z", stat=t4, crit=Z, tail="two", ax=bx,
-                 statlabel="t su sq_rooms = " + IT(t4, 3) + "  (p = 5,0e-07)",
-                 title=r"Test della non linearità: $H_0:\beta_4=0$ contro $H_1:\beta_4\neq 0$")
+    es.dist_test("z", stat=t4, crit=Z_ONE_SIDED, tail="right", ax=bx,
+                 statlabel="t su sq_rooms = " + IT(t4, 3),
+                 title=r"Effetto marginale crescente: $H_0:\beta_4\leq 0$ contro $H_1:\beta_4> 0$")
     legenda_sotto(bx)
     es.save(fig, OUT / "d01-effetto-rooms.pdf")
 
@@ -199,7 +205,8 @@ def d07():
     ax.set_ylim(2.8, 5.9)
     es.commas(ax, "y")
     ax.set_ylabel("tasso a 10 anni (punti percentuali)")
-    ax.set_title("Figura 1 del tema: le serie non mostrano un trend chiaro", loc="left")
+    ax.set_title("Serie ricostruite dalla Figura 1 del tema (illustrativo, non i dati originali)",
+                 loc="left")
     ax.legend(loc="upper right", ncol=2)
     es.save(fig, OUT / "d07-adf-specificazione.pdf")
 
@@ -213,14 +220,14 @@ def d08():
                                  gridspec_kw={"height_ratios": [1.35, 1]},
                                  layout="constrained")
     ax.plot(TIME, u, color=es.BLUE, lw=1.4,
-            label="residuo della relazione di lungo periodo (dati digitalizzati)")
+            label="residuo della relazione di lungo periodo (serie ricostruite)")
     ax.axhline(0, color=es.GRAY, lw=0.9)
     sd = u.std(ddof=1)
     ax.axhspan(-2 * sd, 2 * sd, color=es.GREENBG, zorder=0,
                label="banda +/- 2 deviazioni standard (" + IT(2 * sd, 3) + ")")
     es.commas(ax, "y")
     ax.set_ylabel("punti percentuali")
-    ax.set_title("Il residuo oscilla attorno allo zero e vi ritorna: è stazionario",
+    ax.set_title("Illustrativo (serie ricostruite dal grafico): il residuo oscilla attorno allo zero",
                  loc="left")
     ax.set_ylim(top=0.222)                 # il residuo risale a 0,128 proprio sotto la legenda
     # maniglie strette: a misura piena la prima riga sbatteva sul bordo destro
@@ -261,7 +268,7 @@ def d09():
     es.commas(ax, "y")
     ax.set_xlabel("periodi dopo il disequilibrio (h)")
     ax.set_ylabel(r"$\Delta\,\mathrm{ire}_{t+h}$ (punti percentuali)")
-    ax.set_title(r"Disequilibrio $\mathrm{ecm}_t=1$ con ger stabile: ogni variazione attesa è negativa",
+    ax.set_title(r"Componente di correzione con $\mathrm{ecm}_t=1$, ger stabile e senza shock: sempre negativa",
                  loc="left")
     es.save(fig, OUT / "d09-ecm-segno.pdf")
 

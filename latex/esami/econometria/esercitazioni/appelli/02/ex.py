@@ -1,6 +1,7 @@
 """Simulated exam 2 - footballers' wages (cross-section) and two annual series (time series)."""
 
 from functools import lru_cache
+from math import floor, log10
 from types import SimpleNamespace
 
 import numpy as np
@@ -10,25 +11,26 @@ from statsmodels.stats.diagnostic import het_breuschpagan, het_white
 from statsmodels.tsa.arima_process import ArmaProcess
 from statsmodels.tsa.stattools import acf, adfuller, coint, pacf
 
-from esercitazioni.lib import figs
+from esercitazioni.lib import config, figs
 from esercitazioni.lib.bank import Draft, Margin, Numero, Quesito, exercise
-from esercitazioni.lib.gretl import fmt_p, fmt_sig, ols_table
+from esercitazioni.lib.gretl import fmt_p, fmt_sig, fmt_sig_padded, ols_table
 
 TITOLO = "Appello simulato 2"
 
-# Normal quantiles the exam texts fix for a two-sided and a one-sided test at 5%.
+# Normal quantiles for a two-sided and a one-sided test at 5%: the text leaves them to the
+# student, as the real ones do, and the solutions quote them.
 Z = 1.96
-Z1 = 1.64
+Z1 = 1.645
 
 ALFA = 0.05
 
 # A p-value within half of ALFA from ALFA would let the printed rounding decide.
 MARGINE_P = 0.5
 
-# Dickey-Fuller 5% value the exam texts hand out (constant only), and the MacKinnon
-# asymptotic one: the margins are checked against both, so the decision does not
+# Dickey-Fuller 5% value for a regression with a constant, which the text hands out, and the
+# MacKinnon asymptotic one: the margins are checked against both, so the decision does not
 # depend on which convention a reader applies.
-DF_C = -2.38
+DF_C = config.ADF_CRIT_COSTANTE
 MK_C = -2.86
 
 # QLR 5% critical value for two restrictions and 15% trimming (ECON 06, Exelon example).
@@ -61,12 +63,30 @@ def _m(testo):
     return testo if "e" in testo else f"${testo.replace(',', '{,}')}$"
 
 
-def _stima(y, colonne):
-    """Fit OLS of ``y`` on a constant and the named columns; return result, design matrix and table."""
+def _numero_sig(x, cifre):
+    """Return ``x`` as a ``Numero`` with the decimals that give ``cifre`` significant figures.
+
+    This is how gretl prints a coefficient or a t ratio, so a value quoted in a solution
+    carries the same digits as the table it is read from.
+    """
+    return Numero(x, max(0, cifre - 1 - floor(log10(abs(x)))))
+
+
+def _stima(y, colonne, dipendente):
+    """Fit OLS of ``y`` on a constant and the named columns.
+
+    Args:
+        y: Dependent variable.
+        colonne: Regressor name to values, constant excluded.
+        dipendente: Name printed on the "Variabile dipendente" line that opens the table.
+
+    Returns:
+        The result, the design matrix and the printed table (no SSR, as in the real texts).
+    """
     nomi = list(colonne)
     X = sm.add_constant(np.column_stack([colonne[k] for k in nomi]))
     res = sm.OLS(y, X).fit()
-    return res, X, ols_table(res, labels=["const", *nomi])
+    return res, X, ols_table(res, labels=["const", *nomi], stats=("n", "r2"), dipendente=dipendente)
 
 
 def _righe(res, nomi):
@@ -121,8 +141,8 @@ def _lm_test(resid, colonne, white=False):
 
 def _blocco(nome, lm, gl, p):
     """Return the printed output of a heteroskedasticity test, in the layout of gretl."""
-    stat = fmt_sig(lm, 6).replace(",", "{,}")
-    return (f"**{nome} per l'eteroschedasticità.** Ipotesi nulla: omoschedasticità. "
+    stat = fmt_sig_padded(lm, config.SIG_COEF).replace(",", "{,}")
+    return (f"**{nome} per l'eteroschedasticità.** "
             f"Statistica test: $LM = {stat}$, con p-value $P(\\chi^2({gl}) > {stat}) =$ "
             f"{fmt_p(p)}.")
 
@@ -147,11 +167,14 @@ def _intervalli(ax, es, voci, xlabel, h0=0.0):
 
 @exercise("a02_01", modulo=9, livello=3, punti=19,
           tipo=("dummy-categoria-base", "sistema-ipotesi-f-dummy-congiunte",
-                "termine-quadratico-nonlinearita", "test-eteroschedasticita",
+                "termine-quadratico-nonlinearita", "punto-di-svolta-quadratico",
+                "test-eteroschedasticita", "eteroschedasticita-implicazioni",
                 "variazione-percentuale-log-livello", "test-unilaterale-su-soglia"))
 def stipendi_calciatori(rng):
-    """Read role dummies, test them jointly, a squared term, two heteroskedasticity tests and two effects."""
-    n, dgol, obiettivo, riv = 360, 3.0, 20.0, 1.2
+    """Read role dummies, formulate a joint test, a squared term, two heteroskedasticity tests and two effects."""
+    # The threshold riv sits far enough from the estimate that the one-sided decision is the
+    # same with classical and with HC1 standard errors, which Question 4 recommends.
+    n, dgol, obiettivo, riv = 360, 3.0, 20.0, 1.5
     ruolo = rng.choice(3, n, p=[0.38, 0.34, 0.28])
     dif, cen, att = ((ruolo == j).astype(float) for j in range(3))
     gol = np.round(np.where(ruolo == 2, rng.gamma(3.0, 2.0, n),
@@ -165,51 +188,61 @@ def stipendi_calciatori(rng):
     sd = 0.22 * np.sqrt(0.30 + 0.8 * z ** 2)
     y = (6.1 + 0.035 * gol + 0.012 * pres + 0.20 * esper - 0.0095 * esper ** 2
          - 0.17 * dif + 0.20 * att + sd * rng.normal(0, 1, n))
-    cols = {"gol": gol, "pres": pres, "esper": esper, "esper2": esper ** 2, "dif": dif, "att": att}
-    res, X, tab = _stima(y, cols)
+    cols = {"gol": gol, "pres": pres, "esper": esper, "sq_esper": esper ** 2, "dif": dif, "att": att}
+    res, X, tab = _stima(y, cols, "l_salario")
     nomi = ["const", *cols]
-    rist_cols = {k: cols[k] for k in ("gol", "pres", "esper", "esper2")}
-    rist, _, tab_r = _stima(y, rist_cols)
-    k_r = len(rist.params)
-    fcrit = round(float(stats.f.ppf(1 - ALFA, len(res.params) - k_r, n - len(res.params))), 2)
+    robusto = sm.OLS(y, X).fit(cov_type="HC1")
+    i_pres = nomi.index("pres")
+    t_riv_hc1 = float((robusto.params[i_pres] - riv / 100) / robusto.bse[i_pres])
     bp = _lm_test(res.resid, cols)
     wh = _lm_test(res.resid, {k: cols[k] for k in ("gol", "pres", "esper")}, white=True)
     p_bp, p_w = _p_stampato(bp.p), _p_stampato(wh.p)
 
-    def answers(rows, n_oss, ssr_u, ssr_r, p_r, p_bp_s, p_w_s):
-        """Return every answer from the printed rows, SSR, sample size, parameter count and test p-values."""
+    def answers(rows, n_oss, p_bp_s, p_w_s):
+        """Return every answer from the printed rows, sample size and test p-values."""
         p_u = len(rows)
-        q, gl = p_u - p_r, n_oss - p_u
-        f = ((ssr_r - ssr_u) / q) / (ssr_u / gl)
+        q, gl = sum(nome in rows for nome in RUOLI), n_oss - p_u
         omesso = next(codice for nome, codice in RUOLI.items() if nome not in rows)
         t_riv = (rows["pres"]["coef"] - riv / 100) / rows["pres"]["se"]
-        b_q = rows["esper2"]
+        b_q = rows["sq_esper"]
         dec_q = _decide(b_q["t"])
-        return {"base": Numero(float(omesso), 0), "pct_att": Numero(100 * rows["att"]["coef"], 1),
-                "liv_att": Numero(rows["const"]["coef"] + rows["att"]["coef"], 3),
-                "q": Numero(float(q), 0), "gl": Numero(float(gl), 0), "F": Numero(f, 2),
-                "dec_f": "rifiuta" if f > fcrit else "non rifiuta",
+        b_att = rows["att"]["coef"]
+        b_gol = rows["gol"]["coef"]
+        return {"base": Numero(float(omesso), 0), "pct_att": Numero(100 * b_att, 2),
+                "pct_att_esatto": Numero(100 * (np.exp(b_att) - 1), 2),
+                "liv_att": Numero(rows["const"]["coef"] + b_att, 3),
+                "q": Numero(float(q), 0), "gl": Numero(float(gl), 0),
                 "dec_q": dec_q, "decr": "sì" if dec_q == "rifiuta" and b_q["coef"] < 0 else "no",
+                "esper_ottimo": Numero(-rows["esper"]["coef"] / (2 * b_q["coef"]), 2),
+                "der2": _numero_sig(2 * b_q["coef"], config.SIG_COEF),
                 "dec_bp": _decide_p(p_bp_s), "dec_w": _decide_p(p_w_s),
                 "p_bp": fmt_p(p_bp_s), "p_w": fmt_p(p_w_s),
                 "gl_bp": Numero(float(bp.gl), 0), "gl_w": Numero(float(wh.gl), 0),
                 "robusti": "sì" if min(p_bp_s, p_w_s) < ALFA else "no",
-                "pct_gol": Numero(100 * dgol * rows["gol"]["coef"], 1),
-                "gol_servono": Numero(obiettivo / (100 * rows["gol"]["coef"]), 2),
+                # Heteroskedasticity restricts Var(eps|X), not E(eps|X): theory, not the draw, fixes this.
+                "eps_x": "no",
+                "pct_gol": Numero(100 * dgol * b_gol, 2),
+                "pct_gol_esatto": Numero(100 * (np.exp(dgol * b_gol) - 1), 2),
+                "gol_servono": Numero(obiettivo / (100 * b_gol), 2),
+                "gol_servono_esatto": Numero(np.log(1 + obiettivo / 100) / b_gol, 2),
                 "soglia": Numero(riv / 100, 3), "t_riv": Numero(t_riv, 2),
                 "dec_riv": "rifiuta" if t_riv < -Z1 else "non rifiuta",
-                "b_gol": Numero(rows["gol"]["coef"], 4), "b_pres": Numero(rows["pres"]["coef"], 6),
-                "se_pres": Numero(rows["pres"]["se"], 6), "b_att": Numero(rows["att"]["coef"], 4),
-                "b_dif": Numero(rows["dif"]["coef"], 4), "b_const": Numero(rows["const"]["coef"], 4),
-                "b_esper": Numero(rows["esper"]["coef"], 4), "b_esper2": Numero(b_q["coef"], 5),
-                "t_q": Numero(b_q["t"], 2), "ssr_u": Numero(ssr_u, 4), "ssr_r": Numero(ssr_r, 4),
+                "b_gol": _numero_sig(b_gol, config.SIG_COEF),
+                "b_pres": _numero_sig(rows["pres"]["coef"], config.SIG_COEF),
+                "se_pres": _numero_sig(rows["pres"]["se"], config.SIG_COEF),
+                "b_att": _numero_sig(b_att, config.SIG_COEF),
+                "b_dif": _numero_sig(rows["dif"]["coef"], config.SIG_COEF),
+                "b_const": _numero_sig(rows["const"]["coef"], config.SIG_COEF),
+                "b_esper": _numero_sig(rows["esper"]["coef"], config.SIG_COEF),
+                "b_esper2": _numero_sig(b_q["coef"], config.SIG_COEF),
+                "t_q": _numero_sig(b_q["t"], config.SIG_T),
                 "lm_bp": Numero(bp.lm, 2), "lm_w": Numero(wh.lm, 2),
-                "t_pres": Numero(rows["pres"]["t"], 2)}
+                "t_pres": _numero_sig(rows["pres"]["t"], config.SIG_T)}
 
     def studente(tabelle):
-        """Rebuild the answers from the two printed tables and the printed p-values of the tests."""
-        o, r = tabelle["ols"], tabelle["rist"]
-        return answers(o.rows, o.stats["n"], o.stats["ssr"], r.stats["ssr"], len(r.rows), p_bp, p_w)
+        """Rebuild the answers from the printed table and the printed p-values of the tests."""
+        o = tabelle["ols"]
+        return answers(o.rows, o.stats["n"], p_bp, p_w)
 
     def senza_costante(risposte):
         """Check the level of the attackers when the constant is dropped and all three dummies are kept."""
@@ -221,11 +254,13 @@ def stipendi_calciatori(rng):
                 and abs(alt.params[4] - res.params[0] - res.params[5]) < 1e-9
                 and abs(alt.params[5] - res.params[0]) < 1e-9)
 
-    def f_come_statsmodels(risposte):
-        """Check the F statistic of the SSR formula against the joint test on the two role dummies."""
+    def gradi_come_statsmodels(risposte):
+        """Check the restrictions and the denominator degrees of freedom against the joint test on the role dummies."""
         r = np.zeros((2, len(res.params)))
-        r[0, 5], r[1, 6] = 1.0, 1.0
-        return abs(float(res.f_test(r).fvalue) - risposte["F"].valore) < 1e-8
+        r[0, nomi.index("dif")], r[1, nomi.index("att")] = 1.0, 1.0
+        test = res.f_test(r)
+        return (int(test.df_num) == risposte["q"].valore
+                and int(test.df_denom) == risposte["gl"].valore)
 
     def test_come_statsmodels(_risposte):
         """Check both statistics and their degrees of freedom against statsmodels."""
@@ -265,14 +300,6 @@ def stipendi_calciatori(rng):
         a2.set_title("senza la costante")
         es.commas(a2, "x")
         fig.subplots_adjust(wspace=0.55)
-        es.save(fig, path)
-
-    def figura_f(path):
-        """Draw the F statistic against the rejection region of the F distribution."""
-        es = figs.use_style()
-        f = truth["F"].valore
-        fig, _ = es.dist_test("F", (int(truth["q"].valore), int(truth["gl"].valore)), stat=f,
-                              crit=fcrit, tail="right")
         es.save(fig, path)
 
     def figura_effetto(path):
@@ -317,7 +344,7 @@ def stipendi_calciatori(rng):
         ax.annotate(_virgola(servono, 2) + " gol", xy=(servono, obiettivo), xytext=(-6, 8),
                     textcoords="offset points", ha="right", fontsize=8.5, color=es.RED,
                     fontweight="bold")
-        ax.annotate(_virgola(100 * b * dgol, 1) + "%", xy=(dgol, 100 * b * dgol), xytext=(6, -14),
+        ax.annotate(_virgola(100 * b * dgol, 2) + "%", xy=(dgol, 100 * b * dgol), xytext=(6, -14),
                     textcoords="offset points", ha="left", fontsize=8.5, color=es.GREEN,
                     fontweight="bold")
         ax.set_xlabel("gol in più")
@@ -332,34 +359,37 @@ def stipendi_calciatori(rng):
         fig, _ = es.dist_test("z", stat=truth["t_riv"].valore, crit=Z1, tail="left")
         es.save(fig, path)
 
-    truth = answers(_righe(res, nomi), n, res.ssr, rist.ssr, k_r, p_bp, p_w)
+    truth = answers(_righe(res, nomi), n, p_bp, p_w)
     return Draft(
         dati=None,
-        parametri={"n": Numero(n, 0), "fcrit": Numero(fcrit, 2), "dgol": Numero(dgol, 0),
-                   "obiettivo": Numero(obiettivo, 0), "riv": Numero(riv, 1)},
-        tabelle={"ols": tab, "rist": tab_r,
+        parametri={"n": Numero(n, 0), "dgol": Numero(dgol, 0), "obiettivo": Numero(obiettivo, 0),
+                   "riv": Numero(riv, 1), "supp_min": Numero(float(esper.min()), 0),
+                   "supp_max": Numero(float(esper.max()), 0)},
+        tabelle={"ols": tab,
                  "bp": _blocco("Test di Breusch-Pagan", bp.lm, bp.gl, bp.p),
                  "white": _blocco("Test di White", wh.lm, wh.gl, wh.p)},
         risposte=truth, studente=studente,
         quesiti={"d1a": Quesito("base"), "d1b": Quesito("pct_att"), "d1c": Quesito("liv_att"),
-                 "d2a": Quesito("q"), "d2b": Quesito("gl"), "d2c": Quesito("dec_f"),
-                 "d3a": Quesito("dec_q"), "d3b": Quesito("decr"),
+                 "d2a": Quesito("q"), "d2b": Quesito("gl"),
+                 "d3a": Quesito("dec_q"), "d3b": Quesito("decr"), "d3c": Quesito("esper_ottimo"),
                  "d4a": Quesito("dec_bp"), "d4b": Quesito("dec_w"), "d4c": Quesito("robusti"),
+                 "d4d": Quesito("eps_x"),
                  "d5a": Quesito("pct_gol"), "d5b": Quesito("gol_servono"),
                  "d6a": Quesito("soglia"), "d6b": Quesito("t_riv"), "d6c": Quesito("dec_riv")},
         attese=[lambda r: r["base"].valore == RUOLI["cen"], lambda r: r["b_att"].valore > 0 > r["b_dif"].valore,
                 lambda r: r["q"].valore == 2 and r["gl"].valore == n - 7,
-                lambda r: r["dec_f"] == "rifiuta",
                 lambda r: r["dec_q"] == "rifiuta" and r["decr"] == "sì",
+                lambda r: esper.min() <= r["esper_ottimo"].valore <= esper.max(),
                 lambda r: r["dec_bp"] == "non rifiuta" and r["dec_w"] == "rifiuta"
                 and r["robusti"] == "sì",
                 lambda r: r["dec_riv"] == "rifiuta" and r["b_pres"].valore < riv / 100,
+                lambda r: (t_riv_hc1 < -Z1) == (r["dec_riv"] == "rifiuta"),
                 lambda r: 0 < r["pct_gol"].valore < obiettivo,
-                senza_costante, f_come_statsmodels, test_come_statsmodels, effetto_decrescente],
-        margini=[Margin(stat=truth["F"].valore, crit=fcrit), Margin(stat=truth["t_q"].valore, crit=Z),
-                 Margin(stat=truth["t_riv"].valore, crit=Z1),
+                senza_costante, gradi_come_statsmodels, test_come_statsmodels, effetto_decrescente],
+        margini=[Margin(stat=truth["t_q"].valore, crit=Z),
+                 Margin(stat=truth["t_riv"].valore, crit=Z1), Margin(stat=t_riv_hc1, crit=Z1),
                  Margin(stat=p_bp, crit=ALFA, rel=MARGINE_P), Margin(stat=p_w, crit=ALFA, rel=MARGINE_P)],
-        figure={"ruoli": figura_ruoli, "f": figura_f, "effetto": figura_effetto,
+        figure={"ruoli": figura_ruoli, "effetto": figura_effetto,
                 "varianza": figura_varianza, "gol": figura_gol, "soglia": figura_soglia})
 
 
@@ -439,8 +469,10 @@ def _nitido(v, banda):
 
 
 @exercise("a02_02", modulo=9, livello=3, punti=13,
-          tipo=("adf-decisione-statistica-o-pvalue", "regressione-statica-ben-definita",
-                "break-strutturale-qlr", "identificazione-ar-ma-arma"))
+          tipo=("adf-specificazione-regressione", "adf-decisione-statistica-o-pvalue",
+                "cointegrazione-decisione", "regressione-statica-ben-definita",
+                "break-strutturale-qlr", "stazionarieta-da-correlogramma",
+                "identificazione-ar-ma-arma"))
 def elettricita_e_pil(rng):
     """Judge two integrated series, a spurious level regression, a break in the differences and an AR(1)."""
     T, k, anno0 = 80, 12, 1940
@@ -498,7 +530,7 @@ def elettricita_e_pil(rng):
 
     tau = int(s.taus[np.argmax(s.f)])
     stat_f = float(s.f.max())
-    statica, _, tab_statica = _stima(s.y, {"l_pil": s.x})
+    statica, _, tab_statica = _stima(s.y, {"l_pil": s.x}, "l_elet")
     campioni = [("intero campione", slice(None)), ("primo sottocampione", slice(0, tau)),
                 ("secondo sottocampione", slice(tau, None))]
     diff = [sm.OLS(s.dy[sl], sm.add_constant(s.dx[sl])).fit() for _, sl in campioni]
@@ -507,11 +539,12 @@ def elettricita_e_pil(rng):
                for (nome, _), r, a in zip(campioni, diff, anni)]
     tab_adf = "\n".join(
         ["| serie | statistica ADF, livello | statistica ADF, differenza prima |", "|---|---|---|"]
-        + [f"| {nome} | {_m(fmt_sig(a, 4))} | {_m(fmt_sig(b, 4))} |"
+        + [f"| {nome} | {_m(fmt_sig_padded(a, config.SIG_T))} | {_m(fmt_sig_padded(b, config.SIG_T))} |"
            for nome, a, b in (("log(elet)", s.t[0], s.t[2]), ("log(pil)", s.t[1], s.t[3]))])
     tab_qlr = "\n".join(
         ["| campione | anni | osservazioni | coefficiente di Dpil | errore std. |", "|---|---|---|---|---|"]
-        + [f"| {nome} | {a[0]}–{a[1]} | {m} | {_m(fmt_sig(b, 6))} | {_m(fmt_sig(e, 6))} |"
+        + [f"| {nome} | {a[0]}–{a[1]} | {m} | {_m(fmt_sig_padded(b, config.SIG_COEF))} "
+           f"| {_m(fmt_sig_padded(e, config.SIG_COEF))} |"
            for nome, m, b, e, a in righe_d])
 
     def stampato(x, cifre):
@@ -546,19 +579,23 @@ def elettricita_e_pil(rng):
                 "ben_def": "sì" if o_y == o_x == 1 and dec_eg == "rifiuta" else "no",
                 "dec_qlr": dec_q, "problema": "sì" if dec_q == "rifiuta" else "no",
                 "salto": Numero(pendenze[2][0] - pendenze[1][0], 3),
-                "b_primo": Numero(pendenze[1][0], 4), "b_secondo": Numero(pendenze[2][0], 4),
-                "b_intero": Numero(pendenze[0][0], 4),
+                "b_primo": _numero_sig(pendenze[1][0], config.SIG_COEF),
+                "b_secondo": _numero_sig(pendenze[2][0], config.SIG_COEF),
+                "b_intero": _numero_sig(pendenze[0][0], config.SIG_COEF),
                 "stazionaria": "sì" if bool(np.any(np.abs(c_acf) <= banda)) else "no",
                 "ar": "sì" if e_ar else "no",
                 "ordine": Numero(float(ultimo_p if e_ar else ultimo_a), 0),
-                "acf1": Numero(c_acf[0], 3), "acf2": Numero(c_acf[1], 3),
-                "acf3": Numero(c_acf[2], 3),
-                "pacf1": Numero(c_pacf[0], 3), "pacf2": Numero(c_pacf[1], 3),
+                # A reader sees the bars of a plot, not three decimals: two are what can be read off.
+                "acf1": Numero(c_acf[0], 2), "acf2": Numero(c_acf[1], 2),
+                "acf3": Numero(c_acf[2], 2),
+                "pacf1": Numero(c_pacf[0], 2), "pacf2": Numero(c_pacf[1], 2),
                 "banda": Numero(banda, 3),
-                "t_y": Numero(t[0], 3), "t_x": Numero(t[1], 3), "t_dy": Numero(t[2], 3),
-                "t_dx": Numero(t[3], 3), "f_ord": Numero(f_ordinaria, 2),
-                "gl_den": Numero(float(n_d - 4), 0), "r2": Numero(r2, 3), "b_stat": Numero(riga["coef"], 4),
-                "t_stat": Numero(riga["t"], 1)}
+                "t_y": _numero_sig(t[0], config.SIG_T), "t_x": _numero_sig(t[1], config.SIG_T),
+                "t_dy": _numero_sig(t[2], config.SIG_T), "t_dx": _numero_sig(t[3], config.SIG_T),
+                "f_ord": Numero(f_ordinaria, 2),
+                "gl_den": Numero(float(n_d - 4), 0), "r2": _numero_sig(r2, config.SIG_COEF),
+                "b_stat": _numero_sig(riga["coef"], config.SIG_COEF),
+                "t_stat": _numero_sig(riga["t"], config.SIG_T)}
 
     def studente(tabelle):
         """Rebuild the answers from the printed tables, the EG p-value, the QLR value and the correlogram."""
@@ -603,7 +640,7 @@ def elettricita_e_pil(rng):
         """Draw the ACF (top) and PACF (bottom) of the differenced GDP with the 5% band."""
         es, plt = _stile()
         fig, ax = plt.subplots(2, 1, figsize=(6.1, 3.7), sharex=True)
-        es.acf_pacf(cc, cp, n=n_d, axes=(ax[0], ax[1]))
+        es.acf_pacf(cc, cp, n=n_d, axes=(ax[0], ax[1]), mark_outside_band=False)
         ax[1].set_xticks(np.arange(2, k + 1, 2))
         fig.subplots_adjust(hspace=0.12)
         es.save(fig, path)
