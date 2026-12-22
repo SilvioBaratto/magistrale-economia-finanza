@@ -74,6 +74,12 @@ $$r_D^{\,\text{post-tax}} = r_D \times (1-t_c)$$
 
 Se un'azienda ha un mutuo da 20 milioni di euro al 5% e un finanziamento da 500.000 euro all'1%, $r_D$ è molto più vicino al 5% che alla semplice media dei due tassi. Per debiti si intendono sempre i debiti finanziari, cioè quelli che maturano interessi, e non i debiti verso i fornitori. Per esempio, con l'IRES al 24% un tasso medio del 4,70% corrisponde, dopo lo scudo fiscale, a un costo effettivo del 3,57%.
 
+Se i tassi dei singoli finanziamenti non sono noti ma si dispone del bilancio, $r_D$ si stima come rapporto tra gli oneri finanziari dell'esercizio e l'indebitamento medio, cioè la media tra la posizione finanziaria netta (PFN, il debito finanziario al netto della cassa) di inizio periodo e quella di fine periodo:
+
+$$r_D = \frac{\text{Oneri finanziari}}{\text{PFN media}}$$
+
+Se mancano anche i dati di bilancio e l'unico tasso disponibile è il rendimento del titolo di Stato usato come tasso privo di rischio nel CAPM, si assume quel rendimento come $r_D$.
+
 ## Il costo del capitale proprio
 
 > [!abstract] Definizione
@@ -266,7 +272,7 @@ $$r_0 = r_f + \beta_U\,(R_m - r_f)$$
 
 dove $r_f$ e il premio per il rischio di mercato sono determinati secondo una delle due alternative di trattamento del rischio Paese. Senza l'effetto del debito, il beta rappresenta la ciclicità del settore a prescindere dal fatto che il progetto o l'impresa siano molto o poco indebitati. La scelta si giustifica anche perché un progetto dovrebbe essere accettato o respinto a prescindere dai benefici derivanti dalla politica finanziaria: il debito riduce il costo delle fonti di finanziamento, ma è un effetto della struttura finanziaria e non del progetto.
 
-Il beta osservato sul titolo di un'impresa comparabile, che riflette la sua struttura finanziaria, è il beta levered $\beta_L$. Il beta unlevered $\beta_U$ è quello depurato dall'effetto della leva. Il calcolo dipende dal segno della posizione finanziaria netta (PFN), cioè del debito finanziario al netto della cassa, dell'impresa comparabile; $E$ è il valore di mercato del capitale proprio. Le formule corrispondono alla 7.19 bis e alla 7.20 del testo BBS.
+Il beta osservato sul titolo di un'impresa comparabile, che riflette la sua struttura finanziaria, è il beta levered $\beta_L$. Il beta unlevered $\beta_U$ è quello depurato dall'effetto della leva. Disponendo di più imprese quotate comparabili, si calcola il beta unlevered di ciascuna e si assume la media dei valori ottenuti. Il calcolo dipende dal segno della PFN dell'impresa comparabile; $E$ è il valore di mercato del capitale proprio. Le formule corrispondono alla 7.19 bis e alla 7.20 del testo BBS.
 
 > [!abstract] Definizione
 > Se la PFN è **positiva**, l'attivo è finanziato da equity e debito (Assets = Equity + Debts):
@@ -286,3 +292,9 @@ Il beta osservato sul titolo di un'impresa comparabile, che riflette la sua stru
 Le due formule si raccordano in corrispondenza di PFN nulla, dove entrambe danno $\beta_U = \beta_L$. Con PFN positiva $\beta_U < \beta_L$: il debito accresce il beta dell'equity rispetto a quello delle attività. Con PFN negativa il fattore $E/(E+PFN)$ supera 1 e quindi $\beta_U > \beta_L$: la cassa, trattata come debito negativo con beta nullo, riduce il beta dell'equity, per cui il beta delle sole attività operative è più alto di quello osservato.
 
 Nella formula con PFN negativa non compare il fattore $(1 - t_c)$, cioè lo scudo fiscale: chi ha cassa e non ha debito non paga interessi e non ha quindi lo scudo fiscale sugli interessi. Per coerenza il beta si depura anche dall'effetto della cassa: lo scopo è ragionare sul beta senza l'effetto del debito e senza quello della cassa, perché il progetto va accettato o respinto a prescindere dal fatto che l'impresa abbia debito o cassa.
+
+Se il progetto è finanziato anche con debito, il rendimento atteso dagli azionisti non è più $r_0$, che vale in assenza di debito, ma $r_E$. Si ricava da $r_0$ con la relazione 7.14 del testo BBS:
+
+$$r_E = r_0 + (r_0 - r_D)(1-t_c)\,\frac{D}{E}$$
+
+dove $D/E$ è il rapporto tra debito e capitale proprio con cui il progetto è finanziato. Il WACC del progetto si calcola poi con questo $r_E$ e con $r_D$.

@@ -49,7 +49,7 @@ L'articolo contiene alcune definizioni, delle quali interessano solo le prime du
 
 (Testo vigente: il comma 2 è stato introdotto dal d.lgs. 182/2021, in vigore dal 30 novembre 2021 e applicabile dal 14 luglio 2022, data di entrata in vigore delle disposizioni attuative della Banca d'Italia (art. 3, comma 6, d.lgs. 182/2021; 39° aggiornamento della Circ. 285); nel comma 1 il d.lgs. 208/2025, in vigore dal 9 gennaio 2026, ha soppresso il riferimento alle società strumentali nel comma 1; l'art. 59 continua però a definirle e la Circolare 285 (aggiornamento 50, anteriore al decreto) le tratta come categoria autonoma ancora ricompresa nel gruppo: non vanno date per uscite dal perimetro. Il testo previgente aveva un solo comma, con due ipotesi alternative.)
 
-La disciplina sul gruppo bancario è nata con la legge Amato del '90 e successivamente il legislatore l'ha estesa verso altri soggetti. Il codice civile non conosce la fattispecie del gruppo di società: fino alla riforma del 2003 non ne riconosceva la gestione unitaria e anche ora ne ammette i poteri in modo limitato, mentre il TUB attribuisce alla capogruppo la gestione accentrata anche oltre il diritto societario.
+La disciplina sul gruppo bancario è nata con la legge Amato del '90: la trasformazione delle banche pubbliche in società per azioni, con l'ente conferente da un lato e la società conferitaria che esercita l'attività bancaria dall'altro, dà luogo a un gruppo. Successivamente il legislatore l'ha estesa verso altri soggetti. Il codice civile non conosce la fattispecie del gruppo di società: fino alla riforma del 2003 non ne riconosceva la gestione unitaria e anche ora ne ammette i poteri in modo limitato, mentre il TUB attribuisce alla capogruppo la gestione accentrata anche oltre il diritto societario.
 
 La lettera a e la lettera b del comma 2, se confrontate, presentano due possibilità su chi possa essere capogruppo (la lettera c copre la holding con sede in Italia che rientra nella vigilanza consolidata di un'autorità di un altro Stato dell'Unione europea e controlla almeno una banca italiana):
 
@@ -64,7 +64,7 @@ La lettera a e la lettera b del comma 2, se confrontate, presentano due possibil
 - **Società di partecipazione finanziaria**: società che ha per oggetto l'assunzione di partecipazioni di controllo prevalentemente in campo finanziario, fra le quali vi sia almeno una banca; sono escluse le holding cui fanno capo prevalentemente imprese industriali. **Società di partecipazione finanziaria mista**: società che detengono il controllo di banche, imprese di investimento e imprese di assicurazione.
 - Se la capogruppo è una holding con sede in Italia o in un altro Stato dell'Unione, il gruppo è considerato italiano quando le banche italiane rappresentano una componente importante dell'insieme delle società.
 - La holding, per assumere il ruolo di capogruppo, deve essere autorizzata: l'autorità verifica gli stessi requisiti previsti per le banche in materia di esponenti aziendali e di partecipanti al capitale, e che l'articolazione del gruppo non ostacoli la vigilanza consolidata. Nel diritto UE (dir. 2019/878/UE) l'«approvazione» non è concessa se i dispositivi interni e la distribuzione dei compiti non sono adeguati ed efficaci per coordinare tutte le filiazioni, prevenire o gestire i conflitti infragruppo e far rispettare le politiche stabilite a livello di gruppo.
-- Il gruppo bancario è iscritto in un apposito albo tenuto dalla Banca d'Italia; la vigilanza può spettare all'ECB se si tratta di «gruppo vigilato significativo».
+- Il gruppo bancario è iscritto in un apposito albo tenuto dalla Banca d'Italia (art. 64 TUB), distinto dall'albo delle banche (art. 13); le banche indicano anche nella corrispondenza l'appartenenza al gruppo bancario; la vigilanza può spettare all'ECB se si tratta di «gruppo vigilato significativo».
 
 ## Art. 61 TUB: Capogruppo
 
@@ -98,13 +98,15 @@ In questo comma si specifica che, oltre alla classica attività di direzione e c
 
 (Testo vigente dal 9 gennaio 2026, dopo il d.lgs. 208/2025, che ha anche sostituito la rubrica con «Ambito della vigilanza su base consolidata»; nella versione previgente la Banca d'Italia «esercita la vigilanza» e le società erano «bancarie, finanziarie e strumentali». Il comma prosegue con le lettere h, i, i-bis e i-ter.)
 
-Da questo comma si evince che la vigilanza consolidata si riferisce non solo ai gruppi bancari (lettera a) ma anche ad altri soggetti (lettere b e c); ai sensi degli articoli successivi si riprendono gli istituti della vigilanza informativa, regolamentare ed ispettiva.
+Da questo comma si evince che la vigilanza consolidata si riferisce non solo ai gruppi bancari (lettera a) ma anche ad altri soggetti (lettere b e c); gli articoli successivi riprendono gli istituti della vigilanza informativa (art. 66), regolamentare (art. 67) e ispettiva (art. 68), con formulazioni corrispondenti a quelle degli artt. 51, 53 e 54, salvo gli adattamenti formali dovuti alla raccolta dei dati in termini consolidati anziché sulla singola banca; i poteri di intervento sono disciplinati dall'art. 67-ter.
 
 ### Ulteriori soggetti e poteri
 
 - Oltre ai soggetti delle lett. a)-c), l'ambito della vigilanza consolidata ai fini informativi e ispettivi comprende (lett. h)-i-ter)): le società che controllano almeno una banca; le società diverse da quelle bancarie e finanziarie, se controllate da una singola banca o se società del gruppo, o soggetti che controllano almeno una banca, vi detengono anche congiuntamente una partecipazione di controllo; le holding esentate dal ruolo di capogruppo; le società incluse nel perimetro di consolidamento prudenziale del reg. (UE) n. 575/2013.
 - Alcuni di questi soggetti devono fornire informazioni, anche periodiche, altri solo a richiesta; tutti possono essere ispezionati, ma le ispezioni sulle società diverse da quelle bancarie e finanziarie servono solo a verificare l'esattezza dei dati forniti per il consolidamento.
 - La vigilanza sul gruppo si esercita con disposizioni indirizzate alla capogruppo ma riferite al gruppo nel suo complesso: adeguatezza patrimoniale, contenimento del rischio, organizzazione e controlli interni, altre aree della vigilanza regolamentare (art. 67 TUB). Se la capogruppo non è una banca, l'autorità ha nei suoi confronti gli stessi poteri di intervento previsti per le banche; dopo il recepimento della dir. 2019/878/UE può imporre anche misure di secondo pilastro su base consolidata, comprese misure aggiuntive di capitale e di liquidità.
+
+Sul piano dei coefficienti prudenziali, per le banche appartenenti a un gruppo alcuni requisiti possono essere attenuati a livello individuale, purché il gruppo li rispetti nel suo insieme: senza questa condizione la disciplina favorirebbe le banche appartenenti a un gruppo rispetto alle altre.
 
 ### Vigilanza consolidata in ambito UE
 

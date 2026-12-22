@@ -45,6 +45,12 @@ Un processo di acquisizione si articola tipicamente in nove fasi standard. La du
 
 Nella prassi la lettera di intenti non obbliga di norma a concludere l'acquisizione: l'efficacia vincolante è circoscritta a clausole specifiche, come l'esclusiva e la riservatezza.
 
+La due diligence si colloca a metà del processo perché nelle fasi precedenti lavorano altri consulenti: un advisor di corporate finance cura il targeting e propone una lista ristretta di Target (*short list*), e i legali assistono le parti nell'offerta non vincolante e nella lettera di intenti. La Target apre i propri documenti solo a questo punto.
+
+L'attività è costosa, perché impegna più consulenti, e comporta la condivisione di informazioni molto sensibili, come contratti di lavoro e di finanziamento bancario, buste paga, premi dei dirigenti, contratti di royalties e di brevetti: viene perciò svolta soltanto sulla società con cui le trattative sono in corso. Si svolge in assoluta riservatezza, senza che il management ne dia comunicazione in azienda, perché l'operazione può non concludersi anche dopo le interviste a responsabili di reparto, capi officina o al CFO della Target.
+
+La negoziazione sul prezzo avviene con la due diligence disponibile, perché prima l'acquirente conosce l'azienda solo dagli *information memorandum*, documenti che ne presentano le qualità, le prospettive e i flussi di cassa futuri, mentre la due diligence porta i numeri documentati: commerciali, informatici o di bilancio, come la posizione finanziaria netta (PFN) e l'EBITDA.
+
 ## Classificazione in base all'utilizzo
 
 La due diligence si classifica secondo quattro criteri: l'utilizzo, la committenza, l'ampiezza dell'incarico e lo scopo dell'investigazione. In base all'utilizzo per cui viene svolta si distinguono tre categorie.
@@ -67,14 +73,14 @@ La due diligence *buy side* è eseguita a beneficio di un soggetto che ha un int
 
 La *vendor due diligence* è un'analisi richiesta dal soggetto cedente, che vuole rendere più trasparente e rapido il processo di vendita. Se più investitori, per esempio più fondi, sono interessati all'acquisto, ciascuno dispone del report della *vendor due diligence*, che contiene già molte informazioni sull'azienda, e non rivolge al management le stesse domande degli altri. Questa analisi è solitamente meno frequente nella prassi dell'M&A, anche perché il potenziale acquirente difficilmente rinuncia alla propria due diligence buy side per recepire come attendibile ed esaustivo il report del venditore.
 
-Anche nella *vendor due diligence* l'advisor mantiene l'ottica di un soggetto terzo, mentre acquirente e venditore hanno interesse a far valere le proprie posizioni.
+Anche nella *vendor due diligence* l'advisor mantiene l'ottica di un soggetto terzo, mentre acquirente e venditore hanno interesse a far valere le proprie posizioni. Poiché l'indagine riguarda l'azienda dello stesso committente, l'incarico sembra esporre l'advisor a un conflitto di interessi, che è però solo apparente: l'advisor, indipendente, applica la dovuta diligenza e porta alla luce i problemi e gli aggiustamenti, per esempio quelli dell'EBITDA e della PFN, anche se il committente può non gradirli. Gli stessi elementi emergerebbero con ogni probabilità dalla due diligence dei potenziali acquirenti, per cui conviene che emergano subito.
 
 ## Classificazione in base all'ampiezza dell'incarico
 
 > [!abstract] Definizione
 > In base all'ampiezza dell'incarico ricevuto si distinguono la **due diligence completa** (*full*) e la **due diligence limitata** (*limited*).
 
-La due diligence completa è un'analisi svolta su tutte le aree della gestione aziendale. Nella due diligence limitata l'investigazione riguarda aree specifiche, concordate prima di iniziare il lavoro. In questi casi si possono applicare anche le **A.U.P.** (*Agreed Upon Procedures*), procedure di analisi, solitamente di audit, su specifiche voci del bilancio dell'azienda. Il professionista riferisce le risultanze delle procedure concordate senza esprimere un giudizio di revisione sul bilancio.
+La due diligence completa è un'analisi svolta su tutte le aree della gestione aziendale. Nella due diligence limitata l'investigazione riguarda aree specifiche, concordate prima di iniziare il lavoro. Per esempio, in un'azienda commerciale il cui business è caratterizzato dal magazzino, dove l'area delle persone può avere poco rilievo, si può svolgere una due diligence limitata focalizzata sul valore del magazzino. In questi casi si possono applicare anche le **A.U.P.** (*Agreed Upon Procedures*), procedure di analisi, solitamente di audit, su specifiche voci del bilancio dell'azienda. Il professionista riferisce le risultanze delle procedure concordate senza esprimere un giudizio di revisione sul bilancio.
 
 ## Classificazione in base allo scopo
 
@@ -85,7 +91,7 @@ Nella prassi la due diligence finanziaria è presente quasi sempre; le altre tip
 
 ### Business e commerciale
 
-La Business & Commercial Due Diligence si concentra sul business della società: il modello di business; il posizionamento sul mercato e l'arena competitiva; i prodotti e il vantaggio competitivo; la tipologia di clientela; la forza e il valore del brand; gli acquisti e il modello distributivo.
+La Business & Commercial Due Diligence si concentra sul business della società: il modello di business; il posizionamento sul mercato e l'arena competitiva; i prodotti e il vantaggio competitivo; la tipologia di clientela; la forza e il valore del brand; gli acquisti e il modello distributivo. Nelle attività come i programmi alimentari personalizzati per persone o per animali, venduti anche in abbonamento, i ricavi seguono una curva particolare: la spinta promozionale produce un'adesione iniziale massiva, seguita da un tasso di abbandono molto alto. In questi casi l'analisi dei ricavi non consiste nel normalizzare poste anomale, come nella due diligence finanziaria, ma nell'analisi critica del business attraverso indicatori come il tasso di abbandono (*churn rate*).
 
 ### Financial
 
@@ -93,15 +99,15 @@ La Financial Due Diligence analizza gli aspetti economico-finanziari: i conti ec
 
 ### Tax (fiscale)
 
-La Tax Due Diligence riguarda gli aspetti fiscali e tributari: la corretta applicazione delle norme fiscali e civilistiche; il regolare versamento delle imposte dirette e indirette; le dichiarazioni fiscali, con attenzione agli anni ancora soggetti a verifica da parte dell'Autorità fiscale; l'esistenza di accertamenti o contenziosi aperti e in corso con l'Autorità fiscale. Un eventuale debito tributario spetta economicamente al venditore, perché le imposte si pagano sulla base della performance storica.
+La Tax Due Diligence riguarda gli aspetti fiscali e tributari: la corretta applicazione delle norme fiscali e civilistiche; il regolare versamento delle imposte dirette e indirette; le dichiarazioni fiscali, con attenzione agli anni ancora soggetti a verifica da parte dell'Autorità fiscale; l'esistenza di accertamenti o contenziosi aperti e in corso con l'Autorità fiscale. Un eventuale debito tributario spetta economicamente al venditore, perché le imposte si pagano sulla base della performance storica. Con l'acquisto delle quote, tuttavia, l'Autorità fiscale può contestare le imposte degli anni precedenti, e ne sopporta le conseguenze il nuovo proprietario, che non può opporre di non essere stato presente in quegli anni: per questo nella negoziazione si definiscono clausole di responsabilità e meccanismi di garanzia a protezione dell'acquirente. La due diligence fiscale svolta prima dell'acquisto fa scoprire all'acquirente le passività fiscali prima dell'Autorità, per esempio un'IVA a debito non versata in un anno ancora accertabile, e gli dà una leva per negoziarle sul prezzo.
 
 ### Legal e insurance (legale e assicurativa)
 
-La due diligence legale e assicurativa esamina gli aspetti legali: la contrattualistica dell'azienda (con clienti, fornitori, consulenti, dipendenti, collaboratori e società terze); tutte le garanzie rilasciate dalla società a terzi, a qualsiasi titolo; i contratti sui diritti di proprietà intellettuale (marchi, brevetti). La componente assicurativa riguarda le polizze in essere, l'adeguatezza delle coperture e la storia dei sinistri.
+La due diligence legale e assicurativa esamina gli aspetti legali: la contrattualistica dell'azienda (con clienti, fornitori, consulenti, dipendenti, collaboratori e società terze); tutte le garanzie rilasciate dalla società a terzi, a qualsiasi titolo; i contratti sui diritti di proprietà intellettuale (marchi, brevetti). L'acquirente subentra in tutti i contratti dell'azienda: i contratti di lavoro dei dipendenti, quelli con agenti, responsabili commerciali e manager, i contratti di royalties con premi sul fatturato. Non può più rifiutare le condizioni già pattuite, per esempio le provvigioni riconosciute agli agenti. L'analisi dei contratti va quindi svolta prima dell'acquisto, perché dopo il subentro le condizioni sono difficili da modificare. La componente assicurativa riguarda le polizze in essere, l'adeguatezza delle coperture e la storia dei sinistri.
 
 ### Operational (operations e tecnica)
 
-La Operational Due Diligence si occupa degli aspetti operativi: i processi aziendali e i soggetti coinvolti; la coerenza tra processi e organizzazione aziendale; tutte le procedure operative, in particolare nelle aziende industriali, dove le procedure spesso integrano i processi uomo-macchina; gli impianti e la loro capacità produttiva. Uno dei casi riportati più avanti affianca alla due diligence tecnica i profili EHS (*environment, health and safety*: ambiente, salute e sicurezza).
+La Operational Due Diligence si occupa degli aspetti operativi: i processi aziendali e i soggetti coinvolti; la coerenza tra processi e organizzazione aziendale; tutte le procedure operative, in particolare nelle aziende industriali, dove le procedure spesso integrano i processi uomo-macchina; gli impianti e la loro capacità produttiva. L'analisi della capacità produttiva serve a verificare la crescita del business plan: se gli impianti sono già saturi, per esempio con linee di confezionamento in funzione ventiquattr'ore al giorno su tre turni di otto ore, occorre chiedere alla Target come intenda aumentare i volumi prodotti. Lo stesso vale per i macchinari obsoleti: se la crescita prevista richiede di sostituirli, l'acquirente acquisterebbe la crescita del fatturato e dovrebbe sostenere da sé l'investimento in impianti nuovi. Uno dei casi riportati più avanti affianca alla due diligence tecnica i profili EHS (*environment, health and safety*: ambiente, salute e sicurezza).
 
 ### H.R. (giuslavoristica)
 
@@ -109,11 +115,13 @@ La H.R. Due Diligence riguarda dipendenti e collaboratori: l'organigramma e le p
 
 ### I.T. (information technology)
 
-La I.T. Due Diligence esamina gli aspetti informatici: l'infrastruttura I.T. dell'azienda; la profilazione e i permessi degli utenti (*access management*); la solidità dei sistemi di protezione dei dati, sia contro la corruzione del dato sia contro l'intromissione nel sistema, verificata con i c.d. *penetration test*; i sistemi di backup e di *disaster recovery*.
+La I.T. Due Diligence esamina gli aspetti informatici: l'infrastruttura I.T. dell'azienda; la profilazione e i permessi degli utenti (*access management*); la solidità dei sistemi di protezione dei dati, sia contro la corruzione del dato sia contro l'intromissione nel sistema, verificata con i c.d. *penetration test*; i sistemi di backup e di *disaster recovery*. I *penetration test* sono eseguiti da un tecnico informatico che, in un intervallo di tempo concordato con la Target, entra dall'esterno nei sistemi e porta con sé documenti dell'azienda, come un cedolino paga, una fattura o un'email, a prova della loro fragilità; dalle evidenze si ricavano il piano di analisi e le azioni di rimedio. Se l'azienda è fragile sotto il profilo della sicurezza informatica o non è a norma, l'acquirente ne tiene conto nel prezzo prima dell'acquisto.
 
 ### E.S.G.
 
 La E.S.G. Due Diligence è l'analisi e la valutazione delle performance ambientali, sociali e di governance (*Environmental, Social, Governance*) di un'azienda o di un progetto. È uno strumento per identificare, analizzare e mitigare i rischi ESG e per cogliere le opportunità legate alla sostenibilità. Ha tre obiettivi: identificare i rischi legati a tematiche ESG (cambiamento climatico, gestione delle risorse, diritti umani, corruzione); valutare le opportunità derivanti da strategie sostenibili; verificare il grado di trasparenza nella comunicazione verso stakeholder e investitori.
+
+I fattori ESG incidono anche sul rapporto con le banche, che li valutano come una forma di governance e di gestione del rischio: un'azienda allineata alla sostenibilità è meno rischiosa e ottiene credito a un costo minore, mentre una non conforme può pagarlo di più. Anche gli esiti della ESG due diligence possono incidere sul prezzo. La componente ambientale (E) era in precedenza oggetto di una *environmental due diligence* autonoma. Vi rientra, per esempio, il caso di un terreno situato in parte sopra un corso d'acqua: i corsi d'acqua appartengono al demanio, e ne nascono questioni ambientali.
 
 ## Casi nella prassi M&A
 
