@@ -26,9 +26,17 @@ La nozione di policrisi (polycrisis) è riportata dal relatore in una citazione 
 
 Le cause della policrisi indicate dal relatore sono sette: il conflitto Russia-Ucraina, il conflitto Iran, il prezzo di petrolio e gas, l'inflazione, l'aumento dei tassi, la pandemia di Covid-19 e la demografia. Secondo il relatore le cause sono molte e non è possibile identificare un'unica soluzione.
 
+Poiché gli shock interagiscono in modo non del tutto prevedibile, per il relatore un manager non può disinteressarsi di ciò che accade fuori dall'impresa: deve essere attivo, studiare di continuo e uscire dal solco del «si è sempre fatto così», che espone a errori gravi. Aggiunge che per questi eventi esistono gli scenari di stress, nei quali però è difficile considerare tutte le cause. Gli stress test sono trattati nel [[GDB 06 Regolamentazione e vigilanza bancaria|capitolo sulla regolamentazione e vigilanza bancaria]].
+
 Il relatore paragona per certi versi il sistema finanziario al sistema nervoso di una persona: è necessario e centrale per il funzionamento dell'economia di un paese. Pone la domanda su come si sia imparato a guardare le cose. A suo avviso le consolidate teorie economiche stanno segnando il passo, e il paradigma secondo cui «la storia è il miglior previsore del futuro» sta mostrando i suoi limiti. Propone di interrogarsi in modo fortemente critico: tutto ciò che è stato insegnato ha ancora senso? Come è nato? Perché?
 
+Per il relatore gestire il rischio significa analizzare fenomeni e comportamenti e cercare di prevederne l'andamento con modelli che proiettano un fenomeno nel futuro, e tali modelli presuppongono di avere una storia a disposizione. Quel paradigma perde forza perché il contesto globale è cambiato negli ultimi anni e con esso le basi dati: il tasso di default, per esempio, è crollato negli anni della pandemia di Covid-19 per effetto degli interventi dei governi a sostegno del credito, che hanno alterato i dati osservati.
+
+Il relatore porta l'esempio del prestito garantito dal portafoglio titoli. Quando un cliente che ha affidato alla banca la gestione dei propri investimenti ha bisogno di denaro, la banca può evitare che disinvesta concedendogli un prestito con i titoli a garanzia. Per concederlo definisce degli scarti: su 100 di valore di mercato anticipa, per esempio, 60 o 50 e, se il titolo è di Stato, 80 o 90. Gli scarti sono calcolati su base storica e il relatore ne ricava che occorre esercitare sempre il legittimo dubbio.
+
 ## La governance bancaria: inquadramento generale
+
+Per il relatore le funzioni di controllo, e tra queste il risk management, sono un elemento centrale del fare banca moderna. La banca, impresa speciale descritta nel [[GDB 01 Attivita bancaria|capitolo sull'attività bancaria]], opera in forza di un'autorizzazione, la licenza, che può essere ritirata se la banca non dimostra di rispettare le regole definite dall'autorità di vigilanza.
 
 ### I portatori di interesse della banca
 
@@ -54,7 +62,13 @@ Il consiglio di amministrazione deve dimostrare di comprendere il reale rischio 
 
 Il relatore lega la governance all'importanza di una sana e prudente gestione e la definisce come «l'insieme dei principi, delle regole e delle procedure che riguardano la gestione e il governo di una società, di un'istituzione, di un fenomeno collettivo».
 
+Il relatore spiega l'esigenza di un governo sano con la tutela dei diversi portatori di interesse, i cui interessi possono entrare in conflitto. Porta l'esempio di un amministratore delegato che è anche il maggiore azionista: potrebbe avere interesse a distribuire dividendi in misura eccessiva, con un guadagno per sé ma a rischio della solidità patrimoniale della banca, per la quale sono previsti valori minimi da rispettare. Ne potrebbero derivare problemi con l'autorità di vigilanza e con chi ha sottoscritto le emissioni di debito della banca, che potrebbe dubitare del rimborso. Il governo di una banca richiede perciò pesi e contrappesi.
+
 Cherry Bank ha, secondo il relatore, un sistema di governo tradizionale, cioè il modello tradizionale di amministrazione e controllo. Comprende un organo con funzione di supervisione strategica, un organo di controllo e un organo di gestione; a questi si affiancano i comitati endoconsiliari e i comitati direzionali, le funzioni di controllo aziendali, le funzioni di supporto e le unità di business. Il [[GDB 07 Corporate governance e controlli interni|capitolo sulla corporate governance e sul sistema dei controlli interni]] tratta gli organi, i comitati interni al consiglio, le funzioni di controllo e i modelli di amministrazione e controllo, tra cui il tradizionale.
+
+Per il relatore il livello e la chiarezza della documentazione scritta sono direttamente proporzionali alla solidità e alla maturità di un'azienda. Chi entra in un'azienda con un ruolo specializzato, per esempio quello di gestore del rischio, deve poterne capire esattamente la funzione, e chi coordina molte persone specializzate deve scrivere ciò che ciascuna deve fare, perché non si può procedere per passaparola. Le regole interne scritte (i protocolli) e il manuale operativo sono trattati nel [[GDB 07 Corporate governance e controlli interni|capitolo sulla corporate governance e sul sistema dei controlli interni]].
+
+Per il relatore, in un'ispezione, un modo per capire un'azienda è leggere ciò che riportano le carte: i bilanci e i verbali, tra cui quelli dei comitati, per esempio il comitato crediti. Questa documentazione è fondamentale, perché diventa una forma di autotutela nei confronti di chi vigila. Per un'operazione specifica, nelle verbalizzazioni va tracciato che c'è stato un dibattito, chi si opponeva, chi ha chiesto spiegazioni e chi ha messo in discussione l'operazione. Va scritto perché chi arriva a distanza di anni legge quelle carte e da esse capisce l'accaduto. Chi legge interpreta le parole, che non coincidono necessariamente con i fatti: possono essere travisate se chi scrive non presta attenzione, e la verbalizzazione è perciò un'attività delicata. La vigilanza ispettiva è trattata nel [[GDB 06 Regolamentazione e vigilanza bancaria|capitolo sulla regolamentazione e vigilanza bancaria]].
 
 ### Le «regole del gioco»: Basilea 2
 
@@ -85,9 +99,15 @@ Per la pianificazione e la gestione delle decisioni d'impresa il relatore indica
 - la gestione attenta del rischio è un fattore competitivo;
 - il prezzo è in funzione del rischio: è possibile massimizzare i profitti in funzione delle scelte di investimento e del relativo rischio.
 
+Per il relatore un rischio che si sa misurare e quantificare si può assicurare oppure trasferire.
+
+Per il relatore chi gestisce il rischio, come ogni funzione di controllo, deve confrontarsi con l'eterogeneità delle attività della banca: il fronte commerciale si porta dietro un supporto organizzativo, normativo e informatico, che si dà per scontato ma è una difficoltà. Le forme del credito hanno caratteristiche di rischio diverse. Il finanziamento ad ammortamento a un'impresa, con tasso e piano di rientro definiti, avviene in un mercato competitivo: le grandi banche praticano di norma prezzi più bassi, ma sono molto più lente nel finanziare. Nella finanza specializzata, cioè nelle operazioni di project finance e di acquisition finance, Cherry Bank opera soprattutto nell'acquisition finance: partecipa in pool con altre banche al riassetto della struttura partecipativa di una società e finanzia un veicolo societario che permette di acquisire o fondere altre società. Di norma il rimborso avviene in parte con l'ammortamento e per il 50-80% in un'unica soluzione (bullet) dopo cinque-otto anni. Poiché la banca rientra della maggior parte del capitale solo a distanza di anni, si pone un rischio di rifinanziamento e i rendimenti iniziano a salire.
+
+Il relatore aggiunge che per le imprese in crisi, che si cerca di salvare ripristinandone il funzionamento, la valutazione passa meno dai numeri di bilancio che dalla sostenibilità del business plan, con analisi e stress test per stabilire se siano finanziabili, e che il rendimento sale ancora per la maggiore incertezza che la banca assume.
+
 ## I dati: velocità e comprensione dei fenomeni
 
-Secondo il relatore, per essere competitivi in un mondo che cambia rapidamente è necessario investire in tecnologia come fattore abilitante. Gli obiettivi indicati sono semplificare e sintetizzare la complessità informativa, ridurre i tempi nella raccolta e nell'elaborazione delle informazioni e organizzare i dati per facilitare la creazione di nuovi modelli.
+Secondo il relatore, per essere competitivi in un mondo che cambia rapidamente è necessario investire in tecnologia come fattore abilitante. Gli obiettivi indicati sono semplificare e sintetizzare la complessità informativa, ridurre i tempi nella raccolta e nell'elaborazione delle informazioni e organizzare i dati per facilitare la creazione di nuovi modelli. Il relatore ritiene che si debba automatizzare il più possibile, in modo che la tecnologia e le macchine lavorino per le persone. Sulla gestione dei dati esiste anche una normativa di vigilanza.
 
 Nella gestione del rischio in banca il relatore ritiene fondamentale mantenere disciplina e ordine nel dato e, normativa permettendo, osare nell'utilizzo di informazioni non tipicamente bancarie o finanziarie per profilare il rischio delle controparti.
 

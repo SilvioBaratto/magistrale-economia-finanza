@@ -1,0 +1,255 @@
+{
+  "appello": 8,
+  "punti_totali": 30,
+  "domande": [
+    {
+      "id": "A.1",
+      "unita": [
+        "U07"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 03",
+          "sezione": "I canali distributivi"
+        },
+        {
+          "nota": "GDB 03",
+          "sezione": "I profili organizzativi"
+        },
+        {
+          "nota": "GDB 03",
+          "sezione": "La filiale generalista"
+        },
+        {
+          "nota": "GDB 03",
+          "sezione": "I costi del canale fisico e del canale digitale"
+        },
+        {
+          "nota": "GDB 03",
+          "sezione": "Fattori critici e fattori strategici"
+        }
+      ],
+      "chiave": [
+        {
+          "tipo": "testo",
+          "etichetta": "ragionamento atteso, nell'ordine delle consegne",
+          "valore": "Nucleo: online una transazione e l'acquisizione di un cliente costano meno perché il digitale ha prevalenza di costi variabili e di IT e la filiale di costi fissi (affitto, personale, sicurezza), e perché l'onboarding con video-riconoscimento è paperless e instant, con minore abbandono; ma non basta a chiudere tutte le filiali: nel retail la rete resta il canale principale per il rapporto personale, soprattutto negli investimenti e nei finanziamenti, gli affluent con mutui e investimenti richiedono il contatto umano per chiudere il contratto e gli anziani dei piccoli centri si spostano poco; la seconda misura va respinta perché il prezzo è facilmente imitabile e una competizione indistinta sul prezzo innesca una spirale al ribasso che erode i margini (volumi alti, margini unitari bassi); in filiale il tempo passa dallo sportello alla consulenza commerciale; la Direzione Retail dà la direzione strategica e il supporto, le banche del territorio gestiscono le relazioni di clientela. Passo oltre: canale fisico e digitale non sono in alternativa (modello distributivo e digitalizzazione sono due dei sette fattori strategici); la tabella dei costi non ha fonte né data e serve per la direzione della differenza, non per le cifre."
+        },
+        {
+          "tipo": "esito",
+          "valore": "no",
+          "etichetta": "il consiglio approva la prima misura, la chiusura di tutte le filiali (si o no)"
+        },
+        {
+          "tipo": "esito",
+          "valore": "no",
+          "etichetta": "il consiglio approva la seconda misura, i prezzi più bassi di ogni altra banca per tutti i clienti (si o no)"
+        }
+      ]
+    },
+    {
+      "id": "A.2",
+      "unita": [
+        "U17",
+        "U18"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 08",
+          "sezione": "Lo stato patrimoniale"
+        },
+        {
+          "nota": "GDB 08",
+          "sezione": "Il prospetto delle variazioni di patrimonio netto"
+        },
+        {
+          "nota": "GDB 08",
+          "sezione": "La parte E: informazioni sui rischi"
+        },
+        {
+          "nota": "GDB 08",
+          "sezione": "Il calcolo di accantonamenti e svalutazioni"
+        },
+        {
+          "nota": "GDB 08",
+          "sezione": "I tre stadi di qualità del credito"
+        },
+        {
+          "nota": "GDB 08",
+          "sezione": "Il conto economico"
+        }
+      ],
+      "chiave": [
+        {
+          "tipo": "numero",
+          "valore": 120,
+          "tolleranza": 1,
+          "etichetta": "crescita del patrimonio netto fra T0 e T1 (milioni di euro)"
+        },
+        {
+          "tipo": "numero",
+          "valore": 90,
+          "tolleranza": 1,
+          "etichetta": "parte della crescita dovuta alle riserve da valutazione (milioni di euro)"
+        },
+        {
+          "tipo": "esito",
+          "valore": "no",
+          "etichetta": "il comitato accoglie la sintesi così com'è (si o no)"
+        },
+        {
+          "tipo": "testo",
+          "etichetta": "fondi per rischi e oneri, avviamento e parte E",
+          "valore": "Fondi per rischi e oneri (da 40 a 150): accolgono gli accantonamenti per oneri attesi, per esempio un contenzioso; l'importo dipende dalle politiche di valutazione e dalla verifica della società di revisione e può non coprire l'intero contenzioso, quindi si legge la nota integrativa che descrive i contenziosi in corso. Avviamento (350, il 21% del patrimonio netto del T1): non si ammortizza, è soggetto soltanto alla verifica di perdita di valore; se rilevante e iscritto per anni richiede attenzione. Parte E della nota integrativa (informazioni sui rischi e sulle relative politiche di copertura): politiche di gestione e copertura, derivati, rischio di mercato (tasso di interesse, prezzo, cambio), di liquidità, operativi e di credito. Passo oltre: le note non danno soglie oltre le quali fondi o avviamento sono eccessivi, la lettura serve ad approfondire; a parità di stime la perdita attesa di X passerebbe da 0,57 a 0,98 se entrasse nello stadio 2."
+        },
+        {
+          "tipo": "numero",
+          "valore": 3.18,
+          "tolleranza": 0.01,
+          "etichetta": "perdita attesa complessiva dei due finanziamenti (milioni di euro, due decimali)"
+        },
+        {
+          "tipo": "esito",
+          "valore": "130",
+          "etichetta": "numero della voce del conto economico in cui confluisce la rettifica"
+        }
+      ]
+    },
+    {
+      "id": "T.1",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 01",
+          "sezione": "Le SIM"
+        },
+        {
+          "nota": "GDB 01",
+          "sezione": "Le SGR e la gestione collettiva del risparmio"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U14",
+        "U05"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 06",
+          "sezione": "La vigilanza protettiva: i sistemi di garanzia dei depositanti"
+        },
+        {
+          "nota": "GDB 02",
+          "sezione": "Le obbligazioni"
+        },
+        {
+          "nota": "GDB 02",
+          "sezione": "I prodotti della raccolta bancaria"
+        },
+        {
+          "nota": "GDB 02",
+          "sezione": "I depositi"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U09"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 04",
+          "sezione": "Il percorso evolutivo dei modelli di corporate banking"
+        },
+        {
+          "nota": "GDB 04",
+          "sezione": "Retail banking e corporate banking a confronto"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 05",
+          "sezione": "Prodotti e servizi"
+        },
+        {
+          "nota": "GDB 05",
+          "sezione": "Gli operatori per categoria"
+        },
+        {
+          "nota": "GDB 05",
+          "sezione": "Le qualità ritenute importanti dai private banker"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U16",
+        "U15"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 07",
+          "sezione": "Il quadro normativo"
+        },
+        {
+          "nota": "GDB 07",
+          "sezione": "Il sistema dei controlli interni nelle imprese non finanziarie"
+        },
+        {
+          "nota": "GDB 07",
+          "sezione": "L'organigramma dei livelli di controllo"
+        },
+        {
+          "nota": "GDB 07",
+          "sezione": "La piramide dei controlli"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    }
+  ]
+}

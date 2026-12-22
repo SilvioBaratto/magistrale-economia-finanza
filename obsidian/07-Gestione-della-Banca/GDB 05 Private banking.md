@@ -27,6 +27,8 @@ Il capitolo segue il [[GDB 04 Corporate banking|capitolo sul corporate banking]]
 
 La soglia di riferimento è un patrimonio finanziario pari ad almeno un milione di dollari (o un milione di euro).
 
+La soglia ha valore convenzionale: conta soprattutto la complessità dei bisogni, più che l'ammontare del patrimonio. Il valore aggiunto non sta nel prodotto ma nella consulenza personalizzata, e l'oggetto del servizio è il cliente nella sua interezza; il private banker coordina figure diverse, come fiscalisti, avvocati, notai e advisor finanziari. Una famiglia imprenditoriale che vende la propria azienda, per esempio, richiede la pianificazione della liquidità ottenuta, la valutazione fiscale, la protezione dai rischi legali, il passaggio generazionale e, in alcuni casi, un family office.
+
 ### La piramide della ricchezza
 
 La clientela si distribuisce su cinque livelli di patrimonio, che la piramide della ricchezza dispone dalla base al vertice (Figura 1):
@@ -39,6 +41,8 @@ La clientela si distribuisce su cinque livelli di patrimonio, che la piramide de
 
 La fascia della clientela private comprende gli HNWI, i VHNWI e gli UHNWI. La soglia inferiore di queste tre fasce, 1 milione di dollari, è quella indicata per l'area d'affari nell'inquadramento.
 
+Salendo nella piramide cambia il tipo di servizio: per i patrimoni più grandi la gestione è patrimoniale in senso ampio e comprende anche investimenti diretti, immobili di pregio e opere d'arte. I clienti delle fasce alte sono meno numerosi, ma generano quote significative dei margini complessivi, in ragione dei servizi che richiedono.
+
 La piramide è un adattamento da PricewaterhouseCoopers (PwC), Global Private Banking/Wealth Management Survey 2007: il dato è del 2007. I segmenti mass market e affluent sono trattati nel [[GDB 03 Retail banking|capitolo sul retail banking]], che esprime le soglie in euro; la piramide le esprime in dollari.
 
 ![](assets/gdb-05/fig01.png)
@@ -49,11 +53,11 @@ La piramide è un adattamento da PricewaterhouseCoopers (PwC), Global Private Ba
 
 ### Dalle banche svizzere al modello anglosassone
 
-Il private banking ha origine presso le banche svizzere, favorite da specifici fattori ambientali, tra cui fiscalità, neutralità e segreto bancario, con un focus sull'asset management. Si sviluppa poi nel contesto anglosassone, dove l'offerta è più ampia: comprende la consulenza per investimenti non finanziari, le coperture assicurative e la gestione di problematiche legali e fiscali. Nel modello anglosassone l'attenzione si sposta dal prodotto alla complessità dei bisogni del cliente.
+Il private banking ha origine presso le banche svizzere, favorite da specifici fattori ambientali, tra cui fiscalità, neutralità e segreto bancario, con un focus sull'asset management. La riservatezza che in origine attirava la clientela in Svizzera oggi non è più garantita. Il private banking si sviluppa poi nel contesto anglosassone, dove l'offerta è più ampia: comprende la consulenza per investimenti non finanziari, le coperture assicurative e la gestione di problematiche legali e fiscali. Nel modello anglosassone l'attenzione si sposta dal prodotto alla complessità dei bisogni del cliente: il modello incentrato sull'asset management evolve verso il wealth management, costruito sulla consulenza, e dalla custodia del patrimonio si passa a una regia patrimoniale più attiva.
 
 ### Il private banking in Italia
 
-Il modello italiano è descritto da uno schema causale (Figura 2). Il punto di partenza è la celere predisposizione di unità di private banking, da cui discendono due rami. Nel primo, la carenza di professionalità consolidata produce un orientamento ai prodotti e non alla consulenza. Nel secondo, la necessità di far fronte agli investimenti produce l'obiettivo di incrementare i volumi, con soglie di accesso al servizio inferiori alle soglie minime per la personalizzazione. Entrambi i rami portano allo svilimento del servizio, limitato al solo asset management. Il fenomeno è diffuso anche a livello internazionale.
+Il modello italiano è descritto da uno schema causale (Figura 2). Il punto di partenza è la celere predisposizione di unità di private banking, da cui discendono due rami. Nel primo, la carenza di professionalità consolidata produce un orientamento ai prodotti e non alla consulenza. Nel secondo, la necessità di far fronte agli investimenti produce l'obiettivo di incrementare i volumi, con soglie di accesso al servizio inferiori alle soglie minime per la personalizzazione. Entrambi i rami portano allo svilimento del servizio, limitato al solo asset management. Il fenomeno è diffuso anche a livello internazionale. Con le soglie di accesso abbassate, il servizio è risultato poco differenziato da quello per la clientela affluent, soprattutto nella fascia più bassa del private, con una perdita di credibilità del modello.
 
 ![](assets/gdb-05/fig02.png)
 
@@ -70,11 +74,21 @@ Il modello di offerta combina quattro elementi:
 3. il grado di personalizzazione dell'offerta;
 4. il modello organizzativo adottato per la gestione delle relazioni di clientela e l'erogazione dei servizi.
 
+Il target di clientela è la prima scelta strategica e non si esaurisce in un patrimonio minimo: la banca decide su quale parte della piramide concentrarsi, e la scelta cambia il modello di offerta. Per gli HNWI l'offerta può comprendere portafogli gestiti, consulenza assicurativa e fondi alternativi semi liquidi; per gli UHNWI occorrono strutture di trust internazionali, pianificazione fiscale transfrontaliera e advisory sulle operazioni di fusione e acquisizione. La scelta è strutturale, non commerciale.
+
+Una gamma di servizi più ampia accresce il valore aggiunto, ma anche la complessità organizzativa. Lo **share of wallet** è la percentuale del patrimonio totale del cliente che la banca gestisce.
+
+La personalizzazione va dai portafogli a personalizzazione limitata fino alle strutture giuridiche dedicate al patrimonio del cliente, e con la complessità aumenta la marginalità. Il modello organizzativo determina la velocità decisionale, la flessibilità dell'offerta e la capacità di attrarre private banker di alto livello.
+
 Le combinazioni di questi elementi sono riconducibili a tre modelli:
 
 - il **private banking «tradizionale»**, incentrato sull'asset management;
 - il **wealth management**, un'offerta personalizzata riferita all'intero patrimonio del cliente;
 - il **family office**, un'offerta personalizzata di consulenza ad alto valore aggiunto a tutti i componenti della famiglia, per un patrimonio molto elevato e diversificato.
+
+Il private banking tradizionale si rivolge in prevalenza a HNWI, con servizi per lo più finanziari, personalizzazione media e di norma un'unità private interna. Il wealth management estende la gestione all'azienda, agli immobili, alla successione e alla pianificazione fiscale, con personalizzazione piuttosto alta. Il family office offre una consulenza multidisciplinare, in cui la banca è uno solo degli attori.
+
+La scelta del modello non è neutrale: incide su costi, marginalità, rischio reputazionale, posizionamento competitivo e competenze dei private banker. Il modello tradizionale genera ricavi prevalentemente commissionali e abbastanza stabili, il wealth management aumenta lo share of wallet, il family office crea relazioni stabili e di lungo periodo con costi fissi molto elevati.
 
 ### Il profilo dei bisogni dei clienti
 
@@ -82,9 +96,11 @@ Il processo con cui si affrontano i bisogni dei clienti private ha quattro passi
 
 L'analisi del primo passo riguarda quattro tipi di esigenze: le esigenze primarie, quelle di previdenza e sicurezza, quelle di appartenenza e stima e quelle di autorealizzazione.
 
+Le esigenze primarie permangono anche per i clienti più ricchi, che hanno bisogno di liquidità e stabilità: il private banker verifica la sostenibilità della spesa e l'equilibrio tra attività liquide e illiquide e, se il patrimonio è concentrato nell'azienda, la prima esigenza è la diversificazione. Le esigenze di previdenza e sicurezza riguardano la protezione del patrimonio e le coperture assicurative; quelle di appartenenza e stima, il patrimonio come strumento di riconoscimento sociale; quelle di autorealizzazione, il desiderio di lasciare un'eredità strutturata e di investire in progetti ad alto impatto sociale. Per proporre le soluzioni il private banker chiarisce obiettivi, orizzonte temporale, tolleranza al rischio e vincoli fiscali.
+
 ### Prodotti e servizi
 
-L'offerta comprende tre voci: i prodotti e servizi finanziari, i prodotti e servizi non finanziari e il family office. Questi ultimi comprendono la consulenza immobiliare, la consulenza legale e fiscale e l'art banking. Il family office, già indicato tra i tre modelli di offerta, ha due forme: il single family office e il multi family office.
+L'offerta comprende tre voci: i prodotti e servizi finanziari, i prodotti e servizi non finanziari e il family office. Questi ultimi comprendono la consulenza immobiliare, la consulenza legale e fiscale e l'art banking. Il family office, già indicato tra i tre modelli di offerta, ha due forme: il single family office, dedicato a una singola famiglia, e il multi family office, che serve più famiglie.
 
 ## Lo scenario competitivo
 
@@ -95,6 +111,12 @@ Lo scenario competitivo del private banking e del wealth management si descrive 
 | Ricavi | Commissioni elevate e stabili | Pressioni concorrenziali; ancora elevata dipendenza dall'andamento dei mercati finanziari; maggiore flessibilità derivante da scelte di open architecture |
 | Rischi | Rischio ridotto; ridotte necessità di capitale allocato | Elevato rischio operativo; elevato rischio di non conformità (compliance risk); aumento del rischio reputazionale; aumento del capitale allocato |
 | Costi | Struttura dei costi distributivi snella | Aumento dei costi del personale e dell'information technology (IT) |
+
+Un tempo i ricavi derivavano da commissioni di gestione elevate, applicate a una clientela poco sensibile alla trasparenza dei costi, in un mercato con poca concorrenza. Oggi la concorrenza viene anche da boutique finanziarie indipendenti, robo advisor, fintech del wealth management e banche estere, e le commissioni medie, e con esse la marginalità, si riducono. Poiché i ricavi dipendono dalle masse gestite, se i mercati scendono le commissioni calano.
+
+L'open architecture è l'accesso a prodotti di case terze: dà maggiore flessibilità nell'offerta e riduce il conflitto di interessi percepito dal cliente, perché vi sono meno incentivi legati ai prodotti propri, ma comprime il margine, perché la banca guadagnerebbe di più offrendo prodotti propri.
+
+Il capitale allocato aumenta perché, con l'evoluzione regolamentare, anche il wealth management richiede capitale a copertura dei rischi operativo, legale e reputazionale. I costi del personale crescono perché i private banker competenti sono molto richiesti e pagati anche con remunerazioni variabili legate alle masse portate in banca.
 
 Il rischio di non conformità è trattato nel [[GDB 07 Corporate governance e controlli interni|capitolo sulla corporate governance e sul sistema dei controlli interni]].
 
@@ -110,13 +132,19 @@ Il modello organizzativo è il quarto degli elementi che compongono il modello d
 
 Nel primo modello il private banking è un'unità interna alla banca. Nell'organigramma la direzione commerciale ha tre rami. Il primo è la Direzione Marketing, con sotto Retail e Corporate. Il secondo è il Coordinamento Rete, con le Aree e, sotto di esse, le Filiali. Il terzo è l'Unità Private Banking, con sotto Marketing Private e Filiali Private.
 
+Poiché l'unità private è una componente dell'architettura commerciale, rientra nella logica commerciale complessiva e può subire pressioni simili a quelle del retail: gli obiettivi di collocamento dei prodotti del gruppo, per esempio, possono influenzare l'offerta al cliente private. I clienti private possono essere intercettati da una filiale retail e indirizzati all'unità quando il patrimonio supera un certo livello, il che favorisce il cross selling ma genera conflitti sull'assegnazione del cliente. Il modello ha costi minori e si integra con la rete retail e corporate, ma ha una specializzazione scarsa e difficoltà ad attrarre private banker di alto livello, che preferiscono strutture autonome.
+
 ### La business unit
 
 Nel modello della BU la direzione generale ha tre divisioni in parallelo: la Divisione Retail, la Divisione Private e la Divisione Corporate.
 
+La business unit è una divisione della banca, non una società separata, con governance, conto economico, obiettivo strategico e management specializzato propri: dispone di leve strategiche autonome sui prodotti e si colloca in posizione intermedia tra l'unità interna e l'entità giuridica autonoma. La strategia della banca ne fissa gli obiettivi e la divisione decide come raggiungerli. Il conto economico proprio dà indicatori dedicati, come ROE, ROA e cost/income, su cui è valutato il responsabile della divisione, e quindi una maggiore accountability. Il modello ha maggiore focalizzazione strategica, personale più specializzato e maggiore attrattività per private banker di livello, ma costi più alti e la necessità di coordinamento con le altre business unit, in particolare con il Corporate and Investment Banking (CIB).
+
 ### L'entità giuridica autonoma
 
 Nel terzo modello la holding del gruppo bancario ha cinque entità figlie: la banca commerciale, la società di gestione del risparmio (SGR), la Private Bank, la società di leasing ed eventuali altre società. La SGR è trattata nel [[GDB 01 Attivita bancaria|capitolo sull'attività bancaria]].
+
+Il modello è il più evoluto e raggiunge il massimo livello di specializzazione: è una società giuridicamente distinta, appartenente a un gruppo bancario, con governance e consiglio di amministrazione propri, bilancio autonomo (che rientra nel consolidato di gruppo), brand spesso distinto e strategia propria, una banca nella banca. Con un capitale allocato specifico e un conto economico autonomo, la holding esercita una pressione maggiore sulla redditività, e la società non può contare automaticamente sulle sinergie con il gruppo. Il modello ha un brand forte e nessuna interferenza con le logiche retail, ma costi elevati, maggiore esposizione al rischio reputazionale, minori economie di scala rispetto alla banca universale e ingenti investimenti in IT e compliance.
 
 ### Il confronto tra i modelli
 
@@ -151,9 +179,13 @@ I punti del profilo cadono verso uomo, verso maturo, verso cultura elevata e ver
 
 **Figura 4** — Profilo del cliente private, ricostruito in forma qualitativa: sei coppie di attributi su una scala (+, ++, +++) senza unità e senza legenda. Fonte: AIPB, indagine sulla clientela private in Italia, anno non indicato.
 
+La prevalenza maschile riflette la composizione storica della clientela, formata in larga parte da imprenditori e professionisti, e sta cambiando con i passaggi generazionali: cresce il ruolo femminile nella gestione dei patrimoni delle famiglie imprenditoriali e gli eredi pesano di più nelle decisioni, per cui il private banker deve adattare linguaggio, consulenza e relazione a una clientela più diversificata.
+
+Cultura e competenza tecnica sono distinte: un cliente di profilo imprenditoriale ha in genere una cultura elevata e chiede un confronto tecnico, ma può essere meno competente nella costruzione di portafogli diversificati e su strumenti complessi, come gli hedge fund e gli strumenti strutturati. Il private banker è il consulente e non si sostituisce all'imprenditore. Il profilo orienta l'offerta: un cliente maturo e orientato alla conservazione del capitale richiede strumenti di protezione e asset reali.
+
 ### Il profilo sociodemografico
 
-I dati sul profilo sociodemografico del cliente private, rappresentati in tre grafici (Figura 5), sono riportati dalla docente senza indicazione di fonte né di data.
+I dati sul profilo sociodemografico del cliente private, rappresentati in tre grafici (Figura 5), sono privi di indicazione di fonte e di data.
 
 Gli asset si distribuiscono per fasce di età in questo modo: fino a 44 anni il 14%, da 45 a 54 anni il 18%, da 55 a 64 anni il 23%, oltre 64 anni il 45%.
 
@@ -163,7 +195,7 @@ Per quota dei volumi, le professioni si distribuiscono così: imprenditori 39%, 
 
 ![](assets/gdb-05/fig05.png)
 
-**Figura 5** — Profilo sociodemografico del cliente private, in tre pannelli: (a) distribuzione dell'asset per fasce di età; (b) patrimonio medio per professione, con l'età media di ogni professione nella colonna a destra e unità di misura non indicata; (c) volumi per professione. Dati riportati dalla docente, senza indicazione di fonte né di data.
+**Figura 5** — Profilo sociodemografico del cliente private, in tre pannelli: (a) distribuzione dell'asset per fasce di età; (b) patrimonio medio per professione, con l'età media di ogni professione nella colonna a destra e unità di misura non indicata; (c) volumi per professione. Dati privi di indicazione di fonte e di data.
 
 ## Il private banker
 
@@ -211,7 +243,9 @@ Il valore del portafoglio clienti è fino a 30 milioni per il 33%, da 30,1 a 110
 
 I fattori di successo strategici formano una catena (Figura 10). Un'efficace segmentazione della clientela conduce a un'effettiva comprensione delle esigenze complessive del cliente, e questa a un'offerta articolata di prodotti e servizi. L'offerta articolata porta a sua volta a due risultati: una maggiore fidelizzazione (retention) del cliente e un incremento dello share of wallet. La segmentazione della clientela è trattata nel [[GDB 03 Retail banking|capitolo sul retail banking]].
 
-La figura riporta anche quattro elementi: educazione finanziaria, variabili socio-demografiche, livello di fidelizzazione e stile comportamentale.
+L'efficace segmentazione non coincide con la suddivisione per patrimonio: considera educazione finanziaria, variabili socio-demografiche, livello di fidelizzazione e stile comportamentale. A parità di patrimonio, per esempio, un imprenditore può essere molto aggressivo e un libero professionista più prudente, e gli eredi di grandi patrimoni possono essere poco competenti: trattarli allo stesso modo sarebbe un errore strategico.
+
+La comprensione delle esigenze richiede di conoscere il patrimonio finanziario e reale, le partecipazioni in aziende, le dinamiche familiari e gli obiettivi di vita. L'offerta articolata è una combinazione modulare di prodotti e servizi finanziari e non finanziari costruita attorno al cliente, non un catalogo.
 
 ![](assets/gdb-05/fig10.png)
 
@@ -251,7 +285,7 @@ Le quote più basse riguardano l'abilità nel valorizzare il modello di servizio
 
 ## Il confronto tra UniCredit PB, Fideuram ISPB e UBS Wealth Management
 
-Il confronto riguarda tre operatori, uno per ciascuna delle tre categorie: UniCredit PB, banca universale; Fideuram ISPB, rete o modello misto; UBS Wealth Management, banca specializzata globale. È riportato dalla docente, senza indicazione di fonte né di data. Anche punto di forza, rischio principale e posizionamento competitivo sono valutazioni riportate dalla docente.
+Il confronto riguarda tre operatori, uno per ciascuna delle tre categorie: UniCredit PB, banca universale; Fideuram ISPB, rete o modello misto; UBS Wealth Management, banca specializzata globale. Il confronto è privo di indicazione di fonte e di data. Anche punto di forza, rischio principale e posizionamento competitivo sono valutazioni prive di fonte.
 
 | Aspetto | UniCredit PB | Fideuram ISPB | UBS Wealth Management |
 |---|---|---|---|

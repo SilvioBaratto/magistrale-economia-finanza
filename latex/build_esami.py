@@ -335,6 +335,7 @@ _ECONOMETRIA = config_for_disclaimer("econometria")
 _ECONOMETRIA_EXERCISES = config_for_disclaimer("econometria/esercitazioni")
 _FINANZA_STRATEGICA = config_for_disclaimer("finanza-strategica")
 _RISCHIO_ASSICURAZIONI = config_for_disclaimer("economia-rischio-assicurazioni")
+_GESTIONE_BANCA = config_for_disclaimer("gestione-della-banca")
 _ENTRY_TEST = config_of("test-ingresso")
 
 COURSES = {c.slug: c for c in (
@@ -447,6 +448,49 @@ COURSES = {c.slug: c for c in (
                 disclaimer=(
                     "Soluzioni degli appelli simulati, preparate a fini di studio. Non sono soluzioni "
                     "ufficiali del docente."
+                ),
+                chapter_label="Appello simulato",
+            ),
+        ),
+    ),
+    Course(
+        slug="gestione-della-banca",
+        pattern="GDB_*.md",
+        coursecode=_GESTIONE_BANCA.codice,
+        disclaimer=(
+            f"Traccia d’esame di {_GESTIONE_BANCA.nome} ({_GESTIONE_BANCA.codice}, "
+            f"prof.ssa {_GESTIONE_BANCA.docente}) simulata a fini di studio, senza risposte. "
+            "Non è una traccia ufficiale della docente."
+        ),
+        subtitle="Traccia d’esame simulata, senza risposte",
+        volume=None,
+        volume_title="",
+        volume_subtitle="",
+        parts=False,
+        question_re=r'kind="question"',
+        unit="appelli",
+        dated=False,
+        volumes=(
+            Volume(
+                stem="GDB_Esame_Simulato_Completo",
+                pattern="GDB_Esame_Simulato_*.md",
+                title="Gestione della Banca — appelli simulati",
+                subtitle="Tracce complete, senza risposte",
+                disclaimer=(
+                    "Appelli simulati costruiti a fini di studio sul modello delle istruzioni "
+                    f"d’esame e sui contenuti del corso ({_GESTIONE_BANCA.codice}, prof.ssa "
+                    f"{_GESTIONE_BANCA.docente}). Non sono tracce ufficiali della docente."
+                ),
+                chapter_label="Appello simulato",
+            ),
+            Volume(
+                stem="GDB_Soluzioni_Simulato_Completo",
+                pattern="GDB_Soluzioni_Simulato_*.md",
+                title="Gestione della Banca — soluzioni degli appelli simulati",
+                subtitle="Chiave del test e risposte ragionate alle domande aperte",
+                disclaimer=(
+                    "Soluzioni degli appelli simulati, preparate a fini di studio. Non sono "
+                    "soluzioni ufficiali della docente."
                 ),
                 chapter_label="Appello simulato",
             ),

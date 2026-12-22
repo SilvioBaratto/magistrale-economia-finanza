@@ -5,6 +5,7 @@ fonte: Audio/gestione_della_banca/gestione_della_banca_2026-03-20.txt
 tipo: appunti-lezione
 tags: [appunti, gestione-della-banca]
 revisione: trascrizione gpt-transcribe ripulita, fedele al parlato
+integrato: 2026-12-22
 ---
 
 # Il risk management in banca con il Chief Risk Officer di Cherry Bank

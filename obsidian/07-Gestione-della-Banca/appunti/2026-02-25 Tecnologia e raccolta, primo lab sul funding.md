@@ -5,6 +5,7 @@ fonte: Audio/gestione_della_banca/gestione_della_banca_2026-02-25.txt
 tipo: appunti-lezione
 tags: [appunti, gestione-della-banca]
 revisione: trascrizione gpt-transcribe ripulita, fedele al parlato
+integrato: 2026-12-22
 ---
 
 # Tecnologia e raccolta, primo lab sul funding

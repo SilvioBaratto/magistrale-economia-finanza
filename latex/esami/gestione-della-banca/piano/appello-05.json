@@ -1,0 +1,180 @@
+{
+  "appello": 5,
+  "punti_totali": 30,
+  "domande": [
+    {
+      "id": "A.1",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 04",
+          "sezione": "Il modello divisionale"
+        },
+        {
+          "nota": "GDB 04",
+          "sezione": "La Divisione Corporate"
+        },
+        {
+          "nota": "GDB 04",
+          "sezione": "La struttura organizzativa del corporate banking"
+        }
+      ],
+      "chiave": {
+        "tipo": "testo",
+        "valore": "Nucleo: il modello divisionale divide per area geografica, per prodotti o per segmenti; clientela eterogenea (gruppo multinazionale contro media impresa familiare) quindi criterio principale per segmenti, con la divisione geografica difendibile se motivata dalla prossimità ai distretti; rischio: asimmetrie informative, silos, serve un forte coordinamento centrale; non fondere Commerciale e Crediti, separate per evitare conflitti di interesse e garantire l'indipendenza valutativa (la prima spinge a concludere, la seconda valuta rischio, politiche del credito e assorbimento di capitale); la Divisione Corporate è una business unit con obiettivi di redditività, conto economico proprio e valutazione autonoma di performance e rischio. Passo oltre: i tempi lunghi indicano un coordinamento carente, si coordinano le due direzioni senza fonderle; i criteri non si escludono (Coordinamenti territoriali nella Direzione Commerciale)."
+      }
+    },
+    {
+      "id": "A.2",
+      "unita": [
+        "U19"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 09",
+          "sezione": "I canali di raccolta"
+        },
+        {
+          "nota": "GDB 09",
+          "sezione": "Il secondo driver: la liquidità"
+        },
+        {
+          "nota": "GDB 09",
+          "sezione": "Coefficienti minimi e responsabilità"
+        },
+        {
+          "nota": "GDB 09",
+          "sezione": "La liquidità come materia prima"
+        },
+        {
+          "nota": "GDB 09",
+          "sezione": "Il terzo driver: la redditività corretta per il rischio"
+        },
+        {
+          "nota": "GDB 01",
+          "sezione": "La trasformazione delle scadenze"
+        },
+        {
+          "nota": "GDB 01",
+          "sezione": "I rischi della gestione"
+        }
+      ],
+      "chiave": {
+        "tipo": "testo",
+        "valore": "Nucleo: il deposito è del canale private e corporate (volumi, fidelizzazione, cross selling; rischio di concentrazione, costo più elevato) contro la rete di filiali (meno costosa, più stabile, più frazionata); 150 milioni sono il 15,00% della raccolta di 1.000 con il deposito, ritirabili alla scadenza senza preavviso; secondo il relatore un ritiro improvviso comprometterebbe gli indici di liquidità e la liquidità è il primo indice di solidità; regola: frazionare il rischio con platee ampie e corretta remunerazione, quindi accettare una parte entro un tetto; chi segue l'azienda avvisa per tempo il risk management prima che i fondi entrino. Passo oltre: la nota non dà soglie, il tetto è una policy (il relatore: 50 su 100); rifiutare tutto perde fidelizzazione e cross selling; la remunerazione non supera il rendimento dell'impiego; impieghi a lunga scadenza con fondi da uno a tre mesi aggiungono rischio di liquidità."
+      }
+    },
+    {
+      "id": "T.1",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 01",
+          "sezione": "Finanza alternativa: il crowdfunding"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 03",
+          "sezione": "Il COVID-19 e la trasformazione digitale"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 05",
+          "sezione": "I fattori strategici"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U13"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 06",
+          "sezione": "I coefficienti patrimoniali"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "Basilea 1: il requisito dell'8%"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "Il patrimonio di vigilanza"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "Basilea 3"
+        },
+        {
+          "nota": "GDB 01",
+          "sezione": "Capitale di vigilanza (CET1)"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 08",
+          "sezione": "Il prospetto della redditività complessiva"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "appello": 4,
+  "punti_totali": 30,
+  "domande": [
+    {
+      "id": "A.1",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 03",
+          "sezione": "Una banca nuova o l'aggiornamento dei sistemi"
+        },
+        {
+          "nota": "GDB 03",
+          "sezione": "Le banche tradizionali e le Big Tech"
+        },
+        {
+          "nota": "GDB 03",
+          "sezione": "I legacy systems"
+        }
+      ],
+      "chiave": {
+        "tipo": "testo",
+        "valore": "Nucleo: banca nuova (greenfield) con architettura cloud-native, flessibile e libera dai legacy, costi marginali inferiori, ma rischi di costi complessivi (integrazione con la banca madre), frammentazione del marchio e cannibalizzazione dei clienti della madre; aggiornamento dei sistemi con marchio unico, digitale integrato in una banca con presenza fisica, nessuna cannibalizzazione, ma costi molto elevati, alta complessità tecnica e tempi lunghi; il trasferimento d'ufficio con lettera standard ripete l'errore relazionale di Isybank (vissuto come espulsione e declassamento), meglio un passaggio volontario, graduale e incentivato (canone agevolato o gratuito, cashback), con lettera personalizzata del direttore di filiale, webinar e doppio binario con periodo di prova; contro le Big Tech licenza bancaria, regolamentazione, gestione del rischio, fiducia sistemica, visione del cliente più completa (e FITD), con costi di compliance elevati. Passo oltre: entrambe le strade sono difendibili e conta la scelta motivata; per il greenfield serve un posizionamento rispetto alla banca madre (nuova per target giovane e digitale con costi bassi e self service, giovane e digitale non coincidono; madre relazionale con consulenza, corporate e private banking); per l'aggiornamento si accettano tempi lunghi e si deve dire come regge il divario di agilità, che è strutturale."
+      }
+    },
+    {
+      "id": "A.2",
+      "unita": [
+        "U14"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 06",
+          "sezione": "Il requisito e l'orientamento di secondo pilastro"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "Lo SREP"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "I coefficienti patrimoniali"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "L'ICAAP"
+        }
+      ],
+      "chiave": {
+        "tipo": "testo",
+        "valore": "Nucleo: TCR iniziale 12,00% (480 su 4.000), capitale libero rispetto al minimo del 10,0% pari a 2,00 punti, cioè 80 milioni (perdita massima assorbibile a RWA invariati); dopo rettifiche di 60 patrimonio 420, TCR 10,50%, capitale libero 0,50 punti, cioè 20 milioni; il minimo non è violato (10,50% sopra 10,0%); l'11,5% del P2G non è raggiunto (mancano 40 milioni) ma il P2G non è giuridicamente vincolante, quindi nessun obbligo violato; l'affermazione del direttore è sbagliata perché un coefficiente si giudica rispetto al minimo della banca e non a una soglia unica come l'8% (cuscinetto apparente 100 milioni, vero 20). Passo oltre: per riportare il TCR al 12,0% servono 60 milioni di capitale a RWA invariati, oppure RWA da 4.000 a 3.500 (500 in meno, 12,5%) a patrimonio invariato, oppure una via mista (30 milioni di capitale e RWA a 3.750, cioè 250 in meno); le leve sono quelle dell'ICAAP (aumentare il capitale o ridurre i rischi, anche combinate); l'aumento non tocca l'attività ma richiede capitale nuovo, la riduzione degli RWA rinuncia a parte dell'attività; scelta motivata valida in entrambi i sensi; i vincoli sono verificati nel continuo."
+      }
+    },
+    {
+      "id": "T.1",
+      "unita": [
+        "U02"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 01",
+          "sezione": "La trasformazione delle scadenze"
+        },
+        {
+          "nota": "GDB 01",
+          "sezione": "I rischi della gestione"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 05",
+          "sezione": "La piramide della ricchezza"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 07",
+          "sezione": "Il Risk Appetite Framework"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U19"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 09",
+          "sezione": "Coefficienti minimi e responsabilità"
+        },
+        {
+          "nota": "GDB 09",
+          "sezione": "I tre driver fondamentali"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 10",
+          "sezione": "Le «regole del gioco»: Basilea 2"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    }
+  ]
+}

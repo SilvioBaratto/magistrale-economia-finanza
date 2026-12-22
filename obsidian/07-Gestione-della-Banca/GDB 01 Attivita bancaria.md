@@ -104,11 +104,15 @@ I rischi sono il cuore della gestione bancaria. I rischi considerati sono tre:
 - il **rischio di liquidità** riguarda l'incapacità di rimborsare i depositi a vista;
 - il **rischio di mercato** riguarda la variazione di tassi o prezzi che ha effetto sui titoli.
 
+Il rischio di mercato opera attraverso la relazione inversa tra tassi di interesse e prezzi dei titoli: se i tassi salgono, il valore dei titoli obbligazionari scende e può ridursi anche il valore delle attività in bilancio. Le banche con portafogli titoli più ampi sono più esposte. Un caso è quello della Silicon Valley Bank nel 2023, la cui crisi è legata all'esposizione ai tassi di interesse e non a un problema di credito.
+
+I tre rischi sono interconnessi: un aumento dei tassi riduce il valore dei titoli (rischio di mercato), può peggiorare la sostenibilità del debito dei clienti della banca (rischio di credito) e può provocare la corsa dei depositanti al ritiro dei depositi, il cosiddetto bank run (rischio di liquidità).
+
 ## Il bilancio bancario
 
 ### Le specificità rispetto all'impresa industriale
 
-Il bilancio di una banca si distingue da quello di un'impresa industriale per l'attivo prevalente, per la leva finanziaria e per il ciclo produttivo.
+Nell'impresa industriale il debito è un vincolo finanziario; nella banca è la materia prima dell'attività. Il bilancio di una banca si distingue da quello di un'impresa industriale per l'attivo prevalente, per la leva finanziaria e per il ciclo produttivo.
 
 | Caratteristica | Impresa industriale | Banca |
 |---|---|---|
@@ -136,7 +140,9 @@ Nella riga della leva, impresa e banca sono misurate con grandezze diverse.
 > Le due misure differiscono di 1.
 >
 
-Il valore di 10-20 volte indicato per la banca è un ordine di grandezza dell'attivo rispetto al patrimonio netto. È un esempio didattico riportato dalla docente, senza indicazione di fonte né di data.
+Il valore di 10-20 volte indicato per la banca è un ordine di grandezza dell'attivo rispetto al patrimonio netto. È un esempio didattico, senza indicazione di fonte né di data.
+
+Nella banca dell'esempio, con attivo di 1.000 e patrimonio netto di 50, una perdita pari al 5% dell'attivo, cioè 50, azzera il patrimonio netto. Un'impresa industriale con un indebitamento così elevato fallirebbe rapidamente; la banca sopravvive grazie alla fiducia nel sistema finanziario e alla regolamentazione, che disciplina questi equilibri e pone vincoli all'attività bancaria.
 
 ### La struttura patrimoniale
 
@@ -152,24 +158,30 @@ I crediti sono attività e i debiti, cioè i depositi, sono passività: la logic
 
 ### Le operazioni fuori bilancio e i servizi
 
-Le operazioni fuori bilancio (off-balance) e i servizi della banca si articolano in quattro aree:
+Le operazioni fuori bilancio (off-balance) e i servizi della banca non compaiono nello stato patrimoniale, ma hanno effetti sul conto economico, e si articolano in quattro aree:
 
 - i **crediti di firma** sono le fideiussioni e gli avalli: la banca garantisce il cliente senza esborso immediato;
 - i **servizi a commissione** comprendono la negoziazione di titoli, la gestione dei pagamenti, gli incassi e le operazioni in valuta;
-- la **bancassurance** è la distribuzione di polizze dei rami Vita e Danni tramite la rete degli sportelli;
+- la **bancassurance** è la distribuzione di polizze dei rami Vita e Danni tramite la rete degli sportelli: la produzione delle polizze è riservata dalla legge alle imprese di assicurazione, mentre le banche possono distribuirle;
 - i **servizi di custodia** comprendono l'amministrazione di titoli e le cassette di sicurezza.
 
 ## Il capitale proprio come fattore scarso
 
 ### Perché il capitale proprio è limitato
 
-Il capitale proprio è limitato perché è la risorsa più costosa e più difficile da reperire sul mercato. A questo si aggiunge il vincolo di Basilea: la banca non può crescere nell'attivo, cioè nei prestiti, se non ha abbastanza capitale per coprire i rischi. Gli accordi di Basilea sono trattati nel [[GDB 06 Regolamentazione e vigilanza bancaria|capitolo sulla regolamentazione e vigilanza bancaria]].
+Il capitale proprio è limitato perché è la risorsa più costosa e più difficile da reperire sul mercato. Il debito promette un rendimento fisso, cioè certo, e gode, a seconda del tipo di debito, di una certa priorità nel rimborso; il capitale proprio, cioè il capitale di rischio, è invece esposto per intero al rischio d'impresa. Gli azionisti sono remunerati solo dopo che gli altri sono stati soddisfatti. Per questo il costo del capitale proprio è strutturalmente maggiore del costo del debito: incorpora un premio per il rischio che remunera la maggiore esposizione al rischio d'impresa. A questo si aggiunge il vincolo di Basilea: la banca non può crescere nell'attivo, cioè nei prestiti, se non ha abbastanza capitale per coprire i rischi. Gli accordi di Basilea sono trattati nel [[GDB 06 Regolamentazione e vigilanza bancaria|capitolo sulla regolamentazione e vigilanza bancaria]].
 
-Il capitale proprio ha tre funzioni: la protezione, perché assorbe le perdite inattese; il finanziamento, perché sostiene la crescita; la segnalazione, perché indica solidità al mercato.
+Il caso di UniCredit mostra che senza un capitale adeguato la banca non può operare: nel 2017 l'erosione patrimoniale causata dai crediti deteriorati (non performing loans, NPL) ha reso necessario un aumento di capitale di 13 miliardi di euro. L'aumento non ha finanziato la crescita né nuove opportunità di business: è servito a ricostruire la base patrimoniale della banca.
+
+Il capitale proprio ha quattro funzioni: la protezione, perché assorbe le perdite inattese; il finanziamento, perché sostiene la crescita; la disciplina, perché riduce gli incentivi ad assumere rischi eccessivi; la segnalazione, perché indica solidità al mercato.
+
+La protezione fa del capitale il cuscinetto a tutela di depositanti e creditori. Nel bail-in, cioè il salvataggio interno della banca che si contrappone al bail-out, il salvataggio esterno, le perdite sono coperte prima dal capitale e poi dagli strumenti simili al capitale, privi della protezione degli altri strumenti di debito; i depositanti sono intaccati per ultimi e solo oltre una certa cifra. Senza un livello adeguato di capitale la banca è fragile, perché anche uno shock relativamente contenuto può compromettere la sua solvibilità.
+
+La disciplina deriva dal legame tra capitale e leva: con più capitale la leva finanziaria è minore, e gli azionisti, che rispondono per primi dei rischi, hanno più capitale esposto e sono meno incentivati a perseguire strategie rischiose. Il capitale può così attenuare il problema di azzardo morale (moral hazard), cioè l'incentivo ad assumere rischi eccessivi, tipico delle banche più indebitate. La segnalazione opera perché un livello elevato di capitale riduce l'incertezza percepita dagli investitori e migliora la reputazione della banca, che è strettamente legata alla fiducia.
 
 ### Capitale di vigilanza (CET1)
 
-Il CET1 (Common Equity Tier 1, capitale primario) è la componente primaria del patrimonio di vigilanza (fondi propri, own funds). Il requisito che lo riguarda lo mette in rapporto con le attività ponderate per il rischio (risk weighted assets, RWA).
+Il CET1 (Common Equity Tier 1, capitale primario) è la componente primaria e di migliore qualità del patrimonio di vigilanza (fondi propri, own funds) ed è il primo capitale che assorbe le perdite. Il requisito che lo riguarda lo mette in rapporto con le attività ponderate per il rischio (risk weighted assets, RWA).
 
 > [!abstract] Definizione
 > Il **requisito sul CET1** è la condizione per cui il rapporto tra il CET1 e gli RWA è almeno pari al 4,5% più il Buffer:
@@ -179,11 +191,15 @@ Il CET1 (Common Equity Tier 1, capitale primario) è la componente primaria del 
 > Il Buffer indica i requisiti combinati di riserva di capitale, da sommare al 4,5%.
 >
 
-Il requisito del 4,5% sugli RWA vale per il solo CET1; quello dell'8% sugli RWA vale per il patrimonio di vigilanza nel suo totale. Il capitale richiesto non è fisso: dipende dalla qualità dell'attivo, e prestiti più rischiosi richiedono più capitale proprio. Il patrimonio di vigilanza e gli RWA sono descritti nel [[GDB 06 Regolamentazione e vigilanza bancaria|capitolo sulla regolamentazione e vigilanza bancaria]].
+Il requisito del 4,5% sugli RWA vale per il solo CET1; quello dell'8% sugli RWA vale per il patrimonio di vigilanza nel suo totale. Il Buffer comprende, tra le altre, la riserva di conservazione del capitale e la riserva di capitale anticiclica, introdotte con Basilea 3 in risposta alla crisi finanziaria del 2008, quando molte banche avevano un capitale insufficiente rispetto ai rischi assunti.
+
+Il capitale richiesto non è fisso: dipende dalla qualità dell'attivo, e prestiti più rischiosi richiedono più capitale proprio. A parità di ammontare dell'attivo iscritto in bilancio, la rischiosità diversa dei singoli attivi li fa pesare diversamente negli RWA: i titoli di Stato hanno un peso molto basso o nullo, i mutui ipotecari un peso intermedio, i prestiti a imprese particolarmente rischiose un peso elevato. Con RWA pari a 100 milioni e un requisito dell'8% sul patrimonio di vigilanza, la banca deve detenere almeno 8 milioni; se gli RWA salgono a 150 milioni, il capitale richiesto sale in proporzione a 12 milioni. Il patrimonio di vigilanza e gli RWA sono descritti nel [[GDB 06 Regolamentazione e vigilanza bancaria|capitolo sulla regolamentazione e vigilanza bancaria]].
 
 ## La sfida della creazione di valore
 
-Il management deve massimizzare il ROE (return on equity) operando sotto tre vincoli simultanei. Due di essi sono la regolamentazione (minimi patrimoniali e liquidità) e il mercato (costo della provvista e competizione). Il ROE è ripreso nel [[GDB 08 Bilancio delle banche|capitolo sul bilancio delle banche]] e nel [[GDB 09 Seminario Inside the Bank|capitolo sulla banca dall'interno]].
+Il management deve massimizzare il ROE (return on equity) operando sotto tre vincoli simultanei. Due di essi sono la regolamentazione (minimi patrimoniali e liquidità) e il mercato (costo della provvista e competizione).
+
+Il ROE è il prodotto del rendimento dell'attivo (ROA, return on assets) per la leva bancaria. Un aumento dei requisiti patrimoniali riduce la leva bancaria, cioè il rapporto tra attivo e patrimonio netto, e a parità di ROA riduce il ROE, ma riduce anche il rischio sopportato dagli azionisti e quindi il rendimento che essi richiedono sul capitale proprio. Più capitale significa quindi maggiore stabilità e, potenzialmente, minore redditività per gli azionisti; più leva significa maggiore ROE e maggiore fragilità. La gestione bancaria è perciò un problema di ottimizzazione vincolata. Il ROE è ripreso nel [[GDB 08 Bilancio delle banche|capitolo sul bilancio delle banche]] e nel [[GDB 09 Seminario Inside the Bank|capitolo sulla banca dall'interno]].
 
 ## Open Banking, neobank, crowdfunding e rischi tecnologici
 
@@ -194,15 +210,19 @@ Nella logica della banca come piattaforma, con l'Open Banking i dati dei clienti
 > [!abstract] Definizione
 > Secondo la Banca d'Italia (2021), l'**Open Banking** è un ecosistema aperto e digitale in cui lo scambio di dati e informazioni, finanziarie e non, tra operatori bancari, finanziari e non avviene anche senza accordi prestabiliti, di norma tramite Open API. Nel caso della seconda direttiva sui servizi di pagamento (PSD2, 2015/2366), le TPP accedono ai dati di conto con il consenso del cliente.
 
-Tra le TPP ci sono gli aggregatori di conti (AISP), che offrono un servizio di informazione sui conti, e gli iniziatori di pagamento (PISP), che offrono un servizio di disposizione di ordini di pagamento.
+Tra le TPP ci sono gli aggregatori di conti (AISP) e gli iniziatori di pagamento (PISP). Gli AISP offrono un servizio di informazione sui conti e permettono al cliente di vedere in un'unica piattaforma le informazioni dei conti detenuti presso banche diverse, favorendo servizi di gestione delle finanze personali (Personal Financial Management, PFM) più evoluti. I PISP offrono un servizio di disposizione di ordini di pagamento.
+
+Il modello favorisce la concorrenza, l'innovazione dei servizi e la personalizzazione delle offerte, perché i dati sui clienti consentono offerte più mirate, e migliora l'esperienza del cliente. L'apertura pone però nuove sfide di sicurezza, legate in particolare al cyber risk.
 
 ### Neobank e challenger bank
 
-Le neobank e le challenger bank sono modelli «born digital». Operatori come Revolut o N26 hanno strutture senza filiali, processi in tempo reale e costi operativi minimi. Il loro vantaggio è una customer experience fluida. Lo scoring alternativo è l'uso di big data per valutare il merito creditizio. Le neobank sono richiamate nel [[GDB 03 Retail banking|capitolo sul retail banking]].
+Le neobank e le challenger bank sono modelli «born digital». Operatori come Revolut o N26 hanno strutture senza filiali, processi in tempo reale e costi operativi minimi. Il loro vantaggio è una customer experience fluida, che mette al centro del rapporto con il cliente la trasparenza e la semplicità: apertura del conto in pochi minuti, notifiche istantanee, gestione delle spese tramite app con categorizzazione dei pagamenti. Lo scoring alternativo è l'uso di big data e di algoritmi avanzati per valutare il merito creditizio.
+
+Le neobank e le challenger bank cambiano così il paradigma del fare banca, perché competono su un modello operativo, sull'esperienza del cliente e sull'uso intensivo dei dati, oltre che sui prodotti. Per le banche tradizionali la sfida è tecnologica, poiché il digitale è ormai un prerequisito, e culturale: passare da una logica chiusa e strutturata a una logica agile, centrata sulle esigenze dell'utente. Le neobank sono richiamate nel [[GDB 03 Retail banking|capitolo sul retail banking]].
 
 ### Finanza alternativa: il crowdfunding
 
-Il crowdfunding è una forma di finanza alternativa; la Figura 4 ne confronta due forme. Nell'equity crowdfunding chi finanzia è socio e apporta capitale di rischio. Nel peer-to-peer lending (P2P lending) chi finanzia è creditore e fornisce debito diretto. Secondo la docente, il fintech democratizza l'accesso al capitale per le piccole e medie imprese (PMI).
+Il crowdfunding è una forma di finanza alternativa; la Figura 4 ne confronta due forme. Nell'equity crowdfunding chi finanzia è socio e apporta capitale di rischio. Nel peer-to-peer lending (P2P lending) chi finanzia è creditore e fornisce debito diretto. In entrambi i casi il fintech riduce le barriere e consente alle piccole e medie imprese (PMI) di accedere ai capitali senza passare attraverso il sistema bancario: democratizza così l'accesso al capitale.
 
 ![](assets/gdb-01/fig04.png)
 
@@ -211,5 +231,7 @@ Il crowdfunding è una forma di finanza alternativa; la Figura 4 ne confronta du
 ### Rischi e cybersecurity
 
 Le nuove frontiere del rischio sono tre. Il cyber risk riguarda la protezione contro attacchi informatici. Il rischio algoritmico riguarda le distorsioni nei modelli di intelligenza artificiale (AI). La protezione dei dati riguarda la conformità al regolamento generale sulla protezione dei dati (GDPR) e alla privacy.
+
+Il cyber risk nasce dal fatto che la finanza digitale si basa su infrastrutture tecnologiche e piattaforme online costantemente esposte ad attacchi informatici, come il phishing, il furto di identità digitale e le violazioni di dati. Una violazione può compromettere la fiducia degli utenti e generare perdite economiche rilevanti, e può perciò assumere portata sistemica. La cybersecurity è per questo un elemento centrale nella gestione dei rischi finanziari. Il regolamento europeo sulla resilienza operativa digitale (DORA) impone alle banche obblighi di resilienza operativa rispetto ai rischi informatici, cyber risk compreso.
 
 La RegTech (regulatory technology) è l'uso della tecnologia per facilitare la conformità (compliance) alle normative, come Basilea 3 e la direttiva europea sui mercati degli strumenti finanziari (MiFID II). Basilea 3 è trattata nel [[GDB 06 Regolamentazione e vigilanza bancaria|capitolo sulla regolamentazione e vigilanza bancaria]].
