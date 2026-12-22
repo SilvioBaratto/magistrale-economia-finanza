@@ -20,7 +20,7 @@ Un PDF per insegnamento, generato dalle note Obsidian.
 | Econometria | EM0004 | [PDF](dispense/01-econometria.pdf) | 153 | [note](obsidian/01-Econometria/) |
 | Legislazione Bancaria — modulo 1 | EM2101 | [PDF](dispense/03-legislazione-bancaria-1.pdf) | 197 | [note](obsidian/03-Legislazione-Bancaria-1/) |
 | Legislazione Bancaria — modulo 2 | EM2101 | [PDF](dispense/04-legislazione-bancaria-2.pdf) | 196 | [note](obsidian/04-Legislazione-Bancaria-2/) |
-| 07-Gestione-della-Banca |  | — |  | [note](obsidian/07-Gestione-della-Banca/) |
+| Gestione della Banca | EM2102 | [PDF](dispense/07-gestione-della-banca.pdf) | 122 | [note](obsidian/07-Gestione-della-Banca/) |
 | Finanza Strategica | EM5005 | [PDF](dispense/11-finanza-strategica.pdf) | 182 | [note](obsidian/11-Finanza-Strategica/) |
 | Economia del Rischio e delle Assicurazioni | EM2080 | [PDF](dispense/14-economia-rischio-assicurazioni.pdf) | 114 | [note](obsidian/14-Economia-Rischio-Assicurazioni/) |
 
@@ -39,7 +39,7 @@ tutte le lezioni di un insegnamento in ordine di data.
 |---|---|---|
 | Econometria | [PDF](dispense/appunti/01-econometria.pdf) · 325 pp | [PDF](dispense/appunti-sintetici/01-econometria.pdf) · 177 pp |
 | Legislazione Bancaria — modulo 2 | [PDF](dispense/appunti/04-legislazione-bancaria-2.pdf) · 298 pp | [PDF](dispense/appunti-sintetici/04-legislazione-bancaria-2.pdf) · 161 pp |
-| 07-Gestione-della-Banca | — | — |
+| Gestione della Banca | [PDF](dispense/appunti/07-gestione-della-banca.pdf) · 219 pp | [PDF](dispense/appunti-sintetici/07-gestione-della-banca.pdf) · 130 pp |
 | Finanza Strategica | [PDF](dispense/appunti/11-finanza-strategica.pdf) · 202 pp | [PDF](dispense/appunti-sintetici/11-finanza-strategica.pdf) · 116 pp |
 
 ### Econometria
@@ -80,14 +80,14 @@ tutte le lezioni di un insegnamento in ordine di data.
 | 10/12/2026 | Amministrazione straordinaria e liquidazione coatta delle banche | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-12-10%20Amministrazione%20straordinaria%20e%20liquidazione%20coatta%20delle%20banche.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-12-10%20Amministrazione%20straordinaria%20e%20liquidazione%20coatta%20delle%20banche.md) |
 | 15/12/2026 | Gestione delle crisi bancarie, risoluzione e fondi di garanzia | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-12-15%20Gestione%20delle%20crisi%20bancarie%2C%20risoluzione%20e%20fondi%20di%20garanzia.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-12-15%20Gestione%20delle%20crisi%20bancarie%2C%20risoluzione%20e%20fondi%20di%20garanzia.md) |
 
-### 07-Gestione-della-Banca
+### Gestione della Banca
 
 | Data | Lezione | Appunti | Sintesi |
 |---|---|---|---|
 | 19/02/2026 | Equity e CET1, fintech, avvio della raccolta bancaria | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-02-19%20Equity%20e%20CET1%2C%20fintech%2C%20avvio%20della%20raccolta%20bancaria.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-02-19%20Equity%20e%20CET1%2C%20fintech%2C%20avvio%20della%20raccolta%20bancaria.md) |
 | 20/02/2026 | Funding mix e politiche di raccolta | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-02-20%20Funding%20mix%20e%20politiche%20di%20raccolta.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-02-20%20Funding%20mix%20e%20politiche%20di%20raccolta.md) |
 | 25/02/2026 | Tecnologia e raccolta, primo lab sul funding | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-02-25%20Tecnologia%20e%20raccolta%2C%20primo%20lab%20sul%20funding.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-02-25%20Tecnologia%20e%20raccolta%2C%20primo%20lab%20sul%20funding.md) |
-| 26/02/2026 | Retail banking: segmentazione e canali | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-02-26%20Retail%20banking%20segmentazione%20e%20canali.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-02-26%20Retail%20banking%20segmentazione%20e%20canali.md) |
+| 26/02/2026 | registrazione interrotta e ripresa nella stessa giornata, unite in ordine (prima parte sopra, seconda parte sotto) | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-02-26%20Lab%20sulla%20raccolta%20e%20retail%20banking.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-02-26%20Retail%20banking%20segmentazione%20e%20canali.md) |
 | 27/02/2026 | Retail banking: filiale, digitale e legacy systems | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-02-27%20Retail%20banking%20filiale%2C%20digitale%20e%20legacy%20systems.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-02-27%20Retail%20banking%20filiale%2C%20digitale%20e%20legacy%20systems.md) |
 | 04/03/2026 | Caso EasyBank e introduzione al corporate banking | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-03-04%20Caso%20EasyBank%20e%20introduzione%20al%20corporate%20banking.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-03-04%20Caso%20EasyBank%20e%20introduzione%20al%20corporate%20banking.md) |
 | 05/03/2026 | Corporate banking: organizzazione, profili e sfide | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-03-05%20Corporate%20banking%20organizzazione%2C%20profili%20e%20sfide.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-03-05%20Corporate%20banking%20organizzazione%2C%20profili%20e%20sfide.md) |

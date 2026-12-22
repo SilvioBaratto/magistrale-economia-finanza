@@ -1,0 +1,180 @@
+{
+  "appello": 2,
+  "punti_totali": 30,
+  "domande": [
+    {
+      "id": "A.1",
+      "unita": [
+        "U05"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 02",
+          "sezione": "Costo e rischio delle fonti"
+        },
+        {
+          "nota": "GDB 02",
+          "sezione": "La raccolta al dettaglio e la raccolta all'ingrosso"
+        },
+        {
+          "nota": "GDB 02",
+          "sezione": "Le leve della raccolta"
+        },
+        {
+          "nota": "GDB 02",
+          "sezione": "Gli effetti della raccolta sulla performance della banca"
+        }
+      ],
+      "chiave": {
+        "tipo": "testo",
+        "valore": "Nucleo: l'obbligazione (ingrosso) è flessibile ma instabile, perché dipende dalle condizioni di mercato; costa il 4,2%, cioè 8,40 milioni l'anno, e porta la quota all'ingrosso dal 30,00% al 36,36%. I depositi (dettaglio) sono più stabili (comportamento prevedibile, switching costs, assicurazione contro il panico) e meno costosi (3,3%, 6,60 milioni l'anno, 1,80 in meno) ma meno flessibili (rete e relazione, raccolta al dettaglio da far crescere del 14,29%, non si costruisce in pochi giorni); quota all'ingrosso 27,27%. Nessuna fonte è migliore in assoluto: la scelta è coerente con il modello di business. Passo oltre: per una banca di territorio i depositi sono in linea con il profilo, l'obbligazione cambia profilo di rischio e modello di business e in tensione il mercato può chiudersi; se il tempo stringe l'obbligazione è difendibile come ponte; si sceglie una fonte o una combinazione e la si difende; il rialzo del tasso (2,8% → 3,3%) è la leva del prezzo, attrae liquidità subito ma accresce il costo, e il vantaggio di 1,80 milioni non conta gli investimenti organizzativi."
+      }
+    },
+    {
+      "id": "A.2",
+      "unita": [
+        "U13"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 06",
+          "sezione": "Il patrimonio di vigilanza"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "L'impatto della regolamentazione sui modelli di business"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "Basilea 1: il requisito dell'8%"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "I coefficienti patrimoniali"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "Basilea 3"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "Il requisito e l'orientamento di secondo pilastro"
+        }
+      ],
+      "chiave": {
+        "tipo": "testo",
+        "valore": "Nucleo: TCR 9,00% (minimo 8%) e CET1 ratio 5,00% (minimo 4,5%) in regola, ma Tier 1/RWA 5,50% sotto il 6%: mancano 10 milioni di Tier 1; un TCR elevato non basta se il patrimonio non ha la composizione richiesta (il Tier 2 è di qualità inferiore). Emissione di subordinati: TCR 11,00%, Tier 1 5,50%, non risolve. Aumento di capitale di 40: CET1 7,00%, Tier 1 7,50%, TCR 11,00%, in regola. Riduzione di 200 di prestiti: RWA -300 (ne servivano almeno 166,67), RWA 1.700, Tier 1 6,47%, CET1 5,88%, TCR 10,59%, in regola. Passo oltre: la scelta fra aumento di capitale e riduzione del credito è di strategia; più capitale riduce la leva e a parità di ROA il ROE, la riduzione del credito rinuncia al margine di interesse e lascia un margine stretto (6,47% contro 6%); i minimi sono teorici (riserve di capitale e minimo specifico dello SREP, capitale libero minore); si sceglie e si difende, per esempio un aumento più piccolo con riduzione mirata del credito ad alto assorbimento e ricavi a basso assorbimento (consulenza, gestione del risparmio)."
+      }
+    },
+    {
+      "id": "T.1",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 01",
+          "sezione": "La definizione di banca"
+        },
+        {
+          "nota": "GDB 01",
+          "sezione": "Le società finanziarie (art. 106 TUB)"
+        },
+        {
+          "nota": "GDB 01",
+          "sezione": "Chi svolge quali attività"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U07"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 03",
+          "sezione": "Dalla multicanalità all'omnicanalità"
+        },
+        {
+          "nota": "GDB 03",
+          "sezione": "La riconfigurazione della filiale fisica"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 03",
+          "sezione": "I legacy systems"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 04",
+          "sezione": "La filiale corporate di nuova concezione"
+        },
+        {
+          "nota": "GDB 04",
+          "sezione": "I profili professionali"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 08",
+          "sezione": "Il conto economico"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    }
+  ]
+}

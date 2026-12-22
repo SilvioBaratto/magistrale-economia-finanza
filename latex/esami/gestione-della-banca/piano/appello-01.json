@@ -1,0 +1,152 @@
+{
+  "appello": 1,
+  "punti_totali": 30,
+  "domande": [
+    {
+      "id": "A.1",
+      "unita": [
+        "U03"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 01",
+          "sezione": "Le specificità rispetto all'impresa industriale"
+        },
+        {
+          "nota": "GDB 01",
+          "sezione": "Perché il capitale proprio è limitato"
+        },
+        {
+          "nota": "GDB 01",
+          "sezione": "Capitale di vigilanza (CET1)"
+        },
+        {
+          "nota": "GDB 01",
+          "sezione": "La sfida della creazione di valore"
+        }
+      ],
+      "chiave": {
+        "tipo": "testo",
+        "valore": "Nucleo: ROE = ROA × leva; con il debito leva 24 e ROE 19,2%, con l'aumento di 75 leva 12 e ROE 9,6%; il piano porta gli RWA a 1.200 e il minimo dell'8% a 96 milioni, quindi con PN 75 (TCR 6,25%) la proposta dell'amministratore delegato non è realizzabile; con PN 150 il TCR è 12,5% e il margine sul minimo 54. Passo oltre: l'8% è un minimo teorico (Buffer e minimo specifico si sommano); si sceglie un livello fra 96 e 150 milioni, per esempio un aumento di 45 (PN 120, leva 15, ROE 12%, TCR 10%), motivando stabilità contro redditività e costo del capitale proprio."
+      }
+    },
+    {
+      "id": "A.2",
+      "unita": [
+        "U18"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 08",
+          "sezione": "La classificazione delle attività finanziarie"
+        },
+        {
+          "nota": "GDB 08",
+          "sezione": "I tre stadi di qualità del credito"
+        }
+      ],
+      "chiave": {
+        "tipo": "testo",
+        "valore": "Nucleo: portafoglio 1 HTC (costo ammortizzato), portafoglio 2 HTCS (fair value con impatto sulla redditività complessiva, riserva da valutazione), portafoglio 3 Held for Trading (fair value a conto economico); scaduto da 45 giorni, oltre i 30: stadio 2, perdita attesa sulla vita residua 54.465 € contro 19.048 € a 12 mesi, +35.417 € nella voce 130. Passo oltre: il modello dipende dall'obiettivo di gestione e non dall'effetto contabile voluto (il portafoglio 3 non può essere HTC, il 2 solo se le vendite non sono ordinarie); con l'HTCS la volatilità passa dal patrimonio netto; il salto dipende solo dall'orizzonte e la presunzione è relativa."
+      }
+    },
+    {
+      "id": "T.1",
+      "unita": [
+        "U05"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 02",
+          "sezione": "Raccolta diretta e raccolta indiretta"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U06"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 03",
+          "sezione": "I quattro segmenti del retail banking"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 05",
+          "sezione": "I modelli organizzativi"
+        },
+        {
+          "nota": "GDB 05",
+          "sezione": "Il confronto tra i modelli"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U14"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 06",
+          "sezione": "La vigilanza strutturale"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U15"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 07",
+          "sezione": "La struttura della corporate governance"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    }
+  ]
+}

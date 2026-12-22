@@ -1,0 +1,210 @@
+{
+  "corso": "Gestione della Banca",
+  "sigla": "GDB",
+  "slug": "gestione-della-banca",
+  "modalita": [
+    "scritto"
+  ],
+  "scritto": {
+    "durata_min": 60,
+    "punti_totali": 30,
+    "n_appelli": 10,
+    "sezioni": [
+      {
+        "id": "A",
+        "tipo": "interpretazione",
+        "punti": 20,
+        "descrizione": "2 domande aperte da 10 punti (A.1 e A.2): partono dal contenuto e chiedono di ragionare, decidere e motivare, mai la sola definizione"
+      },
+      {
+        "id": "T",
+        "tipo": "multipla",
+        "punti": 10,
+        "descrizione": "5 domande a risposta multipla (T.1-T.5), 10 punti in totale cioè 2 per domanda (deduzione: le istruzioni non lo precisano); nessun punteggio negativo"
+      }
+    ]
+  },
+  "unita": [
+    {
+      "id": "U01",
+      "titolo": "Banca, società finanziarie, SIM e SGR: chi svolge quali attività",
+      "note": [
+        "GDB 01"
+      ],
+      "peso": 1,
+      "min_appelli": 1
+    },
+    {
+      "id": "U02",
+      "titolo": "Funzione economica dell'intermediazione, trasformazione delle scadenze e rischi della gestione",
+      "note": [
+        "GDB 01"
+      ],
+      "peso": 1,
+      "min_appelli": 1
+    },
+    {
+      "id": "U03",
+      "titolo": "Bilancio bancario, leva, capitale proprio e creazione di valore",
+      "note": [
+        "GDB 01"
+      ],
+      "peso": 1,
+      "min_appelli": 1
+    },
+    {
+      "id": "U04",
+      "titolo": "Innovazione: Open Banking, neobank, crowdfunding e rischi tecnologici",
+      "note": [
+        "GDB 01"
+      ],
+      "peso": 1,
+      "min_appelli": 1
+    },
+    {
+      "id": "U05",
+      "titolo": "La raccolta bancaria: fonti, prodotti e politiche",
+      "note": [
+        "GDB 02"
+      ],
+      "peso": 2,
+      "min_appelli": 5
+    },
+    {
+      "id": "U06",
+      "titolo": "Retail banking: segmenti e segmentazione della clientela",
+      "note": [
+        "GDB 03"
+      ],
+      "peso": 2,
+      "min_appelli": 5
+    },
+    {
+      "id": "U07",
+      "titolo": "Retail banking: canali, filiale, costi e omnicanalità",
+      "note": [
+        "GDB 03"
+      ],
+      "peso": 1,
+      "min_appelli": 1
+    },
+    {
+      "id": "U08",
+      "titolo": "Retail banking: trasformazione digitale, sistemi legacy, Big Tech e tendenze",
+      "note": [
+        "GDB 03"
+      ],
+      "peso": 2,
+      "min_appelli": 5
+    },
+    {
+      "id": "U09",
+      "titolo": "Corporate banking: area d'affari, commercial e investment banking",
+      "note": [
+        "GDB 04"
+      ],
+      "peso": 1,
+      "min_appelli": 1
+    },
+    {
+      "id": "U10",
+      "titolo": "Corporate banking: organizzazione, profili professionali, fattori critici e sfide",
+      "note": [
+        "GDB 04"
+      ],
+      "peso": 2,
+      "min_appelli": 5
+    },
+    {
+      "id": "U11",
+      "titolo": "Il private banking",
+      "note": [
+        "GDB 05"
+      ],
+      "peso": 2,
+      "min_appelli": 5
+    },
+    {
+      "id": "U12",
+      "titolo": "Regolamentazione europea, Unione bancaria, gestione delle crisi e vigilanza macroprudenziale",
+      "note": [
+        "GDB 06"
+      ],
+      "peso": 1,
+      "min_appelli": 1
+    },
+    {
+      "id": "U13",
+      "titolo": "Basilea, patrimonio di vigilanza, RWA e impatto sui modelli di business",
+      "note": [
+        "GDB 06"
+      ],
+      "peso": 1,
+      "min_appelli": 1
+    },
+    {
+      "id": "U14",
+      "titolo": "Processo di controllo prudenziale, indicatori di liquidità e strumenti di vigilanza",
+      "note": [
+        "GDB 06"
+      ],
+      "peso": 2,
+      "min_appelli": 5
+    },
+    {
+      "id": "U15",
+      "titolo": "Corporate governance bancaria",
+      "note": [
+        "GDB 07"
+      ],
+      "peso": 1,
+      "min_appelli": 1
+    },
+    {
+      "id": "U16",
+      "titolo": "Il sistema dei controlli interni delle banche",
+      "note": [
+        "GDB 07"
+      ],
+      "peso": 2,
+      "min_appelli": 5
+    },
+    {
+      "id": "U17",
+      "titolo": "Il bilancio delle banche: normativa, schemi e documenti",
+      "note": [
+        "GDB 08"
+      ],
+      "peso": 1,
+      "min_appelli": 1
+    },
+    {
+      "id": "U18",
+      "titolo": "IFRS 9 e indici di bilancio",
+      "note": [
+        "GDB 08"
+      ],
+      "peso": 1,
+      "min_appelli": 1
+    },
+    {
+      "id": "U19",
+      "titolo": "Seminario «Inside the Bank»",
+      "note": [
+        "GDB 09"
+      ],
+      "peso": 2,
+      "min_appelli": 5
+    },
+    {
+      "id": "U20",
+      "titolo": "Seminario «Risk management in banca»",
+      "note": [
+        "GDB 10"
+      ],
+      "peso": 1,
+      "min_appelli": 1
+    }
+  ],
+  "orale": null
+}

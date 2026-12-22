@@ -24,17 +24,21 @@ La **corporate governance** è l'insieme di regole, processi e pratiche mediante
 
 Il **sistema dei controlli interni** (SCI) è l'insieme di procedure e strumenti volti a monitorare e gestire i rischi aziendali. Assicura l'efficacia delle operazioni, la qualità delle informazioni finanziarie e la conformità alle normative. Una definizione per gli intermediari finanziari, con i relativi obiettivi, è data più avanti.
 
+Nel giudizio sui profili trasversali del processo di controllo prudenziale, descritto nel [[GDB 06 Regolamentazione e vigilanza bancaria|capitolo sulla regolamentazione e vigilanza bancaria]], il governo dell'istituto deve risultare adeguato ai rischi a cui la banca è esposta, e i presidi e i controlli devono svolgere con efficacia la loro funzione: non basta che la banca controlli e mappi i propri rischi e li copra con capitale.
+
 ## Le funzioni degli organi
 
 Gli organi di governance hanno ruoli e responsabilità che si ripartiscono in funzioni di supervisione strategica, di gestione e di controllo:
 
 - la **funzione di supervisione strategica** consiste nella determinazione degli indirizzi e degli obiettivi aziendali strategici e nella verifica della loro attuazione;
-- la **funzione di gestione** consiste nella conduzione dell'operatività aziendale volta a realizzare le strategie prescelte;
+- la **funzione di gestione** consiste nella conduzione dell'operatività aziendale volta a realizzare le strategie prescelte, ed è svolta tipicamente dall'amministratore delegato, a cui il CdA delega l'attuazione degli indirizzi strategici stabiliti;
 - la **funzione di controllo** consiste nella verifica della regolarità dell'attività di amministrazione e dell'adeguatezza degli assetti organizzativi e contabili della banca.
 
 ## La struttura della corporate governance
 
-L'assemblea degli azionisti è il principale organo deliberativo, con poteri su questioni fondamentali. Il CdA è responsabile della supervisione strategica e, nella sua parte esecutiva, anche della gestione e della direzione della banca. Assicura che la banca operi in modo trasparente, etico e responsabile.
+L'assemblea degli azionisti è il principale organo deliberativo, con poteri su questioni fondamentali. Approva, tra l'altro, il bilancio, le politiche di remunerazione e le operazioni straordinarie. Il CdA è responsabile della supervisione strategica e, nella sua parte esecutiva, anche della gestione e della direzione della banca. Assicura che la banca operi in modo trasparente, etico e responsabile. Come organo con funzione di supervisione strategica, ha la responsabilità primaria degli assetti organizzativi e di controllo della banca.
+
+Nel CdA si distinguono gli amministratori esecutivi, che hanno poteri esecutivi e funzioni di gestione nella banca, e gli amministratori non esecutivi, che possono essere indipendenti oppure no. L'indipendenza e la non esecutività sono caratteristiche distinte, che si valutano con criteri diversi: un amministratore esecutivo non può essere indipendente, perché ha funzioni di gestione, mentre un amministratore non esecutivo può non essere indipendente.
 
 All'interno del CdA operano tre comitati. Il comitato per i rischi supervisiona la gestione del rischio. Il comitato remunerazioni stabilisce le politiche di remunerazione. Il comitato nomine si occupa della selezione dei membri del CdA e dei dirigenti. I tre comitati sono obbligatori nelle banche di maggiori dimensioni o complessità operativa; nelle banche intermedie, con un attivo tra 5 e 30 miliardi di euro, è obbligatorio il solo comitato per i rischi.
 
@@ -46,6 +50,8 @@ I rischi e le sfide della corporate governance bancaria sono tre. Il primo rigua
 
 Con provvedimento del 6 maggio 2014 la Banca d'Italia ha adottato nuove disposizioni in materia di governo societario (Circolare n. 285 del 17 dicembre 2013). Le disposizioni recepiscono le innovazioni di corporate governance della direttiva 2013/36/UE (Capital Requirements Directive IV, CRD IV) e tengono conto degli orientamenti dell'EBA (European Banking Authority) e del Comitato di Basilea per la vigilanza bancaria. EBA e Comitato di Basilea sono presentati nel [[GDB 06 Regolamentazione e vigilanza bancaria|capitolo sulla regolamentazione e vigilanza bancaria]].
 
+La CRD IV fa parte del pacchetto con cui Basilea 3 è stata recepita nell'Unione europea e introduce, in materia di governance, requisiti specifici sulla composizione dei consigli di amministrazione, sulle politiche di remunerazione e sulla gestione dei rischi.
+
 Tra i riferimenti normativi compaiono l'art. 2387 del codice civile, l'art. 26 del testo unico bancario (TUB) e il decreto ministeriale 23 novembre 2020, n. 169, regolamento sui requisiti di idoneità degli esponenti aziendali delle banche, pubblicato nella Gazzetta Ufficiale del 15 dicembre 2020.
 
 ## I principi di governance
@@ -56,15 +62,17 @@ Il CdA deve concentrarsi su questioni di rilievo strategico e avere una composiz
 
 Almeno un quarto degli amministratori deve essere indipendente, per un contributo più efficace alla dialettica interna. Se un quarto dei componenti non è un numero intero, si approssima all'intero inferiore quando il primo decimale è pari o inferiore a 5, altrimenti all'intero superiore.
 
+L'indipendenza ha due dimensioni, da esaminare entrambe. L'indipendenza di fatto è l'assenza di interessi o rapporti con la banca che la limitino, come una partecipazione qualificata o il vincolo coniugale con l'amministratore delegato, ed è accertabile sulla base di rapporti documentabili. L'indipendenza di giudizio riguarda l'assenza di ragioni relazionali, culturali o di altro tipo che condizionino la libertà di pensiero del consigliere rispetto alle proposte presentate in banca. Se esiste l'indipendenza di fatto e nulla fa pensare a una dipendenza di giudizio, si assume che la prima comporti anche la seconda. Diverso è il caso del consigliere che ha ricoperto per più di nove anni negli ultimi dodici incarichi di componente del consiglio di amministrazione, di sorveglianza o di gestione o di direzione presso la banca: il decreto ministeriale 169/2020 (art. 13, comma 1, lettera f) gli toglie la qualifica di indipendente.
+
 Il processo di nomina deve essere trasparente e basarsi su un'analisi ex ante e su una verifica ex post dei profili richiesti. La numerosità dei consiglieri è soggetta a limiti quantitativi (principio di non pletoricità), per non ostacolare la funzionalità del consiglio e per contenere i costi.
 
 ### Il presidente, i comitati e i doveri dei componenti
 
-Il presidente ha un ruolo super partes, che si realizza anche attraverso il divieto di essere componente del comitato esecutivo.
+Il presidente ha un ruolo super partes, che si realizza anche attraverso il divieto di essere componente del comitato esecutivo. Non ha ruoli esecutivi né deleghe e il suo compito è dirigere e stimolare la dialettica interna al consiglio senza orientare nessuno.
 
-I comitati «specializzati» supportano il consiglio in materie delicate: sono il comitato per i rischi, il comitato remunerazioni e il comitato nomine. Dove sono obbligatori, ciascun comitato è composto, di regola, da 3-5 membri, tutti amministratori non esecutivi e in maggioranza indipendenti.
+I comitati «specializzati» supportano il consiglio in materie delicate: sono il comitato per i rischi, il comitato remunerazioni e il comitato nomine. Dove sono obbligatori, ciascun comitato è composto, di regola, da 3-5 membri, tutti amministratori non esecutivi e in maggioranza indipendenti. Possono essere istituiti anche altri comitati, soprattutto nelle banche di maggiori dimensioni e complessità.
 
-Tutti i componenti degli organi sociali hanno l'obbligo di perseguire l'interesse complessivo della banca, di operare con autonomia di giudizio e di dedicare tempo e risorse adeguate. Sono previsti limiti al cumulo di incarichi. Vi sono inoltre programmi di formazione per completare le competenze.
+Tutti i componenti degli organi sociali hanno l'obbligo di perseguire l'interesse complessivo della banca, di operare con autonomia di giudizio e di dedicare tempo e risorse adeguate. Sono previsti limiti al cumulo di incarichi. Chi si candida dichiara gli incarichi già ricoperti e le altre attività professionali, stimando il tempo che richiedono; il tempo residuo è confrontato con l'impegno che la banca richiede per il ruolo. Vi sono inoltre programmi di formazione per completare le competenze.
 
 ## Le iniziative per promuovere la diversità nell'organizzazione aziendale
 
@@ -74,7 +82,7 @@ Gli obblighi di informazione di carattere non finanziario (non financial reporti
 
 ## I requisiti di idoneità e onorabilità (fit and proper)
 
-La regolamentazione fit and proper distingue due gruppi di requisiti. L'idoneità comprende le competenze professionali, l'esperienza e la formazione e il time commitment. L'onorabilità comprende l'integrità e la conformità normativa. La valutazione dei requisiti è continuativa.
+La regolamentazione fit and proper distingue due gruppi di requisiti. L'idoneità comprende le competenze professionali, l'esperienza e la formazione e il time commitment. L'onorabilità comprende l'integrità e la conformità normativa. La valutazione dei requisiti è continuativa. Le banche recepiscono i requisiti del decreto ministeriale 169/2020 nelle proprie policy fit and proper, che si applicano ai componenti degli organi di amministrazione, di gestione e di controllo.
 
 ## I modelli di amministrazione e controllo
 
@@ -90,7 +98,9 @@ Nel modello tradizionale il CdA svolge sia la supervisione strategica sia la ges
 
 Nel modello dualistico la gestione è del consiglio di gestione e il controllo del consiglio di sorveglianza. La supervisione strategica spetta al consiglio di gestione e può spettare anche al consiglio di sorveglianza, quando lo statuto gli attribuisce le deliberazioni su operazioni strategiche e piani industriali e finanziari (art. 2409-terdecies, comma 1, lettera f-bis, del codice civile). In tale caso i due consigli concorrono nella funzione, che ai fini di vigilanza è considerata incentrata sul consiglio di sorveglianza.
 
-Nel modello monistico il CdA svolge supervisione strategica e gestione, e il controllo è affidato al comitato per il controllo sulla gestione, costituito all'interno del CdA.
+La netta separazione tra gestione e controllo, affidati a due organi distinti, limita i conflitti di interesse. Lo svantaggio è che i processi decisionali possono essere più lenti, perché occorre anche l'approvazione del consiglio di sorveglianza. Il modello dualistico è diffuso in Germania; in Italia è previsto, ma poco utilizzato.
+
+Nel modello monistico il CdA svolge supervisione strategica e gestione, e il controllo è affidato al comitato per il controllo sulla gestione, costituito all'interno del CdA. Il modello è diffuso soprattutto nei paesi di matrice anglosassone; in Italia è utilizzabile, ma non ha avuto grande successo. I vantaggi sono una maggiore snellezza decisionale, perché supervisione strategica, gestione e controllo sono accentrati nel CdA, e una maggiore integrazione tra i suoi membri, che possono trovare sinergie tra chi gestisce e chi controlla. Lo svantaggio possibile è la concentrazione dei poteri nel solo CdA, che può far emergere conflitti di interesse tra chi ha la funzione di gestione e chi ha quella di controllo.
 
 ## Il sistema dei controlli interni
 
@@ -124,7 +134,7 @@ Il manuale operativo è la regola, la cultura del controllo è il valore:
 | Scenario | ottimale per gli scenari noti e codificati | cruciale nelle zone grigie e negli scenari imprevisti |
 | Limite o punto di forza | limite: «cosa faccio se la regola non lo prevede?» | punto di forza: la bussola per navigare oltre la norma scritta |
 
-Una formula della docente riassume la differenza: «Le procedure dicono alle persone cosa fare quando qualcuno guarda; la cultura del controllo determina cosa fanno quando nessuno guarda».
+Una formula riassume la differenza: «Le procedure dicono alle persone cosa fare quando qualcuno guarda; la cultura del controllo determina cosa fanno quando nessuno guarda».
 
 ### Il sistema dei controlli interni nelle imprese non finanziarie
 
@@ -150,11 +160,13 @@ I controlli delle banche si dispongono su tre livelli, rappresentati come una pi
 
 **Figura 1** — La piramide dei controlli nelle banche, dal basso: controlli di primo livello (controlli di linea), di secondo livello (funzione di compliance e funzione di risk management) e di terzo livello (funzione di revisione interna). Da Bruno, Egea 2023.
 
+I controlli di primo livello sono svolti dalle funzioni operative, come le filiali e i dipartimenti, e attuati direttamente dalle unità di business per garantire che tutto avvenga secondo le regole. Possono essere manuali o automatici. Si preferiscono i controlli automatici, perché quelli manuali sono più esposti a errori.
+
 ### I controlli di secondo livello: compliance e risk management
 
-La funzione di compliance controlla il rischio di non conformità alle norme (compliance risk). Verifica che il contenuto dei protocolli e delle procedure, raccolti nel manuale operativo, consenta di prevenire il rischio di mancato rispetto delle norme vigenti, interne o esterne.
+La funzione di compliance controlla il rischio di non conformità alle norme (compliance risk). Verifica che il contenuto dei protocolli e delle procedure, raccolti nel manuale operativo, consenta di prevenire il rischio di mancato rispetto delle norme vigenti, interne o esterne. Del secondo livello fa parte anche la funzione antiriciclaggio (anti-money laundering, AML): in alcune banche è unita alla compliance, in altre è una funzione organizzativamente autonoma.
 
-La funzione di risk management presiede l'intero processo di identificazione, misurazione e controllo dei rischi. È responsabile della definizione degli elementi che qualificano e orientano la gestione dei rischi, raccolti nel documento Risk Appetite Framework.
+La funzione di risk management presiede l'intero processo di identificazione, misurazione e controllo dei rischi. È responsabile della definizione degli elementi che qualificano e orientano la gestione dei rischi, raccolti nel documento Risk Appetite Framework. Monitora inoltre i rischi assunti dalla banca e ne verifica la coerenza con la propensione al rischio definita nel RAF.
 
 ### Il Risk Appetite Framework
 

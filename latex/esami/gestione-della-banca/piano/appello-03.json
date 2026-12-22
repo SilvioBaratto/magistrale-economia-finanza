@@ -1,0 +1,176 @@
+{
+  "appello": 3,
+  "punti_totali": 30,
+  "domande": [
+    {
+      "id": "A.1",
+      "unita": [
+        "U06"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 03",
+          "sezione": "Dalla segmentazione per patrimonio a quella comportamentale e psicografica"
+        },
+        {
+          "nota": "GDB 03",
+          "sezione": "La mappa psicografica e le strategie per ciascuna classe"
+        },
+        {
+          "nota": "GDB 03",
+          "sezione": "I quattro segmenti del retail banking"
+        }
+      ],
+      "chiave": {
+        "tipo": "testo",
+        "valore": "Nucleo: entrambi affluent (400.000 € fra 100.000 € e 1 milione di €), ma il patrimonio è una fotografia statica che non predice i bisogni; nella mappa psicografica Rossi è high tech e ad alta autonomia, Self-Directed (focus efficienza, velocità e prezzo, cioè prezzo e UX; rischio churn elevatissimo se un concorrente offre un tasso migliore), Bianchi usa l'app ma teme l'errore, high tech e bassa autonomia, Safety Seekers (focus supporto omnicanale e digital empathy con «paracadute» fisico, rischio di perderlo se si toglie la filiale prima di aver aumentato la sua autonomia); l'offerta unica digitale con chiusura delle filiali va bene per Rossi ma fa perdere Bianchi. Passo oltre: il patrimonio da solo non basta e va affiancato da criteri comportamentali (spesa, uso dell'app, canali, propensione al rischio reale); il profilo MiFID dichiarato non si ignora, il comportamento osservato orienta l'offerta di altri prodotti; si differenzia, con prima l'autonomia e poi, se serve, meno filiale per i Safety Seekers."
+      }
+    },
+    {
+      "id": "A.2",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 07",
+          "sezione": "La piramide dei controlli"
+        },
+        {
+          "nota": "GDB 07",
+          "sezione": "I controlli di secondo livello: compliance e risk management"
+        },
+        {
+          "nota": "GDB 07",
+          "sezione": "I controlli di terzo livello: la revisione interna"
+        },
+        {
+          "nota": "GDB 07",
+          "sezione": "Le funzioni di controllo della Circolare 285"
+        }
+      ],
+      "chiave": {
+        "tipo": "testo",
+        "valore": "Nucleo: controllo 1 = controllo di linea, primo livello, unità di business, automatico (si preferiscono gli automatici perché i manuali sono più esposti a errori); controllo 2 = funzione di compliance, secondo livello, verifica che i protocolli del manuale operativo prevengano il rischio di non conformità; controllo 3 = revisione interna, terzo livello, valuta qualità e adeguatezza dell'SCI rispetto ai controlli di primo e secondo livello, con Audit Plan approvato dal CdA e audit report; la proposta non va accolta perché la Circolare 285 obbliga a tre funzioni di controllo distinte e la compliance è fra i controlli che la revisione interna verifica. Passo oltre: la compliance controllerebbe sé stessa e nessuno valuterebbe il secondo livello; si perderebbero reporting e remonitoring (gap analysis); le note non indicano risparmi che passino dalla soppressione di un livello; dentro lo stesso livello ricordano solo l'antiriciclaggio unito alla compliance in alcune banche e i controlli di linea automatici meno esposti a errori."
+      }
+    },
+    {
+      "id": "T.1",
+      "unita": [
+        "U05"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 02",
+          "sezione": "Clientela, importo unitario, scadenza e funzione"
+        },
+        {
+          "nota": "GDB 02",
+          "sezione": "I pronti contro termine"
+        },
+        {
+          "nota": "GDB 02",
+          "sezione": "I depositi"
+        },
+        {
+          "nota": "GDB 02",
+          "sezione": "I prodotti della raccolta bancaria"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U09"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 04",
+          "sezione": "L'area d'affari del corporate banking"
+        },
+        {
+          "nota": "GDB 04",
+          "sezione": "Commercial banking e investment banking"
+        },
+        {
+          "nota": "GDB 04",
+          "sezione": "Un caso di integrazione tra le due aree"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U12"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 06",
+          "sezione": "L'Unione bancaria europea"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "La gestione delle crisi bancarie e la risoluzione"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U18"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 08",
+          "sezione": "Gli indici di bilancio"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U19"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 09",
+          "sezione": "Il terzo driver: la redditività corretta per il rischio"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "appello": 6,
+  "punti_totali": 30,
+  "domande": [
+    {
+      "id": "A.1",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 05",
+          "sezione": "La configurazione del modello di offerta"
+        },
+        {
+          "nota": "GDB 05",
+          "sezione": "Il profilo dei bisogni dei clienti"
+        },
+        {
+          "nota": "GDB 05",
+          "sezione": "Lo scenario competitivo"
+        },
+        {
+          "nota": "GDB 05",
+          "sezione": "L'inquadramento"
+        }
+      ],
+      "chiave": {
+        "tipo": "testo",
+        "valore": "Nucleo: share of wallet 0,6 / 6,0 = 10% (sul patrimonio totale; sul solo patrimonio finanziario sarebbe 50%, errore); modello wealth management (offerta personalizzata sull'intero patrimonio: azienda, immobili, successione, pianificazione fiscale; il private banking tradizionale si ferma all'asset management, il family office è per un patrimonio molto elevato e diversificato, qui concentrato al 70% nell'azienda); l'analisi dei bisogni parte dalle esigenze primarie, con la diversificazione come prima esigenza perché il patrimonio è concentrato nell'azienda, e verifica poi previdenza e sicurezza, appartenenza e stima, autorealizzazione (eredità strutturata); open architecture: più flessibilità e meno conflitto di interessi percepito, ma margine compresso. Passo oltre: sulla proposta sono difendibili sia aprire la piattaforma (concorrenza di boutique e robo advisor, consulenza su più bisogni, margine compensato da più share of wallet) sia restare sui prodotti del gruppo (margine); il modello ha un prezzo in complessità organizzativa; se l'azienda fosse venduta servirebbe pianificare la liquidità e, in alcuni casi, un family office."
+      }
+    },
+    {
+      "id": "A.2",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 10",
+          "sezione": "La definizione di governance e il sistema di governo di Cherry Bank"
+        },
+        {
+          "nota": "GDB 10",
+          "sezione": "I portatori di interesse della banca"
+        }
+      ],
+      "chiave": {
+        "tipo": "testo",
+        "valore": "Nucleo: secondo il relatore, un amministratore delegato che è anche il maggiore azionista può voler distribuire dividendi eccessivi, a rischio della solidità patrimoniale e dei minimi da rispettare (problemi con l'autorità di vigilanza e con chi ha sottoscritto il debito); portatori coinvolti: azionisti (dividendi, apprezzamento delle azioni, compenso per il rischio), creditori (rimborso di interessi e capitale), autorità di regolamentazione (misure patrimoniali sensibili al rischio), agenzie di rating (capitale corretto per il rischio), consiglio (capire il rischio reale, allocare il capitale scarso); con il patrimonio sul minimo il consiglio non approva la proposta così com'è (la riduce o la respinge, lasciando un margine adeguato sul minimo); nel verbale si traccia il dibattito (chi si opponeva, chi ha chiesto spiegazioni, chi ha messo in discussione), come autotutela verso chi vigila. Passo oltre: ridurre e respingere sono entrambe difendibili; anche gli azionisti hanno interesse a non erodere il capitale (rischio di insolvenza più alto, tasso più alto ai creditori; valore creato solo se il rendimento supera quello di investimenti di pari rischio)."
+      }
+    },
+    {
+      "id": "T.1",
+      "unita": [
+        "U05"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 02",
+          "sezione": "La cartolarizzazione e la cessione di prestiti"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U06"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 03",
+          "sezione": "Nuovi target: Zillennials e silver economy"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 04",
+          "sezione": "La sostenibilità come driver di valore"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U14"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 06",
+          "sezione": "Gli indicatori di liquidità: LCR e NSFR"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 07",
+          "sezione": "Il manuale operativo e la cultura del controllo"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    }
+  ]
+}

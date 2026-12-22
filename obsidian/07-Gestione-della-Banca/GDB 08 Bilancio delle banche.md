@@ -44,7 +44,8 @@ Il bilancio delle banche è composto da:
 - il prospetto della redditività complessiva (OCI, Other Comprehensive Income);
 - la dichiarazione non finanziaria (DNF), sostituita dalla relazione sulla sostenibilità con il D.Lgs. 125/2024, che ha abrogato il D.Lgs. 254/2016;
 - la relazione della società di revisione;
-- la relazione del Dirigente Preposto, nel caso di banche quotate.
+- la relazione del collegio sindacale;
+- la relazione del Dirigente Preposto, nel caso di banche quotate, che attesta l'applicazione delle procedure contabili per la redazione del bilancio.
 
 ## Il conto economico
 
@@ -87,7 +88,11 @@ La tabella riporta le voci dello schema con la loro numerazione. Le voci in gras
 | 290 | Utile (perdita) delle attività operative cessate al netto delle imposte |
 | 300 | **Utile (perdita) d'esercizio** |
 
-Nello schema i ricavi sono indicati senza segno e i costi fra parentesi, quindi ogni totale parziale è una somma algebrica delle voci che lo precedono. Il margine di interesse (voce 30) è la differenza tra gli interessi attivi (voce 10) e gli interessi passivi (voce 20); le commissioni nette (voce 60) sono la differenza tra le commissioni attive (voce 40) e passive (voce 50). Il margine di intermediazione (voce 120) è la somma del margine di interesse, delle commissioni nette e delle voci da 70 a 110. Il risultato netto della gestione finanziaria (voce 150) è la somma del margine di intermediazione e delle voci 130 e 140. I costi operativi (voce 210) sono la somma delle voci da 160 a 200. L'utile (perdita) della operatività corrente al lordo delle imposte (voce 260) è la somma del risultato netto della gestione finanziaria, dei costi operativi e delle voci da 220 a 250; aggiungendo le imposte (voce 270) si ottiene la voce 280, e l'utile (perdita) d'esercizio (voce 300) è la somma delle voci 280 e 290.
+Nello schema i ricavi sono indicati senza segno e i costi fra parentesi, quindi ogni totale parziale è una somma algebrica delle voci che lo precedono. Il margine di interesse (voce 30) è la differenza tra gli interessi attivi (voce 10) e gli interessi passivi (voce 20); le commissioni nette (voce 60) sono la differenza tra le commissioni attive (voce 40) e passive (voce 50). Il margine di intermediazione (voce 120) è la somma del margine di interesse, delle commissioni nette e delle voci da 70 a 110. Il risultato netto della gestione finanziaria (voce 150) è la somma del margine di intermediazione e delle voci 130 e 140. I costi operativi (voce 210) sono la somma delle voci da 160 a 200 e comprendono gli ammortamenti, che figurano nelle rettifiche di valore nette su attività materiali e immateriali (voci 180 e 190). L'utile (perdita) della operatività corrente al lordo delle imposte (voce 260) è la somma del risultato netto della gestione finanziaria, dei costi operativi e delle voci da 220 a 250; aggiungendo le imposte (voce 270) si ottiene la voce 280, e l'utile (perdita) d'esercizio (voce 300) è la somma delle voci 280 e 290.
+
+Il margine di intermediazione corrisponde, nel conto economico di una banca, al fatturato di un'impresa industriale: misura il volume dei ricavi dell'attività bancaria, già al netto degli interessi passivi sulla raccolta e delle commissioni passive e prima dei costi di struttura.
+
+La voce 130 comprende le rettifiche di valore per rischio di credito, cioè gli importi che la banca perde sui finanziamenti non rimborsati. Include sia le perdite certe sia quelle che la banca stima di subire e che possono non realizzarsi. Se un debitore, dopo alcune rate non pagate, risulta inadempiente anche verso erario, fornitori e dipendenti, la banca può riclassificare la posizione da in bonis a deteriorata e ne stima allora la perdita possibile; la stima dipende dal profilo di rientro, cioè dal fatto che la difficoltà sia temporanea, per esempio superabile con una proroga, o strutturale.
 
 ## Lo stato patrimoniale
 
@@ -111,7 +116,11 @@ L'attivo comprende le voci da 10 a 120, seguite dal totale dell'attivo.
 | 120 | Altre attività |
 | | Totale dell'attivo |
 
-Il passivo e il patrimonio netto comprendono le voci da 10 a 180, seguite dal totale del passivo e del patrimonio netto. La raccolta diretta, che il [[GDB 02 La raccolta bancaria|capitolo sulla raccolta bancaria]] distingue dalla raccolta indiretta, figura nei debiti verso la clientela e nei titoli in circolazione della voce 10; la raccolta indiretta non è una passività della banca.
+Tra i crediti verso clientela della voce 40 figurano anche i titoli di Stato che la banca intende tenere fino alla scadenza, in importi rilevanti per molte banche: la voce non coincide quindi con i soli finanziamenti alla clientela. I titoli detenuti per la negoziazione figurano nella voce 20, quelli detenuti sia per incassarne i flussi sia per venderli nella voce 30.
+
+Le attività immateriali comprendono di norma il software, acquistato o sviluppato internamente, e l'avviamento, iscritto a seguito di un'acquisizione. L'avviamento non si ammortizza ed è soggetto soltanto alla verifica di perdita di valore: un avviamento rilevante che resta iscritto per anni richiede attenzione. Le attività fiscali correnti comprendono, per esempio, gli acconti d'imposta; le attività fiscali anticipate sono imposte che la banca potrà recuperare in esercizi futuri. La voce 120 accoglie poste varie, tra cui le partite viaggianti, cioè conti transitori con cui la banca regola i rapporti con le proprie filiali, per esempio le richieste di contante alla sede finché non sono registrate.
+
+Il passivo e il patrimonio netto comprendono le voci da 10 a 180, seguite dal totale del passivo e del patrimonio netto. Le voci da 110 a 180 compongono il patrimonio netto. La raccolta diretta, che il [[GDB 02 La raccolta bancaria|capitolo sulla raccolta bancaria]] distingue dalla raccolta indiretta, figura nei debiti verso la clientela e nei titoli in circolazione della voce 10; la raccolta indiretta non è una passività della banca.
 
 | Voce | Descrizione |
 |---|---|
@@ -135,6 +144,10 @@ Il passivo e il patrimonio netto comprendono le voci da 10 a 180, seguite dal to
 | 180 | Utile (perdita) d'esercizio (+/-) |
 | | Totale del passivo e del patrimonio netto |
 
+I debiti verso banche comprendono la raccolta interbancaria e il finanziamento presso la Banca centrale europea (BCE). Per ottenere liquidità dalla BCE la banca deve dare in garanzia titoli prontamente liquidabili e di elevata qualità creditizia, il cui valore la BCE riconosce con una decurtazione: i titoli di Stato hanno queste caratteristiche, e ciò contribuisce a spiegare perché i bilanci delle banche ne contengano molti.
+
+I fondi per rischi e oneri accolgono gli accantonamenti per gli oneri attesi, per esempio per un contenzioso aperto con l'Agenzia delle Entrate, con un cliente o con un terzo. L'importo dipende dalle politiche di valutazione della banca e dalla verifica della società di revisione e può non coprire l'intero importo del contenzioso: una voce elevata richiede quindi di leggere con attenzione la nota integrativa, che descrive i contenziosi in corso.
+
 ## Il prospetto delle variazioni di patrimonio netto
 
 Il prospetto delle variazioni di patrimonio netto analizza l'andamento del patrimonio netto della banca tra due esercizi. È una tabella a matrice. Le righe sono le componenti del patrimonio netto: il capitale (azioni ordinarie e altre azioni), i sovrapprezzi di emissione, le riserve (di utili e altre), le riserve da valutazione, gli strumenti di capitale, le azioni proprie, l'utile (perdita) d'esercizio e il patrimonio netto.
@@ -142,6 +155,8 @@ Il prospetto delle variazioni di patrimonio netto analizza l'andamento del patri
 Le colonne seguono il passaggio dalle esistenze iniziali al patrimonio netto finale. Nell'ordine compaiono le esistenze al 31.12.T0, la modifica dei saldi di apertura e le esistenze al 1.1.T1. Segue l'allocazione del risultato dell'esercizio precedente, divisa tra riserve e dividendi e altre destinazioni. Le variazioni dell'esercizio comprendono le variazioni di riserve, le operazioni sul patrimonio netto (emissione di nuove azioni, acquisto di azioni proprie, distribuzione straordinaria di dividendi, variazione degli strumenti di capitale, derivati su proprie azioni e stock options) e la redditività complessiva dell'esercizio T1. Chiude la matrice il patrimonio netto al 31.12.T1.
 
 Nella Circolare 262 la X indica le caselle da compilare; le singole caselle non sono riprodotte.
+
+Nella lettura del prospetto si verifica se il patrimonio netto cresce o diminuisce e per quale causa: utili dell'esercizio, apporti dei soci con aumenti di capitale, per esempio dopo una perdita, o aumento delle riserve da valutazione. Poiché queste derivano da valutazioni e non da risultati realizzati, un loro aumento rilevante richiede un approfondimento.
 
 ## Il prospetto della redditività complessiva
 
@@ -176,6 +191,8 @@ Lo schema parte dall'utile (perdita) d'esercizio (voce 10). Seguono le altre com
 
 La nota integrativa ha schema e contenuto definiti dalla Circolare 262 della Banca d'Italia. Fornisce informazioni dettagliate sulla situazione patrimoniale, reddituale e finanziaria della banca, e sulle politiche contabili, di valutazione e di copertura messe in atto dalla banca.
 
+La nota integrativa si articola in parti. La parte A riporta le politiche contabili: i principi contabili lasciano all'entità alcune scelte, e la nota indica quali ha adottato la banca. Le parti B e C descrivono lo stato patrimoniale e il conto economico, in prevalenza con tabelle.
+
 ### La parte E: informazioni sui rischi
 
 La parte E della nota integrativa si intitola «Informazioni sui rischi e sulle relative politiche di copertura». Consente di vedere le politiche di gestione e copertura messe in atto dalla banca, l'operatività in strumenti finanziari derivati e le informazioni relative ai profili di rischio seguenti:
@@ -190,6 +207,8 @@ Per i rischi di credito, di liquidità e di mercato si veda il [[GDB 01 Attivita
 ## La relazione sulla gestione
 
 La relazione sulla gestione contiene la descrizione dello scenario macroeconomico in cui opera l'istituto e la descrizione delle scelte strategiche della banca. Dà informazioni sull'andamento operativo, sulle principali attività svolte e sulle politiche di gestione e mitigazione dei rischi intervenuti durante l'esercizio. Comprende l'analisi dell'andamento degli schemi di bilancio nel loro complesso durante l'esercizio.
+
+La Circolare 262 non definisce uno schema per la relazione sulla gestione: la banca ha ampia libertà nell'impostazione e può rappresentare i risultati secondo il proprio modello di business. La Circolare ne elenca comunque i contenuti minimi, tra cui l'evoluzione prevedibile della gestione, previsti per le banche dall'art. 41 del D.Lgs. 136/2015.
 
 ### La relazione sulla sostenibilità
 
@@ -210,7 +229,7 @@ L'IFRS 9 classifica le attività finanziarie in base al modello di business dell
 
 Nel modello **Held to Collect (HTC)** gli strumenti sono posseduti con l'obiettivo di ricevere i flussi di cassa contrattuali lungo la vita dello strumento: di norma sono tenuti fino a scadenza, ma il modello ammette alcune vendite, per esempio quando aumenta il rischio di credito. Se l'SPPI test è superato, l'attività è iscritta al costo ammortizzato.
 
-Nel modello **Held to Collect and Sell (HTCS)** l'obiettivo è raggiunto sia ricevendo i flussi di cassa contrattuali sia vendendo gli strumenti prima della scadenza. Se l'SPPI test è superato, l'attività è iscritta al fair value con impatto sulla redditività complessiva (fair value OCI).
+Nel modello **Held to Collect and Sell (HTCS)** l'obiettivo è raggiunto sia ricevendo i flussi di cassa contrattuali sia vendendo gli strumenti prima della scadenza. Se l'SPPI test è superato, l'attività è iscritta al fair value con impatto sulla redditività complessiva (fair value OCI). Le variazioni di fair value dell'attività sono rilevate in una riserva di patrimonio netto, tra le riserve da valutazione.
 
 Nel modello **Held for Trading** gli strumenti sono oggetto di compravendita continua da parte della banca. In questo caso le attività sono valutate al fair value con impatto a conto economico.
 
@@ -267,10 +286,16 @@ Per gli indici la variazione è la differenza tra i valori delle due date, a men
 > $$\text{Cost/income} = \frac{\text{Costi operativi}}{\text{Margine di intermediazione}}$$
 >
 
+Un cost/income del 100% indica che i costi operativi assorbono tutto il margine di intermediazione; più il rapporto è basso, più la banca guadagna dalla propria attività.
+
+Il **cost of risk** è il rapporto tra le rettifiche nette di valore su crediti (voce 130 del conto economico) e gli impieghi verso la clientela. Non è un indicatore preciso, perché ogni banca lo calcola a modo proprio, per esempio con lo stock di fine periodo o con l'impiego medio al denominatore. Un valore elevato indica un peggioramento della qualità dell'attivo.
+
 > [!abstract] Definizione
 > Il **coverage ratio NPE** è il rapporto tra le rettifiche sulle esposizioni deteriorate e le esposizioni lorde deteriorate:
 >
 > $$\text{Coverage ratio NPE} = \frac{\text{Rettifiche sulle esposizioni deteriorate}}{\text{Esposizioni lorde deteriorate}}$$
 >
+
+Il Gross NPE ratio è il rapporto tra le esposizioni lorde deteriorate, cioè prima delle rettifiche di valore, e il totale degli impieghi verso la clientela; il Net NPE ratio considera le esposizioni deteriorate al netto delle rettifiche già operate e indica quanta parte non è ancora stata rettificata. Il Gross NPE ratio resta rilevante anche per le esposizioni già svalutate, perché la BCE chiede che lo stock di esposizioni deteriorate resti basso: per ridurlo la banca le cede sul mercato, le cancella dal bilancio dopo averle svalutate per intero (write-off) o ricorre ad altre operazioni di riduzione del rischio (de-risking).
 
 Nella colonna del 31/12/2023 il ROE è 72,49% e il cost/income 17,43%, contro il 16,75% e il 67,69% del 31/12/2024. Per questa colonna è segnalata un'operazione straordinaria, per cui questi valori non vanno letti.

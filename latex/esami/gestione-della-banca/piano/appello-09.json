@@ -1,0 +1,202 @@
+{
+  "appello": 9,
+  "punti_totali": 30,
+  "domande": [
+    {
+      "id": "A.1",
+      "unita": [
+        "U10",
+        "U09"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 04",
+          "sezione": "Il ruolo della banca corporate nell'economia"
+        },
+        {
+          "nota": "GDB 04",
+          "sezione": "Un caso di integrazione tra le due aree"
+        },
+        {
+          "nota": "GDB 04",
+          "sezione": "Le fabbriche prodotto"
+        },
+        {
+          "nota": "GDB 04",
+          "sezione": "Un esempio: il corporate banker in azione"
+        },
+        {
+          "nota": "GDB 04",
+          "sezione": "I fattori critici di successo"
+        }
+      ],
+      "chiave": {
+        "tipo": "testo",
+        "valore": "Nucleo: bisogno a (impianto della nuova linea) = facilitatore della crescita (capitale per finanziare nuove opportunità); b (prezzo dell'alluminio) = gestione dei rischi finanziari (comprende il rischio sui prezzi delle materie prime); c (certezza dell'incasso) = supporto al commercio internazionale (transazioni tra paesi più trasparenti, fluide e sicure); rispondendo a tutti e tre la banca accompagna l'impresa lungo il ciclo di vita e può diventare advisor finanziario, partner e non solo prestatore; coordina l'operazione il corporate banker, che non costruisce il prodotto ma attiva la fabbrica prodotto e mantiene la relazione; realizzano le soluzioni le fabbriche prodotto, interne o esterne alla banca; la proposta non va accolta perché le fabbriche danno efficienza, specializzazione verticale, qualità tecnica più alta e costi più bassi e il valore del banker sta nel coordinamento; per il bisogno d il fattore critico è il networking (alleanze selettive con fornitori, per esempio studi legali, per i servizi che la banca non tratta direttamente). Passo oltre: l'obiettivo è trasformare la richiesta di un prestito in una soluzione consulenziale complessa, con il consulente corporate interfaccia con le fabbriche prodotto (per esempio leasing e contratto di risk management come nell'esempio delle note); le note non misurano i tempi del passaggio per le fabbriche, quindi la rapidità invocata non giustifica la proposta; in gioco anche relazione stabile e fiduciaria e nuove combinazioni di prodotti e servizi."
+      }
+    },
+    {
+      "id": "A.2",
+      "unita": [
+        "U13",
+        "U14"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 06",
+          "sezione": "Basilea 2: i tre pilastri e i due approcci agli RWA"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "Basilea 4"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "Le attività ponderate per il rischio"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "Gli strumenti di vigilanza"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "La vigilanza informativa e ispettiva"
+        }
+      ],
+      "chiave": {
+        "tipo": "testo",
+        "valore": "Nucleo: oggi approccio standard di Basilea 2 (valutazioni di merito creditizio delle agenzie di rating), proposto approccio IRB (rating interni); prima affermazione non regge: Basilea 4 ha l'output floor, il requisito con i modelli interni non può scendere sotto una soglia minima definita rispetto al metodo standardizzato, per impedire che le banche riducano il capitale intervenendo sui parametri dei modelli; seconda non regge: gli RWA comprendono rischio di credito (anche di controparte), di mercato, operativo e CVA; terza non regge: vigilanza informativa con flussi periodici (matrice dei conti, Centrale dei Rischi ogni mese) e ispettiva con ispezioni e richiesta di documenti e atti, per una banca meno significativa le ispezioni in loco sono della Banca d'Italia; la banca non può fondare il piano sulle tre affermazioni. Passo oltre: Basilea 4 non vieta l'IRB, ne limita il risparmio di capitale ed elimina i modelli interni avanzati per alcune classi di esposizioni, rivede anche metodo standardizzato e rischio operativo per ridurre la discrezionalità; la nota non dà il valore della soglia, il risparmio massimo non si può quantificare."
+      }
+    },
+    {
+      "id": "T.1",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 01",
+          "sezione": "Open Banking"
+        },
+        {
+          "nota": "GDB 01",
+          "sezione": "Neobank e challenger bank"
+        },
+        {
+          "nota": "GDB 01",
+          "sezione": "Rischi e cybersecurity"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U06"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 03",
+          "sezione": "Dal mass marketing al target marketing"
+        },
+        {
+          "nota": "GDB 03",
+          "sezione": "Segmentazione tradizionale e innovativa"
+        },
+        {
+          "nota": "GDB 03",
+          "sezione": "Iper-personalizzazione e intelligenza artificiale"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 05",
+          "sezione": "Il profilo"
+        },
+        {
+          "nota": "GDB 05",
+          "sezione": "Il background"
+        },
+        {
+          "nota": "GDB 05",
+          "sezione": "Il portafoglio gestito"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U15"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 07",
+          "sezione": "La composizione e la nomina del consiglio"
+        },
+        {
+          "nota": "GDB 07",
+          "sezione": "Il presidente, i comitati e i doveri dei componenti"
+        },
+        {
+          "nota": "GDB 07",
+          "sezione": "Le iniziative per promuovere la diversità nell'organizzazione aziendale"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U19"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 09",
+          "sezione": "Il primo driver: il patrimonio di vigilanza"
+        },
+        {
+          "nota": "GDB 09",
+          "sezione": "I tre driver fondamentali"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    }
+  ]
+}

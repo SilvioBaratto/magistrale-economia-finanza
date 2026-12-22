@@ -1,0 +1,198 @@
+{
+  "appello": 10,
+  "punti_totali": 30,
+  "domande": [
+    {
+      "id": "A.1",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 05",
+          "sezione": "L'unità private"
+        },
+        {
+          "nota": "GDB 05",
+          "sezione": "La business unit"
+        },
+        {
+          "nota": "GDB 05",
+          "sezione": "L'entità giuridica autonoma"
+        },
+        {
+          "nota": "GDB 05",
+          "sezione": "Altri fattori critici di successo"
+        },
+        {
+          "nota": "GDB 05",
+          "sezione": "Il confronto tra i modelli"
+        },
+        {
+          "nota": "GDB 05",
+          "sezione": "Lo scenario competitivo"
+        }
+      ],
+      "chiave": {
+        "tipo": "testo",
+        "valore": "Nucleo: i tre problemi sono caratteri del modello dell'unità private, componente dell'architettura commerciale (la filiale retail intercetta il cliente e lo indirizza all'unità quando il patrimonio supera un certo livello: cross selling ma conflitti sull'assegnazione; l'unità rientra nella logica commerciale complessiva e subisce pressioni simili a quelle del retail, come gli obiettivi di collocamento dei prodotti del gruppo; specializzazione scarsa e private banker di alto livello che preferiscono strutture autonome); la Private Bank non va accolta (target tipico dell'entità autonoma VHNWI/UHNWI contro una clientela in prevalenza HNWI con quota crescente di VHNWI; costi elevati, più rischio reputazionale, ingenti investimenti in IT e compliance); il modello adatto è la business unit (target tipico HNWI/VHNWI): divisione con governance, conto economico e management specializzato propri, responsabile valutato su ROE, ROA e cost/income, più focalizzazione strategica, personale specializzato e attrattività per i private banker; costa più dell'unità e richiede coordinamento con le altre business unit, in particolare con il CIB. Passo oltre: il cambio di modello non basta; altri fattori critici di successo sono l'open architecture (per ragionamento risponde al secondo problema: riduce il conflitto di interessi percepito dal cliente, a costo del margine) e le risorse umane (acquisizione e fidelizzazione di relationship manager, per il terzo problema); le note non dicono come la BU risolva l'assegnazione dei clienti tra filiali e divisione, indicano solo il coordinamento con le altre business unit."
+      }
+    },
+    {
+      "id": "A.2",
+      "unita": [
+        "U19",
+        "U20"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 10",
+          "sezione": "La policrisi: come immaginare lo straordinario"
+        },
+        {
+          "nota": "GDB 10",
+          "sezione": "Il rischio come fattore produttivo"
+        },
+        {
+          "nota": "GDB 10",
+          "sezione": "I dati: velocità e comprensione dei fenomeni"
+        },
+        {
+          "nota": "GDB 10",
+          "sezione": "Il rapporto con il cliente"
+        },
+        {
+          "nota": "GDB 09",
+          "sezione": "Le riflessioni conclusive: banche di grandi dimensioni e Cherry Bank"
+        }
+      ],
+      "chiave": {
+        "tipo": "testo",
+        "valore": "Nucleo: secondo i seminari la proposta dell'ufficio rischi non va accolta (il tasso di default è crollato negli anni del Covid-19 per effetto degli interventi dei governi a sostegno del credito, che hanno alterato i dati osservati; il paradigma «la storia è il miglior previsore del futuro» mostra i suoi limiti perché i modelli presuppongono una storia e il contesto è cambiato; gli shock della policrisi interagiscono in modo non del tutto prevedibile e occorre esercitare sempre il legittimo dubbio, anche sugli scarti calcolati su base storica); la banca deve investire in tecnologia come fattore abilitante (semplificare la complessità informativa, ridurre i tempi di raccolta ed elaborazione, organizzare i dati per nuovi modelli, automatizzare) con disciplina e ordine nel dato e, normativa permettendo, anche con informazioni non tipicamente bancarie o finanziarie; la proposta sui mutui non va accolta (le grandi banche offrono tassi bassi perché hanno una base ampia di clienti, una raccolta che c'è per costruzione e un'offerta standardizzata; una banca di piccole dimensioni non ha questi volumi, deve tenere la forbice ampia, il prezzo è in funzione del rischio; si distingue con ascolto, osservazione e consulenza, servizi tailor-made per il cliente partner). Passo oltre: le note non indicano un metodo che sostituisca la storia (solo scenari di stress, difficili da estendere a tutte le cause, e il legittimo dubbio) e non confrontano costi e benefici dell'investimento in dati; il mutuo come abilitazione è descritto nel quadro delle banche di grandi dimensioni, non come strada per una banca di piccole dimensioni."
+      }
+    },
+    {
+      "id": "T.1",
+      "unita": [
+        "U02",
+        "U03"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 01",
+          "sezione": "La funzione economica dell'intermediazione"
+        },
+        {
+          "nota": "GDB 01",
+          "sezione": "La struttura patrimoniale"
+        },
+        {
+          "nota": "GDB 01",
+          "sezione": "Le operazioni fuori bilancio e i servizi"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 03",
+          "sezione": "Le tendenze attuali"
+        },
+        {
+          "nota": "GDB 03",
+          "sezione": "Gli scenari futuri"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U12"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 06",
+          "sezione": "Gli obiettivi della regolamentazione"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "La vigilanza macroprudenziale e l'ESRB"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 07",
+          "sezione": "Sistema, controlli interni e organo di controllo"
+        },
+        {
+          "nota": "GDB 07",
+          "sezione": "Definizione e obiettivi"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 08",
+          "sezione": "Le imprese industriali non quotate"
+        },
+        {
+          "nota": "GDB 08",
+          "sezione": "Le banche"
+        },
+        {
+          "nota": "GDB 08",
+          "sezione": "La struttura del bilancio delle banche"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    }
+  ]
+}

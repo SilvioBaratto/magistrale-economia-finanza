@@ -1,0 +1,225 @@
+{
+  "appello": 7,
+  "punti_totali": 30,
+  "domande": [
+    {
+      "id": "A.1",
+      "unita": [
+        "U05"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 02",
+          "sezione": "I due livelli della raccolta"
+        },
+        {
+          "nota": "GDB 02",
+          "sezione": "Definizione, obiettivi e vincoli"
+        },
+        {
+          "nota": "GDB 02",
+          "sezione": "Obiettivi quantitativi e qualitativi"
+        },
+        {
+          "nota": "GDB 02",
+          "sezione": "Andamento della raccolta dal 2021 al 2025"
+        },
+        {
+          "nota": "GDB 02",
+          "sezione": "Costo medio della raccolta per strumento"
+        },
+        {
+          "nota": "GDB 02",
+          "sezione": "Costo e rischio delle fonti"
+        },
+        {
+          "nota": "GDB 02",
+          "sezione": "Le leve della raccolta"
+        },
+        {
+          "nota": "GDB 02",
+          "sezione": "Gli effetti della raccolta sulla performance della banca"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "Il patrimonio di vigilanza"
+        }
+      ],
+      "chiave": {
+        "tipo": "testo",
+        "valore": "Nucleo: si finanzia con la raccolta del risparmio (secondo livello) e non con il capitale proprio (primo livello): è la capacità di reperire le risorse con cui la banca alimenta il credito e gestisce la liquidità; raccolta stabile = poco volatile, basso rischio di rimborsi anticipati, equilibrio fra flussi in uscita e in entrata; raccolta flessibile = si adatta alle condizioni di mercato e consente di crescere in fretta con la domanda di credito; l'ingrosso è flessibile ma instabile (tassi, percezione del rischio, shock sistemici), il dettaglio è più stabile e di norma meno costoso ma richiede rete e relazione (che la banca ha già); il costo cresce con il rischio (conto corrente meno costoso, subordinate più costose); la proposta non va accolta (intera crescita sulla fonte instabile e sullo strumento più costoso, cambia il modello di business di una banca relazionale); struttura mista con il dettaglio come base e l'ingrosso come componente flessibile; con tassi più alti il costo cresce e la raccolta si sposta da vista a depositi vincolati e obbligazioni (cambia la composizione). Passo oltre: nessuna forma o mix migliore in assoluto; il tasso sui depositi non è neutrale (attrae liquidità ma accresce il costo, recuperabile alzando i tassi sui finanziamenti); l'ingrosso dipende da condizioni di mercato che possono chiudersi improvvisamente."
+      }
+    },
+    {
+      "id": "A.2",
+      "unita": [
+        "U15"
+      ],
+      "tipo": "interpretazione",
+      "punti": 10,
+      "fonti": [
+        {
+          "nota": "GDB 07",
+          "sezione": "La governance e il sistema dei controlli interni"
+        },
+        {
+          "nota": "GDB 07",
+          "sezione": "Le funzioni degli organi"
+        },
+        {
+          "nota": "GDB 07",
+          "sezione": "I rischi e le sfide della corporate governance bancaria"
+        },
+        {
+          "nota": "GDB 07",
+          "sezione": "I modelli di amministrazione e controllo"
+        },
+        {
+          "nota": "GDB 07",
+          "sezione": "I requisiti di idoneità e onorabilità (fit and proper)"
+        }
+      ],
+      "chiave": {
+        "tipo": "testo",
+        "valore": "Nucleo: l'episodio mostra il conflitto di interessi (consigliere con interesse personale che partecipa alla deliberazione) e il rischio reputazionale (fiducia di clienti e investitori); tradizionale = supervisione strategica e gestione al CdA, controllo al collegio sindacale; monistico = supervisione strategica e gestione al CdA, controllo al comitato per il controllo sulla gestione costituito al suo interno; il monistico dà snellezza e integrazione ma concentra i poteri nel CdA e può far emergere conflitti fra chi gestisce e chi controlla; la proposta non va accolta (il problema è il conflitto di interessi, non la lentezza); Neri = idoneità (time commitment, insieme a competenze, esperienza, formazione), non onorabilità (integrità e conformità normativa); la valutazione è continuativa, non solo alla nomina. Passo oltre: il dualistico separa nettamente gestione e controllo e limita i conflitti ma può rallentare le decisioni (previsto ma poco utilizzato in Italia); nessun modello migliore in assoluto; il governo deve risultare adeguato ai rischi della banca."
+      }
+    },
+    {
+      "id": "T.1",
+      "unita": [
+        "U06",
+        "U07"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 03",
+          "sezione": "I bisogni e i caratteri distintivi dei segmenti"
+        },
+        {
+          "nota": "GDB 03",
+          "sezione": "La matrice tra potenziale economico e personalizzazione"
+        },
+        {
+          "nota": "GDB 03",
+          "sezione": "Prodotti e servizi"
+        },
+        {
+          "nota": "GDB 03",
+          "sezione": "I quattro segmenti del retail banking"
+        },
+        {
+          "nota": "GDB 02",
+          "sezione": "Clientela, importo unitario, scadenza e funzione"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 03",
+          "sezione": "Il Retail Banking Trends Report 2023"
+        },
+        {
+          "nota": "GDB 03",
+          "sezione": "Le lezioni apprese sul retail banking"
+        },
+        {
+          "nota": "GDB 03",
+          "sezione": "Gli scenari futuri"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 04",
+          "sezione": "La tecnologia e la digitalizzazione"
+        },
+        {
+          "nota": "GDB 04",
+          "sezione": "Un esempio: l'analisi forward looking"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 05",
+          "sezione": "L'inquadramento"
+        },
+        {
+          "nota": "GDB 05",
+          "sezione": "Dalle banche svizzere al modello anglosassone"
+        },
+        {
+          "nota": "GDB 05",
+          "sezione": "Il private banking in Italia"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U12"
+      ],
+      "tipo": "multipla",
+      "punti": 2,
+      "fonti": [
+        {
+          "nota": "GDB 06",
+          "sezione": "Il Sistema europeo di vigilanza finanziaria e l'Autorità bancaria europea"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "Il Meccanismo unico di vigilanza bancaria e la Banca centrale europea"
+        },
+        {
+          "nota": "GDB 06",
+          "sezione": "La vigilanza in Italia e la Banca d'Italia"
+        }
+      ],
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    }
+  ]
+}
