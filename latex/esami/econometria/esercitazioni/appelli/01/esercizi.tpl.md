@@ -58,8 +58,8 @@
 
 > [!question] Testo della domanda
 > **Domanda 5 *(3 punti)*.** Si commentino criticamente i risultati dei due test al livello del 5\%. Possiamo concludere che il modello sia omoschedastico? Inoltre, l'eventuale eteroschedasticità implicherebbe $E[\epsilon\mid X]\neq 0$? Si motivi la risposta.
-> <!-- (a) Per il test di White si decida se rifiutare o non rifiutare l'ipotesi nulla di omoschedasticità al livello del 5%. -->
-> <!-- (b) Per il test di Breusch-Pagan si decida se rifiutare o non rifiutare l'ipotesi nulla di omoschedasticità al livello del 5%. -->
+> <!-- (a) Per il test di White si decida se rifiutare o non rifiutare al livello del 5% l'ipotesi nulla del test, cioè che non ci sia la forma di eteroschedasticità che il test considera (il software la chiama omoschedasticità). -->
+> <!-- (b) Per il test di Breusch-Pagan si decida se rifiutare o non rifiutare al livello del 5% l'ipotesi nulla del test, cioè che non ci sia la forma di eteroschedasticità che il test considera (il software la chiama omoschedasticità). -->
 > <!-- (c) Sulla base dei due test si può concludere che il modello sia certamente omoschedastico? Si risponda sì o no. -->
 > <!-- (d) L'eventuale eteroschedasticità implicherebbe E[eps | X] diverso da 0? Si risponda sì o no. -->
 <!-- /ex -->

@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import statsmodels.api as sm
 
-from esercitazioni.lib import bank
+from esercitazioni.lib import bank, config
 from esercitazioni.lib.bank import Draft, ExerciseError, Margin, Numero, Quesito
 from esercitazioni.lib.gretl import Table, ols_table
 
@@ -154,6 +154,17 @@ class ExpectationTest(BankTestCase):
         _register("e03_01", _draft(margini=[Margin(stat=3.0, crit=1.96)]))
         self.assertEqual(len(self.run_module()), 1)
 
+    def test_weak_significance_margin(self):
+        """A t of 1.83, between 1.645 and 1.96, passes only with the margin for weak significance."""
+        weak = [Margin(stat=1.83, crit=1.96, rel=config.MARGINE_DEBOLE),
+                Margin(stat=1.83, crit=1.645, rel=config.MARGINE_DEBOLE)]
+        _register("e03_01", _draft(margini=weak))
+        self.assertEqual(len(self.run_module()), 1)
+        bank.clear_registry()
+        _register("e03_01", _draft(margini=[Margin(stat=1.83, crit=1.96)]))
+        with self.assertRaises(ExerciseError):
+            self.run_module()
+
 
 class OrderAndFiguresTest(BankTestCase):
     """Levels rise inside a module and figures land next to their id."""
@@ -168,7 +179,7 @@ class OrderAndFiguresTest(BankTestCase):
 
     def test_figures_written_next_to_exercise_id(self):
         """Each figure writer is called with <figdir>/<id>_<name>.pdf."""
-        writer = lambda path: path.write_text("pdf")
+        writer = lambda path: path.write_text("pdf", encoding="utf-8", newline="\n")
         _register("e03_01", _draft(figure={"residui": writer}))
         exercise = self.run_module()[0]
         expected = self.figdir / "e03_01_residui.pdf"

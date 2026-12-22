@@ -11,7 +11,7 @@ import style
 OUT = str(style.REPO / "obsidian/01-Econometria/assets/econ-04/fig02.png")
 
 DATA = str(style.REPO / "latex/figure-src/01-econometria/data/econ-04-fig02.csv")
-with open(DATA) as fh:
+with open(DATA, encoding="utf-8-sig", newline="") as fh:
     rows = list(csv.DictReader(fh))
 cfg = [
     (1, 0.20, (-0.4, 16.5), np.arange(0, 15.1, 2.5), [0.25, 0.5, 0.75, 1.0], "{:.2f}", (0, 1.12)),

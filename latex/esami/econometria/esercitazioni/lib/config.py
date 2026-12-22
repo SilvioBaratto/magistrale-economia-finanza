@@ -15,6 +15,12 @@ SIG_T = 4
 # decision depend on the rounding of the printed table, so the exercise is rejected.
 MARGINE_BORDERLINE = 0.15
 
+# A p-value between 0.05 and 0.10 puts |t| between 1.645 and 1.96: no statistic in that
+# window can stay MARGINE_BORDERLINE away from both critical values. The exercises on weak
+# significance use this smaller margin, which still keeps the decision for any t(n-k) with
+# n-k >= 60 and for an interval built with two standard errors.
+MARGINE_DEBOLE = 0.05
+
 # Dickey-Fuller and Engle-Granger 5% critical values the exam texts give for
 # the sample sizes of the exercises (T around 120-150). The -2.38 of the older
 # bank is in no table: it sits near the 15% quantile, so it is not to be used.
@@ -24,6 +30,10 @@ MARGINE_BORDERLINE = 0.15
 ADF_CRIT_COSTANTE = -2.89
 ADF_CRIT_TREND = -3.43
 EG_CRIT = -3.34
+
+# The absorption step table of the solution templates (appelli 01 and 04) prints exactly this
+# many rows, so the exercises must draw a horizon of this many periods.
+PASSI_TABELLA_ASSORBIMENTO = 4
 
 # Constants a solution may type by hand: textbook critical values and levels.
 LINT_DECIMALI_AMMESSI = frozenset(

@@ -12,6 +12,9 @@ TITOLO = "Introduzione e causalità"
 # Normal quantile the exam texts fix for a two-sided test at 5%.
 Z = 1.96
 
+# One-sided 5% quantile as the official solutions write it.
+Z1 = 1.645
+
 # Judging an association from row percentages alone needs a convention; the exercise
 # keeps its gap well clear of it so the answer never depends on the exact cut.
 SOGLIA_ASSOCIAZIONE = 5.0
@@ -318,7 +321,8 @@ def polizia_reati(rng):
         margini=[Margin(stat=ra.tvalues[1], crit=Z)], figure={"nuvola": figura})
 
 
-@exercise("e01_04", modulo=1, livello=2, tipo="tipi-di-dato-e-cause-di-problemi")
+@exercise("e01_04", modulo=1, livello=2,
+          tipo=("tipi-di-dato-e-cause-di-problemi", "errore-di-misura-endogeneita"))
 def spesa_riportata(rng):
     """Show that a regressor measured with error biases the slope and that more data does not cure it."""
     n, grande, beta, sd_vera, sd_err = 200, 20000, 1.5, 40.0, 30.0
@@ -352,7 +356,8 @@ def spesa_riportata(rng):
                 "b_vera": _pieno(bv), "b_rip": _pieno(br), "b_gr": _pieno(bg), "s_gr": _pieno(sg),
                 "attenua": "sì" if br / bv < 1 and bg / beta < 1 else "no",
                 "var_tot": Numero(var_vera + var_err, 0), "fattore": Numero(fattore, 2),
-                "limite": Numero(beta * fattore, 2), "r_sd": Numero((sdv / sdr) ** 2, 2)}
+                "limite": Numero(beta * fattore, 2), "r_sd": Numero((sdv / sdr) ** 2, 2),
+                "errore_y": "no"}
 
     def studente(tabelle):
         """Rebuild the answers from the printed means and the three printed regressions."""
@@ -366,6 +371,16 @@ def spesa_riportata(rng):
         fattore = r["fattore"].valore
         return (abs(r["r_gr"].valore - fattore) < 0.03 and abs(r["r_pic"].valore - fattore) < 0.15
                 and abs(r["r_pic"].valore - r["r_gr"].valore) < 0.15)
+
+    def errore_y_innocuo(_risposte):
+        """Check by simulation that an error on y leaves the slope unbiased and only inflates its se."""
+        g = np.random.default_rng(3)
+        x = g.normal(150.0, sd_vera, grande)
+        y_vera = 120.0 + beta * x + g.normal(0.0, 30.0, grande)
+        y_rip = y_vera + g.normal(0.0, sd_err, grande)
+        r_v = sm.OLS(y_vera, sm.add_constant(x)).fit()
+        r_r = sm.OLS(y_rip, sm.add_constant(x)).fit()
+        return abs(r_r.params[1] - beta) < 4 * r_r.bse[1] and r_r.bse[1] > r_v.bse[1]
 
     def figura(path):
         """Draw the clouds with the two lines, and the intervals of the slope against the true value."""
@@ -397,10 +412,11 @@ def spesa_riportata(rng):
         tabelle={"desc": desc, "vera": tab_vera, "rip": tab_rip, "grande": tab_gr},
         risposte=truth, studente=studente,
         quesiti={"a": Quesito("dm"), "b": Quesito("r_pic"), "c": Quesito("r_gr"),
-                 "d": Quesito("dec"), "e": Quesito("elimina"), "f": Quesito("attenua")},
+                 "d": Quesito("dec"), "e": Quesito("elimina"), "f": Quesito("attenua"),
+                 "g": Quesito("errore_y")},
         attese=[lambda r: abs(r["dm"].valore) < 3, lambda r: r["r_pic"].valore < 0.85,
                 lambda r: r["dec"] == "rifiuta", lambda r: r["elimina"] == "no",
-                lambda r: r["attenua"] == "sì", limite_coerente],
+                lambda r: r["attenua"] == "sì", limite_coerente, errore_y_innocuo],
         margini=[Margin(stat=truth["t_g"].valore, crit=Z)], figure={"errore": figura})
 
 
@@ -498,7 +514,8 @@ def capm_fondo(rng):
     def answers(const, mkt, n_oss, ssr):
         """Return every answer from the printed rows of ``const`` and ``mercato`` and the SSR line."""
         t_beta = (mkt["coef"] - 1.0) / mkt["se"]
-        return {"serie": "sì", "decA": _decide(_t(const)), "prova": "no", "decB": _decide(t_beta),
+        return {"serie": "sì", "decA": _decide(_t(const)), "prova": "no",
+                "decB": "rifiuta" if t_beta > Z1 else "non rifiuta",
                 "eff": Numero(dm * mkt["coef"], 2), "sigma": Numero(np.sqrt(ssr / (n_oss - 2)), 3),
                 "ssr": _pieno(ssr), "ssr_gdl": Numero(ssr / (n_oss - 2), 4), "a": _pieno(const["coef"]),
                 "sa": _pieno(const["se"]), "ta": Numero(_t(const), 2), "t0": Numero(_t(mkt), 2),
@@ -543,5 +560,6 @@ def capm_fondo(rng):
                  "d": Quesito("decB"), "e": Quesito("eff"), "f": Quesito("sigma")},
         attese=[lambda r: r["decA"] == "non rifiuta", lambda r: r["decB"] == "rifiuta",
                 lambda r: r["b"].valore > 1, lambda r: 1 < r["sigma"].valore < 5, scomposizione],
-        margini=[Margin(stat=res.tvalues[0], crit=Z), Margin(stat=truth["tb"].valore, crit=Z)],
+        margini=[Margin(stat=res.tvalues[0], crit=Z), Margin(stat=truth["tb"].valore, crit=Z1),
+                 Margin(stat=truth["tb"].valore, crit=Z)],
         figure={"capm": figura})

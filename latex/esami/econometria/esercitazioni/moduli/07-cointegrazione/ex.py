@@ -178,18 +178,19 @@ def _statica(y, x, ny, nx):
     return res, ols_table(res, labels=["const", nx], stats=("n", "r2"), dipendente=ny)
 
 
-def _dols(y, x, ell, banda):
-    """Fit the dynamic OLS regression of ``y`` on ``x`` with HAC standard errors.
+def _dols(y, x, ell, banda=None):
+    """Fit the dynamic OLS regression of ``y`` on ``x``.
 
     The regressors are a constant, the level of ``x`` and ``2 * ell + 1`` terms in
     ``Delta x`` (``ell`` leads, the contemporaneous term and ``ell`` lags). Standard
-    errors are Newey-West with a Bartlett kernel of bandwidth ``banda``.
+    errors are Newey-West with a Bartlett kernel of bandwidth ``banda``, or the usual
+    OLS ones when ``banda`` is None.
     """
     dx = np.diff(x, prepend=np.nan)
     t = np.arange(ell + 1, len(y) - ell)
     cols = [np.ones(len(t)), x[t]] + [dx[t - j] for j in range(-ell, ell + 1)]
     ols = sm.OLS(y[t], np.column_stack(cols)).fit()
-    return ols.get_robustcov_results(cov_type="HAC", maxlags=banda)
+    return ols if banda is None else ols.get_robustcov_results(cov_type="HAC", maxlags=banda)
 
 
 def _hac_manuale(X, u, m):
@@ -262,6 +263,22 @@ def _periodi(lam, q):
         resto *= phi
         k += 1
     return k
+
+
+def _tabella_passi(lam, k):
+    """Return the step table of the absorption over ``k`` periods, in percent of the initial disequilibrium.
+
+    Each step absorbs ``-lam`` of what is left, the method the lecturer teaches instead of the
+    closed form. ``lam`` is first rounded to the significant digits the ECM table prints,
+    so the truth and the student path build the same string.
+    """
+    lam = float(f"{lam:.{config.SIG_COEF}g}")
+    righe, resto = [], 100.0
+    for passo in range(1, k + 1):
+        assorbito = -lam * resto
+        resto *= 1.0 + lam
+        righe.append([str(passo), _num(assorbito, 2), _num(resto, 2), _num(100.0 - resto, 2)])
+    return _tabella(["passo $k$", "assorbito nel passo", "residuo dopo il passo", "assorbito in tutto"], righe)
 
 
 def _correlogramma(path, pannelli, n):
@@ -449,6 +466,7 @@ def spread_bund(rng):
         return {"dec_y": dec_y, "dec_x": dec_x,
                 "ben_def": "sì" if dec_y == dec_x == "rifiuta" else "no",
                 "coint_possibile": "sì" if dec_y == dec_x == "non rifiuta" else "no",
+                "test_beta": "sì" if dec_y == dec_x == "rifiuta" else "no",
                 "t_y": _numero(ty, 2), "t_x": _numero(tx, 2), "t_beta": _numero(t_beta, 2)}
 
     def studente(tabelle):
@@ -478,8 +496,9 @@ def spread_bund(rng):
         tabelle={"adf_y": s.tab_y, "adf_x": s.tab_x, "statica": s.tab}, risposte=truth,
         studente=studente,
         quesiti={"a": Quesito("dec_y"), "b": Quesito("dec_x"), "c": Quesito("ben_def"),
-                 "d": Quesito("coint_possibile")},
-        attese=[lambda r: r["ben_def"] == "no", lambda r: r["dec_y"] == "rifiuta"],
+                 "d": Quesito("coint_possibile"), "e": Quesito("test_beta")},
+        attese=[lambda r: r["ben_def"] == "no", lambda r: r["dec_y"] == "rifiuta",
+                lambda r: r["test_beta"] == "no"],
         margini=[Margin(stat=s.ty, crit=DF_C), Margin(stat=s.tx, crit=DF_C)],
         figure={"serie": figura})
 
@@ -593,7 +612,11 @@ def benzina_assorbimento(rng):
                 "obiettivo1": _numero(1 - q1, 2), "obiettivo2": _numero(1 - q2, 2),
                 "k1m": _numero(k1 - 1, 0), "k2m": _numero(k2 - 1, 0),
                 "log1": _numero(np.log(1 - q1) / np.log(phi), 2),
-                "log2": _numero(np.log(1 - q2) / np.log(phi), 2)}
+                "log2": _numero(np.log(1 - q2) / np.log(phi), 2),
+                "assorbito1": _numero(100 * (1 - phi**k1), 2),
+                "assorbito1_prima": _numero(100 * (1 - phi ** (k1 - 1)), 2),
+                "assorbito2_prima": _numero(100 * (1 - phi ** (k2 - 1)), 2),
+                "passi": _tabella_passi(lam, k2)}
 
     def studente(tabelle):
         """Rebuild the answers from the printed row of ``ecm_1``."""
@@ -855,16 +878,20 @@ def _pendenze(x, y):
 
 @exercise("e07_08", modulo=7, livello=2, tipo="superconsistenza-e-dols")
 def superconsistenza_simulata(rng):
-    """Read a simulation that shows superconsistency of OLS and the failure of the usual t ratio."""
-    simulazioni, durate, durata_cop, beta, banda, ell = 1000, (50, 100, 200), 200, 1.5, 8, 2
-    phi_a, phi_b = 0.7, 0.5
+    """Read a simulation that shows superconsistency of OLS and why DOLS restores a normal t ratio."""
+    simulazioni, durate, durata_cop, beta, ell = 1000, (50, 100, 200), 200, 1.5, 2
+    phi_b = 0.5
 
     # No drift in x: with a drift the OLS slope converges at T**1.5, so the sd would shrink by
     # about 0.35 when T doubles, not the 1/2 that the plain superconsistency rate predicts.
     sd_a, sd_b = {}, {}
     for T in durate:
-        x = np.cumsum(rng.normal(0.0, 1.0, (simulazioni, T)), axis=1)
-        y = 2.0 + beta * x + _ar1_righe(rng, simulazioni, T, phi_a, 1.0)
+        v = rng.normal(0.0, 1.0, (simulazioni, T))
+        x = np.cumsum(v, axis=1)
+        # The error moves with the innovations of the stochastic trend of x and is not
+        # autocorrelated: the usual t of the static OLS is then off, and only the DOLS leads
+        # and lags put it right, which is the lecturer's account of why DOLS is needed.
+        y = 2.0 + beta * x + v + rng.normal(0.0, 1.0, (simulazioni, T))
         sd_a[T] = float(np.std(_pendenze(x, y)))
         xs = _ar1_righe(rng, simulazioni, T, phi_b, 1.0)
         ys = 2.0 + beta * xs + rng.normal(0.0, 1.0, (simulazioni, T))
@@ -872,11 +899,12 @@ def superconsistenza_simulata(rng):
 
     dentro_ols = dentro_dols = 0
     for _ in range(simulazioni):
-        x = np.cumsum(rng.normal(0.0, 1.0, durata_cop))
-        y = 2.0 + beta * x + _ar1(rng, durata_cop, phi_a, 1.0)
+        v = rng.normal(0.0, 1.0, durata_cop)
+        x = np.cumsum(v)
+        y = 2.0 + beta * x + v + rng.normal(0.0, 1.0, durata_cop)
         usuale = sm.OLS(y, sm.add_constant(x)).fit()
         dentro_ols += abs(usuale.params[1] - beta) <= Z * usuale.bse[1]
-        dols = _dols(y, x, ell, banda)
+        dols = _dols(y, x, ell)
         dentro_dols += abs(dols.params[1] - beta) <= Z * dols.bse[1]
     cop_ols, cop_dols = 100.0 * dentro_ols / simulazioni, 100.0 * dentro_dols / simulazioni
 
@@ -888,7 +916,7 @@ def superconsistenza_simulata(rng):
                       [[str(T), _num(vis_a[T], 4), _num(vis_b[T], 4)] for T in durate])
     tab_cop = _tabella(["stimatore e errore standard", "copertura dell'intervallo al 95\\%"],
                        [["OLS statica, errore standard usuale", _num(vis_cop[0], 1) + "\\%"],
-                        ["DOLS, errore standard HAC", _num(vis_cop[1], 1) + "\\%"]])
+                        ["DOLS, errore standard usuale", _num(vis_cop[1], 1) + "\\%"]])
 
     def answers(sd_a_, sd_b_, cop):
         """Return every answer from the printed standard deviations and coverages."""
@@ -897,7 +925,7 @@ def superconsistenza_simulata(rng):
                 "piu_veloce": "sì" if ra < rb else "no", "manca": _numero(95.0 - cop[0], 1),
                 "affidabile": "sì" if abs(cop[0] - 95.0) <= 3.0 else "no",
                 "dols_meglio": "sì" if abs(cop[1] - 95.0) < abs(cop[0] - 95.0) else "no",
-                "manca_dols": _numero(95.0 - cop[1], 1), "cop_ols": _numero(cop[0], 1),
+                "manca_dols": _numero(abs(95.0 - cop[1]), 1), "cop_ols": _numero(cop[0], 1),
                 "cop_dols": _numero(cop[1], 1), "a100": _numero(sd_a_[100], 4),
                 "a200": _numero(sd_a_[200], 4), "b100": _numero(sd_b_[100], 4),
                 "b200": _numero(sd_b_[200], 4)}
@@ -922,13 +950,13 @@ def superconsistenza_simulata(rng):
         a1.loglog(t, [sd_b[T] for T in durate], "s-", color=es.RED, label="B: stazionarie")
         a1.set_xticks(durate, [str(T) for T in durate])
         a1.minorticks_off()
-        a1.set_yticks([0.04, 0.06, 0.1, 0.16], ["0,04", "0,06", "0,1", "0,16"])
+        a1.set_yticks([0.03, 0.05, 0.08, 0.13], ["0,03", "0,05", "0,08", "0,13"])
         a1.set_xlabel("$T$")
         a1.set_ylabel(r"deviazione standard di $\hat\beta$")
         a1.legend(loc="lower left")
         a2.bar([0, 1], [cop_ols, cop_dols], color=[es.RED, es.BLUE], width=0.55)
         a2.axhline(95.0, color=es.GRAY, ls="--", lw=1.0)
-        a2.set_xticks([0, 1], ["OLS", "DOLS-HAC"])
+        a2.set_xticks([0, 1], ["OLS", "DOLS"])
         a2.set_ylim(0, 105)
         a2.set_ylabel("copertura simulata (%)")
         for ax in (a1, a2):
@@ -941,8 +969,7 @@ def superconsistenza_simulata(rng):
         dati=None,
         parametri={"sim": Numero(simulazioni, 0), "beta": Numero(beta, 1),
                    "durata_cop": Numero(durata_cop, 0), "tolleranza": Numero(3, 0),
-                   "phi_a": Numero(phi_a, 1), "phi_b": Numero(phi_b, 1),
-                   "ell": Numero(ell, 0), "banda": Numero(banda, 0)},
+                   "phi_b": Numero(phi_b, 1), "ell": Numero(ell, 0)},
         tabelle={"sd": tab_sd, "cop": tab_cop}, risposte=truth, studente=studente,
         quesiti={"a": Quesito("rapp_a"), "b": Quesito("rapp_b"), "c": Quesito("piu_veloce"),
                  "d": Quesito("manca"), "e": Quesito("affidabile"), "f": Quesito("dols_meglio")},
@@ -998,7 +1025,7 @@ def indici_borsa_dols(rng):
         es, plt = _stile()
         fig, ax = plt.subplots(figsize=(6.1, 2.4))
         _intervalli(ax, es, [(1, s.ols.params[1], s.ols.bse[1], "OLS statica, errore usuale", es.RED),
-                             (0, s.dols.params[1], s.dols.bse[1], "DOLS, errore HAC", es.BLUE)],
+                             (0, s.dols.params[1], s.dols.bse[1], "DOLS", es.BLUE)],
                     r"coefficiente $\beta$ di lungo periodo", riferimento=s.b0, etichetta="affermazione")
         es.save(fig, path)
 
@@ -1213,7 +1240,10 @@ def vendite_reddito_ecm(rng):
                 "resto_prima": _numero(phi ** (k - 1), 4),
                 "assorbito": _numero(100 * (1 - phi**k), 2), "obiettivo": _numero(1 - q, 2),
                 "km": _numero(k - 1, 0),
-                "log": _numero(np.log(1 - q) / np.log(phi) if phi > 0 else 0.0, 2)}
+                "log": _numero(np.log(1 - q) / np.log(phi) if phi > 0 else 0.0, 2),
+                "primo": _numero(-100 * lam, 2),
+                "assorbito_prima": _numero(100 * (1 - phi ** (k - 1)), 2),
+                "passi": _tabella_passi(lam, k)}
 
     def studente(tabelle):
         """Rebuild the answers from the printed statistics, the p-value and the row of ``ecm_1``."""
@@ -1326,19 +1356,21 @@ def vendite_pubblicita_ecm_spurio(rng):
 @exercise("e07_14", modulo=7, livello=3, punti=4,
           tipo=("ecm-velocita-assorbimento", "ecm-direzione-aggiustamento", "ecm-ben-definito"))
 def consumi_ecm_formula(_rng):
-    """Read an ECM written as a formula with a positive adjustment coefficient: no absorption is possible."""
+    """Read an ECM written as a formula with a positive adjustment coefficient: consumption rises while income falls, and no absorption is possible."""
     # The coefficients are given, as in the exam text, so nothing is drawn from the generator.
     parametri = {"alfa": Numero(0.40, 3), "beta": Numero(0.90, 3), "a": Numero(0.002, 3),
                  "b": Numero(0.30, 3), "lam": Numero(0.18, 3), "c1": Numero(4.30, 2),
-                 "y1": Numero(4.20, 2), "dy": Numero(0.01, 2), "q": Numero(50, 0)}
+                 "y1": Numero(4.20, 2), "dy": Numero(-0.01, 2), "q": Numero(50, 0)}
     stampati = {chiave: numero.valore for chiave, numero in parametri.items()}
 
     def answers(v):
         """Return every answer from the numbers printed in the text."""
         diseq = v["c1"] - v["alfa"] - v["beta"] * v["y1"]
         fattore = 1.0 + v["lam"]
+        previsione = v["a"] + v["b"] * v["dy"] + v["lam"] * diseq
         return {"bilanciato": "sì", "diseq": _numero(diseq, 2),
-                "previsione": _numero(v["a"] + v["b"] * v["dy"] + v["lam"] * diseq, 4),
+                "previsione": _numero(previsione, 4), "livello": _numero(v["c1"] + previsione, 4),
+                "aumentano": "sì" if previsione > 0 and v["dy"] < 0 else "no",
                 "breve": _numero(v["b"] * v["dy"], 4), "correzione": _numero(v["lam"] * diseq, 4),
                 "corregge": "sì" if v["lam"] < 0 else "no",
                 "possibile": "sì" if 0.0 < fattore < 1.0 else "no",
@@ -1369,7 +1401,9 @@ def consumi_ecm_formula(_rng):
     return Draft(
         dati=None, parametri=parametri, tabelle={}, risposte=truth, studente=studente,
         quesiti={"a": Quesito("bilanciato"), "b": Quesito("diseq"), "c": Quesito("previsione"),
-                 "d": Quesito("corregge"), "e": Quesito("possibile")},
+                 "d": Quesito("livello"), "e": Quesito("aumentano"), "f": Quesito("corregge"),
+                 "g": Quesito("possibile")},
         attese=[lambda r: r["possibile"] == "no", lambda r: r["corregge"] == "no",
+                lambda r: r["aumentano"] == "sì",
                 disequilibrio_cresce],
         margini=[], figure={"assorbimento": figura})

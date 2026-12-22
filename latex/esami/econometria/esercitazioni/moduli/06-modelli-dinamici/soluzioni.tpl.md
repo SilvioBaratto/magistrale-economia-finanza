@@ -1,7 +1,7 @@
 {{testo:e06_01}}
 
 > [!tip] Richiamo
-> Un AR(1) $Y_t=c+\phi\,Y_{t-1}+\epsilon_t$ è stazionario se $|\phi|<1$. Passando al valore atteso, $\mu=c+\phi\mu$, quindi $\mu=c/(1-\phi)$. Sostituendo all'indietro, $Y_t-\mu=\sum_{j\ge 0}\phi^j\epsilon_{t-j}$, da cui $\text{Var}(Y_t)=\sigma^2/(1-\phi^2)$ e $\text{Cov}(Y_t,Y_{t-k})=\phi^k\,\text{Var}(Y_t)$, cioè $\rho_k=\phi^k$. Per un MA(1) $X_t=\epsilon_t+\theta\epsilon_{t-1}$ si ha $\text{Var}(X_t)=(1+\theta^2)\sigma^2$, $\text{Cov}(X_t,X_{t-1})=\theta\sigma^2$ e covarianza nulla oltre il ritardo 1, quindi $\rho_1=\theta/(1+\theta^2)$ e $\rho_k=0$ per $k\ge 2$. Un random walk $Z_t=Z_{t-1}+\epsilon_t$ con $Z_0=0$ è la somma $Z_t=\sum_{j=1}^{t}\epsilon_j$ e ha $\text{Var}(Z_t)=t\sigma^2$, che dipende da $t$: non è stazionario.
+> Un AR(1) $Y_t=c+\phi\,Y_{t-1}+\epsilon_t$ è stazionario se $|\phi|<1$. La media condizionale, dato il passato, è $E[Y_t\mid Y_{t-1}]=c+\phi\,Y_{t-1}$ e cambia con $Y_{t-1}$. La media marginale si ottiene passando al valore atteso e usando la stazionarietà, che rende $E[Y_{t-1}]=E[Y_t]=\mu$: $\mu=c+\phi\mu$, quindi $\mu=c/(1-\phi)$, che richiede $\phi\neq 1$. Sostituendo all'indietro, $Y_t-\mu=\sum_{j\ge 0}\phi^j\epsilon_{t-j}$, da cui $\text{Var}(Y_t)=\sigma^2/(1-\phi^2)$ e $\text{Cov}(Y_t,Y_{t-k})=\phi^k\,\text{Var}(Y_t)$, cioè $\rho_k=\phi^k$. Per un MA(1) $X_t=\epsilon_t+\theta\epsilon_{t-1}$ si ha $\text{Var}(X_t)=(1+\theta^2)\sigma^2$, $\text{Cov}(X_t,X_{t-1})=\theta\sigma^2$ e covarianza nulla oltre il ritardo 1, quindi $\rho_1=\theta/(1+\theta^2)$ e $\rho_k=0$ per $k\ge 2$. Un random walk $Z_t=Z_{t-1}+\epsilon_t$ con $Z_0=0$ è la somma $Z_t=\sum_{j=1}^{t}\epsilon_j$ e ha $\text{Var}(Z_t)=t\sigma^2$, che dipende da $t$: non è stazionario. Nel suo correlogramma l'ACF resta vicina a $1$ per molti ritardi (il lieve calo è un effetto della stima) e la PACF ha una sola barra.
 
 > [!example] Svolgimento
 > **Impostazione.** Il processo A è un AR(1) con $|\phi|<1$, il B un MA(1), il C un AR(1) con $\phi=1$.
@@ -29,14 +29,14 @@
 {{testo:e06_02}}
 
 > [!tip] Richiamo
-> La banda di significatività al 5\% di un'autocorrelazione campionaria è $\pm 1{,}96/\sqrt{T}$. In una serie stazionaria l'ACF si spegne al crescere del ritardo, cioè rientra nella banda; in una serie con radice unitaria (random walk) l'ACF resta elevata, vicina a $1$, anche a ritardi alti, e la PACF ha un solo picco, vicino a $1$, al ritardo 1. In un AR($p$) stazionario la PACF si annulla oltre il ritardo $p$. Il correlogramma dice solo se la serie è compatibile con la stazionarietà: non è una prova formale, che richiede un test di radice unitaria.
+> La banda di significatività al 5\% di un'autocorrelazione campionaria è $\pm 1{,}96/\sqrt{T}$. In una serie stazionaria l'ACF si spegne al crescere del ritardo, cioè rientra nella banda; in una serie con radice unitaria (random walk) l'ACF resta elevata, vicina a $1$, anche a ritardi alti, e la PACF ha un solo picco, vicino a $1$, al ritardo 1. Il lieve calo dell'ACF al crescere del ritardo non indica stazionarietà: dipende dalla stima, che a ritardi alti usa meno coppie di osservazioni. In un AR($p$) stazionario la PACF si annulla oltre il ritardo $p$. Il correlogramma dice solo se la serie è compatibile con la stazionarietà: non è una prova formale, che richiede un test di radice unitaria.
 
 > [!example] Svolgimento
 > **Impostazione.** La banda è $\pm 1{,}96/\sqrt{ {{e06_02.n|m}} }=\pm{{e06_02.banda|m}}$; si guarda se l'ACF rientra nella banda e quanti ritardi della PACF ne escono.
 >
 > **(a)** L'ACF di A vale ${{e06_02.acf1_a|m}}$ al ritardo 1 e rientra nella banda dal ritardo ${{e06_02.rientro|m}}$: la dipendenza si spegne, il correlogramma è compatibile con la stazionarietà.
 >
-> **(b)** L'ACF di B resta fuori banda a tutti i ${{e06_02.k|m}}$ ritardi, con valore minimo ${{e06_02.acf_b_min|m}}$, e la PACF vale ${{e06_02.pacf1_b|m}}$ al ritardo 1: è la forma di un random walk, il correlogramma non è compatibile con la stazionarietà (la conferma richiede il test ADF).
+> **(b)** L'ACF di B resta fuori banda a tutti i ${{e06_02.k|m}}$ ritardi, con valore minimo ${{e06_02.acf_b_min|m}}$, e la PACF vale ${{e06_02.pacf1_b|m}}$ al ritardo 1: è la forma di un random walk: il lieve calo dell'ACF è un effetto della stima, non un segno di stazionarietà, e il correlogramma non è compatibile con la stazionarietà (la conferma richiede il test ADF).
 >
 > **(c)** La PACF di A esce dalla banda solo al ritardo 1, dove vale ${{e06_02.pacf1_a|m}}$: i ritardi fuori banda sono ${{e06_02.n_pacf|m}}$.
 
@@ -51,14 +51,14 @@
 {{testo:e06_03}}
 
 > [!tip] Richiamo
-> La regressione di Dickey-Fuller aumentata è $\Delta y_t=\beta_0+\delta\,y_{t-1}+\sum_{j}\psi_j\,\Delta y_{t-j}+\epsilon_t$, con i ritardi delle differenze scelti in modo da eliminare l'autocorrelazione residua; se $y_t$ è un AR($p$), $\delta=\beta_1+\dots+\beta_p-1$, per cui nell'AR(1) $H_0:\delta=0$ equivale a $\beta=1$. Il sistema di ipotesi è $H_0:\delta=0$ (radice unitaria, serie non stazionaria) contro $H_1:\delta<0$ (serie stazionaria). La statistica è il rapporto $t=\hat\delta/\widehat{\text{se}}(\hat\delta)$ del coefficiente di $y_{t-1}$ e di nessun altro regressore. Sotto $H_0$ non segue la $t$ di Student e non è Normale: si confronta con il valore critico di Dickey-Fuller dato dal testo e si rifiuta $H_0$ solo se $t$ è minore di quel valore (test unilaterale sinistro). I numeri sono negativi: una statistica maggiore del valore critico, cioè più vicina a zero, cade a destra, dalla parte di $H_0$. Il mancato rifiuto non dimostra che la serie abbia una radice unitaria: per classificarla come I(1) occorre verificare anche la stazionarietà delle differenze prime.
+> La regressione di Dickey-Fuller aumentata è $\Delta y_t=\beta_0+\delta\,y_{t-1}+\sum_{j}\psi_j\,\Delta y_{t-j}+\epsilon_t$, con i ritardi delle differenze scelti in modo da eliminare l'autocorrelazione residua; se $y_t$ è un AR($p$), $\delta=\beta_1+\dots+\beta_p-1$, per cui nell'AR(1) $H_0:\delta=0$ equivale a $\beta=1$. Il sistema di ipotesi è $H_0:\delta=0$ (radice unitaria, serie non stazionaria) contro $H_1:\delta<0$ (serie stazionaria). In modo equivalente si può scrivere la regressione in livelli, $y_t=\beta_0+\beta\,y_{t-1}+\sum_{j}\psi_j\,\Delta y_{t-j}+\epsilon_t$ con $\beta=1+\delta$, e il sistema $H_0:\beta=1$ contro $H_1:\beta<1$: scelta una parametrizzazione, le ipotesi devono essere quelle conseguenti. La statistica è il rapporto $t=\hat\delta/\widehat{\text{se}}(\hat\delta)$ del coefficiente di $y_{t-1}$ e di nessun altro regressore. Sotto $H_0$ la serie non è stazionaria e non vale il teorema del limite centrale: la statistica non segue la $t$ di Student e non è Normale, quindi si confronta con il valore critico di Dickey-Fuller dato dal testo e si rifiuta $H_0$ solo se $t$ è minore di quel valore (test unilaterale sinistro). I numeri sono negativi: una statistica maggiore del valore critico, cioè più vicina a zero, cade a destra, dalla parte di $H_0$. Se non si rifiuta, i dati non sono in grado di rifiutare il random walk: la serie si tratta come non stazionaria e non si usa in livelli in una regressione. Il mancato rifiuto non dimostra che la serie abbia una radice unitaria: per classificarla come I(1) occorre verificare anche la stazionarietà delle differenze prime.
 
 > [!example] Svolgimento
 > **Impostazione.** Per ciascuna serie $y_t$ la regressione è $\Delta y_t=\beta_0+\delta\,y_{t-1}+\psi_1\,\Delta y_{t-1}+\psi_2\,\Delta y_{t-2}+\epsilon_t$, con costante e due ritardi della differenza, e il sistema di ipotesi è $H_0:\delta=0$ (radice unitaria) contro $H_1:\delta<0$ (stazionarietà): test unilaterale sinistro, con valore critico ${{e06_03.crit|m}}$. La statistica è il rapporto $t$ della riga del livello ritardato, `cambio_1` o `spread_1`.
 >
 > **(a)** $t=\hat\delta/\widehat{\text{se}}(\hat\delta)={{e06_03.ca|m}}/{{e06_03.sa|m}}={{e06_03.ta|m}}$.
 >
-> **(b)** Siccome ${{e06_03.ta|m}}>{{e06_03.crit|m}}$, al 5\% non si rifiuta $H_0$: per `cambio` i dati sono compatibili con una radice unitaria e non danno evidenza a favore della stazionarietà. Il mancato rifiuto non dimostra che `cambio` abbia una radice unitaria: per classificarla come I(1) occorrerebbe verificare anche la stazionarietà delle differenze prime.
+> **(b)** Siccome ${{e06_03.ta|m}}>{{e06_03.crit|m}}$, al 5\% non si rifiuta $H_0$: per `cambio` i dati non sono in grado di rifiutare il random walk: la serie si tratta come non stazionaria e non si usa in livelli in una regressione. Il mancato rifiuto non dimostra che `cambio` abbia una radice unitaria: per classificarla come I(1) occorrerebbe verificare anche la stazionarietà delle differenze prime.
 >
 > **(c)** $t={{e06_03.cb|m}}/{{e06_03.sb|m}}={{e06_03.tb|m}}$.
 >
@@ -67,7 +67,7 @@
 > **(e)** L'ipotesi di radice unitaria si rifiuta per una sola serie, `spread`: il numero richiesto è ${{e06_03.conta|m}}$.
 
 > [!warning] Errore tipico
-> Leggere il rapporto $t$ di `d_cambio_1` o `d_cambio_2`, che sono regressori di controllo e non c'entrano con la radice unitaria, oppure confrontare la statistica con $-1{,}96$ o $-1{,}645$: la distribuzione di Dickey-Fuller è spostata a sinistra rispetto alla Normale e alla $t$ di Student, per cui con la soglia normale si rifiuterebbe troppo spesso la non stazionarietà.
+> Leggere il rapporto $t$ di `d_cambio_1` o `d_cambio_2`, che sono regressori di controllo e non c'entrano con la radice unitaria, oppure confrontare la statistica con $-1{,}96$ o $-1{,}645$, o in valore assoluto: la distribuzione di Dickey-Fuller è spostata a sinistra rispetto alla Normale e alla $t$ di Student, per cui con la soglia normale si rifiuterebbe troppo spesso la non stazionarietà. Un altro errore è mescolare le due parametrizzazioni: nella regressione in differenze l'ipotesi è $\delta=0$ (non $\delta=1$), in quella in livelli è $\beta=1$ (non $\beta=0$).
 
 > [!success] Risposta
 > **Regressione e ipotesi.** $\Delta y_t=\beta_0+\delta\,y_{t-1}+\psi_1\,\Delta y_{t-1}+\psi_2\,\Delta y_{t-2}+\epsilon_t$ (i ritardi eliminano l'autocorrelazione residua); $H_0:\delta=0$ (radice unitaria) contro $H_1:\delta<0$; la statistica $t=\hat\delta/\widehat{\text{se}}(\hat\delta)$ non segue la $t$ di Student e si rifiuta $H_0$ per valori minori del valore critico ${{e06_03.crit|m}}$. **(a)** La statistica ADF di `cambio` è ${{e06_03.ta|m}}$. **(b)** È maggiore di ${{e06_03.crit|m}}$: al 5\% non si rifiuta $H_0$, i dati sono compatibili con una radice unitaria; il mancato rifiuto non la dimostra, per classificare `cambio` come I(1) servono anche le differenze prime. **(c)** La statistica di `spread` è ${{e06_03.tb|m}}$. **(d)** È minore di ${{e06_03.crit|m}}$: al 5\% si rifiuta $H_0$ e `spread` risulta stazionaria. **(e)** ${{e06_03.conta|m}}$ serie su due: `spread`.
@@ -77,26 +77,28 @@
 {{testo:e06_04}}
 
 > [!tip] Richiamo
-> Nel test di Dickey-Fuller si sceglie la componente deterministica dal grafico: se la serie non ha un andamento tendenziale netto si usa la sola costante; se ha un trend lineare netto si usano costante e trend, perché sotto $H_0$ il trend è il drift del random walk e sotto $H_1$ la serie è stazionaria attorno a una retta. È una scelta di specificazione motivata dal grafico, non una conclusione dimostrata dal grafico. I ritardi delle differenze rappresentano la dinamica di breve periodo e servono a eliminare l'autocorrelazione residua: se $y_t$ è un AR($p$), la regressione aumentata ne ha $p-1$. Il sistema di ipotesi è $H_0:\delta=0$ (radice unitaria) contro $H_1:\delta<0$ (stazionarietà, attorno a un trend se la regressione lo contiene): test unilaterale sinistro, e sotto $H_0$ la statistica non segue la $t$ di Student. Scrivendo l'AR(3) come $y_t=\beta_0+\beta_1y_{t-1}+\beta_2y_{t-2}+\beta_3y_{t-3}+\epsilon_t$ e sottraendo $y_{t-1}$ si ottiene $\Delta y_t=\beta_0+\delta\,y_{t-1}+\psi_1\Delta y_{t-1}+\psi_2\Delta y_{t-2}+\epsilon_t$ con $\delta=\beta_1+\beta_2+\beta_3-1$, $\psi_1=-(\beta_2+\beta_3)$ e $\psi_2=-\beta_3$.
+> Nel test di Dickey-Fuller la componente deterministica si sceglie dal grafico. Il trend si mette solo se una retta descrive tutto il campione, cioè se la serie ha una componente tendenziale netta e persistente per tutto il periodo: sotto $H_0$ il trend è il drift del random walk e sotto $H_1$ la serie è stazionaria attorno a una retta. Se la serie oscilla attorno a un livello, o sale e poi scende, non c'è un trend unico e si usa la sola costante, anche se il test con il trend rifiutasse. La costante c'è quasi sempre: toglierla vuol dire assumere che la serie abbia media zero. Sbagliare la componente deterministica sposta artificialmente la statistica e il p-value; nel dubbio si eseguono entrambi i test e si decide con il grafico. I ritardi delle differenze sono variabili di controllo che eliminano l'autocorrelazione residua e non si interpretano: se $y_t$ è un AR($p$), la regressione aumentata ne ha $p-1$ (in pratica li sceglie il programma). Il sistema di ipotesi è $H_0:\delta=0$ (radice unitaria) contro $H_1:\delta<0$ (stazionarietà, attorno a un trend se la regressione lo contiene): test unilaterale sinistro, e sotto $H_0$ la statistica non segue la $t$ di Student. Scrivendo l'AR(3) come $y_t=\beta_0+\beta_1y_{t-1}+\beta_2y_{t-2}+\beta_3y_{t-3}+\epsilon_t$ e sottraendo $y_{t-1}$ si ottiene $\Delta y_t=\beta_0+\delta\,y_{t-1}+\psi_1\Delta y_{t-1}+\psi_2\Delta y_{t-2}+\epsilon_t$ con $\delta=\beta_1+\beta_2+\beta_3-1$, $\psi_1=-(\beta_2+\beta_3)$ e $\psi_2=-\beta_3$.
 
 > [!example] Svolgimento
 > **Impostazione.** Per `produzione` la regressione è $\Delta y_t=\beta_0^*+\alpha\,t+\delta\,y_{t-1}+\psi_1\Delta y_{t-1}+\psi_2\Delta y_{t-2}+\epsilon_t$; per `tasso` è la stessa senza il termine $\alpha\,t$. In entrambe $H_0:\delta=0$ (radice unitaria) contro $H_1:\delta<0$. Le prime due domande si decidono dal grafico e dalla tabella; la (c) e la (d) contano i termini; la (e) riscrive l'AR(3).
 >
-> **(a)** La media di `produzione` passa da ${{e06_04.m1_a|m}}$ nel primo terzo a ${{e06_04.m3_a|m}}$ nell'ultimo, molto più della deviazione standard (${{e06_04.sd_a|m}}$): c'è un trend lineare netto, quindi la regressione contiene costante e trend.
+> **(a)** La media di `produzione` passa da ${{e06_04.m1_a|m}}$ nel primo terzo a ${{e06_04.m3_a|m}}$ nell'ultimo, molto più della deviazione standard (${{e06_04.sd_a|m}}$), e nel grafico la serie cresce lungo una retta per tutto il campione: c'è un trend lineare netto e persistente, quindi la regressione contiene costante e trend.
 >
-> **(b)** La media di `tasso` passa da ${{e06_04.m1_b|m}}$ a ${{e06_04.m3_b|m}}$, una differenza piccola rispetto alla deviazione standard (${{e06_04.sd_b|m}}$): la serie oscilla attorno a un livello costante, quindi si sceglie la sola costante. Come per ogni scelta di specificazione, il grafico la motiva ma non la dimostra.
+> **(b)** La media di `tasso` passa da ${{e06_04.m1_b|m}}$ a ${{e06_04.m3_b|m}}$, una differenza piccola rispetto alla deviazione standard (${{e06_04.sd_b|m}}$): la serie oscilla attorno a un livello costante, e nessuna retta ne descrive l'andamento: si sceglie la sola costante, che resta perché la serie non ha media zero.
 >
 > **(c)** Per un AR($p$) con $p={{e06_04.p|m}}$ servono $p-1={{e06_04.ritardi|m}}$ ritardi della differenza.
 >
 > **(d)** Per `produzione` i regressori sono la costante, il trend `time`, il livello ritardato e i ${{e06_04.ritardi|m}}$ ritardi della differenza: $3+({{e06_04.p|m}}-1)={{e06_04.n_coef|m}}$ coefficienti.
 >
 > **(e)** $\delta=\beta_1+\beta_2+\beta_3-1={{e06_04.b1|m}}+({{e06_04.b2|m}})+{{e06_04.b3|m}}-1={{e06_04.delta|m}}$. Gli altri coefficienti sono $\psi_1=-(\beta_2+\beta_3)={{e06_04.psi1|m}}$ e $\psi_2=-\beta_3={{e06_04.psi2|m}}$.
+>
+> **(f)** No. Il trend si mette solo se una retta descrive tutto il campione: una serie che sale e poi scende non ha un trend unico e persistente, quindi si usa la sola costante, anche se il test con il trend rifiutasse la radice unitaria. Una componente deterministica sbagliata sposta la statistica e il p-value in modo artificiale.
 
 > [!warning] Errore tipico
 > Omettere il trend per `produzione`: se la serie è stazionaria attorno a una retta, un test con la sola costante tende a non rifiutare la radice unitaria. Per il coefficiente di $y_{t-1}$ non si può usare $\delta=\beta_1-1$ come nell'AR(1): con $p={{e06_04.p|m}}$ vale $\delta=\beta_1+\beta_2+\beta_3-1$. Un altro errore è contare i ritardi come $p$ invece che $p-1$.
 
 > [!success] Risposta
-> **Regressioni e ipotesi.** Per `produzione` $\Delta y_t=\beta_0^*+\alpha\,t+\delta\,y_{t-1}+\psi_1\Delta y_{t-1}+\psi_2\Delta y_{t-2}+\epsilon_t$, per `tasso` la stessa senza $\alpha\,t$; $H_0:\delta=0$ (radice unitaria) contro $H_1:\delta<0$, test unilaterale sinistro. **(a)** Sì: `produzione` ha un trend lineare netto, la regressione ha costante e trend. **(b)** No: `tasso` oscilla attorno a un livello costante, si sceglie la sola costante. **(c)** ${{e06_04.ritardi|m}}$ ritardi della differenza, cioè $p-1$. **(d)** ${{e06_04.n_coef|m}}$ coefficienti: costante, trend, livello ritardato e due differenze ritardate. **(e)** $\delta=\beta_1+\beta_2+\beta_3-1={{e06_04.delta|m}}$.
+> **Regressioni e ipotesi.** Per `produzione` $\Delta y_t=\beta_0^*+\alpha\,t+\delta\,y_{t-1}+\psi_1\Delta y_{t-1}+\psi_2\Delta y_{t-2}+\epsilon_t$, per `tasso` la stessa senza $\alpha\,t$; $H_0:\delta=0$ (radice unitaria) contro $H_1:\delta<0$, test unilaterale sinistro. **(a)** Sì: `produzione` cresce lungo una retta per tutto il campione (trend netto e persistente), la regressione ha costante e trend. **(b)** No: `tasso` oscilla attorno a un livello costante, si sceglie la sola costante. **(c)** ${{e06_04.ritardi|m}}$ ritardi della differenza, cioè $p-1$. **(d)** ${{e06_04.n_coef|m}}$ coefficienti: costante, trend, livello ritardato e due differenze ritardate. **(e)** $\delta=\beta_1+\beta_2+\beta_3-1={{e06_04.delta|m}}$. **(f)** No: senza un trend unico, persistente per tutto il campione, si usa la sola costante.
 
 ![Le due serie con la componente deterministica da inserire nella regressione di Dickey-Fuller: una retta per `produzione`, una costante per `tasso`.]({{e06_04.fig.componenti}}){width=85%}
 
@@ -117,19 +119,21 @@
 > **(d)** Siccome ${{e06_05.t2|m}}<{{e06_05.crit_c|m}}$, al 5\% si rifiuta $H_0$: `dprezzo` è stazionaria.
 >
 > **(e)** Sì: la radice unitaria non si rifiuta in livelli e si rifiuta nelle differenze, quindi `prezzo` è compatibile con una serie integrata di ordine 1 e conviene differenziarla prima di usarla in una regressione, salvo che sia cointegrata con le altre variabili (modulo 07).
+>
+> **(f)** L'ordine di integrazione è il numero di differenze necessarie per rendere la serie stazionaria: `prezzo` non risulta stazionaria in livelli e lo è dopo una differenza, quindi l'ordine è ${{e06_05.ordine|m}}$.
 
 > [!warning] Errore tipico
 > Confrontare la statistica della regressione con il trend con il valore critico ${{e06_05.crit_c|m}}$, che vale per la sola costante: con il trend la soglia è ${{e06_05.crit_ct|m}}$. Un altro errore è dedurre la stazionarietà dal fatto che la serie cresce in modo regolare: sotto $H_0$ un random walk con drift cresce proprio così.
 
 > [!success] Risposta
-> **Regressioni e ipotesi.** Per `prezzo` $\Delta y_t=\beta_0+\alpha\,t+\delta\,y_{t-1}+\psi_1\,\Delta y_{t-1}+\epsilon_t$, per `dprezzo` la stessa senza trend; $H_0:\delta=0$ (radice unitaria) contro $H_1:\delta<0$, test unilaterale sinistro. **(a)** La statistica ADF di `prezzo` è ${{e06_05.t1|m}}$. **(b)** È maggiore di ${{e06_05.crit_ct|m}}$: al 5\% non si rifiuta $H_0$, i dati sono compatibili con una radice unitaria; il mancato rifiuto non la dimostra. **(c)** La statistica di `dprezzo` è ${{e06_05.t2|m}}$. **(d)** È minore di ${{e06_05.crit_c|m}}$: al 5\% si rifiuta $H_0$, le differenze sono stazionarie. **(e)** Sì: `prezzo` è compatibile con I(1) e conviene differenziarla prima di una regressione, salvo che sia cointegrata con le altre variabili (modulo 07).
+> **Regressioni e ipotesi.** Per `prezzo` $\Delta y_t=\beta_0+\alpha\,t+\delta\,y_{t-1}+\psi_1\,\Delta y_{t-1}+\epsilon_t$, per `dprezzo` la stessa senza trend; $H_0:\delta=0$ (radice unitaria) contro $H_1:\delta<0$, test unilaterale sinistro. **(a)** La statistica ADF di `prezzo` è ${{e06_05.t1|m}}$. **(b)** È maggiore di ${{e06_05.crit_ct|m}}$: al 5\% non si rifiuta $H_0$, i dati sono compatibili con una radice unitaria; il mancato rifiuto non la dimostra. **(c)** La statistica di `dprezzo` è ${{e06_05.t2|m}}$. **(d)** È minore di ${{e06_05.crit_c|m}}$: al 5\% si rifiuta $H_0$, le differenze sono stazionarie. **(e)** Sì: `prezzo` è compatibile con I(1) e conviene differenziarla prima di una regressione, salvo che sia cointegrata con le altre variabili (modulo 07). **(f)** ${{e06_05.ordine|m}}$: una differenza basta a rendere `prezzo` stazionaria.
 
 ![Statistiche ADF di `prezzo` (costante e trend) e di `dprezzo` (costante) rispetto ai rispettivi valori critici al 5\%: la prima sta a destra, la seconda molto a sinistra della soglia.]({{e06_05.fig.stat}}){width=85%}
 
 {{testo:e06_06}}
 
 > [!tip] Richiamo
-> Un random walk $y_t=y_{t-1}+v_t$ ha un trend stocastico e non è stazionario. Se $x_t$ e $y_t$ sono due random walk indipendenti, il vero valore di $\beta_1$ è $0$, ma lo stimatore OLS non converge a $0$, la statistica $t$ non ha distribuzione Normale (è molto più dispersa) e l'$R^2$ converge a una variabile casuale che può assumere valori elevati: la regressione appare significativa e ben adattata senza che esista alcuna relazione (regressione spuria). Per evitarla si differenziano le serie, che diventano stazionarie, e si regredisce in differenze.
+> Un random walk $y_t=y_{t-1}+v_t$ ha un trend stocastico e non è stazionario. Se $x_t$ e $y_t$ sono due random walk indipendenti, il vero valore di $\beta_1$ è $0$, ma la regressione in livelli dà spesso un rapporto $t$ grande e un $R^2$ elevato: la relazione appare significativa e ben adattata senza che esista (regressione spuria). Il problema è l'inferenza: con dati non stazionari non vale il teorema del limite centrale, la statistica $t$ non ha distribuzione Normale (è molto più dispersa) e il confronto con $\pm 1{,}96$ porta a decisioni sistematicamente sbagliate, cioè a rifiutare troppo spesso $H_0:\beta_1=0$ anche quando è vera. Il rimedio è differenziare le serie, che diventano stazionarie, e regredire le differenze; l'unica eccezione è la cointegrazione (modulo 07).
 
 > [!example] Svolgimento
 > **Impostazione.** Si leggono i due test di significatività e i due $R^2$, tenendo presente che le serie sono indipendenti per costruzione.
@@ -192,13 +196,13 @@
 >
 > **(d)** Non si rifiuta $H_0$ per `oro` e `argento`: per queste due serie i dati sono compatibili con una radice unitaria, che però il mancato rifiuto non dimostra (per classificarle come I(1) occorre verificare anche le differenze prime). Le serie per cui non si rifiuta sono ${{e06_08.conta|m}}$.
 >
-> **(e)** No: la statistica ADF non è Normale sotto $H_0$. Il confronto con $-1{,}645$ farebbe rifiutare per `argento`, ma il p-value di Dickey-Fuller {{e06_08.p_arg}} dice che il risultato è del tutto compatibile con una radice unitaria.
+> **(e)** No: sotto $H_0$ la serie non è stazionaria e non vale il teorema del limite centrale, quindi la statistica ADF non ha distribuzione Normale. Il confronto con $-1{,}645$ farebbe rifiutare per `argento`, ma il p-value di Dickey-Fuller {{e06_08.p_arg}} dice che il risultato è del tutto compatibile con una radice unitaria.
 
 > [!warning] Errore tipico
 > Usare la soglia della Normale ($-1{,}645$ o $-1{,}96$) per un test di radice unitaria: la distribuzione di Dickey-Fuller è spostata a sinistra, per cui la soglia vera è più negativa e il test con la soglia normale rifiuta la non stazionarietà troppo spesso. Un altro errore è leggere un p-value alto come prova che la serie ha una radice unitaria: è solo un mancato rifiuto, che non lo dimostra.
 
 > [!success] Risposta
-> **(a)** `oro`: il p-value {{e06_08.p_oro}} è maggiore di $0{,}05$, non si rifiuta $H_0$. **(b)** `argento`: il p-value {{e06_08.p_arg}} è maggiore di $0{,}05$, non si rifiuta $H_0$. **(c)** `tasso`: il p-value {{e06_08.p_tasso}} è minore di $0{,}05$, si rifiuta $H_0$: la serie è compatibile con la stazionarietà. **(d)** ${{e06_08.conta|m}}$ serie, `oro` e `argento`: i dati sono compatibili con una radice unitaria, che il mancato rifiuto non dimostra. **(e)** No: la distribuzione della statistica ADF non è la Normale.
+> **(a)** `oro`: il p-value {{e06_08.p_oro}} è maggiore di $0{,}05$, non si rifiuta $H_0$. **(b)** `argento`: il p-value {{e06_08.p_arg}} è maggiore di $0{,}05$, non si rifiuta $H_0$. **(c)** `tasso`: il p-value {{e06_08.p_tasso}} è minore di $0{,}05$, si rifiuta $H_0$: la serie è compatibile con la stazionarietà. **(d)** ${{e06_08.conta|m}}$ serie, `oro` e `argento`: i dati sono compatibili con una radice unitaria, che il mancato rifiuto non dimostra. **(e)** No: sotto $H_0$ non vale il teorema del limite centrale e la statistica ADF non ha distribuzione Normale; si usano i valori critici o i p-value di Dickey-Fuller.
 
 ![Distribuzione simulata della statistica ADF sotto $H_0$ (istogramma) contro la Normale standard (tratteggio): la soglia di Dickey-Fuller al 5\% (rosso) è molto più a sinistra di $-1{,}645$, e la statistica di `argento` (verde) sta a destra di essa.]({{e06_08.fig.nulla}}){width=85%}
 
@@ -207,22 +211,28 @@
 > [!tip] Richiamo
 > Con un break in una data nota $\tau$ si scrive il modello con la dummy $D_t=1$ per $t>\tau$ e le sue interazioni; il test di Chow verifica $H_0:\gamma_0=\gamma_1=0$ (parametri uguali nei due sottocampioni). È il test $F$ di $k$ restrizioni, dove il modello vincolato è quello sull'intero campione (Modello 1) e il non vincolato è la coppia dei modelli sui due sottocampioni (Modelli 2 e 3):
 > $$F=\frac{(\text{SSR}_1-\text{SSR}_2-\text{SSR}_3)/k}{(\text{SSR}_2+\text{SSR}_3)/(T-2k)},$$
-> con $k$ il numero di parametri del modello (qui costante e pendenza, $k=2$). Si rifiuta $H_0$ se $F$ supera il valore critico della $F(k,T-2k)$.
+> con $k$ il numero di parametri del modello (qui costante e pendenza, $k=2$). Si rifiuta $H_0$ se $F$ supera il valore critico della $F(k,T-2k)$, o se il suo p-value è minore di $0{,}05$. Nei testi d'esame il test non si calcola: si legge l'output del programma, che stima il modello con la dummy e le interazioni e riporta il test $F$ congiunto su $\gamma_0$ e $\gamma_1$. I due test $t$ separati non bastano, perché l'ipotesi è congiunta. Se si rifiuta, almeno un parametro (intercetta o pendenza) è cambiato e il modello si stima separatamente nei due sottocampioni.
 
 > [!example] Svolgimento
 > **Impostazione.** Servono solo le tre somme dei quadrati dei residui, il numero di osservazioni e $k=2$.
 >
 > **(a)** $F=\dfrac{({{e06_09.ssr_p|m}}-{{e06_09.ssr_1|m}}-{{e06_09.ssr_2|m}})/2}{({{e06_09.ssr_1|m}}+{{e06_09.ssr_2|m}})/({{e06_09.T|m}}-4)}={{e06_09.F|m}}$.
 >
-> **(b)** $H_0:\gamma_0=\gamma_1=0$ contro $H_1$: almeno uno dei due coefficienti è diverso da zero. Siccome ${{e06_09.F|m}}>{{e06_09.fcrit|m}}$ si rifiuta $H_0$: ci sono evidenze che i parametri cambino dopo la riforma.
+> **(b)** $H_0:\gamma_0=\gamma_1=0$ contro $H_1$: almeno uno dei due coefficienti è diverso da zero. Siccome ${{e06_09.F|m}}>{{e06_09.fcrit|m}}$ si rifiuta $H_0$: c'è evidenza che almeno un parametro, l'intercetta o la pendenza, cambi dopo la riforma: il modello va stimato separatamente nei due sottocampioni, come nei Modelli 2 e 3.
 >
 > **(c)** $\hat\beta_1^{(3)}-\hat\beta_1^{(2)}={{e06_09.b2|m}}-{{e06_09.b1|m}}={{e06_09.salto|m}}$.
+>
+> **(d)** È $\hat\gamma_1$, il coefficiente di `sd_reddito`: $\hat\gamma_1={{e06_09.g1|m}}$. Coincide con la differenza delle pendenze della (c), perché il modello con la dummy e l'interazione riproduce le due regressioni dei sottocampioni; allo stesso modo $\hat\gamma_0$, il coefficiente di `splitdum`, è la variazione dell'intercetta.
+>
+> **(e)** $H_0:\gamma_0=\gamma_1=0$ contro $H_1$: almeno uno dei due è diverso da zero. Il p-value del test di Chow, {{e06_09.p_chow}}, è minore di $0{,}05$: si rifiuta $H_0$. La statistica $F$ riportata da gretl è quella calcolata nella (a) dalle tre SSR.
+>
+> **(f)** No. Presi uno alla volta, i rapporti $t$ di `splitdum` e `sd_reddito` (p-value {{e06_09.p_split}} e {{e06_09.p_sdx}}) non danno una risposta netta, perché le due variabili sono quasi collineari; l'ipotesi è congiunta e il test $F$ la rifiuta nettamente.
 
 > [!warning] Errore tipico
-> Dimenticare di dividere il numeratore per $k$ e il denominatore per $T-2k$, cioè prendere il rapporto fra le somme dei quadrati senza i loro gradi di libertà. Un altro errore è confrontare le SSR in modo sbagliato: il modello vincolato è quello sull'intero campione, che ha la SSR più grande.
+> Dimenticare di dividere il numeratore per $k$ e il denominatore per $T-2k$, cioè prendere il rapporto fra le somme dei quadrati senza i loro gradi di libertà. Un altro errore è confrontare le SSR in modo sbagliato: il modello vincolato è quello sull'intero campione, che ha la SSR più grande. Nel modello con la dummy, infine, è sbagliato decidere con i due test $t$ separati di `splitdum` e `sd_reddito`: l'ipotesi $\gamma_0=\gamma_1=0$ è congiunta e si verifica con il test $F$.
 
 > [!success] Risposta
-> **(a)** $F={{e06_09.F|m}}$. **(b)** È maggiore del valore critico ${{e06_09.fcrit|m}}$: si rifiuta $H_0$, c'è evidenza di un break strutturale alla data della riforma. **(c)** La pendenza di `reddito` cambia di ${{e06_09.salto|m}}$: dopo la riforma è più bassa, quindi un'unità di reddito in più ha sul consumo un effetto minore.
+> **(a)** $F={{e06_09.F|m}}$. **(b)** È maggiore del valore critico ${{e06_09.fcrit|m}}$: si rifiuta $H_0$, c'è evidenza di un break strutturale alla data della riforma; almeno un parametro cambia e il modello va stimato nei due sottocampioni. **(c)** La pendenza di `reddito` cambia di ${{e06_09.salto|m}}$: dopo la riforma è più bassa, quindi un'unità di reddito in più ha sul consumo un effetto minore. **(d)** È il coefficiente di `sd_reddito`, $\hat\gamma_1={{e06_09.g1|m}}$, uguale alla differenza delle pendenze della (c). **(e)** Il p-value del test di Chow, {{e06_09.p_chow}}, è minore di $0{,}05$: si rifiuta $H_0$, come nella (b). **(f)** No: l'ipotesi $\gamma_0=\gamma_1=0$ è congiunta e si verifica con il test $F$, non con due test $t$ separati.
 
 ![Le osservazioni dei due sottocampioni con le loro rette di regressione (continue) e quella dell'intero campione (tratteggiata): una sola retta non descrive i due regimi.]({{e06_09.fig.rette}}){width=85%}
 
@@ -241,24 +251,26 @@
 > **(c)** Con il valore critico della $F$ usuale, ${{e06_10.fcrit|m}}$, si avrebbe ${{e06_10.F|m}}>{{e06_10.fcrit|m}}$ e si rifiuterebbe $H_0$: un confronto sbagliato, perché la data $\hat\tau$ è stata scelta proprio come quella in cui $F$ è più grande.
 >
 > **(d)** Non si rifiuta $H_0$ nemmeno nella data in cui la statistica è massima: non emerge evidenza di break. Il mancato rifiuto non prova che la relazione sia stabile.
+>
+> **(e)** Il p-value {{e06_10.p_qlr}} è maggiore di $0{,}05$: al 5\% non si rifiuta $H_0$, come nella (b). Il p-value del programma tiene già conto del fatto che la statistica è un massimo; nei testi d'esame il test QLR compare proprio così, con il p-value e la data del massimo.
 
 > [!warning] Errore tipico
 > Confrontare il massimo delle $F(\tau)$ con il valore critico di una $F$ in una data fissata: la ricerca della data più sfavorevole gonfia la statistica e il test rifiuterebbe troppo spesso. Con data ignota si usa il valore critico del QLR.
 
 > [!success] Risposta
-> **(a)** La statistica QLR è ${{e06_10.F|m}}$. **(b)** È minore del valore critico ${{e06_10.qcrit|m}}$ del QLR: non si rifiuta $H_0$. **(c)** Sì, la si rifiuterebbe, ma il confronto sarebbe sbagliato perché il massimo di molte $F$ non si distribuisce come una $F$. **(d)** No: non emerge evidenza di break, anche se il mancato rifiuto non prova che la relazione sia stabile.
+> **(a)** La statistica QLR è ${{e06_10.F|m}}$. **(b)** È minore del valore critico ${{e06_10.qcrit|m}}$ del QLR: non si rifiuta $H_0$. **(c)** Sì, la si rifiuterebbe, ma il confronto sarebbe sbagliato perché il massimo di molte $F$ non si distribuisce come una $F$. **(d)** No: non emerge evidenza di break, anche se il mancato rifiuto non prova che la relazione sia stabile. **(e)** Il p-value {{e06_10.p_qlr}} è maggiore di $0{,}05$: non si rifiuta $H_0$, la stessa decisione della (b).
 
 ![Sequenza delle statistiche di Chow $F(\tau)$: il massimo (punto verde) supera il valore critico della $F$ usuale (tratteggio) ma non quello del QLR (linea rossa).]({{e06_10.fig.percorso}}){width=85%}
 
 {{testo:e06_11}}
 
 > [!tip] Richiamo
-> La componente deterministica del test di Dickey-Fuller si sceglie dal grafico: con un trend lineare netto la regressione contiene costante e trend, perché sotto $H_0$ la serie è un random walk con drift e sotto $H_1$ è stazionaria attorno a una retta; l'assenza del trend, quando il grafico non lo mostra, è una scelta di specificazione e non una conclusione dimostrata dal grafico. I ritardi delle differenze eliminano l'autocorrelazione residua. Si rifiuta $H_0:\delta=0$ contro $H_1:\delta<0$ se $t=\hat\delta/\widehat{\text{se}}(\hat\delta)$ è minore del valore critico (test unilaterale sinistro: i numeri sono negativi, e sotto $H_0$ la $t$ non segue la $t$ di Student), dato dal testo e coerente con la specificazione. Omettere un trend che c'è sposta la statistica verso lo zero e tende a far non rifiutare la radice unitaria. Se $y_t$ è un AR($p$) con trend, la regressione aumentata ha $\delta=\beta_1+\dots+\beta_p-1$.
+> La componente deterministica del test di Dickey-Fuller si sceglie dal grafico: il trend si mette solo se una retta descrive tutto il campione (componente tendenziale netta, persistente per tutto il periodo), perché sotto $H_0$ la serie è un random walk con drift e sotto $H_1$ è stazionaria attorno a una retta; se invece la serie oscilla attorno a un livello, o sale e poi scende, non c'è un trend unico e si usa la sola costante, anche se il test con il trend rifiutasse. La costante c'è quasi sempre: toglierla vuol dire assumere che la serie abbia media zero. I ritardi delle differenze eliminano l'autocorrelazione residua. Si rifiuta $H_0:\delta=0$ contro $H_1:\delta<0$ se $t=\hat\delta/\widehat{\text{se}}(\hat\delta)$ è minore del valore critico (test unilaterale sinistro: i numeri sono negativi, e sotto $H_0$ la $t$ non segue la $t$ di Student), dato dal testo e coerente con la specificazione. Omettere un trend che c'è sposta la statistica verso lo zero e tende a far non rifiutare la radice unitaria. Se $y_t$ è un AR($p$) con trend, la regressione aumentata ha $\delta=\beta_1+\dots+\beta_p-1$.
 
 > [!example] Svolgimento
 > **Impostazione.** Il grafico decide quale modello usare; poi si definiscono la regressione e il sistema di ipotesi, si legge la statistica di quel modello (riga `pil_1`) e la si confronta con il suo valore critico.
 >
-> **(a)** La media di `pil` passa da ${{e06_11.m1|m}}$ a ${{e06_11.m3|m}}$, più della deviazione standard (${{e06_11.sd|m}}$): c'è un trend lineare netto, quindi il modello appropriato è il Modello 2, con la regressione $\Delta y_t=\beta_0+\alpha\,t+\delta\,y_{t-1}+\psi_1\,\Delta y_{t-1}+\psi_2\,\Delta y_{t-2}+\epsilon_t$.
+> **(a)** La media di `pil` passa da ${{e06_11.m1|m}}$ a ${{e06_11.m3|m}}$, più della deviazione standard (${{e06_11.sd|m}}$), e nel grafico la serie cresce lungo una retta per tutto il campione: c'è un trend lineare netto e persistente, quindi il modello appropriato è il Modello 2, con la regressione $\Delta y_t=\beta_0+\alpha\,t+\delta\,y_{t-1}+\psi_1\,\Delta y_{t-1}+\psi_2\,\Delta y_{t-2}+\epsilon_t$.
 >
 > **(b)** $t=\hat\delta/\widehat{\text{se}}(\hat\delta)={{e06_11.c2|m}}/{{e06_11.s2|m}}={{e06_11.t2|m}}$.
 >
@@ -274,7 +286,7 @@
 > Fermarsi al Modello 1, che ha la statistica più vicina allo zero, e concludere che `pil` ha una radice unitaria: la serie cresce lungo una retta e senza il trend nella regressione il test tende a non rifiutare. Un altro errore è confrontare la statistica del Modello 2 con ${{e06_11.crit_c|m}}$, valore critico della sola costante, invece che con ${{e06_11.crit_ct|m}}$.
 
 > [!success] Risposta
-> **Regressione e ipotesi.** Il grafico mostra una crescita lineare netta (la media passa da ${{e06_11.m1|m}}$ a ${{e06_11.m3|m}}$, più della deviazione standard ${{e06_11.sd|m}}$): si sceglie la regressione con costante e trend, $\Delta y_t=\beta_0+\alpha\,t+\delta\,y_{t-1}+\psi_1\,\Delta y_{t-1}+\psi_2\,\Delta y_{t-2}+\epsilon_t$, con i ritardi che eliminano l'autocorrelazione residua. $H_0:\delta=0$ (radice unitaria) contro $H_1:\delta<0$ (stazionarietà attorno a un trend), test unilaterale sinistro; sotto $H_0$ la statistica non segue la $t$ di Student. **Decisione.** Nel Modello 2 $t={{e06_11.c2|m}}/{{e06_11.s2|m}}={{e06_11.t2|m}}<{{e06_11.crit_ct|m}}$: al 5\% si rifiuta $H_0$, quindi `pil` non presenta una radice unitaria ed è compatibile con la stazionarietà attorno a un trend deterministico. Con il solo Modello 1 si avrebbe ${{e06_11.t1|m}}>{{e06_11.crit_c|m}}$ e non si rifiuterebbe $H_0$: la decisione cambia perché il trend è omesso. **Precisazione.** Il rifiuto va letto rispetto alla specificazione adottata: la serie è stazionaria attorno al trend, non in livelli. Se `pil` seguisse l'AR(3) con trend, $\hat\beta_1+\hat\beta_2+\hat\beta_3=1+\hat\delta=1+({{e06_11.c2|m}})={{e06_11.somma|m}}$.
+> **Regressione e ipotesi.** Il grafico mostra una crescita lineare netta e persistente per tutto il campione (la media passa da ${{e06_11.m1|m}}$ a ${{e06_11.m3|m}}$, più della deviazione standard ${{e06_11.sd|m}}$): si sceglie la regressione con costante e trend, $\Delta y_t=\beta_0+\alpha\,t+\delta\,y_{t-1}+\psi_1\,\Delta y_{t-1}+\psi_2\,\Delta y_{t-2}+\epsilon_t$, con i ritardi che eliminano l'autocorrelazione residua. $H_0:\delta=0$ (radice unitaria) contro $H_1:\delta<0$ (stazionarietà attorno a un trend), test unilaterale sinistro; sotto $H_0$ la statistica non segue la $t$ di Student. **Decisione.** Nel Modello 2 $t={{e06_11.c2|m}}/{{e06_11.s2|m}}={{e06_11.t2|m}}<{{e06_11.crit_ct|m}}$: al 5\% si rifiuta $H_0$, quindi `pil` non presenta una radice unitaria ed è compatibile con la stazionarietà attorno a un trend deterministico. Con il solo Modello 1 si avrebbe ${{e06_11.t1|m}}>{{e06_11.crit_c|m}}$ e non si rifiuterebbe $H_0$: la decisione cambia perché il trend è omesso. **Precisazione.** Il rifiuto va letto rispetto alla specificazione adottata: la serie è stazionaria attorno al trend, non in livelli. Se `pil` seguisse l'AR(3) con trend, $\hat\beta_1+\hat\beta_2+\hat\beta_3=1+\hat\delta=1+({{e06_11.c2|m}})={{e06_11.somma|m}}$.
 
 ![Sopra, la serie con la sua retta di trend. Sotto, le due statistiche ADF contro i rispettivi valori critici: senza trend (grigio) cade fuori dalla regione di rifiuto, con il trend (verde) ci cade dentro.]({{e06_11.fig.test}}){width=85%}
 
@@ -286,7 +298,7 @@
 > [!example] Svolgimento
 > **Impostazione.** La banda è $\pm 1{,}96/\sqrt{ {{e06_12.T|m}} }=\pm{{e06_12.banda|m}}$. Prima si valuta la stazionarietà di $y_t$ e di $\Delta y_t$, poi si identifica il modello della differenza e se ne ricava il parametro.
 >
-> **(a)** L'ACF di $y_t$ resta fuori banda a tutti i ritardi, con valore minimo ${{e06_12.acf_y_min|m}}$, e la PACF vale ${{e06_12.pacf1_y|m}}$ al ritardo 1: è la forma di una serie con radice unitaria, $y_t$ non sembra stazionaria. Il picco unico della PACF non è un AR(1) stazionario.
+> **(a)** L'ACF di $y_t$ resta fuori banda a tutti i ritardi, con valore minimo ${{e06_12.acf_y_min|m}}$, e la PACF vale ${{e06_12.pacf1_y|m}}$ al ritardo 1: è la forma di una serie con radice unitaria, $y_t$ non sembra stazionaria (il lieve calo dell'ACF al crescere del ritardo dipende dalla stima e non indica stazionarietà). Il picco unico della PACF non è un AR(1) stazionario.
 >
 > **(b)** L'ACF di $\Delta y_t$ ha un solo ritardo fuori banda e poi rientra: $\Delta y_t$ sembra stazionaria.
 >
@@ -307,14 +319,14 @@
 {{testo:e06_13}}
 
 > [!tip] Richiamo
-> Se la relazione cambia a una data ignota, la statistica QLR è il massimo delle statistiche di Chow $F(\tau)$ sulle date candidate (escluso il 15\% iniziale e finale), e la sua distribuzione sotto $H_0$ (parametri stabili in ogni data) non è la $F$: si confronta con il valore critico del QLR, qui dato dal testo e più alto di quello della $F$ usuale. Se il QLR supera il valore critico si rifiuta $H_0$: c'è evidenza di un break strutturale, e la data in cui $F(\tau)$ è massima è la stima della data del break, non una data certa. Un break può mascherare una relazione sull'intero campione: se la pendenza ha segni opposti nei due regimi, la stima sull'intero campione può risultare vicina a zero e non descrive nessuno dei due regimi.
+> Se la relazione cambia a una data ignota, la statistica QLR è il massimo delle statistiche di Chow $F(\tau)$ sulle date candidate (escluso il 15\% iniziale e finale), e la sua distribuzione sotto $H_0$ (parametri stabili in ogni data) non è la $F$ né la $\chi^2$: si decide con il p-value che calcola il programma, come nei testi d'esame (se il testo desse il valore critico del QLR, andrebbe usato quello, più alto del valore critico della $F$ usuale). Se il QLR supera il valore critico si rifiuta $H_0$: c'è evidenza di un break strutturale, e la data in cui $F(\tau)$ è massima è la stima della data del break, non una data certa. Un break può mascherare una relazione sull'intero campione: se la pendenza ha segni opposti nei due regimi, la stima sull'intero campione può risultare vicina a zero e non descrive nessuno dei due regimi.
 
 > [!example] Svolgimento
 > **Impostazione.** Si legge il test di significatività del Modello 1, si confronta il QLR dato con il suo valore critico e si confrontano le pendenze dei due regimi.
 >
 > **(a)** $H_0:\beta=0$ contro $H_1:\beta\neq 0$. Nel Modello 1 $\hat\beta={{e06_13.b_pieno|m}}$ e $t={{e06_13.t_pieno|m}}$, in valore assoluto minore di $1{,}96$: al 5\% non si rifiuta $H_0$. Sull'intero campione non c'è evidenza sufficiente per concludere che il mercato spieghi il rendimento del titolo; il mancato rifiuto non prova che $\beta=0$.
 >
-> **(b)** $H_0$: parametri stabili contro $H_1$: break in almeno una data. Siccome ${{e06_13.fmax|m}}>{{e06_13.qcrit|m}}$, al 5\% si rifiuta $H_0$: c'è evidenza di un break strutturale, con data stimata nell'osservazione ${{e06_13.tau|m}}$ (quella in cui $F(\tau)$ è massima).
+> **(b)** $H_0$: parametri stabili contro $H_1$: break in almeno una data. Il p-value {{e06_13.p_qlr}} è minore di $0{,}05$: al 5\% si rifiuta $H_0$: c'è evidenza di un break strutturale, con data stimata nell'osservazione ${{e06_13.tau|m}}$ (quella in cui $F(\tau)$ è massima).
 >
 > **(c)** No, non possiamo affermare che i break non siano un problema: il Modello 1 mescola due regimi con parametri diversi e la sua conclusione, sul ruolo del mercato, non è affidabile.
 >
@@ -324,23 +336,23 @@
 > Fermarsi al Modello 1 e concludere che non c'è relazione fra mercato e titolo: i due regimi hanno pendenze di segno opposto (${{e06_13.b1|m}}$ e ${{e06_13.b2|m}}$) che nell'intero campione si compensano, per cui la stima ${{e06_13.b_pieno|m}}$ è vicina a zero. Un altro errore è confrontare il QLR con il valore critico di una $F$ usuale: la data è scelta come quella di massimo e il valore critico del QLR è più alto.
 
 > [!success] Risposta
-> **Modello 1.** $H_0:\beta=0$ contro $H_1:\beta\neq 0$: $t={{e06_13.t_pieno|m}}$, in valore assoluto minore di $1{,}96$, quindi al 5\% non si rifiuta $H_0$; non abbiamo evidenza sufficiente per concludere che il mercato spieghi il rendimento del titolo, ma il mancato rifiuto non prova che $\beta=0$. **Break.** $H_0$: parametri stabili in ogni data contro $H_1$: break in almeno una data. Il QLR vale ${{e06_13.fmax|m}}>{{e06_13.qcrit|m}}$: al 5\% si rifiuta $H_0$, c'è evidenza di un break strutturale, con data stimata nell'osservazione ${{e06_13.tau|m}}$. Quindi no, non possiamo affermare che i break non siano un problema: i due regimi hanno pendenze di segno opposto (${{e06_13.b1|m}}$ e ${{e06_13.b2|m}}$, con differenza ${{e06_13.salto|m}}$) che nell'intero campione si compensano, e la conclusione sul Modello 1 non è affidabile.
+> **Modello 1.** $H_0:\beta=0$ contro $H_1:\beta\neq 0$: $t={{e06_13.t_pieno|m}}$, in valore assoluto minore di $1{,}96$, quindi al 5\% non si rifiuta $H_0$; non abbiamo evidenza sufficiente per concludere che il mercato spieghi il rendimento del titolo, ma il mancato rifiuto non prova che $\beta=0$. **Break.** $H_0$: parametri stabili in ogni data contro $H_1$: break in almeno una data. Il QLR vale ${{e06_13.fmax|m}}$, con p-value {{e06_13.p_qlr}}, minore di $0{,}05$: al 5\% si rifiuta $H_0$, c'è evidenza di un break strutturale, con data stimata nell'osservazione ${{e06_13.tau|m}}$. Quindi no, non possiamo affermare che i break non siano un problema: i due regimi hanno pendenze di segno opposto (${{e06_13.b1|m}}$ e ${{e06_13.b2|m}}$, con differenza ${{e06_13.salto|m}}$) che nell'intero campione si compensano, e la conclusione sul Modello 1 non è affidabile.
 
 ![A sinistra, le osservazioni dei due regimi con le loro rette e la retta dell'intero campione (tratteggiata), quasi piatta. A destra, la sequenza delle statistiche di Chow: il massimo (punto verde) supera di molto il valore critico del QLR (linea rossa).]({{e06_13.fig.rotture}}){width=85%}
 
 {{testo:e06_14}}
 
 > [!tip] Richiamo
-> Un AR($p$) ha ACF che decresce gradualmente e PACF che si annulla dopo il ritardo $p$; un MA($q$) il contrario. La banda di significatività al 5\% è $\pm 1{,}96/\sqrt{T}$. Per un AR(1) centrato, $x_t=\phi\,x_{t-1}+\epsilon_t$, si ha $\rho_1=\phi$ e la PACF al ritardo 1 coincide con $\phi$ (le due celle possono differire di poco, perché sono stime); il processo è stazionario se $|\phi|<1$. La previsione a un passo è $\hat x_{T+1}=\hat\phi\,x_T$, perché il valore atteso dell'errore futuro è zero. Per questo tipo di analisi spesso non esiste una risposta univoca: si propone il modello più parsimonioso coerente con la tabella.
+> Un AR($p$) ha ACF che decresce gradualmente e PACF che si annulla dopo il ritardo $p$; un MA($q$) il contrario. La banda di significatività al 5\% è $\pm 1{,}96/\sqrt{T}$. Per un AR(1) $x_t=c+\phi\,x_{t-1}+\epsilon_t$ la media marginale è $c/(1-\phi)$: se la serie è centrata la media è zero, quindi $c=0$ e resta $x_t=\phi\,x_{t-1}+\epsilon_t$. L'ACF teorica è $\rho_k=\phi^k$: il coefficiente si stima con l'ACF al ritardo 1, $\hat\phi=\hat\rho_1$, e l'ACF al ritardo 2 deve essere vicina a $\hat\phi^2$. La PACF al ritardo 1 coincide con $\rho_1$ (le due celle possono differire di poco, perché sono stime). Il processo è stazionario se $|\phi|<1$. La previsione a un passo è $\hat x_{T+1}=\hat\phi\,x_T$, perché il valore atteso dell'errore futuro è zero. Per questo tipo di analisi spesso non esiste una risposta univoca: conta la motivazione, e si propone il modello più parsimonioso coerente con la tabella.
 
 > [!example] Svolgimento
 > **Impostazione.** La banda è $\pm 1{,}96/\sqrt{ {{e06_14.T|m}} }=\pm{{e06_14.banda|m}}$; si guarda quale delle due funzioni si annulla.
 >
 > **(a)** La PACF esce dalla banda solo al ritardo 1 e poi resta dentro, mentre l'ACF decresce gradualmente ed è fuori banda fino al ritardo ${{e06_14.acf_ult|m}}$: è la forma di un AR e non di un MA.
 >
-> **(b)** La PACF si ferma al ritardo ${{e06_14.ord|m}}$: AR(1), $x_t=\phi\,x_{t-1}+\epsilon_t$, senza costante perché la serie è centrata.
+> **(b)** La PACF si ferma al ritardo ${{e06_14.ord|m}}$: AR(1), $x_t=\phi\,x_{t-1}+\epsilon_t$, senza costante, perché la serie è centrata e una media $c/(1-\phi)$ nulla richiede $c=0$. La tabella lo conferma: con $\hat\phi={{e06_14.phi|m}}$ l'AR(1) prevede al ritardo 2 un'autocorrelazione $\hat\phi^2={{e06_14.phi2|m}}$, vicina al valore stampato ${{e06_14.acf2|m}}$.
 >
-> **(c)** Il coefficiente si ricava dalla PACF al ritardo 1, $\hat\phi={{e06_14.phi|m}}$, che coincide con l'ACF al ritardo 1 (${{e06_14.acf1|m}}$) a meno dell'errore di stima. Siccome $|\hat\phi|<1$, il modello è stazionario.
+> **(c)** Il coefficiente si ricava dall'ACF al ritardo 1, $\hat\phi=\hat\rho_1={{e06_14.phi|m}}$; la PACF al ritardo 1, ${{e06_14.pacf1|m}}$, dà lo stesso valore a meno dell'errore di stima. Siccome $|\hat\phi|<1$, il modello è stazionario.
 >
 > **(d)** $\hat x_{T+1}=\hat\phi\,x_T={{e06_14.phi|m}}\times{{e06_14.xT|m}}={{e06_14.prev|m}}$.
 
@@ -348,6 +360,6 @@
 > Leggere come ordine dell'AR l'ultimo ritardo fuori banda dell'ACF, che decresce gradualmente e non indica l'ordine: l'ordine si legge sulla PACF. Un altro errore è aggiungere una costante o la media alla previsione: la serie è già centrata, quindi la previsione è $\hat\phi\,x_T$.
 
 > [!success] Risposta
-> **(a)** AR e non MA: la PACF si annulla dopo il ritardo 1 e l'ACF decresce gradualmente. **(b)** AR(1), $x_t=\phi\,x_{t-1}+\epsilon_t$, con $\hat\phi\approx{{e06_14.phi|m}}$ (cella del ritardo 1 della PACF; l'ACF dà un valore simile). Per questo tipo di analisi spesso non esiste una risposta univoca: un MA di ordine più alto riprodurrebbe l'ACF, ma richiederebbe più parametri e una PACF decrescente. **(c)** Sì: $|\hat\phi|<1$. **(d)** $\hat x_{T+1}=\hat\phi\,x_T={{e06_14.phi|m}}\times{{e06_14.xT|m}}={{e06_14.prev|m}}$.
+> **(a)** AR e non MA: la PACF si annulla dopo il ritardo 1 e l'ACF decresce gradualmente. **(b)** AR(1), $x_t=\phi\,x_{t-1}+\epsilon_t$, con $\hat\phi\approx\hat\rho_1={{e06_14.phi|m}}$ (ACF al ritardo 1; la PACF al ritardo 1 dà lo stesso valore). Per questo tipo di analisi spesso non esiste una risposta univoca: un MA di ordine più alto riprodurrebbe l'ACF, ma richiederebbe più parametri e una PACF decrescente. **(c)** Sì: $|\hat\phi|<1$. **(d)** $\hat x_{T+1}=\hat\phi\,x_T={{e06_14.phi|m}}\times{{e06_14.xT|m}}={{e06_14.prev|m}}$.
 
 ![Valori della tabella (punti) e ACF e PACF teoriche dell'AR(1) con il coefficiente letto (barre): la PACF ha un solo picco, l'ACF decresce geometricamente.]({{e06_14.fig.ar1}}){width=85%}

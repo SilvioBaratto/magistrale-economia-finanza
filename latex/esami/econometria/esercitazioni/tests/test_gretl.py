@@ -210,5 +210,54 @@ class VifTest(unittest.TestCase):
         self.assertEqual(parse_table(vif_table({"x": 2.0})).rows, {})
 
 
+def _fit_with_p(pvalues):
+    """A stand-in result with chosen p-values, one regressor per value."""
+    k = len(pvalues)
+    return SimpleNamespace(
+        model=SimpleNamespace(exog_names=[f"x{i}" for i in range(k)]),
+        params=[1.0] * k, bse=[0.5] * k, tvalues=[2.0] * k, pvalues=list(pvalues),
+        nobs=50, rsquared=0.5, ssr=12.5,
+    )
+
+
+class StelleTest(unittest.TestCase):
+    """Significance stars as the exam texts print them, in a column the parser ignores."""
+
+    def test_stars_follow_the_thresholds(self):
+        """Three stars below 1%, two below 5%, one below 10%, none above."""
+        text = ols_table(_fit_with_p([0.0004, 0.03, 0.07, 0.2]), stelle=True)
+        self.assertIn(r"| 0,0004 | \*\*\* |", text)
+        self.assertIn(r"| 0,0300 | \*\* |", text)
+        self.assertIn(r"| 0,0700 | \* |", text)
+        self.assertIn("| 0,2000 |  |", text)
+
+    def test_stars_use_the_printed_p_value(self):
+        """A p-value printed as 0,0500 or 0,1000 gets the stars of the printed number."""
+        text = ols_table(_fit_with_p([0.049996, 0.0999996]), stelle=True)
+        self.assertIn(r"| 0,0500 | \* |", text)
+        self.assertIn("| 0,1000 |  |", text)
+
+    def test_header_has_an_unnamed_column(self):
+        """The stars sit in a sixth column without header, as in the exam texts."""
+        text = ols_table(_fit(), labels=["const", "x1", "x2"], stelle=True)
+        self.assertIn("| p-value | |\n|---|---|---|---|---|---|", text)
+
+    def test_parser_ignores_the_stars(self):
+        """The same fit parses to the same rows and statistics with or without stars."""
+        res = _fit()
+        plain = parse_table(ols_table(res, labels=["const", "x1", "x2"]))
+        starred = parse_table(ols_table(res, labels=["const", "x1", "x2"], stelle=True))
+        self.assertEqual(starred, plain)
+
+    def test_stars_need_the_p_value_column(self):
+        """Without the p-value column the stars would be read as a p-value: refused."""
+        with self.assertRaises(ValueError):
+            ols_table(_fit(), p=False, stelle=True)
+
+    def test_default_prints_no_stars(self):
+        """Existing tables are unchanged."""
+        self.assertNotIn("| p-value | |", ols_table(_fit()))
+
+
 if __name__ == "__main__":
     unittest.main()

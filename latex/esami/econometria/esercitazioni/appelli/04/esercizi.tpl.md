@@ -31,6 +31,7 @@ Matricola: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 >
 > <!-- (a) Quanto vale l'elasticità del prezzo rispetto all'inquinamento nelle aree vicine? -->
 > <!-- (b) Di quanto varia in percentuale il prezzo atteso se `nox` aumenta dell'{{a04_01.var}}\%, a parità delle altre variabili? -->
+> <!-- (c) Con H_0: {{a04_01.var}} beta_1 = -{{a04_01.rid}}, cioè beta_1 = {{a04_01.soglia1}}, contro l'alternativa bilaterale, si rifiuta o non si rifiuta H_0? -->
 
 > [!question] Testo della domanda
 > **Domanda 2 *(4 punti)*.** Per le aree lontane dal centro ($\text{lontano}=1$) si calcoli l'elasticità del prezzo rispetto all'inquinamento e si dica se essa differisca in modo significativo da quella delle aree vicine. Sapendo che la covarianza fra gli stimatori di $\beta_1$ e $\beta_5$ (stimata con la correzione HC1) è ${{a04_01.cov|m}}$, si decida inoltre se, per le aree lontane, l'inquinamento incida sul prezzo.
@@ -53,19 +54,20 @@ Matricola: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 > <!-- (c) Si rifiuta o non si rifiuta H_0? -->
 
 > [!question] Testo della domanda
-> **Domanda 5 *(3 punti)*.** A parità delle altre variabili e per un livello di inquinamento pari a quello di riferimento ($\text{l\_nox}=c$), di quanto differisce in percentuale il prezzo atteso di un'area lontana dal centro rispetto a quello di un'area vicina?
+> **Domanda 5 *(3 punti)*.** A parità delle altre variabili e per un livello di inquinamento pari a quello di riferimento ($\text{l\_nox}=c$), di quanto differisce in percentuale il prezzo atteso di un'area lontana dal centro rispetto a quello di un'area vicina? La differenza è statisticamente significativa? Si motivi la risposta.
 >
 > <!-- (a) Di quanto differisce in percentuale il prezzo atteso di un'area lontana rispetto a quello di un'area vicina (prezzo dell'area lontana meno prezzo dell'area vicina)? -->
+> <!-- (b) Si rifiuta o non si rifiuta H_0: beta_4 = 0 contro H_1: beta_4 diverso da 0? -->
 
 > [!abstract] Dati della Domanda 6
-> Per verificare l'omoschedasticità si è eseguito il test di White: la regressione ausiliaria di $\hat\epsilon^2$ ha come regressori `l_nox`, `crime` e `rooms`, i loro quadrati e prodotti a coppie (${{a04_01.gl}}$ regressori oltre alla costante; la dummy `lontano` e il termine `d_nox` non sono inclusi).
+> Per valutare la presenza di eteroschedasticità si è eseguito il test di White, la cui ipotesi nulla è che i coefficienti della regressione ausiliaria siano congiuntamente nulli: la regressione ausiliaria di $\hat\epsilon^2$ ha come regressori `l_nox`, `crime` e `rooms`, i loro quadrati e prodotti a coppie (${{a04_01.gl}}$ regressori oltre alla costante; la dummy `lontano` e il termine `d_nox` non sono inclusi).
 >
 > {{a04_01.tab.white}}
 
 > [!question] Testo della domanda
 > **Domanda 6 *(3 punti)*.** Si commenti criticamente il risultato del test e si dica se, sulla base di esso, possiamo affermare che $E[\epsilon\mid X]\neq 0$, cioè che gli stimatori OLS dei coefficienti sono distorti. Si motivi la risposta.
 >
-> <!-- (a) Si rifiuta o non si rifiuta l'ipotesi nulla di omoschedasticità? -->
+> <!-- (a) Si rifiuta o non si rifiuta l'ipotesi nulla del test di White (coefficienti della regressione ausiliaria congiuntamente nulli)? -->
 > <!-- (b) Sulla base di questo risultato si può affermare che E[epsilon|X] diverso da 0, cioè che gli stimatori OLS sono distorti? Si risponda sì o no. -->
 > <!-- (c) In presenza di questo risultato servono errori standard robusti all'eteroschedasticità? Si risponda sì o no. -->
 <!-- /ex -->

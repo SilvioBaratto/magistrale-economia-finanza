@@ -4,24 +4,24 @@ Generato da `esercitazioni.build --all`.
 
 | tipo | modulo | origine | n | livelli | esercizi |
 |---|---|---|---|---|---|
-| variazione-percentuale-log-livello | 3 | appello | 6 | 1,2,3 | e03_01, e03_04, e03_11, a01_01, a02_01, a04_01 |
-| test-unilaterale-su-soglia | 2 | appello | 4 | 2,3 | e02_06, e02_10, a02_01, a04_01 |
+| variazione-percentuale-log-livello | 3 | appello | 7 | 1,2,3 | e02_13, e03_01, e03_04, e03_11, a01_01, a02_01, a04_01 |
+| test-unilaterale-su-soglia | 2 | appello | 7 | 1,2,3 | e02_06, e02_10, e02_13, e03_02, e03_04, a02_01, a04_01 |
 | test-su-valore-specifico | 2 | appello | 4 | 2,3 | e02_05, e02_11, a03_01, a04_01 |
 | ic-per-verificare-un-valore | 2 | appello | 4 | 2,3 | e02_05, e02_07, e02_12, a01_01 |
 | dummy-categoria-base | 4 | appello | 6 | 1,2,3 | e04_01, e04_04, e04_06, e04_10, e04_11, a02_01 |
-| sistema-ipotesi-f-dummy-congiunte | 4 | appello | 3 | 2,3 | e04_04, e04_10, a02_01 |
+| sistema-ipotesi-f-dummy-congiunte | 4 | appello | 4 | 2,3 | e04_04, e04_05, e04_10, a02_01 |
 | differenza-tra-profili-combinazione-lineare | 4 | appello | 4 | 2,3 | e04_06, e04_09, e04_11, a03_01 |
 | termine-quadratico-nonlinearita | 3 | appello | 4 | 2,3 | e03_06, e03_10, a01_01, a02_01 |
 | punto-di-svolta-quadratico | 3 | appello | 4 | 2,3 | e03_06, e03_10, a01_01, a02_01 |
-| interazione-effetto-marginale-condizionato | 4 | appello | 5 | 2,3 | e04_05, e04_08, e04_09, a03_01, a04_01 |
+| interazione-effetto-marginale-condizionato | 4 | appello | 6 | 2,3 | e04_05, e04_08, e04_09, e04_13, a03_01, a04_01 |
 | elasticita-log-log | 3 | appello | 3 | 1,3 | e03_02, e03_11, a04_01 |
-| unita-di-misura-e-scala | 3 | appello | 4 | 2,3 | e03_04, e03_05, e03_10, a03_01 |
-| collinearita-diagnosi | 3 | appello | 3 | 1,3 | e03_03, e03_12, a01_01 |
-| vif-inflazione-errore-standard | 3 | appello | 3 | 1,3 | e03_03, e03_12, a01_01 |
-| endogeneita-variabile-omessa | 3 | appello | 3 | 2,3 | e03_07, e03_13, a03_01 |
+| unita-di-misura-e-scala | 3 | appello | 5 | 2,3 | e03_04, e03_05, e03_10, e04_13, a03_01 |
+| collinearita-diagnosi | 3 | appello | 5 | 1,2,3 | e03_03, e03_09, e03_12, e04_05, a01_01 |
+| vif-inflazione-errore-standard | 3 | appello | 4 | 1,2,3 | e03_03, e03_12, e04_05, a01_01 |
+| endogeneita-variabile-omessa | 3 | appello | 4 | 2,3 | e03_07, e03_13, e03_14, a03_01 |
 | eteroschedasticita-grafico-residui | 5 | appello | 4 | 1,2,3 | e05_01, e05_04, e05_08, a03_01 |
-| test-eteroschedasticita | 5 | appello | 7 | 1,2,3 | e05_02, e05_04, e05_05, e05_08, e05_09, a01_01, a02_01 |
-| eteroschedasticita-implicazioni | 5 | appello | 6 | 2,3 | e05_06, e05_08, e05_10, a01_01, a02_01, a04_01 |
+| test-eteroschedasticita | 5 | appello | 8 | 1,2,3 | e05_02, e05_04, e05_05, e05_08, e05_09, e05_11, a01_01, a02_01 |
+| eteroschedasticita-implicazioni | 5 | appello | 7 | 2,3 | e05_06, e05_08, e05_10, e05_11, a01_01, a02_01, a04_01 |
 | adf-specificazione-regressione | 6 | appello | 4 | 2,3 | e06_04, e06_11, a02_02, a03_02 |
 | adf-lettura-output-regressione | 6 | appello | 4 | 1,2,3 | e06_03, e06_05, e06_11, a01_02 |
 | adf-decisione-statistica-o-pvalue | 6 | appello | 5 | 2,3 | e06_05, e06_08, e06_11, a02_02, a04_02 |
@@ -57,12 +57,14 @@ Generato da `esercitazioni.build --all`.
 | proprieta-ols-gauss-markov | 2 | corso | 2 | 1,2 | e02_04, e02_08 |
 | varianza-errore-standard | 2 | corso | 2 | 1,2 | e02_02, e02_09 |
 | r2-anova | 2 | corso | 2 | 1,2 | e02_03, e02_09 |
-| errore-di-misura-endogeneita | 3 | corso | 1 | 2 | e03_08 |
+| errore-di-misura-endogeneita | 3 | appello | 3 | 2,3 | e01_04, e03_08, e04_13 |
 | frisch-waugh-lovell | 3 | corso | 1 | 2 | e03_09 |
-| effetto-livello-log | 3 | corso | 1 | 2 | e03_05 |
+| effetto-livello-log | 3 | appello | 2 | 2,3 | e03_05, e04_13 |
+| variazione-percentuale-esatta | 2 | corso | 1 | 3 | e02_13 |
+| significativita-debole | 3 | corso | 1 | 3 | e03_14 |
 | test-f-calcolo-da-ssr | 4 | corso | 5 | 1,2,3 | e04_02, e04_04, e04_07, e04_10, e04_12 |
-| test-su-combinazione-lineare-dei-coefficienti | 4 | corso | 5 | 1,2,3 | e04_03, e04_06, e04_08, e04_09, e04_12 |
-| errori-standard-robusti | 5 | corso | 5 | 1,2,3 | e05_03, e05_07, e05_08, e05_09, e05_10 |
+| test-su-combinazione-lineare-dei-coefficienti | 4 | corso | 6 | 1,2,3 | e04_03, e04_06, e04_08, e04_09, e04_12, e04_13 |
+| errori-standard-robusti | 5 | corso | 6 | 1,2,3 | e05_03, e05_07, e05_08, e05_09, e05_10, e05_11 |
 | proprieta-ar-ma | 6 | corso | 1 | 1 | e06_01 |
 | random-walk-e-regressione-spuria | 6 | corso | 1 | 2 | e06_06 |
 | test-di-chow | 6 | corso | 3 | 2,3 | e06_09, e06_10, e06_13 |

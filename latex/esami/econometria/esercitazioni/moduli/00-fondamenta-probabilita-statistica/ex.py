@@ -12,6 +12,9 @@ TITOLO = "Fondamenta di probabilità e statistica"
 Z = 1.96
 Z_UNI = 1.64
 Z_99 = 2.57
+# Significance levels of the two-sided decisions; the decision and its Margin must use the same ones.
+ALFA = 0.05
+ALFA_10 = 0.10
 # Exam-level exercises state no quantile in the text, so their solutions use the
 # one-sided value of the official solutions rather than the 1.64 the basic ones are given.
 Z_UNI_APPELLO = 1.645
@@ -432,6 +435,9 @@ def peso_delle_confezioni(rng):
     # Five decimals: at four the printed p-value would be 0.0006 and its double 0.0012,
     # while the exact two-sided p-value of this t rounds to 0.0011.
     p_sx = round(float(stats.norm.cdf(t)), 5)
+    # Drawn after the loop so (a)-(f) keep their data; the range keeps the p-value
+    # at least 15% away from both 0.05 and 0.10.
+    p_due = round(float(rng.uniform(0.062, 0.083)), 4)
     tab = _tabella(["", "$n$", "media $\\bar y$", "dev. std. $s$"],
                    [["peso (grammi)", _cella(n, 0), _cella(media, 1), _cella(s, 1)]])
 
@@ -445,7 +451,9 @@ def peso_delle_confezioni(rng):
                 "p_bi": Numero(2 * p, 4), "vera": "no", "se": Numero(se, 3),
                 "diff": Numero(ybar - mu0, 1), "p_dx": Numero(1 - p, 5), "n": Numero(dim, 0),
                 "t_abs": Numero(abs(t_obs), 2),
-                "ybar": Numero(ybar, 1), "s": Numero(sd, 1)}
+                "ybar": Numero(ybar, 1), "s": Numero(sd, 1),
+                "dec_due_5": "rifiuta" if p_due < ALFA else "non rifiuta",
+                "dec_due_10": "rifiuta" if p_due < ALFA_10 else "non rifiuta"}
 
     def studente(_tabelle):
         """Rebuild the answers from the printed row and the printed p-value."""
@@ -478,14 +486,18 @@ def peso_delle_confezioni(rng):
 
     truth = answers(n, media, s, p_sx)
     return Draft(
-        dati=None, parametri={"mu0": Numero(mu0, 0), "p_sx": Numero(p_sx, 5)}, tabelle={"stat": tab},
+        dati=None, parametri={"mu0": Numero(mu0, 0), "p_sx": Numero(p_sx, 5), "p_due": Numero(p_due, 4)},
+        tabelle={"stat": tab},
         risposte=truth, studente=studente,
         quesiti={"a": Quesito("t"), "b": Quesito("dec_sx"), "c": Quesito("dec_dx"),
                  "d": Quesito("dec_bi"), "e": Quesito("p_bi", tolleranza=0.0002),
-                 "f": Quesito("vera")},
+                 "f": Quesito("vera"), "g": Quesito("dec_due_5"), "h": Quesito("dec_due_10")},
         attese=[lambda r: r["dec_sx"] == "rifiuta", lambda r: r["dec_dx"] == "non rifiuta",
-                lambda r: r["dec_bi"] == "rifiuta", lambda r: abs(stats.norm.cdf(t) - p_sx) < 6e-6],
-        margini=[Margin(stat=t, crit=Z), Margin(stat=t, crit=Z_UNI)], figure={"regioni": figura})
+                lambda r: r["dec_bi"] == "rifiuta", lambda r: abs(stats.norm.cdf(t) - p_sx) < 6e-6,
+                lambda r: r["dec_due_5"] == "non rifiuta" and r["dec_due_10"] == "rifiuta"],
+        margini=[Margin(stat=t, crit=Z), Margin(stat=t, crit=Z_UNI),
+                 Margin(stat=p_due, crit=ALFA), Margin(stat=p_due, crit=ALFA_10)],
+        figure={"regioni": figura})
 
 
 @exercise("e00_07", modulo=0, livello=2,

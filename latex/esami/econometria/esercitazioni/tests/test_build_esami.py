@@ -42,22 +42,23 @@ class EditionTest(unittest.TestCase):
     def test_chapter_title_from_front_matter(self):
         """A source with a capitolo field is titled by it, one without by label and number."""
         (self.tmp / "ECON_Eserc_03.md").write_text(
-            '---\ncapitolo: "Modulo 03 — Regressione multipla"\n---\n\n' + QUESTION)
-        (self.tmp / "ECON_Eserc_04.md").write_text(QUESTION)
+            '---\ncapitolo: "Modulo 03 — Regressione multipla"\n---\n\n' + QUESTION,
+            encoding="utf-8", newline="\n")
+        (self.tmp / "ECON_Eserc_04.md").write_text(QUESTION, encoding="utf-8", newline="\n")
         body, _ = build_esami.edition_markdown(_course(self.tmp), _volume())
         self.assertIn("# Modulo 03 — Regressione multipla", body)
         self.assertIn("# Modulo 04\n", body)
 
     def test_edition_stats_use_unit(self):
         """With a unit the title page counts that unit and the question callouts."""
-        (self.tmp / "ECON_Eserc_03.md").write_text(QUESTION * 2)
-        (self.tmp / "ECON_Eserc_04.md").write_text(QUESTION)
+        (self.tmp / "ECON_Eserc_03.md").write_text(QUESTION * 2, encoding="utf-8", newline="\n")
+        (self.tmp / "ECON_Eserc_04.md").write_text(QUESTION, encoding="utf-8", newline="\n")
         _, meta = build_esami.edition_markdown(_course(self.tmp), _volume(unit="parti"))
         self.assertEqual(meta["stats"], "2 parti · 3 domande")
 
     def test_edition_without_unit_keeps_the_old_statistics(self):
         """An edition without a unit counts multiple-choice tests as before."""
-        (self.tmp / "ECON_Eserc_03.md").write_text('::: {heading="1"}\n:::\n')
+        (self.tmp / "ECON_Eserc_03.md").write_text('::: {heading="1"}\n:::\n', encoding="utf-8", newline="\n")
         _, meta = build_esami.edition_markdown(_course(self.tmp), _volume())
         self.assertEqual(meta["stats"], "1 appelli · 1 domande a risposta multipla")
 
@@ -131,7 +132,7 @@ class CoursesTest(unittest.TestCase):
             tmp = Path(tmp)
             for name in ("ECON_Esercizi_03_Regressione-multipla.md",
                          "ECON_Soluzioni_03_Regressione-multipla.md", "altro.md"):
-                (tmp / name).write_text("x")
+                (tmp / name).write_text("x", encoding="utf-8", newline="\n")
             course = dataclasses.replace(build_esami.COURSES["econometria/esercitazioni"], src=tmp)
             self.assertEqual([p.name for p in build_esami.sources(course)],
                              ["ECON_Esercizi_03_Regressione-multipla.md",

@@ -437,6 +437,7 @@ def formazione_produttivita(rng):
         dec = "rifiuta" if t < -Z1 else "non rifiuta"
         return {"k": Numero(k, 2), "t": _stat_t(t), "dec": dec,
                 "afferma": "sì" if dec == "rifiuta" else "no",
+                "ic_lo": Numero(coef - Z * err, 4), "ic_hi": Numero(coef + Z * err, 4),
                 "b": _piene(coef), "se": _piene(err), "eff": Numero(dx * coef, 2),
                 "t0": _stat_t(coef / err)}
 
@@ -464,7 +465,8 @@ def formazione_produttivita(rng):
         quesiti={"a": Quesito("k"), "b": Quesito("t", 0.01), "c": Quesito("dec"),
                  "d": Quesito("afferma")},
         attese=[lambda r: r["dec"] == "rifiuta", lambda r: r["afferma"] == "sì",
-                lambda r: r["b"].valore < r["k"].valore, stessa_statistica],
+                lambda r: r["b"].valore < r["k"].valore, lambda r: r["ic_hi"].valore < r["k"].valore,
+                stessa_statistica],
         margini=[Margin(stat=truth["t"].valore, crit=Z1), Margin(stat=truth["t"].valore, crit=Z)],
         figure={"test": figura})
 
@@ -497,6 +499,8 @@ def auto_usate(rng):
                 "pct_esatto": Numero(percentuale_esatta(coef), 2),
                 "plo_esatto": Numero(percentuale_esatta(lo), 2),
                 "phi_esatto": Numero(percentuale_esatta(hi), 2),
+                "plausibile_esatto": ("sì" if percentuale_esatta(lo) <= claim <= percentuale_esatta(hi)
+                                      else "no"),
                 "k_esatto": Numero(k_esatto, 6), "t_esatto": _stat_t((coef - k_esatto) / err)}
 
     def studente(tabelle):
@@ -539,8 +543,11 @@ def auto_usate(rng):
         parametri={"n": Numero(n, 0), "dx": Numero(dx, 0), "claim": Numero(-claim, 0)},
         tabelle={"ols": tab}, risposte=truth, studente=studente,
         quesiti={"a": Quesito("lo"), "b": Quesito("hi"), "c": Quesito("plo", 0.1),
-                 "d": Quesito("phi", 0.1), "e": Quesito("plausibile")},
-        attese=[lambda r: r["plausibile"] == "sì", lambda r: r["b"].valore < 0,
+                 "d": Quesito("phi", 0.1), "e": Quesito("plausibile"),
+                 "f": Quesito("plo_esatto", 0.1), "g": Quesito("phi_esatto", 0.1),
+                 "h": Quesito("plausibile_esatto")},
+        attese=[lambda r: r["plausibile"] == "sì", lambda r: r["plausibile_esatto"] == "sì",
+                lambda r: r["b"].valore < 0,
                 combinazione_coerente, approssimazione_ragionevole, esatto_concorde],
         margini=[Margin(stat=truth["t"].valore, crit=Z),
                  Margin(stat=truth["t_esatto"].valore, crit=Z)],
@@ -741,6 +748,7 @@ def visite_vendite(rng):
                 "dec_meno": "rifiuta" if t < -Z1 else "non rifiuta",
                 "dec_almeno": "rifiuta" if t > Z1 else "non rifiuta",
                 "afferma": "sì" if t > Z1 else "no", "b": _piene(coef), "se": _piene(err),
+                "ic_lo": Numero(coef - Z * err, 4), "ic_hi": Numero(coef + Z * err, 4),
                 "t0": _stat_t(coef / err),
                 "pct_esatto": Numero(100 * (np.exp(dx * coef) - 1), 2),
                 "k_esatto": Numero(k_esatto, 6), "t_esatto": _stat_t((coef - k_esatto) / err)}
@@ -777,7 +785,8 @@ def visite_vendite(rng):
                  "d": Quesito("dec_almeno"), "e": Quesito("afferma")},
         attese=[lambda r: r["pct"].valore > soglia, lambda r: r["dec_meno"] == "non rifiuta",
                 lambda r: r["dec_almeno"] == "non rifiuta", lambda r: r["afferma"] == "no",
-                lambda r: r["t_esatto"].valore < Z1, stessa_statistica],
+                lambda r: r["t_esatto"].valore < Z1, stessa_statistica,
+                lambda r: r["ic_lo"].valore < r["k"].valore < r["ic_hi"].valore],
         margini=[Margin(stat=truth["t"].valore, crit=Z1), Margin(stat=truth["t"].valore, crit=Z),
                  Margin(stat=truth["t_esatto"].valore, crit=Z1)],
         figure={"test": figura})
@@ -910,3 +919,80 @@ def nord_sud(rng):
         attese=[lambda r: r["sovrapposti"] == "sì", lambda r: r["signif"] == "sì",
                 lambda r: r["d"].valore > 0, varianza_differenza, sovrapposizione_netta],
         margini=[Margin(stat=truth["t"].valore, crit=Z)], figure={"differenza": figura})
+
+
+@exercise("e02_13", modulo=2, livello=3, punti=4,
+          tipo=("test-unilaterale-su-soglia", "variazione-percentuale-log-livello",
+                "variazione-percentuale-esatta"))
+def alberghi_stelle(rng):
+    """Test an 'at least' claim on the exact change of a discrete regressor, where the approximation decides otherwise."""
+    n, soglia = 300, 25.0
+    stelle = rng.integers(1, 6, n).astype(float)
+    # The estimate must sit below s/100 yet above ln(1 + s/100): only then do the two readings disagree.
+    y = 3.6 + 0.232 * stelle + rng.normal(0.0, 0.20, n)
+    res, tab = _fit(y, stelle, "stelle", "l_prezzo")
+    b, se = res.params[1], res.bse[1]
+
+    def answers(coef, err):
+        """Return every answer from the slope and its standard error."""
+        k_esatto, k_approx = np.log(1 + soglia / 100), soglia / 100
+        t_esatto, t_approx = (coef - k_esatto) / err, (coef - k_approx) / err
+        return {"b": _piene(coef), "se": _piene(err),
+                "pct_a1": Numero(100 * coef, 2), "pct_a2": Numero(200 * coef, 2),
+                "pct_e1": Numero(100 * np.expm1(coef), 2), "pct_e2": Numero(100 * np.expm1(2 * coef), 2),
+                "k_e": Numero(k_esatto, 6), "k_a": Numero(k_approx, 2),
+                "t_e": _stat_t(t_esatto), "t_a": _stat_t(t_approx),
+                "dec_e": "rifiuta" if t_esatto > Z1 else "non rifiuta",
+                "dec_a": "rifiuta" if t_approx > Z1 else "non rifiuta",
+                "ic_lo": Numero(coef - Z * err, 4), "ic_hi": Numero(coef + Z * err, 4)}
+
+    def studente(tabelle):
+        """Rebuild the answers from the printed row of ``stelle``."""
+        r = tabelle["ols"].rows["stelle"]
+        return answers(r["coef"], r["se"])
+
+    def esatta_coerente(r):
+        """Check the exact change against fitted prices at every category, and the exact threshold against s%."""
+        previsto = {x: float(np.exp(res.params[0] + res.params[1] * x)) for x in range(1, 6)}
+        una = [100 * (previsto[x + 1] / previsto[x] - 1) for x in range(1, 5)]
+        due = [100 * (previsto[x + 2] / previsto[x] - 1) for x in range(1, 4)]
+        return (all(abs(v - r["pct_e1"].valore) < 1e-9 for v in una)
+                and all(abs(v - r["pct_e2"].valore) < 1e-9 for v in due)
+                and abs(np.expm1(r["k_e"].valore) - soglia / 100) < 1e-12)
+
+    def figura(path):
+        """Draw the exact and approximate changes against the claimed threshold, and the exact test statistic."""
+        es, plt = _stile()
+        fig, (a1, a2) = plt.subplots(2, 1, figsize=(6.1, 4.9), gridspec_kw={"height_ratios": [1.2, 1.0]})
+        passi = np.linspace(0.0, 2.5, 100)
+        a1.plot(passi, 100 * np.expm1(b * passi), color=es.BLUE, lw=1.6,
+                label=r"esatta: $100\,[\exp(\hat\beta\,\Delta x)-1]$")
+        a1.plot(passi, 100 * b * passi, color=es.TEAL, lw=1.6, ls="--",
+                label=r"approssimata: $100\,\hat\beta\,\Delta x$")
+        a1.axhline(soglia, color=es.RED, lw=1.0, ls=":", label=f"soglia del {soglia:g}%")
+        for dx in (1.0, 2.0):
+            a1.plot([dx], [100 * np.expm1(b * dx)], "o", color=es.BLUE, ms=6, zorder=5)
+            a1.plot([dx], [100 * b * dx], "o", color=es.TEAL, ms=6, zorder=5)
+        a1.set_xlabel("stelle in più")
+        a1.set_ylabel("variazione % attesa")
+        es.commas(a1)
+        a1.legend(loc="upper left")
+        es.dist_test("z", stat=(b - np.log(1 + soglia / 100)) / se, crit=Z1, tail="right", ax=a2,
+                     xlim=(-4.2, 4.2), title=r"Test con la via esatta: $H_1:\beta>\ln(1+s)$")
+        fig.subplots_adjust(hspace=0.55)
+        es.save(fig, path)
+
+    truth = answers(b, se)
+    return Draft(
+        dati=None,
+        parametri={"n": Numero(n, 0), "s": Numero(soglia, 0), "fatt": Numero(1 + soglia / 100, 2)},
+        tabelle={"ols": tab}, risposte=truth, studente=studente,
+        quesiti={"a": Quesito("pct_e1", 0.1), "b": Quesito("pct_e2", 0.1), "c": Quesito("k_e", 1e-4),
+                 "d": Quesito("t_e", 0.01), "e": Quesito("dec_e"), "f": Quesito("t_a", 0.01),
+                 "g": Quesito("dec_a")},
+        attese=[lambda r: r["dec_e"] == "rifiuta", lambda r: r["dec_a"] == "non rifiuta",
+                lambda r: r["pct_a1"].valore < soglia < r["pct_e1"].valore,
+                lambda r: r["ic_lo"].valore > r["k_e"].valore, esatta_coerente],
+        margini=[Margin(stat=truth["t_e"].valore, crit=Z1), Margin(stat=truth["t_e"].valore, crit=Z),
+                 Margin(stat=truth["t_a"].valore, crit=Z1)],
+        figure={"vie": figura})

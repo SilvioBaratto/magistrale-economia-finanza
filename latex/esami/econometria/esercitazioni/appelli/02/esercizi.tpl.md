@@ -42,7 +42,7 @@ Matricola: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 > **Domanda 3 *(3 punti)*.** Si dica, motivandone la risposta, se l'esperienza ha un impatto non lineare sul salario e se l'effetto marginale risulta crescente o decrescente. Si valuti il livello di esperienza che garantisce un salario atteso massimo.
 >
 > <!-- (a) Si decida se rifiutare o non rifiutare H0: β4 = 0 contro H1: β4 ≠ 0. -->
-> <!-- (b) L'effetto marginale dell'esperienza sul log(salario) diminuisce al crescere dell'esperienza? Si risponda sì o no. -->
+> <!-- (b) Con evidenza statistica (test unilaterale o intervallo di confidenza su β4), l'effetto marginale dell'esperienza sul log(salario) diminuisce al crescere dell'esperienza? Si risponda sì o no. -->
 > <!-- (c) A quanti anni di esperienza il salario atteso è massimo? Si risponda con due decimali. -->
 
 > [!abstract] Dati
@@ -55,9 +55,9 @@ Matricola: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 > [!question] Testo della domanda
 > **Domanda 4 *(4 punti)*.** Si commentino criticamente i risultati dei due test al livello del 5\%. Possiamo affermare che $E[\epsilon|X]\neq 0$? È opportuno utilizzare errori standard robusti? Si motivi la risposta.
 >
-> <!-- (a) Con il test di Breusch-Pagan si rifiuta o non si rifiuta l'ipotesi nulla di omoschedasticità? -->
-> <!-- (b) Con il test di White si rifiuta o non si rifiuta l'ipotesi nulla di omoschedasticità? -->
-> <!-- (c) Alla luce dei due test, conviene usare errori standard robusti all'eteroschedasticità? Si risponda sì o no. -->
+> <!-- (a) Con il test di Breusch-Pagan si rifiuta o non si rifiuta l'ipotesi nulla del test, cioè che non ci sia la forma di eteroschedasticità che il test considera (il software la chiama omoschedasticità)? -->
+> <!-- (b) Con il test di White si rifiuta o non si rifiuta l'ipotesi nulla del test, cioè che non ci sia la forma di eteroschedasticità che il test considera (il software la chiama omoschedasticità)? -->
+> <!-- (c) È opportuno usare errori standard robusti all'eteroschedasticità? Si risponda sì o no. -->
 > <!-- (d) I due test permettono di affermare che E[ε|X] ≠ 0? Si risponda sì o no. -->
 
 > [!question] Testo della domanda
@@ -87,7 +87,7 @@ Matricola: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 > ![Le serie $\log(\text{elet})$ e $\log(\text{pil})$.]({{a02_02.fig.serie}}){width=85%}
 
 > [!abstract] Dati
-> Per la Domanda 7 si è eseguito il test di Dickey-Fuller aumentato, con una costante e due ritardi della differenza, sui livelli e sulle differenze prime delle due serie. Il valore critico al 5\% è ${{a02_02.cv|m}}$.
+> Per la Domanda 7 si è eseguito il test di Dickey-Fuller aumentato, con due ritardi della differenza, sui livelli e sulle differenze prime delle due serie. Il valore critico al 5\% è ${{a02_02.cv|m}}$.
 >
 > {{a02_02.tab.adf}}
 
@@ -115,7 +115,7 @@ Matricola: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 > <!-- (c) La regressione in livelli è ben definita, cioè i suoi coefficienti si possono leggere come una relazione di lungo periodo fra le due serie? Si risponda sì o no. -->
 
 > [!abstract] Dati
-> Per la Domanda 9 si considera la relazione fra le differenze, $\Delta\log(\text{elet}_t)=\alpha+\beta\,\text{Dpil}_t+u_t$, con $\text{Dpil}=\Delta\log(\text{pil})$. Il test QLR (la cui statistica è il massimo delle statistiche $F$ di Chow, con due restrizioni, sulle date comprese fra il 15\% e l'85\% del campione) fornisce $F^*={{a02_02.F|m}}$, con valore critico al 5\% pari a ${{a02_02.qcrit|m}}$. Il massimo si ottiene dividendo il campione dopo il {{a02_02.anno_t}} nei due sottocampioni della tabella.
+> Per la Domanda 9 si considera la relazione fra le differenze, $\Delta\log(\text{elet}_t)=\alpha+\beta\,\text{Dpil}_t+u_t$, con $\text{Dpil}=\Delta\log(\text{pil})$. Il test QLR calcolato su questa regressione fornisce un p-value pari a ${{a02_02.p_qlr|m}}$ in corrispondenza del {{a02_02.anno_t}}. La tabella riporta le stime di $\beta$ sull'intero campione e sui due sottocampioni separati da quella data.
 >
 > {{a02_02.tab.qlr}}
 

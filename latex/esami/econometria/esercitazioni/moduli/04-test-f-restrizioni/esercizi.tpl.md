@@ -87,9 +87,13 @@
 > dove `istr` ed `esper` sono gli anni di istruzione e di esperienza, `donna` vale 1 per le donne e 0 per gli uomini e `d_istr` è il prodotto `donna`$\times$`istr`. Le variazioni percentuali si calcolano con l'approssimazione $\Delta\%\,y\approx 100\,\Delta\log(y)$. Le stime OLS sono le seguenti.
 >
 > {{e04_05.tab.ols}}
+>
+> I fattori di inflazione della varianza sono $\text{VIF}(j)=1/(1-R_j^2)$, dove $R_j^2$ è l'$R^2$ della regressione di $x_j$ sugli altri regressori.
+>
+> {{e04_05.tab.vif}}
 
 > [!question] Testo della domanda
-> **Domanda 5 *(3 punti)*.** **(a)** Di quanto varia in percentuale, in media, il salario di un uomo per un anno di istruzione in più, a parità di esperienza? **(b)** E quello di una donna? **(c)** Al livello del 5\%, si decida se rifiutare o non rifiutare $H_0:\beta_3=0$ contro $H_1:\beta_3\neq 0$ (cioè se il rendimento dell'istruzione dipende dal genere). **(d)** Di quanto differisce in percentuale il salario atteso di una donna da quello di un uomo (donna meno uomo) con la stessa esperienza e ${{e04_05.e0|m}}$ anni di istruzione? **(e)** Il coefficiente $\delta$ misura il divario di salario fra donne e uomini a qualunque livello di istruzione? Si motivi la risposta.
+> **Domanda 5 *(3 punti)*.** **(a)** Di quanto varia in percentuale, in media, il salario di un uomo per un anno di istruzione in più, a parità di esperienza? **(b)** E quello di una donna? **(c)** Al livello del 5\%, si decida se rifiutare o non rifiutare $H_0:\beta_3=0$ contro $H_1:\beta_3\neq 0$ (cioè se il rendimento dell'istruzione dipende dal genere). **(d)** Di quanto differisce in percentuale il salario atteso di una donna da quello di un uomo (donna meno uomo) con la stessa esperienza e ${{e04_05.e0|m}}$ anni di istruzione? **(e)** Il coefficiente $\delta$ misura il divario di salario fra donne e uomini a qualunque livello di istruzione? Si motivi la risposta. **(f)** Il coefficiente di `donna` non è significativo. Possiamo concludere che, a parità di istruzione e di esperienza, donne e uomini abbiano lo stesso salario atteso? Si usino anche i VIF e si motivi la risposta. **(g)** Si definisca un opportuno sistema di ipotesi per verificare se il genere ha rilevanza nel modello. Quante restrizioni impone l'ipotesi nulla? Si motivi la risposta.
 <!-- /ex -->
 
 <!-- ex e04_06 -->
@@ -233,4 +237,29 @@
 > <!-- (e) Si consideri ora la sola restrizione $H_0:\beta_1=\beta_2$ ($s=1$), per cui $F=t^2$ con $t=\dfrac{\hat\beta_1-\hat\beta_2}{\widehat{\text{se}}(\hat\beta_1-\hat\beta_2)}$: quanto vale $F$? -->
 > <!-- (f) Al livello del 5\%, con la stessa $t$, si decida se rifiutare o non rifiutare $H_0:\beta_1=\beta_2$ contro $H_1:\beta_1\neq\beta_2$. -->
 > <!-- (g) Si spieghi come si ottiene il modello ristretto da quello completo. -->
+<!-- /ex -->
+
+<!-- ex e04_13 -->
+# Esercizio 13 — Ricchezza, reddito e fondo pensione: il reddito in logaritmo *(livello appello)*
+
+> [!abstract] Dati
+> Su $n = {{e04_13.n}}$ famiglie si è stimato il modello
+>
+> $$\text{ricch} = \alpha + \beta_1\,\log(\text{red}) + \beta_2\,\text{eta} + \beta_3\,\text{fondo} + \beta_4\,\text{donna} + \beta_5\,\bigl(\text{fondo}\times\log(\text{red})\bigr) + \epsilon ,$$
+>
+> dove `ricch` è la ricchezza finanziaria netta e `red` il reddito annuo, **entrambi in migliaia di euro**, `eta` è l'età del capofamiglia in anni, `fondo` vale 1 se la famiglia aderisce a un fondo pensione e 0 altrimenti e `donna` vale 1 se il capofamiglia è una donna e 0 altrimenti. Nella tabella `l_red` è il logaritmo naturale di `red` e `fondo_lred` il prodotto `fondo`$\times$`l_red`. Le stime OLS sono le seguenti.
+>
+> {{e04_13.tab.ols}}
+>
+> Salvo diversa indicazione, i test sono al livello del 5\%.
+
+> [!question] Testo della domanda
+> **Domanda 13 *(4 punti)*.** Di quanto deve aumentare il reddito perché la ricchezza attesa cresca di ${{e04_13.dy|m}}$ euro, a parità delle altre variabili? Si consideri poi una donna di ${{e04_13.eta0|m}}$ anni che aderisce al fondo: si definisca, se possibile, un sistema di ipotesi per verificare che a un aumento del reddito del ${{e04_13.p|m}}\%$ corrisponda un aumento atteso della ricchezza di ${{e04_13.dy2|m}}$ euro. Infine, l'età del capofamiglia è stata ricostruita in modo approssimato, ma senza distorsione: quali conseguenze ha questa approssimazione sulla stima dei parametri? Si motivi la risposta.
+>
+> <!-- (a) Di quanto deve aumentare in percentuale il reddito di una famiglia che non aderisce al fondo perché la ricchezza attesa cresca di {{e04_13.dy}} euro? -->
+> <!-- (b) E per una famiglia che aderisce al fondo? -->
+> <!-- (c) Si scriva l'ipotesi nulla come vincolo lineare sui coefficienti, $\beta_1+\beta_5=\kappa$: quanto vale $\kappa$? -->
+> <!-- (d) Con i dati forniti si può calcolare la statistica del test? Si risponda sì o no. -->
+> <!-- (e) L'errore di misura sull'età rende distorto lo stimatore OLS del suo coefficiente? Si risponda sì o no. -->
+> <!-- (f) Il coefficiente dell'età tende a essere sottostimato in valore assoluto (attenuazione verso zero)? Si risponda sì o no. -->
 <!-- /ex -->

@@ -99,9 +99,9 @@ dimostrazioni guidate.
 python3 latex/build_esami.py --corso economia-rischio-assicurazioni --all          # tutti i PDF
 python3 latex/build_esami.py --corso economia-rischio-assicurazioni --exam Simulato_03   # un appello (traccia e soluzioni)
 python3 latex/build_esami.py --corso economia-rischio-assicurazioni --volume       # i due volumi «Completo»
-python3 .claude/skills/genera-esami/scripts/controlla.py scritto economia-rischio-assicurazioni
+python3 plugin/studio/skills/esami/scripts/controlla.py scritto economia-rischio-assicurazioni
 python3 latex/esami/economia-rischio-assicurazioni/calc/appello_03.py              # i numeri dell'appello 03
 ```
 
 Sorgenti: `src/ERA_Esame_Simulato_NN.md` e `src/ERA_Soluzioni_Simulato_NN.md`; piano e chiave: `piano/appello-NN.json` e
-`piano/blueprint.json`. Formato: `.claude/skills/genera-esami/references/formato-scritto.md`.
+`piano/blueprint.json`. Formato: `plugin/studio/skills/esami/references/formato-scritto.md`.

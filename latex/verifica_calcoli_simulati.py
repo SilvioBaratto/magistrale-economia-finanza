@@ -295,8 +295,8 @@ def main() -> int:
     numbers = [int(a) for a in sys.argv[1:]] or list(range(1, 11))
     failures: list[str] = []
     for n in numbers:
-        paper = (SRC / f"FSTR_Esame_Simulato_{n:02d}.md").read_text()
-        report = Report(n, (SRC / f"FSTR_Soluzioni_Simulato_{n:02d}.md").read_text())
+        paper = (SRC / f"FSTR_Esame_Simulato_{n:02d}.md").read_text(encoding="utf-8-sig")
+        report = Report(n, (SRC / f"FSTR_Soluzioni_Simulato_{n:02d}.md").read_text(encoding="utf-8-sig"))
         {"wacc": check_wacc, "dcf": check_dcf, "options": check_options}.get(
             EXERCISE_1.get(n, ""), check_multiples)(report, paper)
         check_exercise_2(report, paper)
@@ -309,4 +309,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # This script does not import the shared library, so the streams are set here; a Windows pipe
+    # would otherwise reject the minus sign and the quotes of the failures it prints.
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="backslashreplace", newline="\n")
     sys.exit(main())

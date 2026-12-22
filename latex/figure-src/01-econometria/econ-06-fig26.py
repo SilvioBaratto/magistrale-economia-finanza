@@ -10,7 +10,9 @@ import style
 OUT = str(style.REPO / "obsidian/01-Econometria/assets/econ-06/fig26.png")
 CSV = str(style.REPO / "latex/figure-src/01-econometria/data/econ-06-fig26.csv")
 ser = {}
-for r in csv.DictReader(open(CSV)):
+with open(CSV, encoding="utf-8-sig", newline="") as fh:
+    rows = list(csv.DictReader(fh))
+for r in rows:
     ser.setdefault(r["series"], []).append((float(r["x"]), float(r["density"])))
 ser = {k: np.array(v) for k, v in ser.items()}
 

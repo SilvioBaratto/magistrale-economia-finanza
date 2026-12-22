@@ -14,20 +14,27 @@ TITOLO = "Regressione multipla"
 # Normal quantile the exam texts fix for a two-sided test at 5%.
 Z = 1.96
 
+# One-sided 5% normal quantile: the official solutions compare one-sided t ratios with it.
+Z_UNI = 1.645
+
+# Two-sided 10% quantile: the same number as the one-sided 5% quantile above.
+Z_10 = Z_UNI
+
 # VIF above which the exam solutions diagnose quasi-collinearity.
 SOGLIA_VIF = 10.0
 
 
-def _fit(y, columns, dipendente):
+def _fit(y, columns, dipendente, stelle=False):
     """Fit OLS of ``y`` on a constant and the named columns; return the result and its table.
 
     ``dipendente`` is the name printed on the "Variabile dipendente" line; the SSR is left
-    out of the table, as in the exam texts.
+    out of the table, as in the exam texts. ``stelle`` adds gretl's column of significance stars.
     """
     names = list(columns)
     X = sm.add_constant(np.column_stack([columns[k] for k in names]))
     res = sm.OLS(y, X).fit()
-    return res, ols_table(res, labels=["const", *names], stats=("n", "r2"), dipendente=dipendente)
+    return res, ols_table(res, labels=["const", *names], stats=("n", "r2"), dipendente=dipendente,
+                          stelle=stelle)
 
 
 def _piene(x):
@@ -124,23 +131,32 @@ def rendimento_istruzione(rng):
         margini=[Margin(stat=t, crit=Z)], figure={"ic": figura})
 
 
-@exercise("e03_02", modulo=3, livello=1, tipo="elasticita-log-log")
+@exercise("e03_02", modulo=3, livello=1, tipo=("elasticita-log-log", "test-unilaterale-su-soglia"))
 def elasticita_inquinamento(rng):
-    """Read a log-log coefficient as an elasticity and apply it to a percentage change."""
-    n, var = 400, 5.0
+    """Read a log-log coefficient as an elasticity, apply it to a percentage change and test a threshold."""
+    n, var, soglia = 400, 5.0, 2.0
     nox = rng.lognormal(1.7, 0.35, n)
     dist = rng.lognormal(1.2, 0.5, n)
     y = 10.4 - 0.45 * np.log(nox) - 0.20 * np.log(dist) + rng.normal(0, 0.25, n)
     res, tab = _fit(y, {"l_nox": np.log(nox), "l_dist": np.log(dist)}, "l_prezzo")
     b, se, t = res.params[1], res.bse[1], res.tvalues[1]
+    b_soglia = -soglia / var
+    b_soglia_es = np.log(1 - soglia / 100) / np.log(1 + var / 100)
 
     def answers(coef, err, ratio):
         """Return every answer from the elasticity, its standard error and its t ratio."""
+        t_soglia = (coef - b_soglia) / err
         return {"el": Numero(coef, 3), "beta": _piene(coef), "se": _piene(err),
                 "pct": Numero(var * coef, 2),
                 "esatto": Numero(100 * ((1 + var / 100) ** coef - 1), 2), "t": Numero(ratio, 2),
                 "dec": _decide(ratio), "ic_lo": Numero(coef - Z * err, 3),
-                "ic_hi": Numero(coef + Z * err, 3)}
+                "ic_hi": Numero(coef + Z * err, 3),
+                "ic_pct_lo": Numero(var * (coef - Z * err), 2),
+                "ic_pct_hi": Numero(var * (coef + Z * err), 2),
+                "b_soglia": Numero(b_soglia, 3), "t_soglia": Numero(t_soglia, 2),
+                "dec_soglia": "sì" if t_soglia < -Z_UNI else "no",
+                "b_soglia_es": Numero(b_soglia_es, 4),
+                "t_soglia_es": Numero((coef - b_soglia_es) / err, 2)}
 
     def studente(tabelle):
         """Rebuild the answers from the printed row of ``l_nox``."""
@@ -176,12 +192,17 @@ def elasticita_inquinamento(rng):
 
     return Draft(
         dati=None,
-        parametri={"n": Numero(n, 0), "var": Numero(var, 0), "fatt": Numero(1 + var / 100, 2)},
+        parametri={"n": Numero(n, 0), "var": Numero(var, 0), "fatt": Numero(1 + var / 100, 2),
+                   "soglia": Numero(soglia, 0), "fatt_soglia": Numero(1 - soglia / 100, 2)},
         tabelle={"ols": tab}, risposte=answers(b, se, t), studente=studente,
-        quesiti={"a": Quesito("el"), "b": Quesito("pct"), "c": Quesito("dec")},
+        quesiti={"a": Quesito("el"), "b": Quesito("pct"), "c": Quesito("dec"),
+                 "d": Quesito("dec_soglia")},
         attese=[lambda r: r["el"].valore < 0, lambda r: r["dec"] == "rifiuta",
-                lambda r: -4 < r["pct"].valore < -1, elasticita_coerente],
-        margini=[Margin(stat=t, crit=Z)], figure={"effetto": figura})
+                lambda r: -4 < r["pct"].valore < -1, elasticita_coerente,
+                lambda r: r["dec_soglia"] == "no" and r["t_soglia_es"].valore > -Z_UNI],
+        margini=[Margin(stat=t, crit=Z), Margin(stat=(b - b_soglia) / se, crit=Z_UNI),
+                 Margin(stat=(b - b_soglia_es) / se, crit=Z_UNI)],
+        figure={"effetto": figura})
 
 
 @exercise("e03_03", modulo=3, livello=1,
@@ -254,21 +275,26 @@ def vif_dalla_tabella(rng):
 
 
 @exercise("e03_04", modulo=3, livello=2,
-          tipo=("variazione-percentuale-log-livello", "unita-di-misura-e-scala"))
+          tipo=("variazione-percentuale-log-livello", "unita-di-misura-e-scala",
+                "test-unilaterale-su-soglia"))
 def salario_sposato(rng):
-    """Invert a log-level effect, read a dummy as a percentage and convert it to dollars."""
-    n, obiettivo, w0, rivendicato = 500, 15.0, 2000.0, 400.0
+    """Invert a log-level effect, read a dummy as a percentage, convert it to dollars and test a floor."""
+    n, obiettivo, w0, rivendicato, dx, soglia = 500, 15.0, 2000.0, 400.0, 2.0, 10.0
     istr = rng.integers(8, 21, n).astype(float)
     esper = rng.integers(0, 31, n).astype(float)
     sposato = rng.binomial(1, 0.55, n).astype(float)
     y = 6.2 + 0.062 * istr + 0.016 * esper + 0.115 * sposato + rng.normal(0, 0.42, n)
     res, tab = _fit(y, {"istr": istr, "esper": esper, "sposato": sposato}, "l_salario")
-    b1, b3, s3 = res.params[1], res.params[3], res.bse[3]
+    b1, s1, b3, s3 = res.params[1], res.bse[1], res.params[3], res.bse[3]
 
-    def answers(c1, c3, e3):
-        """Return every answer from the schooling and marriage coefficients and the latter's se."""
+    def answers(c1, e1, c3, e3):
+        """Return every answer from the two coefficients and their standard errors."""
         t_riv = (c3 - rivendicato / w0) / e3
         soglia_esatta = np.log(1 + rivendicato / w0)
+        soglia_a = soglia / 100 / dx
+        soglia_es = np.log(1 + soglia / 100) / dx
+        t_soglia = (c1 - soglia_a) / e1
+        t_soglia_es = (c1 - soglia_es) / e1
         return {"anni": Numero(obiettivo / (100 * c1), 2), "pct": Numero(100 * c3, 2),
                 "pct_esatto": Numero(100 * (np.exp(c3) - 1), 2),
                 "dollari": Numero(c3 * w0, 0),
@@ -277,12 +303,21 @@ def salario_sposato(rng):
                 "ic_lo": Numero((c3 - Z * e3) * w0, 0), "ic_hi": Numero((c3 + Z * e3) * w0, 0),
                 "b1": _piene(c1), "b3": _piene(c3), "se3": _piene(e3),
                 "beta_riv": Numero(rivendicato / w0, 3), "beta_esatto": Numero(soglia_esatta, 6),
-                "t_esatto": Numero((c3 - soglia_esatta) / e3, 2), "decidibile": "no"}
+                "t_esatto": Numero((c3 - soglia_esatta) / e3, 2), "decidibile": "no",
+                "anni_esatti": Numero(np.log(1 + obiettivo / 100) / c1, 2), "se1": _piene(e1),
+                "soglia_a": Numero(soglia_a, 3), "soglia_es": Numero(soglia_es, 6),
+                "t_soglia": Numero(t_soglia, 2), "t_soglia_es": Numero(t_soglia_es, 2),
+                "dec_soglia": "sì" if t_soglia > Z_UNI else "no",
+                "dec_soglia_es": "sì" if t_soglia_es > Z_UNI else "no",
+                "pct2": Numero(100 * dx * c1, 2),
+                "pct2_es": Numero(100 * (np.exp(dx * c1) - 1), 2),
+                "ic1_lo": Numero(c1 - Z * e1, 4), "ic1_hi": Numero(c1 + Z * e1, 4)}
 
     def studente(tabelle):
         """Rebuild the answers from the printed rows of ``istr`` and ``sposato``."""
         rows = tabelle["ols"].rows
-        return answers(rows["istr"]["coef"], rows["sposato"]["coef"], rows["sposato"]["se"])
+        return answers(rows["istr"]["coef"], rows["istr"]["se"], rows["sposato"]["coef"],
+                       rows["sposato"]["se"])
 
     def conversioni_coerenti(r):
         """Check the schooling inversion and the closeness of the dollar conversion."""
@@ -313,20 +348,28 @@ def salario_sposato(rng):
                    decimals=0, xlabel="differenza attesa fra sposato e single, in dollari al mese")
         es.save(fig, path)
 
-    truth = answers(b1, b3, s3)
+    truth = answers(b1, s1, b3, s3)
     return Draft(
         dati=None,
         parametri={"n": Numero(n, 0), "obiettivo": Numero(obiettivo, 0), "w0": Numero(w0, 0),
                    "riv": Numero(rivendicato, 0),
-                   "fatt": Numero(1 + rivendicato / w0, 2)},
+                   "fatt": Numero(1 + rivendicato / w0, 2),
+                   "fatt_ob": Numero(1 + obiettivo / 100, 2),
+                   "soglia_pct": Numero(soglia, 0), "fatt_soglia": Numero(1 + soglia / 100, 2)},
         tabelle={"ols": tab}, risposte=truth, studente=studente,
         quesiti={"a": Quesito("anni"), "b": Quesito("pct"), "c": Quesito("dollari"),
-                 "d": Quesito("dec"), "e": Quesito("decidibile")},
+                 "d": Quesito("dec"), "e": Quesito("decidibile"),
+                 "f": Quesito("dec_soglia"), "g": Quesito("dec_soglia_es")},
         attese=[lambda r: r["dec"] == "no", lambda r: 1 < r["anni"].valore < 5,
                 lambda r: r["dollari"].valore > 0, conversioni_coerenti,
-                lambda r: abs(r["t_esatto"].valore) > Z],
+                lambda r: abs(r["t_esatto"].valore) > Z,
+                lambda r: r["anni_esatti"].valore < r["anni"].valore,
+                lambda r: r["dec_soglia"] == "sì" and r["dec_soglia_es"] == "sì"],
         margini=[Margin(stat=truth["t_riv"].valore, crit=Z),
-                 Margin(stat=truth["t_esatto"].valore, crit=Z)],
+                 Margin(stat=truth["t_esatto"].valore, crit=Z),
+                 Margin(stat=truth["t_soglia"].valore, crit=Z_UNI),
+                 Margin(stat=truth["t_soglia_es"].valore, crit=Z_UNI),
+                 Margin(stat=truth["t_soglia"].valore, crit=Z)],
         figure={"effetto": figura})
 
 
@@ -535,7 +578,8 @@ def reddito_dichiarato(rng):
         return {"lam": Numero(lam, 3), "limite": Numero(gamma * lam, 3),
                 "cov": Numero(-gamma * su2, 3), "dec": "no" if fuori else "sì",
                 "b": _piene(coef), "se": _piene(err), "ic_lo": Numero(coef - Z * err, 3),
-                "ic_hi": Numero(coef + Z * err, 3)}
+                "ic_hi": Numero(coef + Z * err, 3),
+                "dist": Numero(-gamma * su2 / (sx2 + su2), 3), "err_y": "no"}
 
     def studente(tabelle):
         """Rebuild the answers from the printed row of ``red_dich``."""
@@ -553,6 +597,15 @@ def reddito_dichiarato(rng):
         pendenza = np.cov(proxy, 3.0 + gamma * xv + e)[0, 1] / np.var(proxy, ddof=1)
         return (abs(pendenza - gamma * lam) < 0.01
                 and abs(np.cov(proxy, e - gamma * u)[0, 1] + gamma * su2) < 0.05)
+
+    def errore_sulla_y_innocuo(_risposte):
+        """Check that noise added to the dependent variable leaves the slope on the true income unbiased."""
+        g = np.random.default_rng(2)
+        m = 400_000
+        xv = g.normal(10.0, np.sqrt(sx2), m)
+        v = g.normal(0.0, 2.0, m)
+        y_osservata = 3.0 + gamma * xv + g.normal(0.0, 2.0, m) + v
+        return abs(np.cov(xv, y_osservata)[0, 1] / np.var(xv, ddof=1) - gamma) < 0.01
 
     def figura(path):
         """Draw the data and the two fitted lines: the noisy regressor flattens the slope."""
@@ -577,14 +630,15 @@ def reddito_dichiarato(rng):
                    "su2": Numero(su2, 2)},
         tabelle={"vero": tab1, "dich": tab2}, risposte=answers(b, se), studente=studente,
         quesiti={"a": Quesito("lam"), "b": Quesito("limite"), "c": Quesito("cov"),
-                 "d": Quesito("dec")},
+                 "d": Quesito("dec"), "g": Quesito("err_y")},
         attese=[lambda r: r["dec"] == "no", lambda r: r["b"].valore < gamma,
                 lambda r: abs(r["b"].valore - r["limite"].valore) < abs(r["b"].valore - gamma),
-                limite_coerente],
+                limite_coerente, errore_sulla_y_innocuo,
+                lambda r: abs(gamma + r["dist"].valore - r["limite"].valore) < 1e-9],
         margini=[Margin(stat=(b - gamma) / se, crit=Z)], figure={"rette": figura})
 
 
-@exercise("e03_09", modulo=3, livello=2, tipo="frisch-waugh-lovell")
+@exercise("e03_09", modulo=3, livello=2, tipo=("frisch-waugh-lovell", "collinearita-diagnosi"))
 def classe_reddito_fwl(rng):
     """Recover a coefficient of the multiple regression from the three Frisch-Waugh-Lovell steps."""
     n = 420
@@ -604,6 +658,8 @@ def classe_reddito_fwl(rng):
         """Return every answer from the step-3 coefficient, t, se and the step-1 R-squared."""
         return {"beta": Numero(coef, 4), "beta_piena": _piene(coef), "dec": _decide(ratio),
                 "vif": Numero(1 / (1 - r2), 2),
+                "fattore": Numero(np.sqrt(1 / (1 - r2)), 2),
+                "dec_coll": "sì" if 1 / (1 - r2) > SOGLIA_VIF else "no",
                 "t": Numero(ratio, 2), "se": _piene(err), "ic_lo": Numero(coef - Z * err, 3),
                 "ic_hi": Numero(coef + Z * err, 3), "r2": _piene(r2)}
 
@@ -646,10 +702,13 @@ def classe_reddito_fwl(rng):
         dati=None, parametri={"n": Numero(n, 0)},
         tabelle={"passo1": tab1, "passo2": tab2, "passo3": tab3},
         risposte=truth, studente=studente,
-        quesiti={"a": Quesito("beta"), "b": Quesito("dec"), "c": Quesito("vif")},
+        quesiti={"a": Quesito("beta"), "b": Quesito("dec"), "c": Quesito("vif"),
+                 "e": Quesito("dec_coll")},
         attese=[lambda r: r["dec"] == "non rifiuta", lambda r: r["beta"].valore < 0,
-                lambda r: semplice.params[1] < 2 * r["beta"].valore, coincide],
-        margini=[Margin(stat=r3.tvalues[1], crit=Z), Margin(stat=full.tvalues[1], crit=Z)],
+                lambda r: semplice.params[1] < 2 * r["beta"].valore, coincide,
+                lambda r: r["dec_coll"] == "no"],
+        margini=[Margin(stat=r3.tvalues[1], crit=Z), Margin(stat=full.tvalues[1], crit=Z),
+                 Margin(stat=1 / (1 - aux1.rsquared), crit=SOGLIA_VIF)],
         figure={"residui": figura})
 
 
@@ -672,7 +731,9 @@ def reddito_quadratico(rng):
         eff = c1 + 2 * c2 * x0
         err = np.sqrt(s1**2 + 4 * x0**2 * s2**2 + 4 * x0 * c12)
         ingenuo = np.sqrt(s1**2 + 4 * x0**2 * s2**2)
-        return {"dec": _decide(ratio2), "decr": "sì" if abs(ratio2) > Z and c2 < 0 else "no",
+        return {"dec": _decide(ratio2), "decr": "sì" if ratio2 < -Z_UNI else "no",
+                "ic2_lo": Numero(c2 - Z * s2, 4), "ic2_hi": Numero(c2 + Z * s2, 4),
+                "F_eff": Numero((eff / err) ** 2, 2),
                 "punto": Numero(-c1 / (2 * c2) * unita, 0),
                 "punto_unita": Numero(-c1 / (2 * c2), 4), "derivata2": _piene(2 * c2),
                 "eff": Numero(100 * eff, 2),
@@ -733,7 +794,8 @@ def reddito_quadratico(rng):
         parametri={"n": Numero(n, 0), "x0": Numero(x0, 0), "unita": Numero(unita, 0),
                    "cov": Numero(cov, 8), "x1": Numero(x0 + 1, 0),
                    "x0_quadro": Numero(x0**2, 0), "x1_quadro": Numero((x0 + 1) ** 2, 0),
-                   "rmin": Numero(red.min(), 1), "rmax": Numero(red.max(), 1)},
+                   "rmin": Numero(red.min(), 1), "rmax": Numero(red.max(), 1),
+                   "df_res": Numero(n - 4, 0)},
         tabelle={"ols": tab}, risposte=truth, studente=studente,
         quesiti={"a": Quesito("dec"), "b": Quesito("decr"),
                  "c": Quesito("punto", tolleranza=10.0), "d": Quesito("eff"),
@@ -743,7 +805,8 @@ def reddito_quadratico(rng):
                 lambda r: r["derivata2"].valore < 0, nel_supporto,
                 lambda r: 0 < r["discreto"].valore < r["eff"].valore,
                 lambda r: r["dec_eff"] != r["dec_ingenuo"], derivata_coerente, errore_coerente],
-        margini=[Margin(stat=t2, crit=Z), Margin(stat=truth["t_eff"].valore, crit=Z),
+        margini=[Margin(stat=t2, crit=Z), Margin(stat=t2, crit=Z_UNI),
+                 Margin(stat=truth["t_eff"].valore, crit=Z),
                  Margin(stat=truth["eff"].valore / truth["se_ingenuo"].valore, crit=Z)],
         figure={"effetto": figura})
 
@@ -765,6 +828,7 @@ def affitti_elasticita(rng):
         """Return every answer from the elasticity, its se and the per-km coefficient."""
         el = riv / ds
         t_riv = (c1 - el) / e1
+        el_esatta = np.log(1 + riv / 100) / np.log(1 + ds / 100)
         return {"size": Numero(ds * c1, 2), "km": Numero(100 * c2 * dkm, 2),
                 "size_esatto": Numero(100 * ((1 + ds / 100) ** c1 - 1), 2),
                 "km_esatto": Numero(100 * (np.exp(c2 * dkm) - 1), 2),
@@ -772,7 +836,9 @@ def affitti_elasticita(rng):
                 "compensa_esatta": Numero(100 * (np.exp(-c2 * dkm / c1) - 1), 2),
                 "dec": "no" if abs(t_riv) > Z else "sì", "el": Numero(el, 2),
                 "t_riv": Numero(t_riv, 2), "b1": _piene(c1), "b2": _piene(c2), "se1": _piene(e1),
-                "ic_lo": Numero(c1 - Z * e1, 3), "ic_hi": Numero(c1 + Z * e1, 3)}
+                "ic_lo": Numero(c1 - Z * e1, 3), "ic_hi": Numero(c1 + Z * e1, 3),
+                "el_esatta": Numero(el_esatta, 4),
+                "t_riv_es": Numero((c1 - el_esatta) / e1, 2)}
 
     def studente(tabelle):
         """Rebuild the answers from the printed rows of ``l_mq`` and ``km``."""
@@ -818,13 +884,17 @@ def affitti_elasticita(rng):
     return Draft(
         dati=None,
         parametri={"n": Numero(n, 0), "ds": Numero(ds, 0), "dkm": Numero(dkm, 0),
-                   "riv": Numero(riv, 0), "fatt": Numero(1 + ds / 100, 2)},
+                   "riv": Numero(riv, 0), "fatt": Numero(1 + ds / 100, 2),
+                   "fatt_riv": Numero(1 + riv / 100, 2)},
         tabelle={"ols": tab}, risposte=truth, studente=studente,
         quesiti={"a": Quesito("size"), "b": Quesito("km"), "c": Quesito("compensa"),
                  "d": Quesito("dec")},
         attese=[lambda r: r["dec"] == "sì", lambda r: 0 < r["size"].valore < ds,
-                lambda r: r["km"].valore < 0, formule_coerenti, compensa_esatto],
-        margini=[Margin(stat=truth["t_riv"].valore, crit=Z)], figure={"pareggio": figura})
+                lambda r: r["km"].valore < 0, formule_coerenti, compensa_esatto,
+                lambda r: (abs(r["t_riv_es"].valore) > Z) == (abs(r["t_riv"].valore) > Z)],
+        margini=[Margin(stat=truth["t_riv"].valore, crit=Z),
+                 Margin(stat=truth["t_riv_es"].valore, crit=Z)],
+        figure={"pareggio": figura})
 
 
 @exercise("e03_12", modulo=3, livello=3, punti=4,
@@ -960,3 +1030,75 @@ def abilita_omessa(rng):
                 lambda r: r["sovrastima"] == "sì"],
         margini=[Margin(stat=r2.tvalues[3], crit=Z), Margin(stat=ra.tvalues[1], crit=Z)],
         figure={"confronto": figura})
+
+
+@exercise("e03_14", modulo=3, livello=3, punti=4,
+          tipo=("significativita-debole", "endogeneita-variabile-omessa"))
+def classi_piu_piccole(rng):
+    """Read a single-star coefficient as weakly significant and explain its change from the short model."""
+    n, rho = 420, -0.5
+    media_red, sd_red, media_classe, sd_classe = 15.3, 7.2, 19.6, 1.9
+    reddito_minimo = 4.0
+    # A district income cannot be negative; the floor binds on a handful of districts only.
+    reddito = np.maximum(rng.normal(media_red, sd_red, n), reddito_minimo)
+    classe = (media_classe + rho * (reddito - media_red) / sd_red * sd_classe
+              + rng.normal(0.0, sd_classe * np.sqrt(1 - rho**2), n))
+    y = 640.0 - 0.90 * classe + 1.9 * reddito + rng.normal(0, 12.0, n)
+    r1, tab1 = _fit(y, {"classe": classe}, "punteggio", stelle=True)
+    r2, tab2 = _fit(y, {"classe": classe, "reddito": reddito}, "punteggio", stelle=True)
+    corr = float(np.corrcoef(classe, reddito)[0, 1])
+
+    def answers(riga_m1, riga_classe, riga_reddito):
+        """Return every answer from the printed rows of ``classe`` in both models and of ``reddito``."""
+        b_m1, b, se, t = riga_m1["coef"], riga_classe["coef"], riga_classe["se"], riga_classe["t"]
+        return {"b_m1": _piene(b_m1), "b": _piene(b), "se": _piene(se),
+                "t_m1": Numero(riga_m1["t"], 2), "t": Numero(t, 3), "t2": Numero(riga_reddito["t"], 2),
+                "p": Numero(riga_classe["p"], 4), "p_uni": Numero(riga_classe["p"] / 2, 4),
+                "dec5": _decide(t), "dec10": "rifiuta" if abs(t) > Z_10 else "non rifiuta",
+                "ic_lo": Numero(b - Z * se, 3), "ic_hi": Numero(b + Z * se, 3),
+                "nonprova": "no", "diff": Numero(b - b_m1, 3), "omessa": "sì"}
+
+    def studente(tabelle):
+        """Rebuild the answers from the printed rows of the two tables."""
+        return answers(tabelle["m1"].rows["classe"], tabelle["m2"].rows["classe"],
+                       tabelle["m2"].rows["reddito"])
+
+    def una_stella(_risposte):
+        """Check that the printed row of ``classe`` in Model 2 carries exactly one star."""
+        riga = next(r for r in tab2.splitlines() if r.startswith("| classe |"))
+        return riga.endswith(r"| \* |")
+
+    def formula_variabile_omessa(_risposte):
+        """Check that the short-model slope minus the long-model slope is beta_2 times the slope of income on class."""
+        delta = sm.OLS(reddito, sm.add_constant(classe)).fit().params[1]
+        return abs((r1.params[1] - r2.params[1]) - r2.params[2] * delta) < 1e-9
+
+    def figura(path):
+        """Draw the 95% interval of the class-size coefficient in both models against zero."""
+        es, plt = _stile()
+        fig, ax = plt.subplots(figsize=(6.1, 2.2))
+        _intervalli(ax, es, [(1, r1.params[1], r1.bse[1], "Modello 1 (senza reddito)", es.RED),
+                             (0, r2.params[1], r2.bse[1], "Modello 2 (con reddito)", es.BLUE)],
+                    "coefficiente di classe, con intervallo al 95%")
+        ax.axvline(0.0, color=es.GRAY, lw=0.9, ls="--")
+        es.save(fig, path)
+
+    truth = answers({"coef": r1.params[1], "t": r1.tvalues[1]},
+                    {"coef": r2.params[1], "se": r2.bse[1], "t": r2.tvalues[1], "p": round(r2.pvalues[1], 4)},
+                    {"t": r2.tvalues[2]})
+    return Draft(
+        dati=None, parametri={"n": Numero(n, 0), "corr": Numero(corr, 3)},
+        tabelle={"m1": tab1, "m2": tab2}, risposte=truth, studente=studente,
+        # An interval built with the t quantile instead of 1.96 differs by about 0.002: both are fair.
+        quesiti={"a": Quesito("dec5"), "b": Quesito("dec10"),
+                 "c": Quesito("ic_lo", tolleranza=0.01), "d": Quesito("ic_hi", tolleranza=0.01),
+                 "e": Quesito("nonprova"), "f": Quesito("diff"), "g": Quesito("omessa")},
+        attese=[lambda r: 0.06 <= r["p"].valore <= 0.09,
+                lambda r: r["dec5"] == "non rifiuta" and r["dec10"] == "rifiuta",
+                lambda r: r["ic_lo"].valore < 0 < r["ic_hi"].valore,
+                lambda r: r["diff"].valore > 0 and abs(r["b"].valore) < abs(r["b_m1"].valore) / 2,
+                una_stella, formula_variabile_omessa],
+        margini=[Margin(stat=r2.tvalues[1], crit=Z, rel=config.MARGINE_DEBOLE),
+                 Margin(stat=r2.tvalues[1], crit=Z_10, rel=config.MARGINE_DEBOLE),
+                 Margin(stat=r1.tvalues[1], crit=Z), Margin(stat=r2.tvalues[2], crit=Z)],
+        figure={"intervalli": figura})

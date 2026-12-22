@@ -40,12 +40,42 @@ rigenerano le figure.
 
 ## Requisiti
 
-| Strumento | Versione testata | Note |
-|-----------|------------------|------|
-| pandoc    | 3.8.2            | `brew install pandoc` |
-| XeLaTeX + latexmk | TeX Live 2025 | font Latin Modern (OpenType) + Latin Modern Math |
-| Python    | 3.12             | build: libreria standard; figure: numpy, scipy, matplotlib, pandas, statsmodels |
-| poppler   | 26.02            | `brew install poppler`: `pdftotext`, `pdftoppm`, `pdfimages`, `pdfinfo`, usati dalla skill `genera-dispensa` per leggere e controllare i PDF |
+| Strumento (versione testata) | macOS | Linux (apt) | Windows |
+|------------------------------|-------|-------------|---------|
+| Python 3.12 | `brew install python` | `python3` | `winget install Python.PythonInstallManager` |
+| pandoc 3.8.2 | `brew install pandoc` | `pandoc` | `winget install JohnMacFarlane.Pandoc` |
+| XeLaTeX + latexmk (TeX Live 2025) | MacTeX | `texlive-xetex latexmk` | `winget install MiKTeX.MiKTeX`; latexmk vuole Perl: basta quello di Git Bash, altrimenti `winget install StrawberryPerl.StrawberryPerl` |
+| poppler 26.02 | `brew install poppler` | `poppler-utils` | `winget install oschwartz10612.Poppler`, oppure la copia che c'è in MiKTeX |
+
+Il template usa i font Latin Modern (OpenType) e Latin Modern Math. La build usa la sola libreria standard di Python;
+le figure vogliono anche numpy, scipy, matplotlib, pandas e statsmodels. Di poppler servono `pdftotext`, `pdftoppm`,
+`pdfimages` e `pdfinfo`, per leggere e controllare i PDF.
+
+### Su Windows
+
+Su Windows `python3` spesso non c'è: scrivi `py build.py` (o `python`) al posto di `python3 build.py`.
+Con GNU make (`winget install GnuWin32.Make`) da Git Bash: `make PY=py <bersaglio>`; le ricette usano la `sh` di
+Git Bash.
+
+Senza make, da `latex/` in Git Bash, ogni bersaglio del Makefile corrisponde a questo comando:
+
+| Bersaglio | Comando |
+|-----------|---------|
+| `all` | `py build.py --all` |
+| `list` | `py build.py --list` |
+| `sections` | `py build.py --all --toc-depth 2` |
+| `appunti` | `py build_appunti.py --all` |
+| `formulari` | `py build_formulari.py --all` |
+| `esami` | `py build_esami.py --all` |
+| `esami-volume` | `py build_esami.py --volume` |
+| `verifica` | `py verifica_orale.py --quiet` |
+| `verifica-simulati` | `py verifica_simulati.py`, poi `py verifica_calcoli_simulati.py` |
+| `esercitazioni` | `(cd esami/econometria && py -m esercitazioni.build --all)`, poi `py build_esami.py --corso econometria/esercitazioni --all` |
+| `figure` | `for f in figure-src/01-econometria/econ-*.py; do py "$f" \|\| break; done` |
+| `figure-esami` | `for f in esami/econometria/figure/*/plots.py; do py "$f" \|\| break; done` |
+| `everything` | `all`, `esami`, `esami-volume` e `formulari` uno dopo l'altro |
+| `clean` | `rm -rf tex/.aux-* build/*.md build/esami-* build/esercitazioni-*` |
+| `distclean` | `clean`, poi `rm -f tex/*.tex ../dispense/*.pdf ../esami/*/*.pdf ../Formulari/*.pdf` |
 
 ## Pipeline
 

@@ -99,7 +99,7 @@
 {{testo:e00_05}}
 
 > [!tip] Richiamo
-> In un campione casuale semplice $\bar Y$ ha media $\mu$ ed errore standard $\sigma/\sqrt{n}$, che si stima con $s/\sqrt{n}$; per il teorema del limite centrale $\bar Y$ è approssimativamente normale. L'intervallo di confidenza per $\mu$ è $\bar y\pm z\,s/\sqrt{n}$, con $z=1{,}96$ al 95\% e $z=2{,}57$ al 99\%. Il 95\% si riferisce ai campioni ripetuti: costruendo l'intervallo su molti campioni, il 95\% degli intervalli contiene $\mu$. Non è la quota di dati dentro l'intervallo. Rifiutare $H_0:\mu=\mu_0$ al 5\% (bilaterale) equivale ad avere $\mu_0$ fuori dall'intervallo al 95\%.
+> In un campione casuale semplice $\bar Y$ ha media $\mu$ ed errore standard $\sigma/\sqrt{n}$, che si stima con $s/\sqrt{n}$; per il teorema del limite centrale $\bar Y$ è approssimativamente normale. L'intervallo di confidenza per $\mu$ è $\bar y\pm z\,s/\sqrt{n}$, con $z=1{,}96$ al 95\% e $z=2{,}57$ al 99\%. Il 95\% si riferisce ai campioni ripetuti: costruendo l'intervallo su molti campioni, il 95\% degli intervalli contiene $\mu$. Non è la quota di dati dentro l'intervallo. Rifiutare $H_0:\mu=\mu_0$ al 5\% (bilaterale) equivale ad avere $\mu_0$ fuori dall'intervallo al 95\%. Il docente decide spesso così («mi sembra più veloce calcolare un intervallo»): se l'intervallo sta tutto da una parte di $\mu_0$ si rifiuta e si sa anche da che parte sta $\mu$; se $\mu_0$ cade dentro, l'uguaglianza non è escludibile. Al posto di $1{,}96$ si può usare $2$, purché lo si dichiari («basta che me lo scrivete»).
 
 > [!example] Svolgimento
 > **Impostazione.** Dalla tabella: $n={{e00_05.n|m}}$, $\bar y={{e00_05.ybar|m}}$, $s={{e00_05.s|m}}$.
@@ -112,7 +112,7 @@
 >
 > **(d)** Al 99\% l'intervallo è $\bar y\pm 2{,}57\times{{e00_05.se|m}}=[{{e00_05.lo99|m}};\,{{e00_05.hi99|m}}]$, con ampiezza $2\times2{,}57\times{{e00_05.se|m}}={{e00_05.ampiezza|m}}$.
 >
-> **(e)** L'intervallo di confidenza al 95\% è $[{{e00_05.lo|m}};\,{{e00_05.hi|m}}]$ e ${{e00_05.mu0|m}}$ ne è fuori: si rifiuta $H_0$. Lo stesso dice $t=({{e00_05.ybar|m}}-{{e00_05.mu0|m}})/{{e00_05.se|m}}={{e00_05.t|m}}$, in valore assoluto maggiore di $1{,}96$.
+> **(e)** L'intervallo di confidenza al 95\% è $[{{e00_05.lo|m}};\,{{e00_05.hi|m}}]$ e ${{e00_05.mu0|m}}$ ne è fuori, sopra l'estremo superiore: si rifiuta $H_0$, e il tempo medio di attesa risulta inferiore a quello dichiarato. Lo stesso dice $t=({{e00_05.ybar|m}}-{{e00_05.mu0|m}})/{{e00_05.se|m}}={{e00_05.t|m}}$, in valore assoluto maggiore di $1{,}96$.
 >
 > **(f)** No. L'intervallo di $[{{e00_05.lo|m}};\,{{e00_05.hi|m}}]$ riguarda la media $\mu$ e ha l'errore standard $s/\sqrt{n}$. I singoli tempi variano con la deviazione standard $s$: se i tempi fossero approssimativamente normali, circa il 95\% di essi starebbe in $\bar y\pm1{,}96\,s=[{{e00_05.lo_s|m}};\,{{e00_05.hi_s|m}}]$, un intervallo molto più largo.
 
@@ -120,14 +120,14 @@
 > Usare la deviazione standard $s$ al posto dell'errore standard $s/\sqrt{n}$ (l'intervallo diventerebbe $\bar y\pm1{,}96\,s=[{{e00_05.lo_s|m}};\,{{e00_05.hi_s|m}}]$, troppo largo), o leggere l'intervallo come il campo in cui cade il 95\% delle osservazioni. Un altro errore è dire che $\mu$ ha il 95\% di probabilità di stare nell'intervallo calcolato: $\mu$ è un numero fisso, è l'intervallo a cambiare da campione a campione.
 
 > [!success] Risposta
-> **(a)** L'errore standard della media è ${{e00_05.se|m}}$ minuti. **(b)–(c)** L'intervallo di confidenza al 95\% per il tempo medio di attesa è $[{{e00_05.lo|m}};\,{{e00_05.hi|m}}]$. **(d)** L'intervallo al 99\% è più largo, ${{e00_05.ampiezza|m}}$ minuti. **(e)** ${{e00_05.mu0|m}}$ minuti sta fuori dall'intervallo al 95\%: si rifiuta $H_0$. **(f)** No: l'intervallo riguarda la media, non i singoli tempi di attesa, che sono molto più dispersi.
+> **(a)** L'errore standard della media è ${{e00_05.se|m}}$ minuti. **(b)–(c)** L'intervallo di confidenza al 95\% per il tempo medio di attesa è $[{{e00_05.lo|m}};\,{{e00_05.hi|m}}]$. **(d)** L'intervallo al 99\% è più largo, ${{e00_05.ampiezza|m}}$ minuti. **(e)** ${{e00_05.mu0|m}}$ minuti sta sopra l'intervallo al 95\%: si rifiuta $H_0$; al 5\% il tempo medio di attesa risulta inferiore a quello dichiarato dal direttore. **(f)** No: l'intervallo riguarda la media, non i singoli tempi di attesa, che sono molto più dispersi.
 
 ![Intervalli di confidenza al 99\% e al 95\% per il tempo medio di attesa e intervallo $\bar y\pm1{,}96\,s$ dei singoli valori. Il valore dichiarato (linea rossa) è fuori da entrambi gli intervalli per la media, ma i singoli valori lo contengono.]({{e00_05.fig.intervalli}}){width=85%}
 
 {{testo:e00_06}}
 
 > [!tip] Richiamo
-> Sotto $H_0:\mu=\mu_0$ la statistica $t=(\bar y-\mu_0)/(s/\sqrt{n})$ è approssimativamente $N(0,\,1)$. L'alternativa decide dove si rifiuta. Contro $H_1:\mu<\mu_0$ si rifiuta se $t<-1{,}64$ e il p-value è $P(Z\le t_{\text{oss}})$; contro $H_1:\mu>\mu_0$ si rifiuta se $t>1{,}64$ e il p-value è $P(Z\ge t_{\text{oss}})$; contro $H_1:\mu\neq\mu_0$ si rifiuta se $|t|>1{,}96$ e il p-value è $2\,P(Z\ge|t_{\text{oss}}|)$. Si rifiuta quando il p-value è minore del livello. Il p-value è la probabilità, sotto $H_0$, di un risultato almeno così contrario a $H_0$ come quello osservato: non è la probabilità che $H_0$ sia vera. Qui le ipotesi nulle unilaterali sono scritte in forma semplice, con l'uguaglianza, come nelle slide. Dal modulo 02 si usa la forma composta: l'affermazione da provare va in $H_1$ (per esempio $H_1:\mu<\mu_0$ contro $H_0:\mu\ge\mu_0$) e si decide sul valore di frontiera $\mu_0$, con la stessa statistica e la stessa regione di rifiuto.
+> Sotto $H_0:\mu=\mu_0$ la statistica $t=(\bar y-\mu_0)/(s/\sqrt{n})$ è approssimativamente $N(0,\,1)$. L'alternativa decide dove si rifiuta. Contro $H_1:\mu<\mu_0$ si rifiuta se $t<-1{,}64$ e il p-value è $P(Z\le t_{\text{oss}})$; contro $H_1:\mu>\mu_0$ si rifiuta se $t>1{,}64$ e il p-value è $P(Z\ge t_{\text{oss}})$; contro $H_1:\mu\neq\mu_0$ si rifiuta se $|t|>1{,}96$ e il p-value è $2\,P(Z\ge|t_{\text{oss}}|)$. Si rifiuta quando il p-value è minore del livello. Il p-value è la probabilità, sotto $H_0$, di un risultato almeno così contrario a $H_0$ come quello osservato: non è la probabilità che $H_0$ sia vera. Qui le ipotesi nulle unilaterali sono scritte in forma semplice, con l'uguaglianza, come nelle slide. Dal modulo 02 si usa la forma composta: l'affermazione da provare va in $H_1$ (per esempio $H_1:\mu<\mu_0$ contro $H_0:\mu\ge\mu_0$) e si decide sul valore di frontiera $\mu_0$, con la stessa statistica e la stessa regione di rifiuto. In entrambe le forme l'uguaglianza sta in $H_0$: solo fissando $\mu=\mu_0$ si conosce la distribuzione della statistica, e il docente segna come errore nel compito un'uguaglianza scritta in $H_1$. Si decide soltanto su $H_0$, che si rifiuta o non si rifiuta ma non si accetta mai. Con un p-value fra il 5\% e il 10\% al 5\% non si rifiuta, e a parole il risultato si dice «debolmente significativo».
 
 > [!example] Svolgimento
 > **Impostazione.** Con gli stessi dati le tre alternative danno regioni di rifiuto diverse; conta anche il segno di $t$.
@@ -143,12 +143,16 @@
 > **(e)** Il p-value bilaterale è il doppio di quello unilaterale: $2\times{{e00_06.p_sx|m}}={{e00_06.p_bi|m}}$.
 >
 > **(f)** No. Il p-value è la probabilità di un risultato così estremo se $H_0$ fosse vera, non la probabilità che $H_0$ sia vera.
+>
+> **(g)** ${{e00_06.p_due|m}}>0{,}05$: al 5\% non si rifiuta $H_0$.
+>
+> **(h)** ${{e00_06.p_due|m}}<0{,}10$: al 10\% si rifiuta $H_0$. Con il p-value fra il 5\% e il 10\% il risultato è *debolmente significativo*: al livello usuale del 5\% non si rifiuta, e il mancato rifiuto non prova che $\mu=\mu_0$.
 
 > [!warning] Errore tipico
-> Guardare solo $|t|$ e rifiutare anche contro $H_1:\mu>\mu_0$: l'alternativa unilaterale a destra si rifiuta soltanto con $t$ positivo e grande, e qui il campione sta dall'altra parte di $\mu_0$. Un altro errore è leggere il p-value ${{e00_06.p_bi|m}}$ come la probabilità che $H_0$ sia vera: dice quanto sarebbe raro un campione simile se $H_0$ fosse vera.
+> Guardare solo $|t|$ e rifiutare anche contro $H_1:\mu>\mu_0$: l'alternativa unilaterale a destra si rifiuta soltanto con $t$ positivo e grande, e qui il campione sta dall'altra parte di $\mu_0$. Un altro errore è leggere il p-value ${{e00_06.p_bi|m}}$ come la probabilità che $H_0$ sia vera: dice quanto sarebbe raro un campione simile se $H_0$ fosse vera. Con il p-value ${{e00_06.p_due|m}}$ di (g)-(h) sono sbagliati sia «si accetta $H_0$» sia «il risultato non conta»: al 5\% non si rifiuta, ma è debolmente significativo.
 
 > [!success] Risposta
-> **(a)** $t={{e00_06.t|m}}$. **(b)** Contro $H_1:\mu<\mu_0$ si rifiuta $H_0$. **(c)** Contro $H_1:\mu>\mu_0$ non si rifiuta $H_0$: $t$ ha il segno sbagliato. **(d)** Contro $H_1:\mu\neq\mu_0$ si rifiuta $H_0$. **(e)** Il p-value bilaterale è ${{e00_06.p_bi|m}}$. **(f)** No: è la probabilità di un campione così estremo sotto $H_0$.
+> **(a)** $t={{e00_06.t|m}}$. **(b)** Contro $H_1:\mu<\mu_0$ si rifiuta $H_0$. **(c)** Contro $H_1:\mu>\mu_0$ non si rifiuta $H_0$: $t$ ha il segno sbagliato. **(d)** Contro $H_1:\mu\neq\mu_0$ si rifiuta $H_0$. **(e)** Il p-value bilaterale è ${{e00_06.p_bi|m}}$. **(f)** No: è la probabilità di un campione così estremo sotto $H_0$. **(g)** Al 5\% non si rifiuta $H_0$. **(h)** Al 10\% si rifiuta: il risultato è debolmente significativo, e il mancato rifiuto al 5\% non prova che $\mu=\mu_0$.
 
 ![Distribuzione di $t$ sotto $H_0$ con le regioni di rifiuto dei tre test al 5\%. La $t$ osservata (${{e00_06.t|m}}$, linea verde) cade nella regione di rifiuto dell'alternativa a sinistra e del test bilaterale, non in quella dell'alternativa a destra.]({{e00_06.fig.regioni}}){width=85%}
 
@@ -347,6 +351,8 @@
 > Modello Q: $\text{Cov}(X,\epsilon)={{e00_13.cov_q|m}}$, quindi la pendenza della retta di regressione è $\beta+\text{Cov}(X,\epsilon)/\text{Var}(X)={{e00_13.beta|m}}+{{e00_13.cov_q|m}}/{{e00_13.varx|m}}={{e00_13.slope_q|m}}$. No: la pendenza non è uguale a $\beta$ ma lo supera di ${{e00_13.bias_q|m}}$, perché l'errore è correlato con $X$.
 >
 > *Precisazione.* Nel modello P la pendenza della regressione resta ${{e00_13.slope_p|m}}$: l'incorrelazione basta per la pendenza, non per l'effetto causale di $X$ su $Y$.
+>
+> *Nel corso.* Il docente (13/11) dice che «all'interno di questo corso» $\text{Cov}(X,\epsilon)=0$ ed $E[\epsilon\mid X]=0$ si possono considerare «sostanzialmente equivalenti»: il viceversa non si dimostra, ma i controesempi come il modello P sono un caso «patologico». All'esame l'esogeneità si scrive come assenza di correlazione fra $X$ e l'errore; ciò che conta in pratica è il modello Q, dove la correlazione distorce la pendenza.
 
 ![Medie condizionali $E[Y\mid X=x]$ (punti) contro la retta $\alpha+\beta x$ (tratteggio grigio) e la retta di regressione (rossa). Nel modello P i punti formano una curva attorno alla retta, che ha però pendenza $\beta$: covarianza nulla ma media condizionale non nulla. Nel modello Q i punti stanno su una retta più ripida, di pendenza ${{e00_13.slope_q|m}}$.]({{e00_13.fig.medie}}){width=85%}
 

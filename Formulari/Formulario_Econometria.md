@@ -9,7 +9,7 @@ disclaimer: "Formulario personale a fini di studio (Econometria EM0004, prof. Da
 
 L'esame è scritto, circa 90 minuti, circa dieci domande. Si chiede di **interpretare** grafici e tabelle di output e di fare inferenza con quelli: non si chiede di eseguire le stime. Quindi servono due cose: sapere *quale* test serve per la domanda posta e saper *leggere* ogni cella dell'output.
 
-Il formulario serve anche per svolgere le **esercitazioni** (moduli 00-07 e appelli simulati), che partono dalle fondamenta di probabilità e statistica e arrivano alla cointegrazione. Per questo contiene i richiami di statistica di base, i calcoli a mano (stima OLS da medie e covarianze, test $F$ da SSR, errore standard di una combinazione lineare) e le convenzioni degli esercizi. Nelle esercitazioni i valori critici sono dati dal testo, salvo i quantili della normale: $1{,}96$ (5% bilaterale), $1{,}64$ (5% unilaterale), $2{,}57$ (1% bilaterale). L'ECM si scrive con il coefficiente di aggiustamento $\lambda<0$, come nei testi d'esame.
+Il formulario serve anche per svolgere le **esercitazioni** (moduli 00-07 e appelli simulati), che partono dalle fondamenta di probabilità e statistica e arrivano alla cointegrazione. Per questo contiene i richiami di statistica di base, i calcoli a mano (stima OLS da medie e covarianze, test $F$ da SSR, errore standard di una combinazione lineare) e le convenzioni degli esercizi. Nelle esercitazioni i valori critici sono dati dal testo, salvo i quantili della normale: $1{,}96$ (5% bilaterale), $1{,}64$ (5% unilaterale), $2{,}57$ (1% bilaterale). L'ECM si scrive con il coefficiente di aggiustamento $\lambda$, come nei testi d'esame: ci si aspetta $-1<\lambda<0$, ma il segno va letto nel testo (17/09/2026: $\lambda=+0{,}25$, «state attenti ai segni»).
 
 Ogni voce ha la stessa forma: **Quando** si usa, **Formula**, **Come si decide**, **Trappola**. Il simbolo † segna una formula standard o ricavata che le slide non enunciano ma che un tema può richiedere. Dove la nota del corso corregge le slide, l'ultimo capitolo elenca le differenze.
 
@@ -25,13 +25,14 @@ Notazione: $n$ osservazioni, $k$ regressori esclusa la costante, $s$ numero di v
 | dati cross-section, serie storiche o panel; «è causale?» | criteri di causalità | Causalità e tipi di dato |
 | «calcola $\hat\alpha$ e $\hat\beta$ da medie e covarianza» | OLS dai momenti campionari | Regressione lineare |
 | «$\beta$ è significativo?», «$X$ ha effetto?» | test $t$, oppure $0\notin$ IC | Inferenza su un coefficiente |
-| «l'affermazione del testo è compatibile con i dati?» | H0 e H1 dall'affermazione, $t$ o IC | Inferenza su un coefficiente |
+| «possiamo affermare che l'effetto è almeno / più di…?»; «è al massimo $\kappa$?» | affermazione in $H_1$; per «al massimo» soglia in $H_0$ ($H_0:\beta\le\kappa$, 23/01/2026 D3). $t$ a una coda (l'IC al 95% equivale a una coda al 2,5%) | Inferenza su un coefficiente |
+| «l'effetto vale $\kappa$?», «$\kappa$ è compatibile con i dati?» | $H_0:\beta=\kappa$, $t$ bilaterale o $\kappa\in$ IC | Inferenza su un coefficiente |
 | «il modello è nel complesso significativo?», «$X_1$ e $X_2$ insieme?» | test $F$ | Inferenza su più coefficienti |
 | «i due coefficienti sono uguali?» | test $F$ con $s=1$ | Inferenza su più coefficienti |
 | «di quanto cambia $Y$ se $X$ aumenta di…?» | effetto marginale | Regressione lineare, Forme funzionali |
 | «la stima è distorta / consistente?» | ipotesi OLS, variabile omessa, errore di misura | Ipotesi OLS, Endogeneità |
 | «i regressori sono troppo correlati?» | VIF, perfetta collinearità | Collinearità |
-| «gli errori sono omoschedastici?» | Breusch-Pagan, White | Eteroschedasticità |
+| «gli errori sono eteroschedastici?», «da quali $X$ dipende la varianza?» | Breusch-Pagan, White (non rifiutare non prova l'omoschedasticità; standard error robusti comunque) | Eteroschedasticità |
 | «gli standard error sono affidabili?» | errori standard robusti | Eteroschedasticità |
 | «i residui sono autocorrelati?» | ACF, Ljung-Box | Serie storiche |
 | «che processo è?» | firma di ACF e PACF | Serie storiche |
@@ -100,7 +101,7 @@ $\bar y$ è calcolata sugli stessi dati, quindi solo $n-1$ scarti sono liberi: d
 
 Rifiutare $H_0$ al 5% bilaterale equivale ad avere $\mu_0$ fuori dall'IC al 95%. Si rifiuta quando il p-value è minore del livello. Il p-value è la probabilità, sotto $H_0$, di un risultato almeno così contrario a $H_0$ come quello osservato: non è la probabilità che $H_0$ sia vera. L'errore di primo tipo è rifiutare una $H_0$ vera (la sua probabilità è il livello); l'errore di secondo tipo è non rifiutare una $H_0$ falsa.
 
-**Piccoli campioni.** Se la popolazione è normale e $n$ è piccolo (sotto 25-30), $t$ ha distribuzione $t$ di Student con $n-1$ gradi di libertà: code più pesanti, valore critico più grande, IC più largo di quello con $1{,}96$. Con $n$ grande si torna alla normale.
+**Piccoli campioni.** Se la popolazione è normale e $n$ è piccolo (meno di circa 30 gradi di libertà, qui $n-1<30$), $t$ ha distribuzione $t$ di Student con $n-1$ gradi di libertà: code più pesanti, valore critico più grande, IC più largo di quello con $1{,}96$. Con $n$ grande si torna alla normale.
 
 **Trappola.** Il 95% riguarda i campioni ripetuti (il 95% degli intervalli contiene $\mu$): non è la quota di dati dentro l'intervallo.
 
@@ -142,11 +143,11 @@ La distribuzione condizionale si ottiene dividendo ogni cella per il totale dell
 
 # Causalità e tipi di dato
 
-**Causalità.** Si parla di relazione causale $X\to Y$ solo se valgono **insieme** tre criteri: (1) associazione, (2) ordine logico o temporale, (3) esclusione di spiegazioni alternative. L'associazione è simmetrica: la correlazione di $X$ con $Y$ è quella di $Y$ con $X$, quindi non dice quale variabile preceda l'altra. Se il verso non è chiaro c'è **causalità inversa**, e il regressore risulta correlato con l'errore.
+**Causalità.** Si parla di relazione causale $X\to Y$ solo se valgono **insieme** tre criteri: (1) associazione, (2) ordine logico, non solo temporale: una storia che spieghi perché $X$ agisce su $Y$, e che sia l'unica plausibile, (3) esclusione di spiegazioni alternative. L'associazione è simmetrica: la correlazione di $X$ con $Y$ è quella di $Y$ con $X$, quindi non dice quale variabile preceda l'altra. Se il verso non è chiaro c'è **causalità inversa**, e il regressore risulta correlato con l'errore.
 
 **Relazione spuria.** Un legame fra $X$ e $Y$ indotto da una terza variabile $Z$ che influisce su entrambe. Se $Z$ è omessa, la stima del coefficiente di $X$ coglie anche l'effetto di $Z$ (variabile omessa). Se, controllando per $Z$, l'associazione sparisce, la relazione era spuria. Non si può dimostrare che una relazione sia causale: si confutano le spiegazioni alternative, e un test che non rifiuta $H_0$ non dimostra che $H_0$ sia vera.
 
-**Tre cause di problemi nella stima.** Informazioni omesse dal modello (variabili omesse), causalità non chiara (inversa), errori di misura nei dati: tutte e tre rendono $X$ correlato con l'errore, cioè endogeno.
+**Tre cause di problemi nella stima.** Informazioni omesse dal modello (variabili omesse), causalità non chiara (inversa), errori di misura nel regressore $X$: tutte e tre rendono $X$ correlato con l'errore, cioè endogeno. Un errore di misura sulla $Y$ non crea distorsione: finisce nel termine d'errore e aumenta solo gli standard error.
 
 | Tipo di dato | Struttura |
 |---|---|
@@ -215,7 +216,7 @@ Qui $SSE$ è la devianza spiegata (nell'output $SS_{model}$) e $SSR$ quella resi
 | $F(k,\,n-k-1)$ | $MS_{model}/MS_{res}$ |
 | $\bar R^2$ | $1-MS_{res}/MS_{total}$ ($\dagger$) |
 
-**Trappola.** $R^2$ non decresce mai aggiungendo regressori, per questo si guarda anche $\bar R^2$. Un $R^2$ basso non esclude una relazione causale plausibile.
+**Trappola.** $R^2$ non decresce mai aggiungendo regressori, per questo si guarda anche $\bar R^2$. $R^2$ non dice se il modello è corretto né se è migliore di un altro («questo modello è meglio perché l'$R^2$ è più grande non va bene») e non è «significativo»: non è un test. Un $R^2$ basso non esclude una relazione causale plausibile.
 
 # Ipotesi OLS e proprietà dello stimatore
 
@@ -259,7 +260,7 @@ $$t=\frac{\hat\beta_j-\kappa}{\hat\sigma_{\hat\beta_j}}\sim t_{n-k-1}\ \ (\text{
 | $\beta>\kappa$ | $P(t>t^{obs})$ | $t^{obs}>1{,}64$ ($\dagger$, 5%) o p-value $<\alpha$ |
 | $\beta<\kappa$ | $P(t<t^{obs})$ | $t^{obs}<-1{,}64$ ($\dagger$) o p-value $<\alpha$ |
 
-Con l'IC: si rifiuta $H_0:\beta=\kappa$ al 5% se $\kappa$ **non** sta nell'IC al 95%.
+Con l'IC: si rifiuta $H_0:\beta=\kappa$ al 5% se $\kappa$ **non** sta nell'IC al 95%. Con un'ipotesi unilaterale l'IC al 95% equivale a un test al 2,5%: se sta tutto oltre $\kappa$ si rifiuta, ma se contiene $\kappa$ l'unilaterale al 5% può rifiutare lo stesso (13/06/2024 D5, via esatta): i due possono non concordare.
 
 **Ricostruire una cella dell'output.**
 
@@ -278,18 +279,18 @@ La seconda formula vale nella regressione semplice per $H_0:\beta=0$: $t$ e $R^2
 **Quando.** Il testo dice «$X$ vale almeno…», «una presenza in più fa crescere il salario di più del…», «un anno vale 500 euro».
 
 1. **Esprimere l'affermazione sul coefficiente**, nelle unità del modello (vedi le conversioni sotto).
-2. **Scegliere la forma.** Un'uguaglianza («vale», «è pari a») dà $H_0:\beta=\kappa$ contro $H_1:\beta\neq\kappa$. Una disuguaglianza **larga** («almeno», «non meno di») è l'ipotesi nulla: $H_0:\beta\ge\kappa$ contro $H_1:\beta<\kappa$. Una disuguaglianza **stretta** («più di», «meno di») è l'ipotesi che si vuole affermare, cioè $H_1$: «più di» dà $H_0:\beta\le\kappa$ contro $H_1:\beta>\kappa$, «meno di» dà $H_0:\beta\ge\kappa$ contro $H_1:\beta<\kappa$.
+2. **Scegliere la forma.** Ciò che il testo chiede di **affermare** («possiamo affermare che…», «si dica se… almeno…») va in $H_1$. $H_0$ è il complemento e contiene sempre l'uguaglianza al confine, dove si calcola la $t$. Una disuguaglianza, larga o stretta, va quindi in $H_1$ (fra $\ge$ e $>$ cambia solo il punto di confine): «almeno», «più di», «non meno di» danno $H_0:\beta\le\kappa$ contro $H_1:\beta>\kappa$; «meno di», «non più di» danno $H_0:\beta\ge\kappa$ contro $H_1:\beta<\kappa$. Con «al massimo $\kappa$?» la soluzione ufficiale mette la soglia in $H_0$ e la tesi opposta in $H_1$: $H_0:\beta\le\kappa$ contro $H_1:\beta>\kappa$; se si rifiuta, i dati supportano un effetto superiore a $\kappa$ e la risposta è no (23/01/2026 D3: $H_0:0{,}1\beta_1\le0{,}01$, $t=2{,}133>1{,}645$). Il verso è libero (01/12) purché la decisione si inverta di conseguenza. Attenzione al segno: «riduce di almeno il $c\%$» con $\Delta x$ unità è $\beta\le-c/(100\,\Delta x)$, quindi $H_1:\beta<-c/(100\,\Delta x)$. Un valore preciso («vale», «è pari a», «riduce del 2%») non può stare in $H_1$: $H_0:\beta=\kappa$ contro $H_1:\beta\neq\kappa$, anche dopo «possiamo affermare». Se invece il testo chiede se i dati **contraddicono** un'affermazione, l'affermazione va in $H_0$.
 3. **Statistica** $t=(\hat\beta-\kappa)/\hat\sigma_{\hat\beta}$ e regola della tabella sopra (a una coda: soglia $1{,}64$).
-4. **Conclusione.** Si può affermare $H_1$ solo se $H_0$ è rifiutata: una stima puntuale oltre la soglia non basta. Se $H_0$ non è rifiutata, l'affermazione è compatibile con i dati, non dimostrata.
+4. **Conclusione.** Affermazione in $H_1$: se $H_0$ è rifiutata si può affermare, «a parità di tutte le altre condizioni»; se non è rifiutata, «non abbiamo evidenza sufficiente per affermare che…», il che non prova il contrario. Con un p-value fra 5% e 10%, al 5% non si rifiuta e a parole si dice «debolmente significativo» (12/11, 19/11: p = 6,8%). Una stima puntuale oltre la soglia non basta. Affermazione in $H_0$ (valore preciso): se non è rifiutata è compatibile con i dati, non dimostrata; se è rifiutata, i dati la contraddicono.
 
 **Conversioni nelle unità del modello.**
 
 | Affermazione | Coefficiente |
 |---|---|
 | $\Delta X$ anni in più valgono $c$ euro (modello lineare) | $\beta=c/\Delta X$ |
-| con $Y$ in log: $\Delta x$ unità fanno variare $Y$ del $p\%$ | $\beta=p/(100\,\Delta x)$ |
+| con $Y$ in log: $\Delta x$ unità fanno variare $Y$ del $p\%$ | $\beta=p/(100\,\Delta x)$; via esatta $\beta=\ln(1+p/100)/\Delta x$ (log naturale; 23/01/2026 D3: soglia $\ln(1{,}01)$, stessa decisione) |
 | con $Y$ in log: «perdere il $c\%$» con $\Delta x$ unità | $\beta=-c/(100\,\Delta x)$ |
-| multiplo di un coefficiente, $H_0:k\beta=q$ | $t=(k\hat\beta-q)/(k\,\hat\sigma_{\hat\beta})$ |
+| multiplo di un coefficiente, $H_0:k\beta=q$ | $t=(k\hat\beta-q)/(\lvert k\rvert\,\hat\sigma_{\hat\beta})$ |
 | effetto di $\Delta x$ unità, IC al 95% | $\Delta x\,\big(\hat\beta\pm1{,}96\,\hat\sigma_{\hat\beta}\big)$ (e $\times100$ se è una variazione percentuale) |
 
 **Differenza di due stime da campioni indipendenti** (per esempio lo stesso modello su Nord e Sud). La covarianza è nulla:
@@ -297,6 +298,8 @@ La seconda formula vale nella regressione semplice per $H_0:\beta=0$: $t$ e $R^2
 $$\mathrm{se}(\hat\beta_N-\hat\beta_S)=\sqrt{\mathrm{se}_N^2+\mathrm{se}_S^2}<\mathrm{se}_N+\mathrm{se}_S$$
 
 L'IC della differenza è $(\hat\beta_N-\hat\beta_S)\pm1{,}96\,\mathrm{se}$; è significativa al 5% se lo zero ne sta fuori.
+
+**Due coefficienti della stessa regressione** (23/01/2026 D2). La covarianza non è nulla e di solito non è data. Con gli IC dei due coefficienti: intervalli **nettamente separati** permettono di concludere che la differenza è significativa; intervalli **sovrapposti** non permettono di concludere, ma non dimostrano l'uguaglianza e «non equivalgono al mancato rifiuto in un test formale». Caso peggiore: $\lvert\mathrm{Cov}\rvert\le\mathrm{se}_1\mathrm{se}_2$, quindi $\mathrm{se}(\hat\beta_1-\hat\beta_2)\le\mathrm{se}_1+\mathrm{se}_2$; se anche così $t$ supera il valore critico, la conclusione è «robusta alla covarianza ignota» ($0{,}299/0{,}0994\Rightarrow t\ge3{,}01$).
 
 **Test CAPM †.** Nel modello $r_t-r_f=\alpha+\beta(r_{mt}-r_f)+\epsilon_t$: $\beta<1$ indica un titolo meno rischioso del mercato, $\beta>1$ amplifica i suoi movimenti. $H_0:\alpha=0$ (Jensen) si verifica con la $t$ di $\hat\alpha$: se si rifiuta il CAPM è confutato, se non si rifiuta è compatibile con i dati ma non dimostrato; $H_0:\beta=1$ con $t=(\hat\beta-1)/\hat\sigma_{\hat\beta}$.
 
@@ -316,7 +319,7 @@ La seconda forma serve quando i due modelli hanno variabili dipendenti diverse. 
 
 $$F=\frac{R^2/k}{(1-R^2)/(n-k-1)}$$
 
-**Come si decide.** $F$ è sempre $\ge0$ e il test è **unilaterale destro**: si rifiuta $H_0$ solo se $F^{obs}$ è grande, cioè se $F^{obs}>$ valore critico oppure p-value $=P(F>F^{obs})<\alpha$. Non si divide $\alpha$ per 2. Esempio di tavola: $F_{3,60}$ al 5% vale $2{,}76$.
+**Come si decide.** $F$ è sempre $\ge0$ e il test è **unilaterale destro**: si rifiuta $H_0$ solo se $F^{obs}$ è grande, cioè se $F^{obs}>$ valore critico oppure p-value $=P(F>F^{obs})<\alpha$. Non si divide $\alpha$ per 2. Esempio di tavola: $F_{3,60}$ al 5% vale $2{,}76$. Con $n$ grande si usa la riga $\infty$: $F_{1,\infty}=3{,}84$ ($=1{,}96^2$, non 3), $F_{2,\infty}=3{,}00$.
 
 **Numero di vincoli $s$.** È il numero di uguaglianze scritte in $H_0$ (3 per $\beta_1=\beta_2=\beta_3=0$; 1 per $\beta_6-\beta_8=0$).
 
@@ -324,7 +327,7 @@ $$F=\frac{R^2/k}{(1-R^2)/(n-k-1)}$$
 
 $$t=\frac{\hat\beta_a-\hat\beta_b}{\mathrm{se}(\hat\beta_a-\hat\beta_b)}\qquad \mathrm{Var}(\hat\beta_a-\hat\beta_b)=\mathrm{Var}(\hat\beta_a)+\mathrm{Var}(\hat\beta_b)-2\,\mathrm{Cov}(\hat\beta_a,\hat\beta_b)$$
 
-La covarianza non compare nell'output, quindi di solito si usa il test $F$ con $s=1$ (oppure si riparametrizza il modello, oppure la covarianza è data dal testo). Con $s=1$ vale $F=t^2$ ($\dagger$).
+La covarianza non compare nell'output, quindi di solito si usa il test $F$ con $s=1$ (oppure si riparametrizza il modello, oppure la covarianza è data dal testo). **Se il testo non dà né la covarianza né la $F$, la risposta attesa è il solo sistema d'ipotesi** sulla combinazione («non vi chiedo di calcolare il test perché non avete tutti gli ingredienti», 27/11 e 01/12). Se il testo dà l'errore standard della combinazione, $t=\hat\theta/\mathrm{se}(\hat\theta)$ (17/09/2026 D1: $0{,}036/0{,}030=1{,}20$, non si rifiuta); i test individuali sui due coefficienti non bastano, perché la varianza della combinazione dipende anche dalla covarianza. Con $s=1$ vale $F=t^2$ ($\dagger$).
 
 **Combinazione lineare in generale** ($\theta=\sum_iw_i\beta_i$, per esempio la differenza attesa fra due profili o l'effetto marginale in un punto):
 
@@ -352,7 +355,7 @@ $$F=\frac{(SSR_r-SSR_c)/s}{SSR_c/(n-p)}\qquad(p=\text{numero di parametri del mo
 |---|---|
 | lin-lin $Y=\beta_0+\beta_1X$ | $\Delta Y=\beta_1\Delta X$ |
 | log-lin $\log Y=\beta_0+\beta_1X$ | $\%\Delta Y\approx100\,\beta_1\Delta X$; esatto $100\,(e^{\beta_1\Delta X}-1)$ |
-| log-log $\log Y=\beta_0+\beta_1\log X$ | elasticità: $\%\Delta Y\approx\beta_1\,\%\Delta X$ |
+| log-log $\log Y=\beta_0+\beta_1\log X$ | elasticità: $\%\Delta Y\approx\beta_1\,\%\Delta X$; esatto $100\,[(1+m/100)^{\beta_1}-1]$ per $+m\%$ di $X$ (23/01/2026 D6: $+1\%$ del costo $\Rightarrow$ 0,153875%, esatto 0,153228%, «non il 15%») |
 | lin-log $Y=\beta_0+\beta_1\log X$ | $\Delta Y\approx(\beta_1/100)\,\%\Delta X$ |
 | quadratica $Y=\beta_0+\beta_1X+\beta_2X^2$ | $\partial Y/\partial X=\beta_1+2\beta_2X$; punto di svolta $X^*=-\beta_1/(2\beta_2)$ |
 | interazione $Y=\dots+\beta_1X_1+\beta_2X_2+\beta_3X_1X_2$ | $\partial Y/\partial X_1=\beta_1+\beta_3X_2$ |
@@ -376,7 +379,9 @@ $$\mathrm{Var}(\hat\beta_1+x_0\hat\beta_3)=\mathrm{Var}(\hat\beta_1)+x_0^2\,\mat
 
 Se una variabile compare **centrata** ($X_2-c$), l'effetto a $X_2=c$ è semplicemente $\beta_1$: il secondo termine si annulla.
 
-**Quadratica.** Con $x$ e $x^2$ l'effetto marginale è $\beta_1+2\beta_2x$ (con $Y$ in log, in percentuale $100(\beta_1+2\beta_2x)$): decrescente se $\beta_2<0$, crescente se $\beta_2>0$. La non linearità si verifica con $H_0:\beta_2=0$. Si annulla in $x^*=-\beta_1/(2\beta_2)$: con $\beta_2<0$ è positivo prima e negativo dopo. Se $x^*$ cade fuori dal campo osservato, è un'estrapolazione. L'errore standard dell'effetto in $x_0$ è quello di una combinazione lineare:
+**Ricentrare un regressore con il quadrato** (17/09/2026, Sol. 6). Con $x=c+x_0$: $\beta_1x+\beta_2x^2=(\beta_1x_0+\beta_2x_0^2)+(\beta_1+2\beta_2x_0)\,c+\beta_2c^2$. Il nuovo coefficiente lineare è l'effetto marginale in $x_0$ (exper $=c+20$: $0{,}052+40(-0{,}001)=0{,}012$), quello del quadrato non cambia, cambia l'intercetta, gli altri coefficienti restano uguali; valori predetti, residui e $R^2$ non cambiano (riparametrizzazione invertibile). Può ridurre la collinearità «non essenziale» fra $x$ e $x^2$, ma non aggiunge informazione.
+
+**Quadratica.** Con $x$ e $x^2$ l'effetto marginale è $\beta_1+2\beta_2x$ (con $Y$ in log, in percentuale $100(\beta_1+2\beta_2x)$): decrescente se $\beta_2<0$, crescente se $\beta_2>0$. La non linearità si verifica con $H_0:\beta_2=0$. Il verso (crescente o decrescente) si conferma con un IC o un'unilaterale su $\beta_2$, non dalla stima puntuale, e **crescente non vuol dire positivo**: l'effetto può restare positivo e diventare sempre più piccolo. Si annulla in $x^*=-\hat\beta_1/(2\hat\beta_2)$, che è una stima e non il vero punto di massimo della popolazione; con derivata seconda $2\hat\beta_2<0$ è un massimo, positivo prima e negativo dopo (17/09/2026 D3: $x^*=-0{,}052/(2\cdot(-0{,}001))=26$, interno all'intervallo osservato $[0,45]$). Se $x^*$ cade fuori dal campo osservato, è un'estrapolazione. L'errore standard dell'effetto in $x_0$ è quello di una combinazione lineare:
 
 $$\mathrm{Var}(\hat\beta_1+2x_0\hat\beta_2)=\mathrm{Var}(\hat\beta_1)+4x_0^2\,\mathrm{Var}(\hat\beta_2)+4x_0\,\mathrm{Cov}(\hat\beta_1,\hat\beta_2)$$
 
@@ -391,7 +396,7 @@ $$\mathrm{Var}(\hat\beta_1+2x_0\hat\beta_2)=\mathrm{Var}(\hat\beta_1)+4x_0^2\,\m
 | $x$ misurato in unità di $u$ dollari | $x^*$ del punto di svolta va moltiplicato per $u$ per averlo in dollari |
 | punti percentuali e punti base | $1\ \text{punto base}=0{,}01$ punti percentuali: portare tutto alla stessa unità |
 
-**Trappola.** Con coefficienti grandi l'approssimazione $100\beta$ è inutilizzabile: usare la forma esatta. Sulle serie, $100\,\Delta\log Y_t\approx100\,\Delta Y_t/Y_{t-1}$ è la variazione percentuale.
+**Trappola.** L'approssimazione $100\beta$ «va benissimo nell'esame», ma con coefficienti grandi è inutilizzabile: usare la forma esatta. Le soluzioni ufficiali scrivono anche l'esatta per le dummy e le variazioni discrete (17/09/2026: 3,6% e $100[\exp(0{,}036)-1]=3{,}67\%$; $-9{,}5\%$ e $-9{,}06\%$), solo l'approssimata per un rendimento continuo (7,2%). Sulle serie, $100\,\Delta\log Y_t\approx100\,\Delta Y_t/Y_{t-1}$ è la variazione percentuale.
 
 # Endogeneità: variabile omessa ed errore di misura
 
@@ -419,11 +424,13 @@ Aumentare $n$ restringe la distribuzione attorno al valore sbagliato: lo stimato
 
 **Quando.** Si osserva $X^*=X+u$ invece di $X$, con $\mathrm{Cov}(X,u)=0$.
 
-$$\hat\beta\ \xrightarrow{p}\ \beta\,\frac{\mathrm{Var}(X)}{\mathrm{Var}(X)+\mathrm{Var}(u)}$$
+$$\hat\gamma_1\ \xrightarrow{p}\ \beta\,\frac{\mathrm{Var}(X)}{\mathrm{Var}(X)+\mathrm{Var}(u)}$$
+
+($\gamma_0,\gamma_1$ sono i parametri della regressione calcolabile $Y=\gamma_0+\gamma_1X^*+\epsilon^*$; $\alpha,\beta$ quelli del processo che genera i dati. Le slide 17-18 chiamano invece $\gamma$ il parametro vero.)
 
 **Come si decide.** Il fattore è minore di 1: la stima è **attenuata** verso zero. Il termine d'errore del modello stimato contiene $-\beta u$ ed è correlato con $X^*$, quindi $X^*$ è endogeno:
 
-$$Y=\alpha+\gamma X+\epsilon\ \Rightarrow\ Y=\alpha+\gamma X^*+\epsilon^*,\ \ \epsilon^*=\epsilon-\gamma u\qquad\mathrm{Cov}(X^*,\epsilon^*)=-\gamma\,\mathrm{Var}(u)\neq0$$
+$$Y=\alpha+\beta X+\epsilon\ \Rightarrow\ Y=\alpha+\beta X^*+\epsilon^*,\ \ \epsilon^*=\epsilon-\beta u\qquad\mathrm{Cov}(X^*,\epsilon^*)=-\beta\,\mathrm{Var}(u)\neq0$$
 
 **Trappola.** L'errore di misura è un'endogeneità anche se $u$ ha media nulla e anche se la media campionaria resta corretta. La distorsione non è una fluttuazione campionaria e non scompare con $n$ grande: un campione più grande rende solo più precisa una stima sbagliata.
 
@@ -473,7 +480,7 @@ $$\widehat{\mathrm{Var}}(\hat\beta\mid X)=\frac{\sum_i(X_i-\bar X)^2\,\hat\epsil
 
 ## Test per l'eteroschedasticità
 
-**Quando.** Per verificare formalmente se serve correggere. $H_0$ è l'omoschedasticità: i test **non accettano** $H_0$, al più la rifiutano.
+**Quando.** Non servono a decidere se correggere, perché gli errori standard robusti si usano sempre. Servono a capire da quali regressori dipende la varianza condizionale e con che segno, per specificare meglio il modello. $H_0$ è l'assenza della forma di eteroschedasticità scritta nella regressione ausiliaria, non l'omoschedasticità in generale (il software scrive «omoschedasticità», e così il docente nelle soluzioni: nella risposta si usa l'etichetta e si precisa «questa forma»). $H_0$ si rifiuta o non si rifiuta, non si accetta mai. Se si rifiuta, c'è almeno quella forma e quindi si esclude l'omoschedasticità. Se non si rifiuta, non si può dire che c'è omoschedasticità: può esserci un'altra forma, oppure il test non è abbastanza preciso.
 
 Si stima il modello, si salvano i residui $\hat\epsilon$ e si regredisce $\hat\epsilon^2$ su una forma ausiliaria. Sia $R^2_{\hat\epsilon^2}$ l'$R^2$ della regressione ausiliaria.
 
@@ -483,9 +490,9 @@ Si stima il modello, si salvano i residui $\hat\epsilon$ e si regredisce $\hat\e
 | Breusch-Pagan (LM) | idem | $T_{BP}=n\,R^2_{\hat\epsilon^2}$ | $\chi^2_k$ |
 | White | $\hat\epsilon^2$ su regressori, **quadrati e interazioni** | $T_W=n\,R^2_{\hat\epsilon^2}$ | $\chi^2_{\#\text{vincoli}}$ |
 
-$H_0:\delta_1=\dots=\delta_k=0$ nella relazione $\hat\epsilon^2=\delta_0+\delta_1X_1+\dots+\delta_kX_k+u$. Si rifiuta se la statistica è grande o il p-value è piccolo. Con $k=3$ l'ausiliaria di White ha 9 regressori (3 livelli, 3 quadrati, 3 interazioni), quindi $\chi^2_9$. Breusch-Pagan cerca una dipendenza lineare dai regressori, White anche non lineare: stessa $H_0$, alternative diverse, e due test possono dare esiti diversi. Se uno rifiuta, si usano errori standard robusti.
+$H_0:\delta_1=\dots=\delta_k=0$ nella relazione $\hat\epsilon^2=\delta_0+\delta_1X_1+\dots+\delta_kX_k+u$. Si rifiuta se la statistica è grande o il p-value è piccolo. Con $k=3$ l'ausiliaria di White ha 9 regressori (3 livelli, 3 quadrati, 3 interazioni), quindi $\chi^2_9$. Breusch-Pagan cerca una dipendenza lineare dai regressori, White anche dai quadrati e dai prodotti incrociati. Ciascuno ha come $H_0$ l'assenza della propria forma, quindi due test possono dare esiti diversi. Se uno dei due rifiuta, basta per concludere che c'è eteroschedasticità («mi basta che uno dei due diagnostichi eteroschedasticità»); il mancato rifiuto dell'altro non dimostra l'omoschedasticità (White ha poca potenza con molti regressori, a Breusch-Pagan mancano i quadrati). Per iscritto (17/09/2026 D5, White rifiuta e BP no): «l'evidenza è quindi discordante, con un segnale di forme più generali rilevato dal test di White»; 23/01/2026 D5 è il caso opposto (White $p=0{,}083$, BP $p=0{,}015$). Gli errori standard robusti si usano comunque, qualunque sia l'esito: un rifiuto conferma solo che quelli usuali non sono affidabili.
 
-**Regressione ausiliaria su $\hat Y$.** Si stima $\hat\epsilon^2=a+b\,\hat Y+u$ e si verifica $H_0:b=0$ con $t=\hat b/\mathrm{se}(\hat b)$: se $\lvert t\rvert>1{,}96$ c'è eteroschedasticità. Il segno di $\hat b$ dà la direzione ($\hat b>0$: la varianza cresce con $\hat Y$) e la varianza stimata in $y_0$ è $\hat a+\hat b\,y_0$.
+**Regressione ausiliaria su $\hat Y$.** Si stima $\hat\epsilon^2=a+b\,\hat Y+u$ e si verifica $H_0:b=0$ con $t=\hat b/\mathrm{se}(\hat b)$: se $\lvert t\rvert>1{,}96$ c'è eteroschedasticità. Il segno di $\hat b$ dà la direzione ($\hat b>0$: la varianza cresce con $\hat Y$) e la varianza stimata in $y_0$ è $\hat a+\hat b\,y_0$. Se il testo dà la regressione di $\hat\epsilon^2$ su tutti i regressori con la sola tabella (nessun LM né $F$, come il 16/01/2024 D5), un coefficiente significativo (IC che esclude lo zero) indica eteroschedasticità legata a quel regressore e si dichiara che il test congiunto non è disponibile; se il testo dà LM o $F$, si usa quello.
 
 ## WLS e FGLS
 
@@ -499,7 +506,7 @@ FGLS, con $\epsilon^2=\sigma^2\exp\{\delta_0+\delta_1Z_1+\dots+\delta_mZ_m\}\,\n
 4. Calcolare $\hat g$ (valore predetto) e $\hat\sigma_i=\exp\{\hat g/2\}$.
 5. Applicare WLS con pesi $1/\hat\sigma_i$.
 
-**Scelta pratica.** Errori robusti se non si vuole specificare la forma della varianza; FGLS/WLS solo se la forma è credibile.
+**Scelta pratica.** Errori standard robusti sempre (consiglio del docente). WLS/FGLS sono nelle slide ma non sono stati trattati a lezione: alternativa solo se la forma della varianza è credibile.
 
 # Serie storiche: autocorrelazione e modelli
 
@@ -530,11 +537,13 @@ Si rifiuta $H_0$ (c'è autocorrelazione) se $Q_{LB}$ è grande, cioè se il p-va
 | AR($p$) | decade verso zero | si annulla **dopo $p$ ritardi** |
 | Random walk | decade lentissimamente, vicino a 1 | un picco al primo ritardo |
 
-**Come si legge.** L'ordine è il ritardo dopo il quale si annulla la funzione che si interrompe di colpo: l'ACF per un MA, la PACF per un AR. Un'ACF che rientra nella banda al crescere del ritardo è compatibile con la stazionarietà; un'ACF che resta vicina a 1 anche a ritardi alti, con una PACF a un solo picco vicino a 1 al ritardo 1, indica radice unitaria: si differenzia e il modello si identifica sulla serie differenziata.
+**Come si legge.** L'ordine è il ritardo dopo il quale si annulla la funzione che si interrompe di colpo: l'ACF per un MA, la PACF per un AR. **Risposta d'esame** («voglio che sappiate motivare quello che vedete»): ACF che scende in modo regolare e PACF solo al ritardo 1 → AR(1), con $\hat\phi\simeq\hat\rho_1$ (17/09/2026 D10: 0,62), «non è un MA(1), per il quale sarebbe l'ACF, e non la PACF, a interrompersi dopo il ritardo 1»; $\lvert\hat\phi\rvert<1$, quindi stazionario; previsione $\hat x_{T+1\mid T}=\hat\phi\,x_T$ (serie centrata, senza intercetta: $0{,}62\cdot0{,}01=0{,}0062$). Un MA($q$) motivato è accettabile (23/01/2026 D10: AR(1) o MA(3)); un random walk o un AR(2)-(4) senza motivazione no. Un'ACF che rientra nella banda al crescere del ritardo è compatibile con la stazionarietà; un'ACF che resta vicina a 1 anche a ritardi alti, con una PACF a un solo picco vicino a 1 al ritardo 1, indica radice unitaria: si differenzia e il modello si identifica sulla serie differenziata.
 
 **Residui di una relazione di lungo periodo.** Se l'ACF esce dalle bande $\pm1{,}96/\sqrt n$ solo nei primi ritardi e poi rientra, i residui sono stazionari (cointegrazione). Se scende lentissimamente con quasi tutti i ritardi fuori banda, hanno una radice unitaria (nessuna cointegrazione). Un $R^2$ alto e una $t$ molto grande non provano la cointegrazione: fra due serie integrate non cointegrate sono la norma (regressione spuria).
 
 ## White noise, MA, AR, ADL
+
+**White noise.** A lezione: successione di variabili casuali **i.i.d.** con media zero e varianza costante; le slide chiedono solo media zero e incorrelazione:
 
 $$\text{WN: }E[\epsilon_t]=0,\ E[\epsilon_t\epsilon_s]=\begin{cases}\sigma^2&t=s\\0&t\neq s\end{cases}$$
 
@@ -548,7 +557,7 @@ $$E[Y_t]=\alpha\quad\mathrm{Var}(Y_t)=(1+\theta^2)\sigma^2\quad\mathrm{Cov}(Y_t,
 
 **AR(1)** $Y_t=\beta_0+\beta_1Y_{t-1}+\epsilon_t$, stazionario se $\lvert\beta_1\rvert<1$:
 
-$$E[Y_t]=\frac{\beta_0}{1-\beta_1}\ \dagger\qquad\mathrm{Var}(Y_t)=\frac{\sigma^2}{1-\beta_1^2}\qquad\rho_s=\beta_1^s$$
+$$E[Y_t]=\frac{\beta_0}{1-\beta_1}\qquad\mathrm{Var}(Y_t)=\frac{\sigma^2}{1-\beta_1^2}\qquad\rho_s=\beta_1^s$$
 
 **AR($p$)** e previsione a un passo: $\hat Y_{T+1\mid T}=\hat\beta_0+\hat\beta_1Y_T+\dots+\hat\beta_pY_{T-p+1}$.
 
@@ -572,11 +581,11 @@ Media costante $E[Y_t]=\mu$, varianza costante $\mathrm{Var}(Y_t)=\sigma^2$, cov
 
 ## Chow: data $\tau$ nota
 
-Si crea $D_t(\tau)=0$ se $t\le\tau$, $1$ se $t>\tau$ e si interagisce con **intercetta e regressori**. Per un ADL(1,1):
+Si crea $D_t(\tau)=0$ se $t<\tau$, $1$ se $t\ge\tau$ (vale 1 da $\tau$ in poi, come la crea gretl) e si interagisce con **intercetta e regressori**. Per un ADL(1,1):
 
 $$Y_t=\beta_0+\beta_1Y_{t-1}+\delta_0X_t+\delta_1X_{t-1}+\gamma_0D_t+\gamma_1D_tY_{t-1}+\gamma_2D_tX_t+\gamma_3D_tX_{t-1}+\epsilon_t$$
 
-$H_0:\gamma_0=\gamma_1=\gamma_2=\gamma_3=0$ (nessun break). Si usa un test $F$ con tanti vincoli quanti sono i $\gamma$. Dopo $\tau$ i parametri sono $\beta_0+\gamma_0$, $\beta_1+\gamma_1$, ecc.
+$H_0:\gamma_0=\gamma_1=\gamma_2=\gamma_3=0$ (nessun break). Si usa un test $F$ con tanti vincoli quanti sono i $\gamma$. Da $\tau$ in poi i parametri sono $\beta_0+\gamma_0$, $\beta_1+\gamma_1$, ecc.
 
 **Chow con le SSR.** Il modello vincolato è quello sull'intero campione, il non vincolato è la coppia dei modelli sui due sottocampioni:
 
@@ -608,7 +617,7 @@ $$\text{RW con drift: }Y_t=\delta+Y_{t-1}+\epsilon_t=Y_0+\delta t+\sum_{j=1}^t\e
 
 **Quando.** Due serie indipendenti e non stazionarie, regredite una sull'altra in livelli.
 
-**Cosa succede.** $\hat\beta_1$ non converge a 0 (converge a una variabile casuale non gaussiana), la $t$ ha una distribuzione lontana da $N(0,1)$ e rifiuta $H_0:\beta_1=0$ troppo spesso, l'$R^2$ converge a una variabile casuale non degenere che può essere alta. Le $t$ e gli $R^2$ non sono interpretabili. Si differenzia, oppure si verifica la cointegrazione (capitolo Cointegrazione).
+**Cosa succede.** $\hat\beta_1$ non converge a 0 (converge a una variabile casuale non gaussiana), la $t$ ha una distribuzione lontana da $N(0,1)$ e rifiuta $H_0:\beta_1=0$ troppo spesso, l'$R^2$ converge a una variabile casuale non degenere che può essere alta. Le $t$ e gli $R^2$ non sono interpretabili. A lezione (10/12) il docente ha detto che le stime restano consistenti e che il problema è l'inferenza: nel tema la risposta sicura è che $t$, p-value e IC non sono validi e si rifiuta troppo spesso. Si differenzia, oppure si verifica la cointegrazione (capitolo Cointegrazione).
 
 ## Test di Dickey-Fuller (DF)
 
@@ -618,7 +627,9 @@ $$Y_t=\beta_0+\beta_1Y_{t-1}+\epsilon_t\ \Longleftrightarrow\ \Delta Y_t=\beta_0
 
 $$H_0:\delta=0\ \text{(radice unitaria)}\qquad H_1:\delta<0\ \text{(stazionaria)}\qquad t=\frac{\hat\delta}{\hat\sigma_{\hat\delta}}$$
 
-**Come si decide.** Test **unilaterale sinistro** con distribuzione **non standard** (mai $\pm1{,}96$): si rifiuta $H_0$ se $t$ è molto negativa, cioè se il p-value è piccolo. Rifiutare significa **stazionarietà**. Valori critici di tavola al 5% ($\dagger$): senza costante circa $-1{,}95$, con costante circa $-2{,}86$, con costante e trend circa $-3{,}41$. In esame di norma si usa il p-value dell'output.
+Nella forma in livelli le ipotesi diventano $H_0:\beta_1=1$ contro $H_1:\beta_1<1$. «Se decidete una parametrizzazione, fate il test conseguente»: mescolarle ($\beta_1=0$ contro $\beta_1<0$ nei livelli, $\delta=1$ contro $\delta<1$ nelle differenze) costa «un punticino». La normale non si usa perché sotto $H_0$ non vale il TLC: la statistica ha la distribuzione non standard di Dickey-Fuller (17/09/2026 D6).
+
+**Come si decide.** Test **unilaterale sinistro** con distribuzione **non standard** (mai $\pm1{,}96$): si rifiuta $H_0$ se $t$ è molto negativa, cioè se il p-value è piccolo. Rifiutare significa **stazionarietà**. Valori critici di tavola al 5% ($\dagger$): senza costante circa $-1{,}95$, con costante circa $-2{,}86$, con costante e trend circa $-3{,}41$. In esame di norma il testo dà il valore critico, non il p-value (appello 17/09/2026: $-2{,}89$ con costante), e **si usa così com'è**, anche se diverso dalle tavole: $-2{,}38$ per l'ADF (16/01/2024, 23/01/2026). Si rifiuta solo se $t$ è **minore** del valore critico: $-1{,}84>-2{,}89$, quindi non si rifiuta.
 
 ## Test aumentato (ADF)
 
@@ -634,7 +645,7 @@ $$\Delta y_t=\beta_0+\delta\,y_{t-1}+\psi_1\Delta y_{t-1}+\psi_2\Delta y_{t-2}+\
 
 La regressione aumentata di un AR($p$) ha $p-1$ ritardi della differenza. **Lettura dell'output:** la statistica del test è il rapporto $t$ della **sola riga di $y_{t-1}$**, non quelle degli altri regressori; si confronta con il valore critico dato dal testo (coda sinistra): si rifiuta se $t$ è minore, oppure se il p-value è minore di $0{,}05$. Il valore critico dipende dalla specificazione ed è più negativo con il trend. Omettere un trend che c'è sposta la statistica verso lo zero e fa non rifiutare la radice unitaria.
 
-**Quale versione.** Serie senza andamento tendenziale: solo costante. Serie con trend lineare: costante **e** trend (sotto $H_0$ è un random walk con drift, sotto $H_1$ una serie stazionaria attorno a una retta).
+**Quale versione (dal grafico).** La costante c'è quasi sempre: toglierla vuol dire assumere che la serie abbia media zero. Il trend si mette solo se una retta descrive tutto il campione; se la serie sale e poi scende, o cambia direzione, non c'è un trend unico: solo costante. Nel dubbio si fanno tutti i test. Serie con trend lineare: costante **e** trend (sotto $H_0$ è un random walk con drift, sotto $H_1$ una serie stazionaria attorno a una retta).
 
 **Ordine di integrazione.** Si testa il livello; se non si rifiuta, si differenzia e si ripete il test sulla differenza: se è stazionaria, la serie è I(1). Una serie è integrata di ordine $d$ se servono $d$ differenze per renderla stazionaria. Se non si rifiuta $H_0$ la serie va trattata come non stazionaria, cioè differenziata.
 
@@ -648,11 +659,11 @@ $Y_t$ e $X_t$ non stazionarie sono **cointegrate** se esiste $\theta$ tale che $
 
 **Procedura (scheletro della risposta d'esame).**
 
-1. ADF su $Y_t$ e su $X_t$: entrambe non stazionarie, cioè I(1) (non si rifiuta $H_0$).
+1. ADF su $Y_t$ e su $X_t$ nei livelli (non si rifiuta $H_0$) e nelle differenze (si rifiuta): entrambe I(1). Il solo mancato rifiuto nei livelli non basta (23/01/2026 D7: «per classificarle come I(1) occorrerebbe verificare anche la stazionarietà delle differenze prime»).
 2. Stima della relazione di lungo periodo $Y_t=\beta_0+\beta_1X_t+\epsilon_t$ (OLS o DOLS) e calcolo dei residui $\hat\epsilon_t=Y_t-\hat\theta X_t$.
-3. Test di radice unitaria sui residui (statistica **CDF**). $H_0$: radice unitaria nei residui, cioè **nessuna cointegrazione**. Si rifiuta se il p-value è piccolo: **c'è cointegrazione**.
+3. Test di radice unitaria sui residui (statistica **CDF**). $H_0$: radice unitaria nei residui, cioè **nessuna cointegrazione**. Si rifiuta se la statistica è minore del valore critico di Engle-Granger dato dal testo, usato così com'è (17/09/2026: $-3{,}65<-3{,}34$; 23/01/2026: $-3{,}303<-2{,}87$; 15/06/2023: $-1{,}95$), o se il p-value è piccolo: **c'è cointegrazione**.
 
-**Trappola.** La distribuzione della CDF è diversa da quella dei test DF classici e dipende dalla presenza dell'intercetta nella relazione di lungo periodo: si usa il p-value del software.
+**Trappola.** La distribuzione della CDF è diversa da quella dei test DF classici e dipende dalla presenza dell'intercetta nella relazione di lungo periodo: si usa il p-value del test di Engle-Granger del software (non quello dell'ADF lanciato sui residui salvati, che usa le tavole DF) oppure il valore critico di Engle-Granger dato dal testo.
 
 ## Stima in livelli con variabili cointegrate
 
@@ -662,7 +673,7 @@ $Y_t$ e $X_t$ non stazionarie sono **cointegrate** se esiste $\theta$ tale che $
 
 $$Y_t=\beta_0+\beta_1X_t+\sum_{j=-\ell}^{\ell}\gamma_j\,\Delta X_{t+j}+\epsilon_t^*$$
 
-Il parametro di interesse è $\beta_1$; gli altri termini eliminano l'effetto dell'autocorrelazione di $X$. I residui restano autocorrelati: si usano standard error **HAC (Newey-West)**, e con quelli la $t$ è $N(0,1)$.
+I parametri di interesse sono $\beta_0$ e $\beta_1$. Anticipi e ritardi di $\Delta X$ non si interpretano: rendono l'errore incorrelato con gli shock che generano il trend stocastico di $X$, e così la $t$ torna gaussiana. Nella teoria (Stock-Watson) gli errori standard sono HAC; il docente non li nomina e i testi d'esame non li indicano: la $t$ letta nell'output DOLS è normale e si confronta con $\pm1{,}96$ («unico vantaggio del DOLS rispetto all'OLS: la $t$ è normale», 15/12).
 
 ## Modello a correzione dell'errore (ECM)
 
@@ -685,13 +696,13 @@ $$\Delta Y_t=\beta_0\,\Delta X_t+(\alpha_1-1)\big(Y_{t-1}-a-bX_{t-1}\big)+\epsil
 
 $$z_{t+j}=(1+\alpha_y)^{j+1}z_{t-1}\qquad \Delta Y_{t+j}=\alpha_y\,(1+\alpha_y)^{j}\,z_{t-1}$$
 
-Esempio dal corso: $\hat\alpha_y=-0{,}0658$ significa che circa il 6,6% del disequilibrio viene assorbito ogni mese. Tempo per recuperare una quota $s$ del disequilibrio ($\dagger$): $h^*=\left\lceil\ln(1-s)/\ln(1+\alpha_y)\right\rceil$.
+Esempio dal corso: $\hat\alpha_y=-0{,}0658$ significa che circa il 6,6% del disequilibrio residuo viene assorbito ogni mese. Tempo per recuperare una quota $s$ del disequilibrio ($\dagger$): $h^*=\left\lceil\ln(1-s)/\ln(1+\alpha_y)\right\rceil$.
 
 ## ECM negli esercizi: come si scrive e come si legge
 
 **Forma dei testi.** Con $\mathrm{ecm}_{t-1}=y_{t-1}-\hat\alpha-\hat\beta x_{t-1}$ (residuo ritardato della relazione di lungo periodo):
 
-$$\Delta y_t=\gamma_0+\gamma_1\,\Delta x_t+\lambda\,\mathrm{ecm}_{t-1}+\epsilon_t\qquad(\lambda\ \text{stimato negativo})$$
+$$\Delta y_t=\gamma_0+\gamma_1\,\Delta x_t+\lambda\,\mathrm{ecm}_{t-1}+\epsilon_t\qquad(\lambda\ \text{atteso negativo: controllare il segno})$$
 
 $\lambda$ è il coefficiente $\alpha_y=\alpha_1-1$ delle pagine precedenti (non la convenzione $-\alpha$ del VECM). $\gamma_1$ è l'effetto di breve periodo.
 
@@ -699,17 +710,19 @@ $\lambda$ è il coefficiente $\alpha_y=\alpha_1-1$ delle pagine precedenti (non 
 
 $$k=\left\lceil\frac{\ln(1-q)}{\ln(1+\lambda)}\right\rceil\qquad(\text{entrambi i logaritmi sono negativi se }-1<\lambda<0)$$
 
-**Direzione dell'aggiustamento.** La variazione attesa al periodo successivo è $E[\Delta y_{t+1}]=\gamma_0+\gamma_1\Delta x_{t+1}+\lambda\,\mathrm{ecm}_t$. Con $\lambda<0$ un disequilibrio **positivo** ($y$ sopra la relazione di lungo periodo) **riduce** la crescita attesa di $y$ rispetto al caso di equilibrio, un disequilibrio negativo la aumenta. La variazione può restare positiva se la componente di breve periodo $\gamma_1\Delta x_{t+1}$ è più grande in valore assoluto.
+**In esame si fa con la tabella dei passi**, non con la formula («non mi interessa che vi ricordiate le formule»): ogni periodo si assorbe $\lvert\lambda\rvert$ del disequilibrio **rimasto**. 23/01/2026 D9, $\lambda=-0{,}1835$: 18,35%, poi 14,98%, poi 12,23%; cumulato 18,35 / 33,33 / 45,57% in tre periodi (non $3\times18{,}35\%$). Va dichiarato da quando si contano i passi: con quattro passi il cumulato è 55,56%. Con $\lambda\ge0$ il disequilibrio non si riassorbe: «non si può rispondere a questa domanda, il tempo sarebbe infinito» (15/12, appello 17/09/2026 D9, $\lambda=+0{,}25$).
 
-**Quando l'ECM è ben definito (bilanciato).** Tutti i termini devono essere stazionari: (1) $y$ e $x$ sono $I(1)$ (ADF non rifiuta sui livelli), così $\Delta y$ e $\Delta x$ sono stazionari; (2) sono cointegrate (Engle-Granger rifiuta), così $\mathrm{ecm}_{t-1}$ è stazionario; (3) $\hat\lambda$ è negativo e significativo ($t$ contro $1{,}96$), altrimenti non c'è un meccanismo che riporti il sistema all'equilibrio. Senza cointegrazione $\mathrm{ecm}_{t-1}$ ha una radice unitaria, il modello non è bilanciato e la $t$ di $\lambda$ non ha la distribuzione usuale: la sua significatività non è evidenza di correzione dell'errore.
+**Direzione dell'aggiustamento.** La variazione attesa al periodo successivo è $E[\Delta y_{t+1}]=\gamma_0+\gamma_1\Delta x_{t+1}+\lambda\,\mathrm{ecm}_t$. Con $\lambda<0$ un disequilibrio **positivo** ($y$ sopra la relazione di lungo periodo) **riduce** la crescita attesa di $y$ rispetto al caso di equilibrio, un disequilibrio negativo la aumenta. La variazione può restare positiva se la componente di breve periodo $\gamma_1\Delta x_{t+1}$ è più grande in valore assoluto. In generale il segno di $\Delta\hat y$ è quello della somma dei contributi: $y$ può crescere anche se $x$ scende, se domina un termine positivo (17/09/2026, con $\lambda=+0{,}25$ è il termine di disequilibrio). **Previsione** (17/09/2026 D8, $c$ consumi, $y$ reddito): prima il disequilibrio $e_{t-1}=c_{t-1}-\hat\alpha-\hat\beta y_{t-1}=4{,}10-0{,}420-0{,}880\cdot4{,}00=0{,}16$; poi $\Delta\hat c_t=0{,}003+0{,}35(-0{,}02)+0{,}25(0{,}16)=0{,}036$; poi il **livello** $\hat c_t=c_{t-1}+\Delta\hat c_t=4{,}136$. In aula il docente chiede il livello, la soluzione scritta si ferma a $\Delta\hat c$ (e usa $\Delta y=+0{,}02$): si scrivono entrambi. Trattare $\Delta x_t$ come noto è un'ipotesi aggiuntiva.
+
+**Quando l'ECM è ben definito (bilanciato).** Tutti i termini devono essere stazionari: (1) $y$ e $x$ sono $I(1)$ (ADF non rifiuta sui livelli e rifiuta sulle differenze), così $\Delta y$ e $\Delta x$ sono stazionari; (2) sono cointegrate (Engle-Granger rifiuta), così $\mathrm{ecm}_{t-1}$ è stazionario. Il segno di $\hat\lambda$ non decide il bilanciamento e si legge a parte: negativo, più grande di $-1$ e significativo indica la correzione; con $\hat\lambda>0$ il modello resta bilanciato, ma il disequilibrio si amplifica e non c'è correzione (17/09/2026: «il modello è bilanciato… il coefficiente $+0{,}25$ indica che il disequilibrio tende ad amplificarsi nel tempo»). Senza cointegrazione $\mathrm{ecm}_{t-1}$ ha una radice unitaria, il modello non è bilanciato e la $t$ di $\lambda$ non ha la distribuzione usuale: la sua significatività non è evidenza di correzione dell'errore.
 
 **Residui dell'ECM.** Devono essere incorrelati. Se l'autocorrelazione è concentrata nei primi ritardi (ACF e PACF con il valore più alto al primo ritardo, fuori dalle bande $\pm1{,}96/\sqrt n$, e poi dentro), manca dinamica di breve periodo: si aggiungono ritardi di $\Delta y$ e di $\Delta x$. La relazione di lungo periodo va rivista solo se la cointegrazione non regge ($\hat\lambda$ non negativo e significativo, o Engle-Granger non rifiuta) o se l'ACF decade lentamente come in una radice unitaria. Con ACF e PACF nelle bande non serve ri-specificare.
 
-**Relazione di lungo periodo ben definita.** Una regressione fra livelli ha senso solo se le variabili sono tutte stazionarie, oppure tutte $I(1)$ e cointegrate. Se $y$ è stazionaria e $x$ ha una radice unitaria, $y-\alpha-\beta x$ eredita la radice unitaria di $x$ per ogni $\beta\neq0$. Engle-Granger può rifiutare anche solo perché $y$ è già stazionaria: prima si classificano le serie con ADF, poi si legge il test sui residui. Si parla di cointegrazione se i p-value ADF delle serie sono maggiori di $0{,}05$ e quello di Engle-Granger è minore di $0{,}05$.
+**Relazione di lungo periodo ben definita.** Una regressione fra livelli ha senso solo se le variabili sono tutte stazionarie, oppure tutte $I(1)$ e cointegrate. Se $y$ è stazionaria e $x$ ha una radice unitaria, $y-\alpha-\beta x$ eredita la radice unitaria di $x$ per ogni $\beta\neq0$. Engle-Granger può rifiutare anche solo perché $y$ è già stazionaria: prima si classificano le serie con ADF, poi si legge il test sui residui. Si parla di cointegrazione se i p-value ADF delle serie sono maggiori di $0{,}05$ nei livelli e minori nelle differenze, e quello di Engle-Granger è minore di $0{,}05$.
 
-**Inferenza sul coefficiente di lungo periodo.** Con il DOLS e gli errori HAC, $t=(\hat\beta-\beta_0)/\mathrm{se}_{HAC}$ è approssimativamente normale standard (quantili normali). L'effetto atteso di una variazione $\Delta x$ è $\theta=\Delta x\cdot\beta$, stimato da $\Delta x\cdot\hat\beta$ con errore standard $\Delta x\cdot\mathrm{se}(\hat\beta)$ e intervallo al 95% $\Delta x\,\big(\hat\beta\pm1{,}96\,\mathrm{se}(\hat\beta)\big)$.
+**Inferenza sul coefficiente di lungo periodo.** Con il DOLS, $t=(\hat\beta-\beta_0)/\mathrm{se}$ è approssimativamente normale standard (quantili normali; con l'OLS statico no). 17/09/2026 D7: $t=(0{,}880-1)/0{,}050=-2{,}40$, si rifiuta la proporzionalità. L'effetto atteso di una variazione $\Delta x$ è $\theta=\Delta x\cdot\beta$, stimato da $\Delta x\cdot\hat\beta$ con errore standard $\Delta x\cdot\mathrm{se}(\hat\beta)$ e intervallo al 95% $\Delta x\,\big(\hat\beta\pm1{,}96\,\mathrm{se}(\hat\beta)\big)$.
 
-**Superconsistenza.** $\hat\beta$ converge più in fretta di $\sqrt T$. Raddoppiando $T$ la deviazione standard si riduce di un fattore vicino a $1/2$ con variabili cointegrate e vicino a $1/\sqrt2$ con variabili stazionarie. L'intervallo costruito con l'errore standard usuale ha però copertura inferiore a quella nominale, perché ignora l'autocorrelazione dei residui di lungo periodo: per questo serve il DOLS con errori HAC.
+**Superconsistenza.** $\hat\beta$ converge più in fretta di $\sqrt T$. Raddoppiando $T$ la deviazione standard si riduce di un fattore vicino a $1/2$ con variabili cointegrate e vicino a $1/\sqrt2$ con variabili stazionarie. L'intervallo costruito con l'errore standard usuale ha però copertura inferiore a quella nominale, perché ignora l'autocorrelazione dei residui di lungo periodo: per questo serve il DOLS.
 
 ## VECM
 
@@ -736,29 +749,29 @@ $$Y_t-\beta X_t=(1-\alpha_y)(Y_{t-1}-\beta X_{t-1})\qquad\Delta Y_{t+1}=-\alpha_
 | $t$ su $\beta_j$ | $\beta_j=\kappa$ | $(\hat\beta_j-\kappa)/\hat\sigma_{\hat\beta_j}$ | $\lvert t\rvert>1{,}96$, p-value $<\alpha$ |
 | $F$ su $s$ vincoli | le $s$ restrizioni valgono | $F_{s,\,n-k-1}$ | $F$ grande, p-value $<\alpha$ |
 | $t$ robusta | come la $t$ | se robusto (White) | come la $t$ |
-| Breusch-Pagan | omoschedasticità | $nR^2_{\hat\epsilon^2}\sim\chi^2_k$ | statistica grande |
-| White | omoschedasticità | $nR^2_{\hat\epsilon^2}\sim\chi^2_{\#}$ | statistica grande |
+| Breusch-Pagan | $\delta_1=\dots=\delta_k=0$: nessuna eteroschedasticità legata ai regressori (non l'omoschedasticità in generale) | $nR^2_{\hat\epsilon^2}\sim\chi^2_k$ | statistica grande (coda destra) |
+| White | coefficienti di livelli, quadrati e prodotti nulli: nessuna eteroschedasticità di questa forma | $nR^2_{\hat\epsilon^2}\sim\chi^2_{\#}$ | statistica grande (coda destra) |
 | Autocorrelazione singola | $\rho_j=0$ | $\sqrt T\,\hat\rho_j\sim N(0,1)$ | $\lvert\sqrt T\hat\rho_j\rvert>1{,}96$ |
 | Ljung-Box | $\rho_1=\dots=\rho_j=0$ | $Q_{LB}\sim\chi^2_j$ | $Q$ grande, p-value piccolo |
 | Chow | $\gamma_0=\dots=0$ | $F$ sui $\gamma$, oppure da SSR: $F(k,T-2k)$ | $F$ grande, p-value piccolo |
 | QLR | nessun break | $\max F$ | $>$ valore critico QLR (non $F$) |
 | DF / ADF | $\delta=0$, radice unitaria | $t$ su $\delta$ | $t$ molto negativa (**sinistra**), distribuzione non standard |
 | Engle-Granger (CDF) | nessuna cointegrazione | ADF sui residui | statistica molto negativa, p-value piccolo |
-| $t$ sul coefficiente dell'ECM | $\alpha=0$, nessuna correzione | $t$ usuale | p-value $<\alpha$, con $\hat\alpha<0$ |
-| $t$ su $\beta_1$ in DOLS | $\beta_1=\beta_1^0$ | $t$ con errori HAC | $\lvert t\rvert>1{,}96$ |
+| $t$ sul coefficiente dell'ECM | $\lambda=0$, nessuna correzione | $t$ usuale | p-value $<\alpha$, con $-1<\hat\lambda<0$; con $\hat\lambda>0$ il disequilibrio si amplifica (nessuna correzione) |
+| $t$ su $\beta_1$ in DOLS | $\beta_1=\beta_1^0$ | $t$ dell'output DOLS (normale; con l'OLS statico no) | $\lvert t\rvert>1{,}96$ |
 
 **Regole trasversali.**
 
 1. Il test $F$ è unilaterale destro: non si divide $\alpha$ per 2.
 2. I test di radice unitaria sono unilaterali **sinistri** e con tavole non standard.
 3. Rifiutare in DF/ADF significa stazionarietà; rifiutare in Engle-Granger significa cointegrazione.
-4. I test con $H_0$ = omoschedasticità o assenza di autocorrelazione non confermano $H_0$ quando non la rifiutano: mostrano solo che non c'è evidenza contro.
+4. Non rifiutare non conferma $H_0$: mostra solo che non c'è evidenza contro. Nei test di eteroschedasticità $H_0$ è «nessuna eteroschedasticità della forma testata», non l'omoschedasticità: se non si rifiuta può esserci un'altra forma, se si rifiuta almeno quella forma c'è. Lo stesso vale per i test di assenza di autocorrelazione.
 5. Con trend stocastico le $t$ usuali non sono confrontabili con $N(0,1)$.
 6. Valori critici ricorrenti: $1{,}96$ (normale, 5% bilaterale), $1{,}64$ (normale, 5% unilaterale), $2{,}57$ (normale, 1% bilaterale; $2{,}58$ con più cifre), $\pm1{,}96/\sqrt T$ (bande dell'ACF).
 
 # Dove le slide scrivono altro
 
-La nota del corso corregge le slide in questi punti. L'esame segue le slide: ricordare entrambe le versioni.
+Il docente a lezione o la nota del corso correggono le slide in questi punti. Nel dubbio vale quanto detto dal docente a lezione e nelle sue soluzioni ufficiali; conviene comunque ricordare entrambe le versioni, per riconoscere la notazione delle slide.
 
 | Argomento | Le slide | Versione corretta (usata sopra) |
 |---|---|---|
@@ -776,3 +789,7 @@ La nota del corso corregge le slide in questi punti. L'esame segue le slide: ric
 | Aggiustamento oscillante nel VECM | etichetta del grafico non coerente con il modello | rapporto $1-\alpha_y=-0{,}5$ corrisponde a $\alpha_y=1{,}5$; con $\alpha_y=2$ l'oscillazione non si smorzerebbe |
 | Nome dello stimatore robusto | «Huber-Heicker» | Eicker-Huber-White |
 | Modello statico | «$X$ causerà $Y$» | OLS misura un'associazione, non prova il nesso causale |
+| Dummy del test di Chow | $D_t(\tau)=1$ per $t>\tau$ (slide 66) | $D_t(\tau)=1$ per $t\ge\tau$, da $\tau$ in poi (lezioni 4/12 e 10/12, gretl) |
+| White noise | media zero e incorrelazione | successione i.i.d. con media zero e varianza costante (lezioni 3/12, 4/12, 10/12) |
+| Errore di misura: notazione | $\gamma$ è il parametro vero | $\alpha,\beta$ sono il processo, $\gamma_0,\gamma_1$ la regressione su $X^*$ (lezione 19/11) |
+| Regressione spuria, stima di $\beta_1$ | non converge a 0 | il testo sopra segue le slide (Phillips 1986); a lezione (10/12) il docente l'ha detta consistente: la risposta d'esame non si basa sulla convergenza ma sulla $t$ non normale (niente TLC), quindi $t$, p-value e IC non validi |

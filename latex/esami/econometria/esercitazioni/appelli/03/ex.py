@@ -271,12 +271,14 @@ def formazione_e_scarto(rng):
             "eff_fin_esatto": Numero(100 * np.expm1(b2 + b3), 2),
             "eff_nofin_esatto": Numero(100 * np.expm1(b2), 2),
             "t_b3": Numero(r1["ore_fin"]["t"], 2), "dec_b3": _decide(r1["ore_fin"]["t"]),
+            "ic_b3_lo": Numero(100 * (b3 - Z * s3), 2), "ic_b3_hi": Numero(100 * (b3 + Z * s3), 2),
             "dh": Numero(dh, 0), "diff": _sig(diff, 4), "diff_pct": Numero(100 * diff, 2),
             "se_ing": Numero(se_ing, 4),
             "ic_lo": Numero(100 * (diff - Z * se_comb), 2), "ic_hi": Numero(100 * (diff + Z * se_comb), 2),
             "t_diff": Numero(t_diff, 2), "dec_diff": _decide(t_diff),
             "stima3": Numero(stima3, 2), "stima3_esatto": Numero(100 * np.expm1(k.ore3 * b2), 2),
             "t3": Numero(t3, 2), "dec3": _decide_sinistra(t3),
+            "t3_esatto": Numero((k.ore3 * b2 - np.log(1 - k.riv3 / 100)) / (k.ore3 * s2), 2),
             "beta2_riv": Numero(-k.riv3 / (100 * k.ore3), 4),
             "b2_m1": _sig(b2), "b2_m2": _sig(b2m), "cambio": Numero(100 * (b2 - b2m), 2),
             "ore_m2": Numero(100 * b2m, 2),
@@ -285,6 +287,9 @@ def formazione_e_scarto(rng):
             "prodotto": Numero(100 * b_lv * delta, 2),
             "distorto": "sì" if abs(t_lv) > Z and abs(t_delta) > Z else "no",
             "b2p": _sig(b2m), "s2p": _sig(s2m), "eff6": Numero(eff6, 3), "se6": Numero(se6, 3),
+            # Built from the printed 3-digit values so the student can redo the interval by hand.
+            "ic6_lo": Numero(round(eff6, 3) - Z * round(se6, 3), 3),
+            "ic6_hi": Numero(round(eff6, 3) + Z * round(se6, 3), 3),
             "eff6_esatto": Numero(k.s0 * np.expm1(k.giornata * b2m), 3),
             "t6": Numero(t6, 2), "dec6": _decide(t6),
             "t6_ora": Numero((eff6 / k.giornata + k.c6) / (se6 / k.giornata), 1),
@@ -458,7 +463,9 @@ def formazione_e_scarto(rng):
         es.save(fig, path)
 
     margini = [Margin(stat=r1["ore_fin"]["t"], crit=Z), Margin(stat=verita["t_diff"].valore, crit=Z),
-               Margin(stat=verita["t3"].valore, crit=-Z_UNI), Margin(stat=r2["l_vendite"]["t"], crit=Z),
+               Margin(stat=verita["t3"].valore, crit=-Z_UNI),
+               Margin(stat=verita["t3_esatto"].valore, crit=-Z_UNI),
+               Margin(stat=r2["l_vendite"]["t"], crit=Z),
                Margin(stat=ra["ore"]["t"], crit=Z), Margin(stat=verita["t6"].valore, crit=Z)]
     return Draft(
         dati=None,
@@ -476,7 +483,9 @@ def formazione_e_scarto(rng):
         attese=[sandwich_coerente, identita_omessa, derivata_coerente, conversioni_coerenti,
                 soglie_esatte_concordano, ventaglio,
                 lambda r: r["eff_fin"].valore < r["eff_nofin"].valore < 0,
-                lambda r: abs(r["cambio"].valore - r["prodotto"].valore) < 0.006],
+                lambda r: abs(r["cambio"].valore - r["prodotto"].valore) < 0.006,
+                lambda r: r["ic_b3_hi"].valore < 0,
+                lambda r: r["ic6_lo"].valore < -k.c6 < r["ic6_hi"].valore],
         margini=margini,
         figure={"residui": figura_residui, "effetto": figura_effetto, "profili": figura_profili,
                 "affermazione": figura_affermazione, "confronto": figura_confronto,
@@ -583,7 +592,7 @@ def pil_due_paesi(rng):
         """Return every answer from the printed statistics, the p-value, the ECM row and the visible bars."""
         dec_a, dec_b, dec_eg = _df(t_a, DF_T), _df(t_b, DF_T), _dec_p(p)
         coint_ok = dec_a == dec_b == "non rifiuta" and dec_eg == "rifiuta"
-        ben = coint_ok and lam < 0 and t_lam < -Z
+        ben = coint_ok and -1 < lam < 0 and t_lam < -Z
         b = _banda(n_obs)
         fuori = int(np.sum(np.abs(barre) > b))
         aut = abs(barre[0]) > b
