@@ -62,6 +62,8 @@ Nel metodo dei multipli l'Enterprise Value si ottiene moltiplicando l'EBITDA per
 
 **Figura 1** — Dall'EBITDA all'Equity Value: l'Enterprise Value, ottenuto come EBITDA per multiplo, si scompone in Equity Value (blocco superiore) e debito misurato dalla PFN (blocco inferiore). EBITDA e PFN sono le due grandezze evidenziate.
 
+La financial due diligence si limita a ricavare gli aggiustamenti e quindi i valori normalizzati di EBITDA e PFN: la determinazione del multiplo di mercato non rientra tra i suoi compiti, e la valutazione del business e del marchio, con l'attribuzione di un valore commerciale all'azienda, spetta di norma all'*advisory* delle società di consulenza, cioè al *corporate finance*.
+
 ## I tre indicatori: EBITDA, PFN e CCN
 
 ### EBITDA
@@ -90,11 +92,11 @@ Anche le rimanenze, che apparentemente non hanno impatto sulla cassa, incidono s
 > [!abstract] Definizione
 > La **normalizzazione** consiste nell'eliminare dalla redditività d'esercizio gli elementi eccezionali per loro natura o estranei al core business dell'azienda, siano essi positivi o negativi. Si ottiene così un livello «normale» di redditività, utilizzabile nei modelli di valutazione e sostenibile nel tempo.
 
-La normalizzazione riguarda tre categorie di elementi: gli elementi non ricorrenti o straordinari, le politiche di bilancio (per esempio le capitalizzazioni) e i costi e ricavi non collocati correttamente (per esempio le spese bancarie).
+La normalizzazione riguarda tre categorie di elementi: gli elementi non ricorrenti o straordinari, le politiche di bilancio (per esempio le capitalizzazioni) e i costi e ricavi non collocati correttamente (per esempio le spese bancarie). Il carattere non ricorrente riguarda anche ciò che manca nel bilancio: un costo che di solito ricorre, come le manutenzioni degli impianti o la svalutazione dei crediti, ma che è assente o molto ridotto nell'esercizio analizzato, si individua confrontando i dati con gli esercizi precedenti e dà luogo a una rettifica negativa dell'EBITDA. Un costo estraneo al core business, come una spesa privata dell'imprenditore fatturata alla società (per esempio il catering di un evento di famiglia), riduce l'EBITDA senza appartenere all'attività: la rettifica è positiva, perché l'acquirente deve pagare un EBITDA che rappresenti il core business e non uno abbattuto da costi che il business non comporta.
 
 Le rettifiche di normalizzazione non sono definite dalla legge: il codice civile non prevede l'EBITDA tra le voci del conto economico né ne disciplina le rettifiche. Sono strumenti negoziati, accettati in misura variabile nelle transazioni.
 
-Quando l'amministratore dell'azienda è il venditore, il compenso registrato nel bilancio è un costo non operativo se il venditore esce dopo la cessione, perché non si ripresenta. Il nuovo amministratore o direttore generale riceverà tuttavia una remunerazione, che va considerata come costo.
+Quando l'amministratore dell'azienda è il venditore, il compenso registrato nel bilancio è un costo non operativo se il venditore esce dopo la cessione, perché non si ripresenta. Il nuovo amministratore o direttore generale riceverà tuttavia una remunerazione, che va considerata come costo. Anche un compenso sproporzionato rispetto alla dimensione della società, per esempio un milione di euro all'anno in una società con sei milioni di ricavi, non è un costo normale né ricorrente: l'acquirente non nominerebbe un amministratore con quella remunerazione, e la rettifica dell'EBITDA è positiva.
 
 ## EBITDA: esempio di normalizzazione
 
@@ -233,6 +235,8 @@ Un caso analogo è il TFR. Il debito per trattamento di fine rapporto è l'accan
 Il venditore che vuole mostrare molta cassa può smettere di pagare i fornitori. Un'impresa che li paga mediamente a 60 giorni vede uscire la cassa e sparire il debito, che poi si rigenera. Se invece interrompe i pagamenti o concorda con il fornitore un pagamento a dieci mesi, al 31 dicembre dispone di una cassa che l'acquirente deve riconoscere nel prezzo, mentre il debito verso il fornitore, collocato nel CCN, non viene valorizzato nel prezzo. Occorre allora chiedersi da dove derivi quel denaro: dalla capacità dell'azienda di fare business o dal fatto di aver smesso di pagare i fornitori. Se il venditore riesce a inserire tra i debiti verso fornitori una forma celata di finanziamento, trattiene quel denaro: chi compra paga la cassa e si trova poi un debito da pagare.
 
 L'acquirente può replicare che quella dilazione è un modo di finanziarsi e non un normale ciclo di fornitura, perché il fornitore svolge la funzione di una banca: se è disposto ad aspettare otto mesi per essere pagato, tanto varrebbe ottenere da un istituto di credito una linea di debito a un anno, senza alcuna differenza. Un debito verso fornitori non pagato da dieci mesi è quindi un debito finanziario, rientra nella PFN e si scala dal prezzo, e il tentativo del venditore non produce l'effetto voluto. La PFN va perciò quantificata in modo completo, perché è una grandezza su cui i venditori intervengono, e l'acquirente verifica che nessun elemento del CCN si annidi tra le componenti della PFN.
+
+I debiti verso l'erario (IVA, IRES) e verso gli istituti previdenziali (INPS, INAIL) rientrano di norma nel circolante, ma se sono scaduti da molto tempo equivalgono a una forma di finanziamento ed entrano nell'aggiustamento della PFN. L'anzianità delle partite di debito risulta dal dettaglio dei conti contabili, che l'azienda mette a disposizione.
 
 Per normalizzare la PFN occorre stabilire quali voci rientrano nei debiti finanziari. L'analisi riguarda:
 

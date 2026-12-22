@@ -105,7 +105,7 @@ Le grandezze reddituali si ricavano dal bilancio riclassificato: chi valuta un g
 > Il **NOPAT** (Net Operating Profit After Taxes) è l'utile netto operativo, cioè l'EBIT al netto delle imposte. Misura il profitto netto generato dalle attività caratteristiche. Poiché parte dall'EBIT, prima degli oneri finanziari, non dipende dalla struttura finanziaria dell'impresa:
 > $$NOPAT = EBIT \times (1 - t_c)$$
 
-L'EBITDA coincide con il margine operativo lordo (MOL). Il conto economico seguente mostra la sequenza dall'EBITDA al reddito netto e il calcolo del NOPAT.
+L'EBITDA coincide con il margine operativo lordo (MOL) e si ottiene sottraendo ai ricavi i costi operativi: materie prime, servizi, personale e oneri diversi di gestione, voce che appartiene ai costi operativi e non agli ammortamenti. Il conto economico seguente mostra la sequenza dall'EBITDA al reddito netto e il calcolo del NOPAT.
 
 > [!example] Esempio
 > | Voce | Valore |

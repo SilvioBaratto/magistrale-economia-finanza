@@ -21,7 +21,7 @@ Un PDF per insegnamento, generato dalle note Obsidian.
 | Legislazione Bancaria — modulo 1 | EM2101 | [PDF](dispense/03-legislazione-bancaria-1.pdf) | 197 | [note](obsidian/03-Legislazione-Bancaria-1/) |
 | Legislazione Bancaria — modulo 2 | EM2101 | [PDF](dispense/04-legislazione-bancaria-2.pdf) | 196 | [note](obsidian/04-Legislazione-Bancaria-2/) |
 | Gestione della Banca | EM2102 | [PDF](dispense/07-gestione-della-banca.pdf) | 122 | [note](obsidian/07-Gestione-della-Banca/) |
-| Finanza Strategica | EM5005 | [PDF](dispense/11-finanza-strategica.pdf) | 182 | [note](obsidian/11-Finanza-Strategica/) |
+| Finanza Strategica | EM5005 | [PDF](dispense/11-finanza-strategica.pdf) | 185 | [note](obsidian/11-Finanza-Strategica/) |
 | Economia del Rischio e delle Assicurazioni | EM2080 | [PDF](dispense/14-economia-rischio-assicurazioni.pdf) | 114 | [note](obsidian/14-Economia-Rischio-Assicurazioni/) |
 
 ## Appunti delle lezioni
@@ -38,9 +38,9 @@ tutte le lezioni di un insegnamento in ordine di data.
 | Insegnamento | Appunti | Sintesi |
 |---|---|---|
 | Econometria | [PDF](dispense/appunti/01-econometria.pdf) · 325 pp | [PDF](dispense/appunti-sintetici/01-econometria.pdf) · 177 pp |
-| Legislazione Bancaria — modulo 2 | [PDF](dispense/appunti/04-legislazione-bancaria-2.pdf) · 298 pp | [PDF](dispense/appunti-sintetici/04-legislazione-bancaria-2.pdf) · 161 pp |
+| Legislazione Bancaria — modulo 2 | [PDF](dispense/appunti/04-legislazione-bancaria-2.pdf) · 319 pp | [PDF](dispense/appunti-sintetici/04-legislazione-bancaria-2.pdf) · 172 pp |
 | Gestione della Banca | [PDF](dispense/appunti/07-gestione-della-banca.pdf) · 219 pp | [PDF](dispense/appunti-sintetici/07-gestione-della-banca.pdf) · 130 pp |
-| Finanza Strategica | [PDF](dispense/appunti/11-finanza-strategica.pdf) · 202 pp | [PDF](dispense/appunti-sintetici/11-finanza-strategica.pdf) · 116 pp |
+| Finanza Strategica | [PDF](dispense/appunti/11-finanza-strategica.pdf) · 221 pp | [PDF](dispense/appunti-sintetici/11-finanza-strategica.pdf) · 127 pp |
 
 ### Econometria
 
@@ -79,6 +79,7 @@ tutte le lezioni di un insegnamento in ordine di data.
 | 04/12/2026 | Antitrust bancario e avvio della disciplina delle crisi | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-12-04%20Antitrust%20bancario%20e%20avvio%20della%20disciplina%20delle%20crisi.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-12-04%20Antitrust%20bancario%20e%20avvio%20della%20disciplina%20delle%20crisi.md) |
 | 10/12/2026 | Amministrazione straordinaria e liquidazione coatta delle banche | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-12-10%20Amministrazione%20straordinaria%20e%20liquidazione%20coatta%20delle%20banche.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-12-10%20Amministrazione%20straordinaria%20e%20liquidazione%20coatta%20delle%20banche.md) |
 | 15/12/2026 | Gestione delle crisi bancarie, risoluzione e fondi di garanzia | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-12-15%20Gestione%20delle%20crisi%20bancarie%2C%20risoluzione%20e%20fondi%20di%20garanzia.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-12-15%20Gestione%20delle%20crisi%20bancarie%2C%20risoluzione%20e%20fondi%20di%20garanzia.md) |
+| 17/12/2026 | Risoluzione delle crisi e gruppo bancario | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-12-17%20Risoluzione%20delle%20crisi%20e%20gruppo%20bancario.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-12-17%20Risoluzione%20delle%20crisi%20e%20gruppo%20bancario.md) |
 
 ### Gestione della Banca
 
@@ -115,6 +116,7 @@ tutte le lezioni di un insegnamento in ordine di data.
 | 03/12/2026 | Tipi di sinergie e benefici privati | [nota](obsidian/11-Finanza-Strategica/appunti/2026-12-03%20Tipi%20di%20sinergie%20e%20benefici%20privati.md) | [nota](obsidian/11-Finanza-Strategica/appunti-sintetici/2026-12-03%20Tipi%20di%20sinergie%20e%20benefici%20privati.md) |
 | 04/12/2026 | Benefici privati, premi e sconti, strati delle sinergie | [nota](obsidian/11-Finanza-Strategica/appunti/2026-12-04%20Benefici%20privati%2C%20premi%20e%20sconti%2C%20strati%20delle%20sinergie.md) | [nota](obsidian/11-Finanza-Strategica/appunti-sintetici/2026-12-04%20Benefici%20privati%2C%20premi%20e%20sconti%2C%20strati%20delle%20sinergie.md) |
 | 10/12/2026 | La financial due diligence con KPMG | [nota](obsidian/11-Finanza-Strategica/appunti/2026-12-10%20La%20financial%20due%20diligence%20con%20KPMG.md) | [nota](obsidian/11-Finanza-Strategica/appunti-sintetici/2026-12-10%20La%20financial%20due%20diligence%20con%20KPMG.md) |
+| 15/12/2026 | Due diligence, WACC e opzione di abbandono | [nota](obsidian/11-Finanza-Strategica/appunti/2026-12-15%20Due%20diligence%2C%20WACC%20e%20opzione%20di%20abbandono.md) | [nota](obsidian/11-Finanza-Strategica/appunti-sintetici/2026-12-15%20Due%20diligence%2C%20WACC%20e%20opzione%20di%20abbandono.md) |
 
 ## Formulari
 
