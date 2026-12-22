@@ -10,7 +10,12 @@ from . import config
 
 HEADER = "| | coefficiente | errore std. | rapporto $t$ | p-value |\n|---|---|---|---|---|"
 HEADER_NO_P = "| | coefficiente | errore std. | rapporto $t$ |\n|---|---|---|---|"
+HEADER_STELLE = ("| | coefficiente | errore std. | rapporto $t$ | p-value | |\n"
+                 "|---|---|---|---|---|---|")
 _COLUMNS = ("coef", "se", "t", "p")
+# gretl's significance levels, tightest first. The asterisks are escaped because pandoc
+# would read a bare "***" as emphasis.
+_SOGLIE_STELLE = ((0.01, r"\*\*\*"), (0.05, r"\*\*"), (0.10, r"\*"))
 _STAT_LABELS = {"n": "n", "r2": "$R^2$", "ssr": "SSR"}
 _STAT_RE = re.compile(r"(n|\$R\^2\$|SSR)\s*=\s*([-+0-9,.e]+)")
 
@@ -65,6 +70,23 @@ def fmt_p(p: float) -> str:
     return f"{p:.3g}".replace(".", ",")
 
 
+def _stelle(p_text: str) -> str:
+    """Return gretl's significance stars for a p-value as printed in the table.
+
+    Args:
+        p_text: The p-value cell, as :func:`fmt_p` prints it.
+
+    Returns:
+        Three, two or one escaped asterisk below 0.01, 0.05 and 0.10, or an empty string.
+    """
+    # The printed value decides, so a cell reading 0,0500 never carries the stars of 0,0499.
+    p = float(p_text.replace(",", "."))
+    for soglia, stelle in _SOGLIE_STELLE:
+        if p < soglia:
+            return stelle
+    return ""
+
+
 def _cell(x: float, sig: int) -> str:
     text = fmt_sig_padded(x, sig)
     # Scientific notation does not survive the {,} math form, so it stays plain text.
@@ -73,7 +95,7 @@ def _cell(x: float, sig: int) -> str:
 
 def ols_table(res, *, labels: Sequence[str] | None = None,
               stats: Sequence[str] = ("n", "r2", "ssr"), p: bool = True,
-              dipendente: str | None = None) -> str:
+              dipendente: str | None = None, stelle: bool = False) -> str:
     """Render a fitted statsmodels OLS result as a Markdown table.
 
     Coefficients and standard errors carry six significant figures and the
@@ -94,19 +116,31 @@ def ols_table(res, *, labels: Sequence[str] | None = None,
             "Variabile dipendente:" followed by the name as inline code opens
             the output, as in gretl; :func:`parse_table` skips it. Without it
             no line is printed.
+        stelle: Whether to add, after the p-value, the column without header where gretl
+            prints its significance stars (three below 1%, two below 5%, one below 10%), as
+            the exam texts of 22/12/2022, 21/12/2023 and 21/01/2025 do. :func:`parse_table`
+            ignores the column.
 
     Returns:
         The optional dependent-variable line, the table, then a line such as
         ``n = 50; $R^2$ = 0,512345; SSR = 12,3456``.
+
+    Raises:
+        ValueError: If ``stelle`` is set without the p-value column.
     """
+    if stelle and not p:
+        raise ValueError("stelle=True richiede la colonna del p-value (p=True)")
     names = list(labels) if labels is not None else list(res.model.exog_names)
     coef, se, tv, pv = (list(map(float, v)) for v in (res.params, res.bse, res.tvalues, res.pvalues))
     lines = [f"Variabile dipendente: `{dipendente}`\n"] if dipendente else []
-    lines.append(HEADER if p else HEADER_NO_P)
+    lines.append(HEADER_STELLE if stelle else HEADER if p else HEADER_NO_P)
     for i, name in enumerate(names):
         row = (f"| {name} | {_cell(coef[i], config.SIG_COEF)} | {_cell(se[i], config.SIG_COEF)} "
                f"| {_cell(tv[i], config.SIG_T)} |")
-        lines.append(row + (f" {fmt_p(pv[i])} |" if p else ""))
+        if p:
+            cella = fmt_p(pv[i])
+            row += f" {cella} |" + (f" {_stelle(cella)} |" if stelle else "")
+        lines.append(row)
     values = {"n": str(int(res.nobs)), "r2": fmt_sig(float(res.rsquared), config.SIG_COEF),
               "ssr": fmt_sig(float(res.ssr), config.SIG_COEF)}
     line = "; ".join(f"{_STAT_LABELS[k]} = {values[k]}" for k in stats)

@@ -70,11 +70,11 @@ class MainTest(unittest.TestCase):
         """Exit status is 0 when the answers agree and 1 when they do not."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
-            (tmp / "03.json").write_text(json.dumps(BANCO))
+            (tmp / "03.json").write_text(json.dumps(BANCO), encoding="utf-8", newline="\n")
             good = tmp / "good.json"
-            good.write_text(json.dumps({"e03_01": {"a": 1.23, "b": "rifiuta"}}))
+            good.write_text(json.dumps({"e03_01": {"a": 1.23, "b": "rifiuta"}}), encoding="utf-8", newline="\n")
             bad = tmp / "bad.json"
-            bad.write_text(json.dumps({"e03_01": {"a": 9.0, "b": "rifiuta"}}))
+            bad.write_text(json.dumps({"e03_01": {"a": 9.0, "b": "rifiuta"}}), encoding="utf-8", newline="\n")
             with contextlib.redirect_stdout(io.StringIO()) as out:
                 self.assertEqual(main(["03", str(good)], answers_dir=tmp), 0)
                 self.assertEqual(main(["03", str(bad)], answers_dir=tmp), 1)

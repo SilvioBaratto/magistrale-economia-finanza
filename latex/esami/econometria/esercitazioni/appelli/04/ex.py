@@ -129,8 +129,8 @@ def _white(resid, regressori):
 
 def _blocco(nome, lm, gl, p):
     """Return the printed output of a heteroskedasticity test, in the layout of gretl."""
-    stat = fmt_sig(lm, 6).replace(",", "{,}")
-    return (f"**{nome} per l'eteroschedasticità.** Ipotesi nulla: omoschedasticità. "
+    stat = fmt_sig(lm, config.SIG_COEF).replace(",", "{,}")
+    return (f"**{nome} per l'eteroschedasticità.** Ipotesi nulla: eteroschedasticità non presente. "
             f"Statistica test: $LM = {stat}$, con p-value $P(\\chi^2({gl}) > {stat}) =$ "
             f"{fmt_p(p)}.")
 
@@ -323,6 +323,9 @@ def prezzi_case_inquinamento(rng):
         t_valore = (b["crime"] + RIV_CRIME / 100) / e["crime"]
         soglia = LIM / DELTA_STANZE
         t_soglia = (b["rooms"] - soglia) / e["rooms"]
+        t_riduzione = (b["l_nox"] + RIDUZIONE_NOX / VAR_NOX) / e["l_nox"]
+        soglia_esatta = np.log(1 + LIM) / DELTA_STANZE
+        t_soglia_esatto = (b["rooms"] - soglia_esatta) / e["rooms"]
         sig_coef, sig_t = config.SIG_COEF, config.SIG_T
         return {"el": Numero(b["l_nox"], 3), "pct": Numero(VAR_NOX * b["l_nox"], 2),
                 "pct_esatto": Numero(100 * ((1 + VAR_NOX / 100) ** b["l_nox"] - 1), 2),
@@ -338,6 +341,15 @@ def prezzi_case_inquinamento(rng):
                 "dec_soglia": "rifiuta" if t_soglia > Z1 else "non rifiuta",
                 "pct_lont": Numero(100 * b["lontano"], 2),
                 "pct_lont_esatto": Numero(100 * np.expm1(b["lontano"]), 2),
+                "t1": Numero(t_riduzione, 2), "dec1": _decide(t_riduzione),
+                "soglia_esatta": Numero(soglia_esatta, 6),
+                "t_soglia_esatto": Numero(t_soglia_esatto, 2),
+                "ic_st_lo": Numero(100 * DELTA_STANZE * (b["rooms"] - Z * e["rooms"]), 2),
+                "ic_st_hi": Numero(100 * DELTA_STANZE * (b["rooms"] + Z * e["rooms"]), 2),
+                "se_lont": _cifre(e["lontano"], sig_coef), "t_lont": _cifre(rows["lontano"]["t"], sig_t),
+                "dec_lont": _decide(rows["lontano"]["t"]),
+                "ic_lont_lo": Numero(100 * (b["lontano"] - Z * e["lontano"]), 2),
+                "ic_lont_hi": Numero(100 * (b["lontano"] + Z * e["lontano"]), 2),
                 "dec_white": _decide_p(p_w), "endogeno": "no", "robusti": "sì",
                 "p_white": fmt_p(p_w), "lm": Numero(lm, 4), "eff6": Numero(comb, 6),
                 "pct_crime": Numero(100 * b["crime"], 2),
@@ -497,13 +509,15 @@ def prezzi_case_inquinamento(rng):
         parametri={"n": Numero(n, 0), "c": Numero(C_RIF, 2), "var": Numero(VAR_NOX, 0),
                    "rid": Numero(RIDUZIONE_NOX, 0), "cov": Numero(cov, 6),
                    "riv": Numero(RIV_CRIME, 0), "delta": Numero(DELTA_STANZE, 0),
-                   "perc": Numero(100 * LIM, 0), "lim": Numero(LIM, 2), "gl": Numero(s.w.gl, 0)},
+                   "perc": Numero(100 * LIM, 0), "lim": Numero(LIM, 2), "gl": Numero(s.w.gl, 0),
+                   "soglia1": Numero(-RIDUZIONE_NOX / VAR_NOX, 2)},
         tabelle={"ols": tab, "white": tab_white}, risposte=truth, studente=studente,
-        quesiti={"d1a": Quesito("el"), "d1b": Quesito("pct"), "d2a": Quesito("eff"),
+        quesiti={"d1a": Quesito("el"), "d1b": Quesito("pct"), "d1c": Quesito("dec1"),
+                 "d2a": Quesito("eff"),
                  "d2b": Quesito("dec_int"), "d2c": Quesito("dec_comb"),
                  "d3a": Quesito("t_valore"), "d3b": Quesito("dec_valore"),
                  "d4a": Quesito("soglia"), "d4b": Quesito("t_soglia"), "d4c": Quesito("dec_soglia"),
-                 "d5a": Quesito("pct_lont"),
+                 "d5a": Quesito("pct_lont"), "d5b": Quesito("dec_lont"),
                  "d6a": Quesito("dec_white"), "d6b": Quesito("endogeno"), "d6c": Quesito("robusti")},
         attese=[_atteso("elasticita vicine negativa", lambda r: r["el"].valore < 0),
                 _atteso("elasticita lontane negativa", lambda r: r["eff"].valore < 0),
@@ -520,10 +534,16 @@ def prezzi_case_inquinamento(rng):
                 _atteso("errore standard della combinazione", covarianza_coerente),
                 _atteso("White come statsmodels", white_statsmodels),
                 _atteso("errori HC1 come sandwich", sandwich_hc1),
-                _atteso("soglia", soglia_coerente)],
+                _atteso("soglia", soglia_coerente),
+                _atteso("riduzione dichiarata rifiutata", lambda r: r["dec1"] == "rifiuta"),
+                _atteso("dummy significativa", lambda r: r["dec_lont"] == "rifiuta"),
+                _atteso("soglia esatta superata", lambda r: r["t_soglia_esatto"].valore > Z1),
+                _atteso("intervallo stanze sopra la soglia", lambda r: r["ic_st_lo"].valore > 100 * LIM)],
         margini=[Margin(stat=res.tvalues[5], crit=Z), Margin(stat=s.t_comb, crit=Z),
                  Margin(stat=s.t_valore, crit=Z), Margin(stat=s.t_soglia, crit=Z1),
-                 Margin(stat=s.t_soglia, crit=Z), Margin(stat=p_stampato, crit=ALFA, rel=MARGINE_P)],
+                 Margin(stat=s.t_soglia, crit=Z), Margin(stat=p_stampato, crit=ALFA, rel=MARGINE_P),
+                 Margin(stat=truth["t1"].valore, crit=Z), Margin(stat=res.tvalues[4], crit=Z),
+                 Margin(stat=truth["t_soglia_esatto"].valore, crit=Z1)],
         figure={"elasticita": figura_elasticita, "interazione": figura_interazione,
                 "valore": figura_valore, "soglia": figura_soglia, "dummy": figura_dummy,
                 "white": figura_white})
@@ -610,9 +630,14 @@ def frumento_mais(rng):
         t_b = (b - B0) / se
         lam, t_lam = riga_lam["coef"], riga_lam["t"]
         dec_lam = _decide(t_lam)
-        ecm_ok = "sì" if (non_staz == "sì" and coint == "sì" and lam < 0 and dec_lam == "rifiuta") else "no"
+        ecm_ok = "sì" if (non_staz == "sì" and coint == "sì" and -1 < lam < 0 and dec_lam == "rifiuta") else "no"
         phi = 1.0 + lam
         k = _periodi(lam, Q)
+        passi = {}
+        for j in range(1, k + 1):
+            passi[f"ass_{j}"] = Numero(100 * (-lam) * phi ** (j - 1), 2)
+            passi[f"cum_{j}"] = Numero(100 * (1 - phi ** j), 2)
+            passi[f"res_{j}"] = Numero(phi ** j, 4)
         return {"dec_f": dec_f, "dec_m": dec_m, "non_staz": non_staz, "coint": coint,
                 "fuori": Numero(fuori, 0), "staz": staz, "banda": Numero(banda, 3),
                 "rho1": Numero(acf_visto[0], 2), "modello": f"AR({ordine_ar})",
@@ -626,7 +651,7 @@ def frumento_mais(rng):
                 "phi": Numero(phi, 6), "primo": Numero(-100 * lam, 2), "k": Numero(k, 0),
                 "km": Numero(k - 1, 0), "assorbito": Numero(100 * (1 - phi ** k), 2),
                 "resto": Numero(phi ** k, 4), "resto_prima": Numero(phi ** (k - 1), 4),
-                "obiettivo": Numero(1 - Q, 2), "log": Numero(np.log(1 - Q) / np.log(phi), 2)}
+                "obiettivo": Numero(1 - Q, 2), "log": Numero(np.log(1 - Q) / np.log(phi), 2), **passi}
 
     def studente(tabelle):
         """Rebuild the answers from the printed p-values and statistic, the rounded correlogram and the printed rows."""
@@ -757,6 +782,8 @@ def frumento_mais(rng):
                 _atteso("EG come regressione ADF scritta a mano", eg_manuale),
                 _atteso("ECM allineato", ecm_ben_costruito),
                 _atteso("orizzonte iterato", ricorsione_coerente),
+                _atteso("passi come la tabella del template",
+                        lambda r: r["k"].valore == config.PASSI_TABELLA_ASSORBIMENTO),
                 _atteso("DOLS come sandwich", lambda r: _dols_coerente(s.y, s.x, ELL, LAG_HAC, dols))],
         margini=[Margin(stat=p_f, crit=ALFA, rel=1.0), Margin(stat=p_m, crit=ALFA, rel=1.0),
                  Margin(stat=s.eg, crit=config.EG_CRIT),

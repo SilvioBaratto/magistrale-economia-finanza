@@ -7,8 +7,9 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
 OUT = str(style.REPO / "obsidian/01-Econometria/assets/econ-01/fig03.png")
-for f in ("lmmono10-regular.otf", "lmsans10-regular.otf"):
-    font_manager.fontManager.addfont(str(style.LM_DIR / f))
+if style.LM_DIR is not None:
+    for f in ("lmmono10-regular.otf", "lmsans10-regular.otf"):
+        font_manager.fontManager.addfont(str(style.LM_DIR / f))
 
 fig, ax = style.figure(figsize=(style.WIDTH_IN, style.WIDTH_IN * 330 / 830))
 ax.set_xlim(0, 830)

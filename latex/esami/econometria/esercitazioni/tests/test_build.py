@@ -56,9 +56,11 @@ SOLUZIONI = """{{{{testo:{id}}}}}
 def _write_unit(root: Path, subdir: str, id_: str, modulo: int, esercizi=None, soluzioni=None):
     d = root / subdir
     d.mkdir(parents=True)
-    (d / "ex.py").write_text(EX_PY.format(id=id_, modulo=modulo))
-    (d / "esercizi.tpl.md").write_text(esercizi or ESERCIZI.format(id=id_))
-    (d / "soluzioni.tpl.md").write_text(soluzioni or SOLUZIONI.format(id=id_))
+    (d / "ex.py").write_text(EX_PY.format(id=id_, modulo=modulo), encoding="utf-8", newline="\n")
+    (d / "esercizi.tpl.md").write_text(
+        esercizi or ESERCIZI.format(id=id_), encoding="utf-8", newline="\n")
+    (d / "soluzioni.tpl.md").write_text(
+        soluzioni or SOLUZIONI.format(id=id_), encoding="utf-8", newline="\n")
 
 
 class BuildTestCase(unittest.TestCase):
@@ -89,11 +91,11 @@ class ModuleBuildTest(BuildTestCase):
         _write_unit(self.root, "moduli/05-prova", "e99_01", 5)
         status, _ = self.run_main("--modulo", "5")
         self.assertEqual(status, 0)
-        sol = (self.build / "src" / "ECON_Soluzioni_05_Prova.md").read_text()
+        sol = (self.build / "src" / "ECON_Soluzioni_05_Prova.md").read_text(encoding="utf-8")
         self.assertIn('title: "Modulo 05 — Prova"', sol)
         self.assertIn('subtitle: "Soluzioni svolte e commentate"', sol)
         self.assertTrue((self.build / "src" / "ECON_Esercizi_05_Prova.md").exists())
-        answers = json.loads((self.build / "answers" / "05.json").read_text())
+        answers = json.loads((self.build / "answers" / "05.json").read_text(encoding="utf-8"))
         self.assertEqual(list(answers["e99_01"]), ["a"])
 
     def test_appello_numbering(self):
@@ -101,7 +103,7 @@ class ModuleBuildTest(BuildTestCase):
         _write_unit(self.root, "appelli/01", "a01_01", 8)
         status, _ = self.run_main("--appello", "1")
         self.assertEqual(status, 0)
-        text = (self.build / "src" / "ECON_Soluzioni_08_Appello-simulato-1.md").read_text()
+        text = (self.build / "src" / "ECON_Soluzioni_08_Appello-simulato-1.md").read_text(encoding="utf-8")
         self.assertIn('title: "Appello simulato 1"', text)
         self.assertTrue((self.build / "answers" / "a01.json").exists())
 
@@ -119,9 +121,9 @@ class ModuleBuildTest(BuildTestCase):
         _write_unit(self.root, "moduli/05-prova", "e99_01", 5)
         src = self.build / "src"
         src.mkdir(parents=True)
-        (src / "ECON_Sol_05.md").write_text("vecchio")
-        (src / "ECON_Eserc_05.md").write_text("vecchio")
-        (src / "ECON_Esercizi_01_Altro.md").write_text("altro modulo")
+        (src / "ECON_Sol_05.md").write_text("vecchio", encoding="utf-8", newline="\n")
+        (src / "ECON_Eserc_05.md").write_text("vecchio", encoding="utf-8", newline="\n")
+        (src / "ECON_Esercizi_01_Altro.md").write_text("altro modulo", encoding="utf-8", newline="\n")
         self.assertEqual(self.run_main("--modulo", "5")[0], 0)
         self.assertEqual(sorted(p.name for p in src.iterdir()),
                          ["ECON_Esercizi_01_Altro.md", "ECON_Esercizi_05_Prova.md",
@@ -132,8 +134,8 @@ class ModuleBuildTest(BuildTestCase):
         _write_unit(self.root, "moduli/05-prova", "e99_01", 5)
         figdir = self.root / "moduli" / "05-prova" / "figure"
         figdir.mkdir()
-        (figdir / "e99_09_vecchia.pdf").write_text("x")
-        (figdir / "note.txt").write_text("x")
+        (figdir / "e99_09_vecchia.pdf").write_text("x", encoding="utf-8", newline="\n")
+        (figdir / "note.txt").write_text("x", encoding="utf-8", newline="\n")
         self.assertEqual(self.run_main("--modulo", "5")[0], 0)
         self.assertFalse((figdir / "e99_09_vecchia.pdf").exists())
         self.assertTrue((figdir / "note.txt").exists())
@@ -208,7 +210,7 @@ class BlindPackTest(BuildTestCase):
         self.assertEqual(status, 0)
         files = sorted(p.name for p in pack.rglob("*") if p.is_file())
         self.assertEqual(files, ["esercizi.md"])
-        text = (pack / "esercizi.md").read_text()
+        text = (pack / "esercizi.md").read_text(encoding="utf-8")
         self.assertIn("Calcola il rapporto t", text)
         self.assertNotIn("Risposta", text)
         self.assertNotIn("def make", text)

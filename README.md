@@ -20,8 +20,9 @@ Un PDF per insegnamento, generato dalle note Obsidian.
 | Econometria | EM0004 | [PDF](dispense/01-econometria.pdf) | 153 | [note](obsidian/01-Econometria/) |
 | Legislazione Bancaria — modulo 1 | EM2101 | [PDF](dispense/03-legislazione-bancaria-1.pdf) | 197 | [note](obsidian/03-Legislazione-Bancaria-1/) |
 | Legislazione Bancaria — modulo 2 | EM2101 | [PDF](dispense/04-legislazione-bancaria-2.pdf) | 196 | [note](obsidian/04-Legislazione-Bancaria-2/) |
+| 07-Gestione-della-Banca |  | — |  | [note](obsidian/07-Gestione-della-Banca/) |
 | Finanza Strategica | EM5005 | [PDF](dispense/11-finanza-strategica.pdf) | 182 | [note](obsidian/11-Finanza-Strategica/) |
-| 14-Economia-Rischio-Assicurazioni |  | [PDF](dispense/14-economia-rischio-assicurazioni.pdf) | 114 | [note](obsidian/14-Economia-Rischio-Assicurazioni/) |
+| Economia del Rischio e delle Assicurazioni | EM2080 | [PDF](dispense/14-economia-rischio-assicurazioni.pdf) | 114 | [note](obsidian/14-Economia-Rischio-Assicurazioni/) |
 
 ## Appunti delle lezioni
 
@@ -38,6 +39,7 @@ tutte le lezioni di un insegnamento in ordine di data.
 |---|---|---|
 | Econometria | [PDF](dispense/appunti/01-econometria.pdf) · 325 pp | [PDF](dispense/appunti-sintetici/01-econometria.pdf) · 177 pp |
 | Legislazione Bancaria — modulo 2 | [PDF](dispense/appunti/04-legislazione-bancaria-2.pdf) · 298 pp | [PDF](dispense/appunti-sintetici/04-legislazione-bancaria-2.pdf) · 161 pp |
+| 07-Gestione-della-Banca | — | — |
 | Finanza Strategica | [PDF](dispense/appunti/11-finanza-strategica.pdf) · 202 pp | [PDF](dispense/appunti-sintetici/11-finanza-strategica.pdf) · 116 pp |
 
 ### Econometria
@@ -78,6 +80,25 @@ tutte le lezioni di un insegnamento in ordine di data.
 | 10/12/2026 | Amministrazione straordinaria e liquidazione coatta delle banche | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-12-10%20Amministrazione%20straordinaria%20e%20liquidazione%20coatta%20delle%20banche.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-12-10%20Amministrazione%20straordinaria%20e%20liquidazione%20coatta%20delle%20banche.md) |
 | 15/12/2026 | Gestione delle crisi bancarie, risoluzione e fondi di garanzia | [nota](obsidian/04-Legislazione-Bancaria-2/appunti/2026-12-15%20Gestione%20delle%20crisi%20bancarie%2C%20risoluzione%20e%20fondi%20di%20garanzia.md) | [nota](obsidian/04-Legislazione-Bancaria-2/appunti-sintetici/2026-12-15%20Gestione%20delle%20crisi%20bancarie%2C%20risoluzione%20e%20fondi%20di%20garanzia.md) |
 
+### 07-Gestione-della-Banca
+
+| Data | Lezione | Appunti | Sintesi |
+|---|---|---|---|
+| 19/02/2026 | Equity e CET1, fintech, avvio della raccolta bancaria | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-02-19%20Equity%20e%20CET1%2C%20fintech%2C%20avvio%20della%20raccolta%20bancaria.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-02-19%20Equity%20e%20CET1%2C%20fintech%2C%20avvio%20della%20raccolta%20bancaria.md) |
+| 20/02/2026 | Funding mix e politiche di raccolta | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-02-20%20Funding%20mix%20e%20politiche%20di%20raccolta.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-02-20%20Funding%20mix%20e%20politiche%20di%20raccolta.md) |
+| 25/02/2026 | Tecnologia e raccolta, primo lab sul funding | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-02-25%20Tecnologia%20e%20raccolta%2C%20primo%20lab%20sul%20funding.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-02-25%20Tecnologia%20e%20raccolta%2C%20primo%20lab%20sul%20funding.md) |
+| 26/02/2026 | Retail banking: segmentazione e canali | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-02-26%20Retail%20banking%20segmentazione%20e%20canali.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-02-26%20Retail%20banking%20segmentazione%20e%20canali.md) |
+| 27/02/2026 | Retail banking: filiale, digitale e legacy systems | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-02-27%20Retail%20banking%20filiale%2C%20digitale%20e%20legacy%20systems.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-02-27%20Retail%20banking%20filiale%2C%20digitale%20e%20legacy%20systems.md) |
+| 04/03/2026 | Caso EasyBank e introduzione al corporate banking | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-03-04%20Caso%20EasyBank%20e%20introduzione%20al%20corporate%20banking.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-03-04%20Caso%20EasyBank%20e%20introduzione%20al%20corporate%20banking.md) |
+| 05/03/2026 | Corporate banking: organizzazione, profili e sfide | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-03-05%20Corporate%20banking%20organizzazione%2C%20profili%20e%20sfide.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-03-05%20Corporate%20banking%20organizzazione%2C%20profili%20e%20sfide.md) |
+| 06/03/2026 | Il private banking: modelli e scenario competitivo | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-03-06%20Il%20private%20banking%20modelli%20e%20scenario%20competitivo.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-03-06%20Il%20private%20banking%20modelli%20e%20scenario%20competitivo.md) |
+| 11/03/2026 | Bilancio delle banche e CFO di Cherry Bank | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-03-11%20Bilancio%20delle%20banche%20e%20CFO%20di%20Cherry%20Bank.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-03-11%20Bilancio%20delle%20banche%20e%20CFO%20di%20Cherry%20Bank.md) |
+| 12/03/2026 | Modelli organizzativi del private banking e Basilea | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-03-12%20Modelli%20organizzativi%20del%20private%20banking%20e%20Basilea.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-03-12%20Modelli%20organizzativi%20del%20private%20banking%20e%20Basilea.md) |
+| 13/03/2026 | Basilea 4, vigilanza prudenziale e ICAAP | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-03-13%20Basilea%204%2C%20vigilanza%20prudenziale%20e%20ICAAP.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-03-13%20Basilea%204%2C%20vigilanza%20prudenziale%20e%20ICAAP.md) |
+| 19/03/2026 | La banca da dentro: liquidità e raccolta | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-03-19%20La%20banca%20da%20dentro%20liquidit%C3%A0%20e%20raccolta.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-03-19%20La%20banca%20da%20dentro%20liquidit%C3%A0%20e%20raccolta.md) |
+| 20/03/2026 | Il risk management in banca con il Chief Risk Officer di Cherry Bank | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-03-20%20Il%20risk%20management%20in%20banca%20con%20il%20Chief%20Risk%20Officer%20di%20Cherry%20Bank.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-03-20%20Il%20risk%20management%20in%20banca%20con%20il%20Chief%20Risk%20Officer%20di%20Cherry%20Bank.md) |
+| 23/03/2026 | ICAAP e SREP, governance e controlli interni | [nota](obsidian/07-Gestione-della-Banca/appunti/2026-03-23%20ICAAP%20e%20SREP%2C%20governance%20e%20controlli%20interni.md) | [nota](obsidian/07-Gestione-della-Banca/appunti-sintetici/2026-03-23%20ICAAP%20e%20SREP%2C%20governance%20e%20controlli%20interni.md) |
+
 ### Finanza Strategica
 
 | Data | Lezione | Appunti | Sintesi |
@@ -102,7 +123,7 @@ segna le formule che le slide non scrivono. Appunti di studio, non materiale dei
 
 | Formulario | PDF | Pagine | Sorgente |
 |---|---|---|---|
-| Econometria — formulario | [PDF](Formulari/Formulario_Econometria.pdf) | 40 | [sorgente](Formulari/Formulario_Econometria.md) |
+| Econometria — formulario | [PDF](Formulari/Formulario_Econometria.pdf) | 44 | [sorgente](Formulari/Formulario_Econometria.md) |
 | Economia del Rischio e delle Assicurazioni — formulario | [PDF](Formulari/Formulario_Economia-Rischio-Assicurazioni.pdf) | 37 | [sorgente](Formulari/Formulario_Economia-Rischio-Assicurazioni.md) |
 | Finanza Strategica — formulario | [PDF](Formulari/Formulario_Finanza-Strategica.pdf) | 24 | [sorgente](Formulari/Formulario_Finanza-Strategica.md) |
 
@@ -121,9 +142,9 @@ una figura per ogni passaggio inferenziale.
 | 16/01/2024 | [PDF](esami/econometria/ECON_Sol_2024-01-16.pdf) | 14 | [sorgente](latex/esami/econometria/src/ECON_Sol_2024-01-16.md) |
 | 13/06/2024 | [PDF](esami/econometria/ECON_Sol_2024-06-13.pdf) | 17 | [sorgente](latex/esami/econometria/src/ECON_Sol_2024-06-13.md) |
 | 21/01/2025 | [PDF](esami/econometria/ECON_Sol_2025-01-21.pdf) | 16 | [sorgente](latex/esami/econometria/src/ECON_Sol_2025-01-21.md) |
-| 23/01/2026 | [PDF](esami/econometria/ECON_Sol_2026-01-23.pdf) | 17 | [sorgente](latex/esami/econometria/src/ECON_Sol_2026-01-23.md) |
-| 17/09/2026 | [PDF](esami/econometria/ECON_Sol_2026-09-17.pdf) | 15 | [sorgente](latex/esami/econometria/src/ECON_Sol_2026-09-17.md) |
-| **Tutti gli appelli** | [PDF](esami/econometria/ECON_Soluzioni_Raccolta.pdf) | 161 | |
+| 23/01/2026 | [PDF](esami/econometria/ECON_Sol_2026-01-23.pdf) | 18 | [sorgente](latex/esami/econometria/src/ECON_Sol_2026-01-23.md) |
+| 17/09/2026 | [PDF](esami/econometria/ECON_Sol_2026-09-17.pdf) | 17 | [sorgente](latex/esami/econometria/src/ECON_Sol_2026-09-17.md) |
+| **Tutti gli appelli** | [PDF](esami/econometria/ECON_Soluzioni_Raccolta.pdf) | 163 | |
 
 ## Esercitazioni — Econometria
 
@@ -135,18 +156,18 @@ Esercizi sintetici costruiti a fini di studio: non sono materiale del docente.
 
 | Parte | Esercizi | Soluzioni | Sorgenti |
 |---|---|---|---|
-| 00 — Fondamenta di probabilità e statistica | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_00_Fondamenta-probabilita-statistica.pdf) · 16 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_00_Fondamenta-probabilita-statistica.pdf) · 33 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/00-fondamenta-probabilita-statistica/) |
+| 00 — Fondamenta di probabilità e statistica | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_00_Fondamenta-probabilita-statistica.pdf) · 16 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_00_Fondamenta-probabilita-statistica.pdf) · 34 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/00-fondamenta-probabilita-statistica/) |
 | 01 — Introduzione e causalità | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_01_Introduzione-causalita.pdf) · 12 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_01_Introduzione-causalita.pdf) · 21 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/01-introduzione-causalita/) |
-| 02 — Regressione semplice | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_02_Regressione-semplice.pdf) · 16 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_02_Regressione-semplice.pdf) · 32 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/02-regressione-semplice/) |
-| 03 — Regressione multipla | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_03_Regressione-multipla.pdf) · 20 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_03_Regressione-multipla.pdf) · 37 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/03-regressione-multipla/) |
-| 04 — Test F e restrizioni multiple | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_04_Test-f-restrizioni.pdf) · 16 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_04_Test-f-restrizioni.pdf) · 36 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/04-test-f-restrizioni/) |
-| 05 — Eteroschedasticità | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_05_Eteroschedasticita.pdf) · 18 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_05_Eteroschedasticita.pdf) · 28 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/05-eteroschedasticita/) |
-| 06 — Modelli dinamici | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_06_Modelli-dinamici.pdf) · 22 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_06_Modelli-dinamici.pdf) · 40 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/06-modelli-dinamici/) |
-| 07 — Cointegrazione e correzione dell'errore | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_07_Cointegrazione.pdf) · 22 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_07_Cointegrazione.pdf) · 43 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/07-cointegrazione/) |
-| 08 — Appello simulato 1 | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_08_Appello-simulato-1.pdf) · 8 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_08_Appello-simulato-1.pdf) · 21 pp | [sorgenti](latex/esami/econometria/esercitazioni/appelli/01/) |
-| 09 — Appello simulato 2 | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_09_Appello-simulato-2.pdf) · 8 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_09_Appello-simulato-2.pdf) · 20 pp | [sorgenti](latex/esami/econometria/esercitazioni/appelli/02/) |
+| 02 — Regressione semplice | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_02_Regressione-semplice.pdf) · 17 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_02_Regressione-semplice.pdf) · 36 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/02-regressione-semplice/) |
+| 03 — Regressione multipla | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_03_Regressione-multipla.pdf) · 22 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_03_Regressione-multipla.pdf) · 42 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/03-regressione-multipla/) |
+| 04 — Test F e restrizioni multiple | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_04_Test-f-restrizioni.pdf) · 18 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_04_Test-f-restrizioni.pdf) · 42 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/04-test-f-restrizioni/) |
+| 05 — Eteroschedasticità | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_05_Eteroschedasticita.pdf) · 20 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_05_Eteroschedasticita.pdf) · 33 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/05-eteroschedasticita/) |
+| 06 — Modelli dinamici | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_06_Modelli-dinamici.pdf) · 22 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_06_Modelli-dinamici.pdf) · 44 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/06-modelli-dinamici/) |
+| 07 — Cointegrazione e correzione dell'errore | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_07_Cointegrazione.pdf) · 22 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_07_Cointegrazione.pdf) · 45 pp | [sorgenti](latex/esami/econometria/esercitazioni/moduli/07-cointegrazione/) |
+| 08 — Appello simulato 1 | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_08_Appello-simulato-1.pdf) · 8 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_08_Appello-simulato-1.pdf) · 23 pp | [sorgenti](latex/esami/econometria/esercitazioni/appelli/01/) |
+| 09 — Appello simulato 2 | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_09_Appello-simulato-2.pdf) · 8 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_09_Appello-simulato-2.pdf) · 21 pp | [sorgenti](latex/esami/econometria/esercitazioni/appelli/02/) |
 | 10 — Appello simulato 3 | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_10_Appello-simulato-3.pdf) · 10 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_10_Appello-simulato-3.pdf) · 22 pp | [sorgenti](latex/esami/econometria/esercitazioni/appelli/03/) |
-| 11 — Appello simulato 4 | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_11_Appello-simulato-4.pdf) · 7 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_11_Appello-simulato-4.pdf) · 19 pp | [sorgenti](latex/esami/econometria/esercitazioni/appelli/04/) |
+| 11 — Appello simulato 4 | [PDF](esami/econometria/esercitazioni/ECON_Esercizi_11_Appello-simulato-4.pdf) · 7 pp | [PDF](esami/econometria/esercitazioni/ECON_Soluzioni_11_Appello-simulato-4.pdf) · 21 pp | [sorgenti](latex/esami/econometria/esercitazioni/appelli/04/) |
 
 ## Tracce d'orale — Legislazione Bancaria
 
@@ -230,6 +251,9 @@ statistica), organizzate per materia e argomento.
 ├── Formulari/             formulari per corso (sorgente .md e PDF)
 ├── obsidian/              note Obsidian, una cartella per insegnamento (+ immagini in assets/);
 │                          appunti*/ = le note delle lezioni nelle due versioni
+├── .studio/               configurazione letta dagli script: repo.toml (autore, ateneo, anno)
+│                          e corsi/<insegnamento>.toml (nome, codice, docente)
+├── plugin/studio/lib/     studiolib, la libreria che legge la configurazione (solo i moduli)
 └── latex/                 l'unica soluzione LaTeX: template, filtri, script, figure
     ├── build.py           dispense  (obsidian/ -> dispense/)
     ├── build_esami.py     esami     (latex/esami/<corso>/ -> esami/<corso>/)
@@ -252,6 +276,11 @@ anche direttamente su GitHub.
 | pandoc | 3.8 |
 | TeX Live (XeLaTeX + latexmk) | 2025, con Latin Modern |
 | Python | 3.12 con numpy, scipy, matplotlib, pandas, statsmodels |
+
+Gli script di `latex/` leggono autore, ateneo, anno accademico e codici degli
+insegnamenti da `.studio/`, tramite la libreria `plugin/studio/lib/studiolib/`:
+entrambi stanno in questo repository e usano solo la libreria standard di
+Python, che legge il TOML dalla versione 3.11. Non serve altra configurazione.
 
 ```bash
 cd latex

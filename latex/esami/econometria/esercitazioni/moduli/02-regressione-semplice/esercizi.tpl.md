@@ -102,12 +102,12 @@
 >
 > $$\log(\text{prezzo}) = \alpha + \beta\,\text{eta} + \epsilon ,$$
 >
-> dove `eta` è l'età dell'auto in anni. Le variazioni percentuali si calcolano con l'approssimazione $\Delta\%\,y\approx 100\,\Delta\log(y)$. Le stime OLS sono le seguenti.
+> dove `eta` è l'età dell'auto in anni. Salvo diversa indicazione le variazioni percentuali si calcolano con l'approssimazione $\Delta\%\,y\approx 100\,\Delta\log(y)$. Le stime OLS sono le seguenti.
 >
 > {{e02_07.tab.ols}}
 
 > [!question] Testo della domanda
-> **Domanda 7 *(3 punti)*.** Si usi il quantile $1{,}96$. **(a)** Qual è l'estremo inferiore dell'intervallo di confidenza al 95\% per $\beta$? **(b)** E l'estremo superiore? **(c)** Si trasformi l'intervallo in una variazione percentuale del prezzo per ${{e02_07.dx|m}}$ anni di età in più: qual è l'estremo inferiore, cioè il valore più basso (il più negativo) della variazione? **(d)** E l'estremo superiore, cioè il valore più alto? **(e)** Un rivenditore sostiene che ${{e02_07.dx|m}}$ anni di età in più fanno perdere in media il ${{e02_07.claim|m}}\%$ del prezzo. L'affermazione è compatibile con i dati, cioè il valore $-{{e02_07.claim|m}}\%$ cade nell'intervallo di (c)-(d)? Si risponda sì o no.
+> **Domanda 7 *(3 punti)*.** Si usi il quantile $1{,}96$. **(a)** Qual è l'estremo inferiore dell'intervallo di confidenza al 95\% per $\beta$? **(b)** E l'estremo superiore? **(c)** Si trasformi l'intervallo in una variazione percentuale del prezzo per ${{e02_07.dx|m}}$ anni di età in più: qual è l'estremo inferiore, cioè il valore più basso (il più negativo) della variazione? **(d)** E l'estremo superiore, cioè il valore più alto? **(e)** Un rivenditore sostiene che ${{e02_07.dx|m}}$ anni di età in più fanno perdere in media il ${{e02_07.claim|m}}\%$ del prezzo. L'affermazione è compatibile con i dati, cioè il valore $-{{e02_07.claim|m}}\%$ cade nell'intervallo di (c)-(d)? Si risponda sì o no. **(f)** Si ripeta la trasformazione di (c)-(d) con la variazione percentuale esatta, $100\,[\exp(\Delta x\,\beta)-1]$: qual è l'estremo inferiore? **(g)** E l'estremo superiore? **(h)** Con la variazione esatta, il valore $-{{e02_07.claim|m}}\%$ cade ancora nell'intervallo? Si risponda sì o no.
 <!-- /ex -->
 
 <!-- ex e02_08 -->
@@ -212,4 +212,30 @@
 > <!-- (d) E l'estremo superiore? -->
 > <!-- (e) Al livello del 5\%, la differenza fra i due prezzi marginali è significativa, cioè si rifiuta $H_0:\beta_N=\beta_S$ contro $H_1:\beta_N\neq\beta_S$? Si risponda sì o no. -->
 > <!-- (f) La risposta di (a) basta a decidere su (e)? Si spieghi. -->
+<!-- /ex -->
+
+<!-- ex e02_13 -->
+# Esercizio 13 — Alberghi e stelle: la variazione percentuale esatta *(livello appello)*
+
+> [!abstract] Dati
+> Su $n = {{e02_13.n|m}}$ alberghi di una regione si è stimato il modello
+>
+> $$\log(\text{prezzo}) = \alpha + \beta\,\text{stelle} + \epsilon ,$$
+>
+> dove `prezzo` è il prezzo medio di una camera doppia per notte, in euro, e `stelle` è la categoria dell'albergo, da 1 a 5 stelle. Le stime OLS sono le seguenti.
+>
+> {{e02_13.tab.ols}}
+>
+> Salvo diversa indicazione, i test sono al livello del 5\%.
+
+> [!question] Testo della domanda
+> **Domanda 13 *(4 punti)*.** Si calcoli la variazione percentuale esatta del prezzo atteso per una e per due stelle in più. Un'associazione di albergatori sostiene che una stella in più faccia salire il prezzo atteso di almeno il ${{e02_13.s|m}}\%$: usando la variazione percentuale esatta, si definisca un opportuno sistema di ipotesi e si dica se l'affermazione è sostenuta dai dati. Con l'approssimazione $100\,\beta$ si arriverebbe alla stessa conclusione? Si motivi la risposta.
+>
+> <!-- (a) Di quanto varia in percentuale, con la formula esatta, il prezzo atteso per una stella in più? -->
+> <!-- (b) E per due stelle in più? -->
+> <!-- (c) Quale soglia su $\beta$ corrisponde, con la formula esatta, a un aumento del {{e02_13.s}}% del prezzo atteso per una stella in più? -->
+> <!-- (d) Quanto vale il rapporto $t$ costruito su questa soglia? -->
+> <!-- (e) Al livello del 5%, con la formula esatta, si decida se rifiutare o non rifiutare l'ipotesi nulla. -->
+> <!-- (f) Con l'approssimazione $100\,\beta$, quanto vale il rapporto $t$ costruito sulla soglia corrispondente? -->
+> <!-- (g) Con l'approssimazione, al livello del 5% si decida se rifiutare o non rifiutare l'ipotesi nulla corrispondente. -->
 <!-- /ex -->

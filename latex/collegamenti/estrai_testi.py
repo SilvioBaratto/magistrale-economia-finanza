@@ -175,7 +175,9 @@ def cost_article(md: str, art: str) -> dict | None:
 
 
 def _pdftotext(pdf: Path, *args: str) -> str:
-    done = subprocess.run(["pdftotext", *args, str(pdf), "-"], capture_output=True, text=True, check=True)
+    # Fixed encoding and line ends: the default of the tool and of text mode both depend on the system.
+    done = subprocess.run(["pdftotext", "-enc", "UTF-8", "-eol", "unix", *args, str(pdf), "-"],
+                          capture_output=True, encoding="utf-8", errors="replace", check=True)
     return done.stdout
 
 
@@ -239,7 +241,8 @@ def main() -> int:
         else:
             missing.append(nid)
     args.out.write_text("# Text of the hub articles, extracted by estrai_testi.py. Not to be edited by hand.\n"
-                        + yaml.safe_dump(texts, allow_unicode=True, sort_keys=False, width=120), encoding="utf-8")
+                        + yaml.safe_dump(texts, allow_unicode=True, sort_keys=False, width=120),
+                        encoding="utf-8", newline="\n")
     print(f"{len(texts)} articoli estratti; senza testo: {', '.join(missing) or 'nessuno'}")
     return 0
 

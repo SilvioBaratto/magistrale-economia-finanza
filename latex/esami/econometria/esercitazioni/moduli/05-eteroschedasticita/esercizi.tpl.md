@@ -26,10 +26,10 @@
 >
 > {{e05_02.tab.aus}}
 >
-> Sotto $H_0:\delta_1=\delta_2=\delta_3=0$ (omoschedasticità) la statistica $LM=nR^2$, con $R^2$ della regressione ausiliaria, ha distribuzione approssimata $\chi^2_k$, con $k={{e05_02.k}}$ regressori. Il valore critico della $\chi^2_{k}$ al livello del 5\% è ${{e05_02.crit|m}}$.
+> Sotto $H_0:\delta_1=\delta_2=\delta_3=0$ la varianza degli errori non dipende linearmente dai regressori: non c'è eteroschedasticità di questa forma (il programma la chiama «omoschedasticità»). Sotto $H_0$ la statistica $LM=nR^2$, con $R^2$ della regressione ausiliaria, ha distribuzione approssimata $\chi^2_k$, con $k={{e05_02.k}}$ regressori. Il valore critico della $\chi^2_{k}$ al livello del 5\% è ${{e05_02.crit|m}}$.
 
 > [!question] Testo della domanda
-> **Domanda 2 *(3 punti)*.** **(a)** Quanto vale la statistica $LM=nR^2$? **(b)** Al livello del 5\%, si decida se rifiutare o non rifiutare $H_0:\delta_1=\delta_2=\delta_3=0$ contro $H_1$: almeno un $\delta_j\neq 0$. **(c)** Alla luce del risultato, conviene calcolare i test $t$ del modello con errori standard robusti? Si motivi la risposta.
+> **Domanda 2 *(3 punti)*.** **(a)** Quanto vale la statistica $LM=nR^2$? **(b)** Al livello del 5\%, si decida se rifiutare o non rifiutare $H_0:\delta_1=\delta_2=\delta_3=0$ contro $H_1$: almeno un $\delta_j\neq 0$. **(c)** Per i test $t$ del modello si devono usare gli errori standard robusti? Che cosa aggiunge il risultato del test? Si motivi la risposta.
 <!-- /ex -->
 
 <!-- ex e05_03 -->
@@ -51,7 +51,7 @@
 > {{e05_03.tab.rob}}
 
 > [!question] Testo della domanda
-> **Domanda 3 *(3 punti)*.** Si consideri il coefficiente $\beta_2$ di `giardino`. **(a)** Quanto vale il rapporto fra l'errore standard robusto e quello usuale? **(b)** Al livello del 5\%, con gli errori standard usuali, si decida se rifiutare o non rifiutare $H_0:\beta_2=0$ contro $H_1:\beta_2\neq 0$. **(c)** Al livello del 5\%, con gli errori standard robusti, si decida se rifiutare o non rifiutare $H_0:\beta_2=0$ contro $H_1:\beta_2\neq 0$. **(d)** I coefficienti stimati cambiano passando dagli errori standard usuali a quelli robusti? Si motivi la risposta.
+> **Domanda 3 *(3 punti)*.** Si consideri il coefficiente $\beta_2$ di `giardino`. **(a)** Quanto vale il rapporto fra l'errore standard robusto e quello usuale? **(b)** Al livello del 5\%, con gli errori standard usuali, si decida se rifiutare o non rifiutare $H_0:\beta_2=0$ contro $H_1:\beta_2\neq 0$. **(c)** Al livello del 5\%, con gli errori standard robusti, si decida se rifiutare o non rifiutare $H_0:\beta_2=0$ contro $H_1:\beta_2\neq 0$. **(d)** I coefficienti stimati cambiano passando dagli errori standard usuali a quelli robusti? Si motivi la risposta. **(e)** Se si eseguisse il test di Breusch-Pagan dopo aver stimato il modello con gli errori standard robusti, il risultato cambierebbe rispetto a quello ottenuto con gli errori standard usuali? Si risponda sì o no.
 <!-- /ex -->
 
 <!-- ex e05_04 -->
@@ -73,7 +73,7 @@
 ![Residui contro valori predetti.]({{e05_04.fig.residui}}){width=85%}
 
 > [!question] Testo della domanda
-> **Domanda 4 *(3 punti)*.** **(a)** La dispersione dei residui aumenta al crescere dei valori predetti? Si motivi la risposta. **(b)** Al livello del 5\%, si decida se rifiutare o non rifiutare $H_0:b=0$ contro $H_1:b\neq 0$. **(c)** Si interpreti il valore stimato di $\hat\epsilon^2$ come varianza dei residui: qual è la deviazione standard stimata dei residui per un valore predetto $\hat y={{e05_04.y0}}$? **(d)** Alla luce del risultato, conviene calcolare i test $t$ del modello con errori standard robusti? Si motivi la risposta.
+> **Domanda 4 *(3 punti)*.** **(a)** La dispersione dei residui aumenta al crescere dei valori predetti? Si motivi la risposta. **(b)** Al livello del 5\%, si decida se rifiutare o non rifiutare $H_0:b=0$ contro $H_1:b\neq 0$. **(c)** Si interpreti il valore stimato di $\hat\epsilon^2$ come varianza dei residui: qual è la deviazione standard stimata dei residui per un valore predetto $\hat y={{e05_04.y0}}$? **(d)** Per i test $t$ del modello si devono usare gli errori standard robusti? Che cosa aggiunge il test su $b$? Si motivi la risposta.
 <!-- /ex -->
 
 <!-- ex e05_05 -->
@@ -84,14 +84,14 @@
 >
 > $$\text{salario}=\alpha+\beta_1\,\text{istr}+\beta_2\,\text{esper}+\beta_3\,\text{ore}+\beta_4\,\text{anz}+\epsilon ,$$
 >
-> dove `salario` è il salario orario, `istr` ed `esper` sono gli anni di istruzione e di esperienza, `ore` le ore lavorate a settimana e `anz` l'anzianità aziendale in anni. Per verificare l'omoschedasticità si sono eseguiti due test sui residui, entrambi con ipotesi nulla l'omoschedasticità e alternativa l'eteroschedasticità. Il test di Breusch-Pagan usa come regressori ausiliari i regressori del modello; il test di White usa anche i loro quadrati e i loro prodotti.
+> dove `salario` è il salario orario, `istr` ed `esper` sono gli anni di istruzione e di esperienza, `ore` le ore lavorate a settimana e `anz` l'anzianità aziendale in anni. Si sono eseguiti due test di eteroschedasticità sui residui; nell'output del programma l'ipotesi nulla è scritta «eteroschedasticità non presente». Il test di Breusch-Pagan usa come regressori ausiliari i regressori del modello; il test di White usa anche i loro quadrati e i loro prodotti.
 >
 > {{e05_05.tab.bp}}
 >
 > {{e05_05.tab.white}}
 
 > [!question] Testo della domanda
-> **Domanda 5 *(3 punti)*.** Al livello del 5\%: **(a)** si decida se rifiutare o non rifiutare l'ipotesi nulla di omoschedasticità con il test di Breusch-Pagan; **(b)** si decida lo stesso con il test di White; **(c)** il fatto che il test di White non rifiuti permette di concludere che il modello è omoschedastico? Si motivi la risposta. **(d)** Alla luce dei due test, conviene usare errori standard robusti? Si motivi la risposta.
+> **Domanda 5 *(3 punti)*.** Al livello del 5\%: **(a)** si decida se rifiutare o non rifiutare l'ipotesi nulla del test di Breusch-Pagan; **(b)** si decida lo stesso con il test di White; **(c)** il fatto che il test di White non rifiuti permette di concludere che il modello è omoschedastico? Si motivi la risposta. **(d)** Alla luce dei due test, si può concludere che nel modello c'è eteroschedasticità? Si motivi la risposta. **(e)** I due test servono a decidere se usare gli errori standard robusti? Si risponda sì o no e si dica a che cosa servono.
 <!-- /ex -->
 
 <!-- ex e05_06 -->
@@ -155,7 +155,7 @@
 > [!question] Testo della domanda
 > **Domanda 8 *(4 punti)*.** Si commentino criticamente il grafico dei residui e il risultato del test di Breusch-Pagan: possiamo escludere la necessità di errori standard robusti? Si motivi la risposta. Con gli errori standard robusti, la variabile `formazione` risulta significativa? Si definisca un opportuno sistema di ipotesi.
 > <!-- (a) Il grafico dei residui contro i valori predetti è coerente con l'ipotesi di omoschedasticità? Si risponda sì o no. -->
-> <!-- (b) Al livello del 5%, si decida se rifiutare o non rifiutare l'ipotesi nulla di omoschedasticità con il test di Breusch-Pagan. -->
+> <!-- (b) Al livello del 5%, si decida se rifiutare o non rifiutare l'ipotesi nulla del test di Breusch-Pagan. -->
 > <!-- (c) Dal grafico si può escludere la necessità di errori standard robusti? Si risponda sì o no. -->
 > <!-- (d) Quanto vale il rapporto $t$ robusto del coefficiente $\beta_2$ di formazione? -->
 > <!-- (e) Al livello del 5%, con gli errori standard robusti, si decida se rifiutare o non rifiutare $H_0:\beta_2=0$ contro $H_1:\beta_2\neq 0$. -->
@@ -184,8 +184,8 @@
 > Salvo diversa indicazione i test sono al livello del 5\%.
 
 > [!question] Testo della domanda
-> **Domanda 9 *(4 punti)*.** Si definisca un opportuno sistema di ipotesi per verificare se `formazione` e `ricerca` siano congiuntamente rilevanti per la produttività e si dica, alla luce del test di White, a quale dei due test $F$ dare credito, motivandone la risposta.
-> <!-- (a) Al livello del 5%, si decida se rifiutare o non rifiutare l'ipotesi nulla di omoschedasticità con il test di White. -->
+> **Domanda 9 *(4 punti)*.** Si definisca un opportuno sistema di ipotesi per verificare se `formazione` e `ricerca` siano congiuntamente rilevanti per la produttività e si dica a quale dei due test $F$ dare credito e che cosa aggiunge il test di White, motivandone la risposta.
+> <!-- (a) Al livello del 5%, si decida se rifiutare o non rifiutare l'ipotesi nulla del test di White. -->
 > <!-- (b) Al livello del 5%, si decida se rifiutare o non rifiutare $H_0:\beta_2=\beta_3=0$ con la statistica $F$ usuale. -->
 > <!-- (c) Al livello del 5%, si decida se rifiutare o non rifiutare $H_0:\beta_2=\beta_3=0$ con la statistica $F$ robusta. -->
 > <!-- (d) La conclusione sul vincolo congiunto cambia usando gli errori standard robusti? Si risponda sì o no. -->
@@ -217,4 +217,37 @@
 > <!-- (b) Al livello del 5%, si decida lo stesso con il test di Breusch-Pagan. -->
 > <!-- (c) Dal rifiuto dei due test si può concludere che $E[\epsilon\mid X]\neq 0$? Si risponda sì o no. -->
 > <!-- (d) Gli errori standard robusti rimediano a un'eventuale distorsione dello stimatore OLS? Si risponda sì o no. -->
+<!-- /ex -->
+
+<!-- ex e05_11 -->
+# Esercizio 11 — Viaggi, reddito e figli: la regressione dei residui al quadrato *(livello appello)*
+
+> [!abstract] Dati
+> Su $n={{e05_11.n}}$ famiglie si è stimato il modello
+>
+> $$\text{viaggi}=\alpha+\beta_1\,\log(\text{red})+\beta_2\,\text{eta}+\beta_3\,\text{figli}+\beta_4\,\text{citta}+\beta_5\,\bigl(\text{figli}\times\log(\text{red})\bigr)+\epsilon ,$$
+>
+> dove `viaggi` è la spesa annua per viaggi in centinaia di euro, `red` il reddito annuo in migliaia di euro (nella tabella `l_red` è il suo logaritmo), `eta` l'età del capofamiglia, `figli` vale 1 se in famiglia ci sono figli minorenni e 0 altrimenti, `citta` vale 1 se la famiglia vive in un capoluogo e 0 altrimenti, e `figli_lred` è il prodotto `figli`$\times$`l_red`. Le stime OLS, con errori standard robusti all'eteroschedasticità (variante HC1), sono le seguenti.
+>
+> {{e05_11.tab.ols}}
+>
+> Si consideri la regressione
+>
+> $$\hat\epsilon_i^2=a+b_1\,\log(\text{red}_i)+b_2\,\text{eta}_i+b_3\,\text{figli}_i+b_4\,\text{citta}_i+b_5\,\bigl(\text{figli}_i\times\log(\text{red}_i)\bigr)+u_i ,$$
+>
+> dove la variabile dipendente `e_sq` contiene i quadrati dei residui del modello precedente, il cui output è riportato di seguito.
+>
+> {{e05_11.tab.aus}}
+>
+> Salvo diversa indicazione i test sono al livello del 5\%.
+
+> [!question] Testo della domanda
+> **Domanda 11 *(4 punti)*.** Si dica se questo output è coerente con l'ipotesi di omoschedasticità oppure no, motivando la risposta. Il modello è stato stimato con errori standard robusti: con gli errori standard usuali la regressione dei residui al quadrato sarebbe cambiata? Se gli errori standard robusti si usano comunque, a che cosa serve questa analisi, e si potrebbe rinunciare a quegli errori standard se l'output fosse coerente con l'omoschedasticità? Si motivi la risposta.
+> <!-- (a) Quanti coefficienti della regressione dei residui al quadrato, costante esclusa, risultano significativamente diversi da zero al livello del 5%? -->
+> <!-- (b) Quanto vale il rapporto $t$ di quel coefficiente? -->
+> <!-- (c) Al livello del 5%, per quel coefficiente si decida se rifiutare o non rifiutare l'ipotesi che sia nullo, contro l'alternativa bilaterale. -->
+> <!-- (d) Con i dati forniti si può calcolare il test congiunto dell'ipotesi che i cinque coefficienti siano tutti nulli (statistica $LM$ o $F$)? Si risponda sì o no. -->
+> <!-- (e) L'output è coerente con l'omoschedasticità? Si risponda sì o no. -->
+> <!-- (f) Con gli errori standard usuali i residui del modello, e quindi la regressione dei residui al quadrato, cambierebbero? Si risponda sì o no. -->
+> <!-- (g) Se nessun coefficiente risultasse significativo, si potrebbe rinunciare agli errori standard robusti? Si risponda sì o no. -->
 <!-- /ex -->

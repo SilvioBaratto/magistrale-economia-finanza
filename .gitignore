@@ -6,6 +6,12 @@ latex/tex/
 __pycache__/
 *.pyc
 .DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.~lock.*#
+._*
+*.sync-conflict-*
 
 # Obsidian's per-user window state
 obsidian/.obsidian/workspace*.json

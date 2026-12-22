@@ -7,8 +7,9 @@ from matplotlib.patches import Rectangle
 
 OUT = str(style.REPO / "obsidian/01-Econometria/assets/econ-03/fig02.png")
 
-for n in ("lmmono10-regular", "lmsans10-regular"):
-    font_manager.fontManager.addfont(f"{style.LM_DIR}/{n}.otf")
+if style.LM_DIR is not None:
+    for n in ("lmmono10-regular", "lmsans10-regular"):
+        font_manager.fontManager.addfont(str(style.LM_DIR / f"{n}.otf"))
 
 # Layout in the original's pixel space (1650 x 690), y pointing down.
 fig, ax = style.figure(height_ratio=690 / 1650, constrained_layout=False)

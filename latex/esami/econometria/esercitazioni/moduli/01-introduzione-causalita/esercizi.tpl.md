@@ -77,7 +77,7 @@
 > {{e01_04.tab.grande}}
 
 > [!question] Testo della domanda
-> **Domanda 4 *(3 punti)*.** **(a)** In percentuale della media della spesa vera, di quanto differisce la media della spesa riportata (media riportata meno media vera)? **(b)** Quanto vale il rapporto fra la pendenza del Modello R e quella del Modello V, cioè la prima divisa per la seconda? **(c)** Quanto vale il rapporto fra la pendenza del Modello G e $\beta$, cioè la prima divisa per il secondo? **(d)** Nel Modello G, al livello del 5\% (valore critico 1,96), si decida se rifiutare o non rifiutare $H_0:\beta_1=\beta$ contro $H_1:\beta_1\neq\beta$, con $t=(\hat\beta_1-\beta)/\widehat{\text{se}}(\hat\beta_1)$. **(e)** Alla luce dei punti precedenti, un campione più grande basta a eliminare la distorsione dovuta all'errore di misura? Si risponda sì o no. **(f)** Quali potrebbero essere le conseguenze dell'uso di `spesa_rip` al posto della spesa vera? Si motivi la risposta.
+> **Domanda 4 *(3 punti)*.** **(a)** In percentuale della media della spesa vera, di quanto differisce la media della spesa riportata (media riportata meno media vera)? **(b)** Quanto vale il rapporto fra la pendenza del Modello R e quella del Modello V, cioè la prima divisa per la seconda? **(c)** Quanto vale il rapporto fra la pendenza del Modello G e $\beta$, cioè la prima divisa per il secondo? **(d)** Nel Modello G, al livello del 5\% (valore critico 1,96), si decida se rifiutare o non rifiutare $H_0:\beta_1=\beta$ contro $H_1:\beta_1\neq\beta$, con $t=(\hat\beta_1-\beta)/\widehat{\text{se}}(\hat\beta_1)$. **(e)** Alla luce dei punti precedenti, un campione più grande basta a eliminare la distorsione dovuta all'errore di misura? Si risponda sì o no. **(f)** Quali potrebbero essere le conseguenze dell'uso di `spesa_rip` al posto della spesa vera? Si motivi la risposta. **(g)** Se invece fosse la spesa mensile `y` a essere riportata con un errore in media nullo e indipendente da tutto il resto, con la spesa settimanale misurata senza errore, la pendenza stimata sarebbe distorta? Si risponda sì o no.
 >
 > <!-- (f) Con `spesa_rip` la pendenza stimata tende a essere più piccola, in valore assoluto, di quella che si avrebbe con la spesa vera (attenuazione verso zero)? Si risponda sì o no. -->
 <!-- /ex -->
@@ -131,11 +131,11 @@
 > [!question] Testo della domanda
 > **Domanda 6 *(4 punti)*.** Possiamo affermare che il CAPM sia vero per questo fondo? Si definisca un opportuno sistema di ipotesi e si motivi la risposta. Possiamo dire che il fondo sia più rischioso del mercato? Si motivi la risposta. Si stimi infine il rischio idiosincratico del fondo e si dica di quanto varia in media il suo extra-rendimento se quello del mercato aumenta di ${{e01_06.dm}}$ punti percentuali.
 >
-> <!-- In tutti i test si usi il livello del 5\% e il valore critico 1,96. -->
+> <!-- In tutti i test si usi il livello del 5\%, con valore critico 1,96 per i test bilaterali e 1,645 per quelli unilaterali. -->
 > <!-- (a) I dati sono una serie storica? Si risponda sì o no. -->
 > <!-- (b) Si decida se rifiutare o non rifiutare $H_0:\alpha=0$ contro $H_1:\alpha\neq 0$. -->
 > <!-- (c) Il risultato del punto (b) dimostra che il CAPM è vero? Si risponda sì o no. -->
-> <!-- (d) Si decida se rifiutare o non rifiutare $H_0:\beta=1$ contro $H_1:\beta\neq 1$, con $t=(\hat\beta-1)/\widehat{\text{se}}(\hat\beta)$. -->
+> <!-- (d) «Più rischioso» vuol dire $\beta>1$: si decida se rifiutare o non rifiutare $H_0:\beta\le 1$ contro $H_1:\beta>1$, con $t=(\hat\beta-1)/\widehat{\text{se}}(\hat\beta)$ e valore critico $1{,}645$. -->
 > <!-- (e) Di quanti punti percentuali varia in media l'extra-rendimento del fondo se quello del mercato aumenta di ${{e01_06.dm}}$ punti percentuali? -->
 > <!-- (f) Quanto vale la stima $\hat\sigma$ del rischio idiosincratico? -->
 <!-- /ex -->

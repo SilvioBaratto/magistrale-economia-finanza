@@ -20,6 +20,11 @@ TITOLO = "Modelli dinamici"
 Z = 1.96
 Z_UNILATERALE = 1.645
 
+ALFA = 0.05
+
+# A p-value within half of ALFA from ALFA would let the printed rounding decide.
+MARGINE_P = 0.5
+
 # One source for the Dickey-Fuller critical values, shared with the other modules and appelli.
 DF_C, DF_CT = config.ADF_CRIT_COSTANTE, config.ADF_CRIT_TREND
 
@@ -162,6 +167,16 @@ def _decide_df(t, crit):
 def _decide_z(t):
     """Return the two-sided decision at 5% for a t ratio, in the words of the exam."""
     return "rifiuta" if abs(t) > Z else "non rifiuta"
+
+
+def _p_letto(p):
+    """Return ``p`` as the student reads it after the rounding of the printed output."""
+    return float(fmt_p(p).replace(",", "."))
+
+
+def _decide_p(p_stampato):
+    """Return the decision at 5% from a printed p-value, in the words of the exam."""
+    return "rifiuta" if p_stampato < ALFA else "non rifiuta"
 
 
 def _asse_test(ax, es, voci, crit, alt=None):
@@ -502,6 +517,7 @@ def adf_specificazione(rng):
 
         return {"trend_a": trend(d["produzione"]), "trend_b": trend(d["tasso"]),
                 "ritardi": Numero(ordine - 1.0, 0), "n_coef": Numero(3.0 + ordine - 1, 0),
+                "trend_cambia": "no",
                 "delta": Numero(c1 + c2 + c3 - 1, 2), "psi1": Numero(-(c2 + c3), 2),
                 "psi2": Numero(-c3, 2),
                 **{f"{k}_{s}": Numero(d[nome][i], 1) for s, nome in (("a", "produzione"), ("b", "tasso"))
@@ -535,7 +551,7 @@ def adf_specificazione(rng):
                    "b3": Numero(b3, 1)},
         tabelle={"desc": tab}, risposte=truth, studente=studente,
         quesiti={"a": Quesito("trend_a"), "b": Quesito("trend_b"), "c": Quesito("ritardi"),
-                 "d": Quesito("n_coef"), "e": Quesito("delta")},
+                 "d": Quesito("n_coef"), "e": Quesito("delta"), "f": Quesito("trend_cambia")},
         attese=[lambda r: r["trend_a"] == "sì", lambda r: r["trend_b"] == "no",
                 lambda r: r["n_coef"].valore == len(ra.params), identita_adf],
         margini=[], figure={"dati": figura_dati, "componenti": figura})
@@ -566,6 +582,7 @@ def adf_prezzo_differenze(rng):
         return {"t1": Numero(row1["coef"] / row1["se"], 2), "dec1": d1,
                 "t2": Numero(row2["coef"] / row2["se"], 2), "dec2": d2,
                 "diff": "sì" if d1 == "non rifiuta" and d2 == "rifiuta" else "no",
+                "ordine": Numero(0.0 if d1 == "rifiuta" else 1.0 if d2 == "rifiuta" else 2.0, 0),
                 "c1": _stampato(row1["coef"]), "s1": _stampato(row1["se"]),
                 "c2": _stampato(row2["coef"]), "s2": _stampato(row2["se"])}
 
@@ -594,9 +611,10 @@ def adf_prezzo_differenze(rng):
         parametri={"T": Numero(n, 0), "crit_ct": Numero(DF_CT, 2), "crit_c": Numero(DF_C, 2)},
         tabelle={"liv": tab1, "dif": tab2}, risposte=truth, studente=studente,
         quesiti={"a": Quesito("t1"), "b": Quesito("dec1"), "c": Quesito("t2"),
-                 "d": Quesito("dec2"), "e": Quesito("diff")},
+                 "d": Quesito("dec2"), "e": Quesito("diff"), "f": Quesito("ordine")},
         attese=[lambda r: r["dec1"] == "non rifiuta", lambda r: r["dec2"] == "rifiuta",
-                lambda r: r["diff"] == "sì", lambda r: _rapporto_coerente(r["c1"], r["s1"], r["t1"]),
+                lambda r: r["diff"] == "sì", lambda r: r["ordine"].valore == 1,
+                lambda r: _rapporto_coerente(r["c1"], r["s1"], r["t1"]),
                 lambda r: _rapporto_coerente(r["c2"], r["s2"], r["t2"]), confronto_adfuller],
         margini=[Margin(stat=r1.tvalues[2], crit=DF_CT), Margin(stat=r1.tvalues[2], crit=MK_CT),
                  Margin(stat=r2.tvalues[1], crit=DF_C), Margin(stat=r2.tvalues[1], crit=MK_C)],
@@ -963,16 +981,26 @@ def _chow_percorso(y, x, trim=TRIM):
 
 
 @lru_cache(maxsize=None)
-def _qlr_mc(T, reps=6000):
-    """Return the Monte Carlo 95th percentile of the QLR statistic under no break.
+def _qlr_massimi(T, reps=6000):
+    """Return the maxima of the Chow F path of ``reps`` simulated samples under no break.
 
     Gaussian errors, a stable regression on one regressor, 15% trimming; the generator
-    is fixed so the figures and the checks always see the same value.
+    is fixed so the figures, the p-values and the checks always see the same draws.
     """
     g = np.random.default_rng(31)
     x = g.normal(size=(reps, T))
     y = 0.2 + 0.9 * x + g.normal(size=(reps, T))
-    return float(np.quantile(_chow_percorso(y, x)[1].max(axis=1), 0.95))
+    return _chow_percorso(y, x)[1].max(axis=1)
+
+
+def _qlr_mc(T):
+    """Return the Monte Carlo 95th percentile of the QLR statistic under no break."""
+    return float(np.quantile(_qlr_massimi(T), 0.95))
+
+
+def _qlr_p(T, stat):
+    """Return the simulated p-value of a QLR statistic: the share of no-break maxima at or above it."""
+    return float(np.mean(_qlr_massimi(T) >= stat))
 
 
 def _chow_da_ssr(pieno, s1, s2, n, k=2):
@@ -1015,20 +1043,40 @@ def chow_data_nota(rng):
     r_p, tab_p = _simple(y, x, ("const", "reddito"), **stampa)
     r_1, tab_1 = _simple(y[:tau], x[:tau], ("const", "reddito"), **stampa)
     r_2, tab_2 = _simple(y[tau:], x[tau:], ("const", "reddito"), **stampa)
+    d = (np.arange(1, T + 1) > tau).astype(float)
+    r_d = sm.OLS(y, sm.add_constant(np.column_stack([x, d, d * x]))).fit()
+    tab_d = ols_table(r_d, labels=["const", "reddito", "splitdum", "sd_reddito"],
+                      stats=("n", "r2"), dipendente="consumo")
+    prova = r_d.f_test(np.array([[0, 0, 1, 0], [0, 0, 0, 1]]))
+    f_chow, p_chow = float(prova.fvalue), float(prova.pvalue)
+    stat = fmt_sig_padded(f_chow, config.SIG_COEF).replace(",", "{,}")
+    blocco = (f"**Test di Chow per break strutturale all'osservazione {tau}.** Ipotesi nulla: "
+              f"nessun break strutturale. Statistica test: $F(2, {T - 4}) = {stat}$, con p-value "
+              f"$P(F(2, {T - 4}) > {stat}) =$ {_p_cella(p_chow)}.")
 
-    def answers(sp, s1, s2, n, c1, c2):
-        """Return every answer from the printed SSR, the sample size and the two slopes."""
+    def answers(sp, s1, s2, n, c1, c2, g1):
+        """Return every answer from the printed SSR, the sample size, the two slopes and the interaction."""
         f = _chow_da_ssr(sp, s1, s2, n)
         return {"F": Numero(f, 2), "dec": "rifiuta" if f > fcrit else "non rifiuta",
                 "salto": Numero(c2 - c1, 3),
                 "ssr_p": _stampato(sp), "ssr_1": _stampato(s1), "ssr_2": _stampato(s2),
-                "b1": _stampato(c1), "b2": _stampato(c2)}
+                "b1": _stampato(c1), "b2": _stampato(c2), "g1": _stampato(g1),
+                "dec_gretl": _decide_p(_p_letto(p_chow)), "t_separati": "no",
+                "p_chow": _p_cella(p_chow), "p_split": fmt_p(r_d.pvalues[2]),
+                "p_sdx": fmt_p(r_d.pvalues[3])}
 
     def studente(tabelle):
-        """Rebuild the answers from the SSR line and the slope row of each table."""
+        """Rebuild the answers from the SSR line, the slope rows and the interaction row of the tables."""
         p_, a_, b_ = tabelle["intero"], tabelle["prima"], tabelle["dopo"]
         return answers(p_.stats["ssr"], a_.stats["ssr"], b_.stats["ssr"], p_.stats["n"],
-                       a_.rows["reddito"]["coef"], b_.rows["reddito"]["coef"])
+                       a_.rows["reddito"]["coef"], b_.rows["reddito"]["coef"],
+                       tabelle["dummy"].rows["sd_reddito"]["coef"])
+
+    def modello_con_dummy_coerente(_risposte):
+        """Check that the dummy model reproduces the two sub-sample fits and the SSR-based Chow F."""
+        return (abs(r_d.params[3] - (r_2.params[1] - r_1.params[1])) < 1e-9
+                and abs(r_d.params[2] - (r_2.params[0] - r_1.params[0])) < 1e-9
+                and abs(f_chow - _chow_da_ssr(r_p.ssr, r_1.ssr, r_2.ssr, T)) < 1e-9)
 
     def uguale_al_modello_con_dummy(_risposte):
         """Check the F equals the joint test on the dummy and its interactions, and the critical value."""
@@ -1048,15 +1096,18 @@ def chow_data_nota(rng):
         ax.legend(loc="upper left")
         es.save(fig, path)
 
-    truth = answers(r_p.ssr, r_1.ssr, r_2.ssr, T, r_1.params[1], r_2.params[1])
+    truth = answers(r_p.ssr, r_1.ssr, r_2.ssr, T, r_1.params[1], r_2.params[1], r_d.params[3])
     return Draft(
         dati=None, parametri={"T": Numero(T, 0), "tau": Numero(tau, 0), "fcrit": Numero(fcrit, 2)},
-        tabelle={"intero": tab_p, "prima": tab_1, "dopo": tab_2}, risposte=truth, studente=studente,
-        quesiti={"a": Quesito("F"), "b": Quesito("dec"), "c": Quesito("salto")},
+        tabelle={"intero": tab_p, "prima": tab_1, "dopo": tab_2, "dummy": tab_d, "chow": blocco},
+        risposte=truth, studente=studente,
+        quesiti={"a": Quesito("F"), "b": Quesito("dec"), "c": Quesito("salto"),
+                 "d": Quesito("g1"), "e": Quesito("dec_gretl"), "f": Quesito("t_separati")},
         attese=[lambda r: r["dec"] == "rifiuta", lambda r: r["salto"].valore < 0,
                 lambda r: _differenza_coerente(r["b2"], r["b1"], r["salto"]),
-                uguale_al_modello_con_dummy],
-        margini=[Margin(stat=truth["F"].valore, crit=fcrit)], figure={"rette": figura})
+                uguale_al_modello_con_dummy, modello_con_dummy_coerente],
+        margini=[Margin(stat=truth["F"].valore, crit=fcrit), Margin(stat=p_chow, crit=ALFA, rel=MARGINE_P)],
+        figure={"rette": figura})
 
 
 @exercise("e06_10", modulo=6, livello=2,
@@ -1080,6 +1131,7 @@ def qlr_data_ignota(rng):
     x, y = _finche(rng, estrai, netto)
     taus, f_path = _chow_percorso(y, x)
     tau = int(taus[np.argmax(f_path)])
+    p_qlr = _qlr_p(T, float(f_path.max()))
     sp, s1, s2 = (sm.OLS(v, sm.add_constant(u)).fit().ssr for v, u in
                   ((y, x), (y[:tau], x[:tau]), (y[tau:], x[tau:])))
     righe = [("Modello 1: intero campione", T, sp), (f"Modello 2: osservazioni 1-{tau}", tau, s1),
@@ -1093,6 +1145,7 @@ def qlr_data_ignota(rng):
         f = _chow_da_ssr(a, b, c, T)
         return {"F": Numero(f, 2), "dec": "rifiuta" if f > QLR_CRIT else "non rifiuta",
                 "naive": "sì" if f > fcrit else "no", "problema": "sì" if f > QLR_CRIT else "no",
+                "dec_p": _decide_p(_p_letto(p_qlr)),
                 "ssr_p": _stampato(a), "ssr_1": _stampato(b), "ssr_2": _stampato(c)}
 
     def studente(_tabelle):
@@ -1130,14 +1183,16 @@ def qlr_data_ignota(rng):
     return Draft(
         dati=None,
         parametri={"T": Numero(T, 0), "tau": Numero(tau, 0), "qcrit": Numero(QLR_CRIT, 2),
-                   "fcrit": Numero(fcrit, 2)},
+                   "fcrit": Numero(fcrit, 2), "p_qlr": _p_cella(p_qlr)},
         tabelle={"ssr": tab}, risposte=truth, studente=studente,
         quesiti={"a": Quesito("F"), "b": Quesito("dec"), "c": Quesito("naive"),
-                 "d": Quesito("problema")},
+                 "d": Quesito("problema"), "e": Quesito("dec_p")},
         attese=[lambda r: r["dec"] == "non rifiuta", lambda r: r["naive"] == "sì",
-                lambda r: r["problema"] == "no", qlr_calibrato, massimo_coerente],
+                lambda r: r["problema"] == "no", lambda r: r["dec_p"] == r["dec"],
+                qlr_calibrato, massimo_coerente],
         margini=[Margin(stat=truth["F"].valore, crit=QLR_CRIT), Margin(stat=truth["F"].valore, crit=fcrit),
-                 Margin(stat=truth["F"].valore, crit=q95)],
+                 Margin(stat=truth["F"].valore, crit=q95),
+                 Margin(stat=p_qlr, crit=ALFA, rel=MARGINE_P)],
         figure={"percorso": figura})
 
 
@@ -1346,25 +1401,27 @@ def qlr_effetto_mascherato(rng):
     taus, f_path = _chow_percorso(y, x)
     tau = int(taus[np.argmax(f_path)])
     qlr = float(f_path.max())
-    qlr_stampato = float(Numero(qlr, 2).testo().replace(",", "."))
+    p_qlr = _qlr_p(T, qlr)
+    # The simulation cannot resolve below one over its replications, so a zero is printed as an upper bound.
+    p_testo = _p_cella(p_qlr) if p_qlr > 0 else "$<0{,}001$"
     # The exam texts hand over the QLR already computed, so no SSR is printed here.
     stampa = {"dipendente": "rend", "stats": ("n", "r2")}
     r_p, tab_p = _simple(y, x, ("const", "mkt"), **stampa)
     r_1, tab_1 = _simple(y[:tau], x[:tau], ("const", "mkt"), **stampa)
     r_2, tab_2 = _simple(y[tau:], x[tau:], ("const", "mkt"), **stampa)
 
-    def answers(pieno, qlr_stampato, c1, c2):
-        """Return every answer from the full-sample row, the printed QLR and the two slopes."""
-        dec_qlr = "rifiuta" if qlr_stampato > QLR_CRIT else "non rifiuta"
+    def answers(pieno, c1, c2):
+        """Return every answer from the full-sample row, the printed QLR p-value and the two slopes."""
+        dec_qlr = _decide_p(_p_letto(p_qlr))
         return {"dec_pieno": _decide_z(pieno["t"]), "dec_qlr": dec_qlr,
                 "affidabile": "sì" if dec_qlr == "non rifiuta" else "no", "salto": Numero(c2 - c1, 3),
                 "t_pieno": Numero(pieno["t"], 2), "b_pieno": _stampato(pieno["coef"]),
                 "b1": _stampato(c1), "b2": _stampato(c2)}
 
     def studente(tabelle):
-        """Rebuild the answers from the printed full-sample row, the printed QLR and the sub-sample slopes."""
+        """Rebuild the answers from the printed full-sample row, the printed QLR p-value and the sub-sample slopes."""
         p_, a_, b_ = tabelle["pieno"], tabelle["prima"], tabelle["dopo"]
-        return answers(p_.rows["mkt"], qlr_stampato, a_.rows["mkt"]["coef"], b_.rows["mkt"]["coef"])
+        return answers(p_.rows["mkt"], a_.rows["mkt"]["coef"], b_.rows["mkt"]["coef"])
 
     def massimo_coerente(_risposte):
         """Check the QLR is the F from the three SSR, equals the dummy-model F and sits near the break."""
@@ -1391,12 +1448,11 @@ def qlr_effetto_mascherato(rng):
         fig.subplots_adjust(wspace=0.35)
         es.save(fig, path)
 
-    truth = answers({"t": r_p.tvalues[1], "coef": r_p.params[1]}, qlr_stampato, r_1.params[1],
-                    r_2.params[1])
+    truth = answers({"t": r_p.tvalues[1], "coef": r_p.params[1]}, r_1.params[1], r_2.params[1])
     return Draft(
         dati=None,
         parametri={"T": Numero(T, 0), "tau": Numero(tau, 0), "qcrit": Numero(QLR_CRIT, 2),
-                   "fmax": Numero(qlr, 2), "gl": Numero(T - 4, 0)},
+                   "fmax": Numero(qlr, 2), "gl": Numero(T - 4, 0), "p_qlr": p_testo},
         tabelle={"pieno": tab_p, "prima": tab_1, "dopo": tab_2}, risposte=truth, studente=studente,
         quesiti={"a": Quesito("dec_pieno"), "b": Quesito("dec_qlr"), "c": Quesito("affidabile"),
                  "d": Quesito("salto")},
@@ -1417,8 +1473,8 @@ def previsione_da_correlogramma_numerico(rng):
 
     def tabella(x):
         """Return the ACF and the PACF of ``x`` at lags 1..``k``, rounded as the table prints them."""
-        # The PACF by OLS differs slightly from the ACF at lag 1, as in the exam table, so the
-        # coefficient to use is not a copy of a single cell.
+        # The PACF by OLS may differ slightly from the ACF at lag 1, as in the exam table; the
+        # AR(1) coefficient is read on the ACF, since rho_1 = phi.
         return (np.round(acf(x, nlags=k, fft=False)[1:], 2),
                 np.round(pacf(x, nlags=k, method="ols")[1:], 2))
 
@@ -1436,9 +1492,11 @@ def previsione_da_correlogramma_numerico(rng):
     def answers(c_acf, c_pacf):
         """Return every answer from the printed ACF and PACF."""
         ferma_pacf, ferma_acf = _ultimo_fuori(c_pacf, band), _ultimo_fuori(c_acf, band)
-        phi_hat = float(c_pacf[0])
+        phi_hat = float(c_acf[0])
         return {"ar": "sì" if ferma_pacf < ferma_acf else "no", "ord": Numero(float(ferma_pacf), 0),
                 "staz": "sì" if abs(phi_hat) < 1 else "no", "phi": Numero(phi_hat, 2),
+                "pacf1": Numero(float(c_pacf[0]), 2), "acf2": Numero(float(c_acf[1]), 2),
+                "phi2": Numero(phi_hat ** 2, 2),
                 "prev": Numero(phi_hat * x_t, 4), "banda": Numero(band, 3),
                 "acf1": Numero(float(c_acf[0]), 2), "acf_ult": Numero(float(ferma_acf), 0)}
 
@@ -1455,7 +1513,7 @@ def previsione_da_correlogramma_numerico(rng):
         """Draw the table values against the ACF and PACF of the AR(1) with the coefficient read off it."""
         es, plt = _stile()
         lags = np.arange(1, k + 1)
-        phi_hat = float(p[0])
+        phi_hat = float(c[0])
         fig, assi = plt.subplots(1, 2, figsize=(6.1, 2.6), sharey=True)
         for ax, teorica, valori, nome in ((assi[0], phi_hat**lags, c, "ACF"),
                                           (assi[1], np.where(lags == 1, phi_hat, 0.0), p, "PACF")):
@@ -1474,5 +1532,6 @@ def previsione_da_correlogramma_numerico(rng):
         tabelle={"corr": tab}, risposte=answers(c, p), studente=studente,
         quesiti={"a": Quesito("ar"), "b": Quesito("ord"), "c": Quesito("staz"), "d": Quesito("prev")},
         attese=[lambda r: r["ar"] == "sì", lambda r: r["ord"].valore == 1, lambda r: r["staz"] == "sì",
-                lambda r: 0.5 <= r["phi"].valore <= 0.7, schema_nitido],
+                lambda r: 0.5 <= r["phi"].valore <= 0.7,
+                lambda r: abs(r["phi2"].valore - r["acf2"].valore) < 0.1, schema_nitido],
         margini=[], figure={"ar1": figura})

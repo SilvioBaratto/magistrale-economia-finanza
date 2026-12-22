@@ -23,6 +23,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+# latex/ sits one level below the repository root, where the shared library lives.
+sys.path.insert(0, str(ROOT.parent / "plugin" / "studio" / "lib"))
+
+from studiolib import piattaforma, scrittura  # noqa: E402
+from studiolib.repo import carica_repo  # noqa: E402
+
 VAULT = (ROOT.parent / "obsidian").resolve()
 BUILD = ROOT / "build"
 TEXDIR = ROOT / "tex"
@@ -32,11 +38,12 @@ PDFDIR = ROOT.parent / "dispense"
 TEMPLATE = ROOT / "template" / "dispensa.latex"
 FILTER = ROOT / "filters" / "callouts.lua"
 
-UNIVERSITY = "Universit\u00e0 Ca' Foscari Venezia"
+_REPO_CONFIG = carica_repo()
+UNIVERSITY = _REPO_CONFIG.universita
 DEPARTMENT = "Dipartimento di Economia"
 DEGREE = "Economia e Finanza"
-AUTHOR = "Silvio Angelo Baratto Roldan"
-DATE = "2026/2027"
+AUTHOR = _REPO_CONFIG.autore
+DATE = _REPO_CONFIG.anno_accademico
 DISCLAIMER = ("Appunti rielaborati dal materiale didattico ufficiale del corso. "
               "Documento a uso personale di studio.")
 
@@ -142,7 +149,7 @@ def load_subject(folder: Path) -> Subject | None:
     subject_slug = slugify(folder.name)
     notes: list[Note] = []
     for path in sorted(folder.glob("*.md")):
-        meta, body = split_frontmatter(path.read_text(encoding="utf-8"))
+        meta, body = split_frontmatter(path.read_text(encoding="utf-8-sig"))
         notes.append(Note(path=path, meta=meta, body=body, subject_slug=subject_slug))
     if not notes:
         return None
@@ -368,7 +375,7 @@ def embed_images(note: Note) -> str:
         dest = (IMGDIR / note.subject_slug
                 / f"{slugify(note.stem)}-{slugify(src.parent.name)}-{slugify(src.stem)}{src.suffix.lower()}")
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, dest)
+        scrittura.ripeti_se_occupato(lambda: shutil.copy2(src, dest), dest)
         return f"![{alt}]({dest.relative_to(TEXDIR).as_posix()})"
 
     def markdown_image(m: re.Match) -> str:
@@ -435,7 +442,22 @@ def build_anchor_map(subjects: list[Subject]) -> dict[str, str]:
 
 # --------------------------------------------------------------------------- render
 def run(cmd: list[str], cwd: Path | None = None) -> None:
-    proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    """Run a build tool and stop the build, with its output, if it fails.
+
+    Args:
+        cmd: Program name (found through ``piattaforma``) followed by its arguments.
+        cwd: Folder to run in.
+
+    Raises:
+        SystemExit: The program is not installed, or it exits with an error.
+    """
+    try:
+        program = piattaforma.risolvi_programma(cmd[0])
+    except (piattaforma.ProgrammaAssente, piattaforma.ProgrammaNonAvviabile) as missing:
+        raise SystemExit(str(missing)) from missing
+    # pandoc and latexmk write UTF-8; the console code page would raise on a closing curly quote.
+    proc = subprocess.run([*program, *cmd[1:]], cwd=cwd, capture_output=True,
+                          encoding=piattaforma.CODIFICA_DEI_PROGRAMMI, errors=piattaforma.ERRORI_DEI_PROGRAMMI)
     if proc.returncode != 0:
         sys.stderr.write(proc.stdout[-8000:])
         sys.stderr.write(proc.stderr[-8000:])
@@ -450,7 +472,7 @@ def render(slug: str, markdown: str, meta: dict[str, str], toc_depth: int, keep:
            extra_pandoc: tuple[str, ...] = (), pdf_dir: Path | None = None) -> Path:
     md_path = BUILD / f"{slug}.md"
     tex_path = TEXDIR / f"{slug}.tex"
-    md_path.write_text(markdown, encoding="utf-8")
+    md_path.write_text(markdown, encoding="utf-8", newline="\n")
 
     cmd = [
         "pandoc", str(md_path),
@@ -476,13 +498,15 @@ def render(slug: str, markdown: str, meta: dict[str, str], toc_depth: int, keep:
 
     aux = TEXDIR / f".aux-{slug}"
     aux.mkdir(exist_ok=True)
+    # Relative to cwd: an absolute -outdir would put the repository path, with its spaces or
+    # non-ASCII user name, into the paths XeLaTeX reads and writes.
     run(["latexmk", "-xelatex", "-interaction=nonstopmode", "-file-line-error",
-         "-halt-on-error", f"-outdir={aux}", tex_path.name], cwd=TEXDIR)
+         "-halt-on-error", f"-outdir={aux.name}", tex_path.name], cwd=TEXDIR)
 
     pdf_src = aux / f"{slug}.pdf"
     pdf_dst = (pdf_dir or PDFDIR) / f"{slug}.pdf"
     pdf_dst.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(pdf_src, pdf_dst)
+    scrittura.ripeti_se_occupato(lambda: shutil.copy2(pdf_src, pdf_dst), pdf_dst)
     if not keep:
         shutil.rmtree(aux, ignore_errors=True)
         md_path.unlink(missing_ok=True)

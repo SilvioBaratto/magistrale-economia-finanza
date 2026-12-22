@@ -35,21 +35,30 @@ Per legislazione-bancaria-2 ci sono due controlli ulteriori, sulla cartella inte
 from __future__ import annotations
 
 import argparse
-import hashlib
 import re
 import sys
 from pathlib import Path
 
+REPO = Path(__file__).resolve().parents[1]
+# latex/ sits one level below the repository root, where the shared library lives. This module is
+# also loaded in-process by the plugin, which has the library on the path already.
+LIBRARY = str(REPO / "plugin" / "studio" / "lib")
+if LIBRARY not in sys.path:
+    sys.path.insert(0, LIBRARY)
+
+from studiolib import piattaforma  # noqa: E402
+from studiolib.impronte import impronta_coincide  # noqa: E402
+
 ESAMI = Path(__file__).resolve().parent / "esami"
 CORSI = ("legislazione-bancaria-1", "legislazione-bancaria-2")
 CORSO_A_SEDUTE = "legislazione-bancaria-2"
-RAMI_YAML = Path(__file__).resolve().parents[1] / ".claude/skills/capire-legb-2/data/rami.yaml"
+RAMI_YAML = REPO / ".claude/skills/capire-legb-2/data/rami.yaml"
 MAX_DOMANDE_PER_SEDUTA = 8
 NOME_SEDUTA = "LEGB2_Orale_{codice}_{slug}.md"
 # Two digits plus an optional lowercase letter: the letter marks a seduta added
 # after the first numbering (07b sits between 07 and 08).
 NOME_SEDUTA_RE = re.compile(r"^LEGB2_Orale_(\d\d[a-z]?)_.+\.md$")
-NOTE_DIR = Path(__file__).resolve().parents[1] / "obsidian/04-Legislazione-Bancaria-2"
+NOTE_DIR = REPO / "obsidian/04-Legislazione-Bancaria-2"
 COPERTURA = ESAMI / CORSO_A_SEDUTE / "copertura.md"
 NOME_NOTA_RE = re.compile(r"^LEGB2 (\d\d) .+\.md$")
 SEZIONE_NOTA_RE = re.compile(r"^##\s+Nota\s+(\d\d)\s+—\s+.*·\s+sha256\s+([0-9a-f]{64})\s*$")
@@ -90,7 +99,7 @@ def frontmatter(lines: list[str]) -> tuple[dict, int]:
 
 
 def controlla(path: Path) -> list[str]:
-    testo = path.read_text(encoding="utf-8")
+    testo = path.read_text(encoding="utf-8-sig")
     lines = testo.splitlines()
     problemi: list[str] = []
 
@@ -159,7 +168,7 @@ def controlla(path: Path) -> list[str]:
     # completezza rispetto alla bozza: la revisione puo' solo aggiungere
     bozza = BOZZE / path.name
     if bozza.exists():
-        b_lines = bozza.read_text(encoding="utf-8").splitlines()
+        b_lines = bozza.read_text(encoding="utf-8-sig").splitlines()
         b_dom = len([l for l in b_lines if Q_RE.match(l)])
         if len(numeri) < b_dom:
             problemi.append(f"TRONCATO: {len(numeri)} domande contro le {b_dom} della bozza")
@@ -185,12 +194,12 @@ def carica_rami(path: Path = RAMI_YAML) -> dict:
     # Imported here so that the other courses run without PyYAML installed.
     import yaml
 
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+    return yaml.safe_load(path.read_text(encoding="utf-8-sig"))
 
 
 def _problemi_numero_domande(path: Path) -> list[str]:
     """Report a seduta file with no questions or with more than the per-seduta cap."""
-    righe = path.read_text(encoding="utf-8").splitlines()
+    righe = path.read_text(encoding="utf-8-sig").splitlines()
     numero = sum(1 for riga in righe if Q_RE.match(riga))
     if numero == 0:
         return [f"{path.name}: nessuna domanda"]
@@ -259,7 +268,7 @@ def _id_domande_del_volume(src: Path) -> set[str]:
         corrisponde = NOME_SEDUTA_RE.match(path.name)
         if not corrisponde:
             continue
-        for riga in path.read_text(encoding="utf-8").splitlines():
+        for riga in path.read_text(encoding="utf-8-sig").splitlines():
             domanda = Q_RE.match(riga)
             if domanda:
                 ids.add(f"{corrisponde.group(1)}-D{domanda.group(1)}")
@@ -332,7 +341,7 @@ def controlla_copertura(copertura: Path, src: Path, note_dir: Path) -> tuple[lis
     if not copertura.is_file():
         return [f"{copertura.name} assente"], []
     id_volume = _id_domande_del_volume(src)
-    sezioni = _sezioni_copertura(copertura.read_text(encoding="utf-8"))
+    sezioni = _sezioni_copertura(copertura.read_text(encoding="utf-8-sig"))
     note = {corrispondenza.group(1): path for path in sorted(note_dir.glob("*.md")) if (corrispondenza := NOME_NOTA_RE.match(path.name))}
     problemi = [f"nota {codice}: manca la sezione in {copertura.name}" for codice in note if codice not in sezioni]
     for codice, (_, righe) in sezioni.items():
@@ -346,7 +355,7 @@ def _avvisi_note_cambiate(sezioni: dict[str, tuple[str, list[list[str]]]], note:
     return [
         f"nota {codice}: cambiata dopo l'audit di copertura, da ricontrollare"
         for codice, (digest, _) in sezioni.items()
-        if codice in note and hashlib.sha256(note[codice].read_bytes()).hexdigest() != digest
+        if codice in note and not impronta_coincide(note[codice], digest)
     ]
 
 
@@ -367,7 +376,7 @@ def rinumera(path: Path) -> int:
     l'unica cosa che un'aggiunta chirurgica non puo' sistemare da sola, e
     farla a mano e' il modo piu' rapido per introdurre un buco.
     """
-    lines = path.read_text(encoding="utf-8").splitlines()
+    lines = path.read_text(encoding="utf-8-sig").splitlines()
     n, cambi = 0, 0
     for i, l in enumerate(lines):
         m = Q_RE.match(l)
@@ -378,7 +387,7 @@ def rinumera(path: Path) -> int:
             lines[i] = f"## D{n} — {m.group(2)}"
             cambi += 1
     if cambi:
-        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return cambi
 
 
@@ -465,4 +474,6 @@ def stampa_problemi_copertura() -> int:
 
 
 if __name__ == "__main__":
+    # The marks ✓ and ✗ cannot be written to a Windows pipe that uses the console code page.
+    piattaforma.usa_utf8_nei_flussi()
     raise SystemExit(main())

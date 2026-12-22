@@ -13,7 +13,7 @@ from statsmodels.tsa.stattools import acf, coint, pacf
 
 from esercitazioni.lib import figs
 from esercitazioni.lib.bank import Draft, Margin, Numero, Quesito, exercise
-from esercitazioni.lib.config import ADF_CRIT_COSTANTE, SIG_COEF
+from esercitazioni.lib.config import ADF_CRIT_COSTANTE, PASSI_TABELLA_ASSORBIMENTO, SIG_COEF
 from esercitazioni.lib.gretl import fmt_p, fmt_sig_padded, ols_table, parse_vif, vif_table
 
 TITOLO = "Appello simulato 1"
@@ -308,6 +308,8 @@ def spesa_consumatori(rng):
                 and 0.001 <= s.white.p < 0.015 and s.bp.p > 0.12)
 
     s = _campiona(rng, genera, accetta)
+    rob = sm.OLS(s.res.model.endog, s.X).fit(cov_type="HC1")
+    t_riv_hc1 = (100 * dx * rob.params[3] + rid) / (100 * dx * rob.bse[3])
     tab_ols = _tabella_ols(s.res, etichette, "l_spesa")
     tab_vif = vif_table(s.vifs)
     tab_het = _tabella_eteroschedasticita(s.white, s.bp)
@@ -407,6 +409,13 @@ def spesa_consumatori(rng):
             lm_w = het_white(s.res.resid, s.X)[0]
         return (abs(lm_w - s.white.lm) < 1e-8 and abs(het_breuschpagan(s.res.resid, s.X)[0] - s.bp.lm) < 1e-8
                 and s.bp.gl == len(nomi))
+
+    def decisioni_robuste(r):
+        """Check that questions 1-3 reach the same decisions with HC1 standard errors, which the solution says are always used."""
+        return ((abs(rob.tvalues[2]) > Z) == (r["dec_b2"] == "rifiuta")
+                and (rob.tvalues[2] < -Z1) == (r["dec_decr"] == "rifiuta")
+                and (abs(rob.tvalues[4]) > Z) == (abs(r["t_prop"].valore) > Z)
+                and (abs(t_riv_hc1) > Z) == (r["compat"] == "no"))
 
     def figura_effetti(path):
         """Draw the fitted log spending against age for owners and non-owners, with both effects marked."""
@@ -540,13 +549,15 @@ def spesa_consumatori(rng):
                 lambda r: r["dec_w"] == "rifiuta" and r["dec_bp"] == "non rifiuta",
                 lambda r: 5 < r["anni"].valore < 40,
                 derivata_coerente, inversione_coerente, inversione_esatta_coerente, identita_vif,
-                ic_riproducibile, soglia_esatta_dentro, test_come_statsmodels],
+                ic_riproducibile, soglia_esatta_dentro, test_come_statsmodels, decisioni_robuste],
         margini=[Margin(stat=t_sq, crit=Z), Margin(stat=t_sq, crit=Z1),
                  Margin(stat=float(s.res.tvalues[4]), crit=Z),
                  Margin(stat=truth["t_riv"].valore, crit=Z),
                  Margin(stat=s.vifs["reddito"], crit=SOGLIA_VIF), Margin(stat=s.vifs["sq_reddito"], crit=SOGLIA_VIF),
                  Margin(stat=s.vifs["eta"], crit=SOGLIA_VIF), Margin(stat=s.vifs["proprietario"], crit=SOGLIA_VIF),
-                 Margin(stat=p_white, crit=ALFA, rel=0.6), Margin(stat=p_bp, crit=ALFA, rel=0.6)],
+                 Margin(stat=p_white, crit=ALFA, rel=0.6), Margin(stat=p_bp, crit=ALFA, rel=0.6),
+                 Margin(stat=float(rob.tvalues[2]), crit=Z), Margin(stat=float(rob.tvalues[2]), crit=Z1),
+                 Margin(stat=float(rob.tvalues[4]), crit=Z), Margin(stat=float(t_riv_hc1), crit=Z)],
         figure={"effetti": figura_effetti, "ic": figura_ic, "test_sq": figura_test_sq,
                 "svolta": figura_svolta, "vif": figura_vif, "inflazione": figura_inflazione,
                 "varianza": figura_varianza})
@@ -613,18 +624,21 @@ def spot_futures(rng):
         phi = 1.0 + lam
         ultimo_a, ultimo_p = _ultimo_fuori(c_acf, banda), _ultimo_fuori(c_pacf, banda)
         e_ar = ultimo_p < ultimo_a
-        return {"t_f": Numero(t_f, 2), "t_s": Numero(t_s, 2), "t_ds": Numero(t_ds, 2),
-                "dec_f": dec_f, "dec_s": dec_s, "dec_eg": dec_eg, "coint": "sì" if coint_ok else "no",
-                "dec_lam": _decide_z(t_lam), "ben_def": "sì" if coint_ok and lam < 0 and t_lam < -Z else "no",
-                "lam": _cifre(lam), "t_lam": Numero(t_lam, 2), "primo": Numero(-100 * lam, 1),
-                "phi": Numero(phi, 6), "k": Numero(k, 0), "km": Numero(k - 1, 0),
-                "obiettivo": Numero(1 - q, 2), "log": Numero(np.log(1 - q) / np.log(phi), 2),
-                "resto": Numero(phi**k, 4), "resto_prima": Numero(phi ** (k - 1), 4),
-                "assorbito": Numero(100 * (1 - phi**k), 1),
-                "stazionaria": "sì" if bool(np.all(np.abs(c_acf[6:]) <= banda)) else "no",
-                "ar": "sì" if e_ar else "no", "ordine": Numero(float(ultimo_p if e_ar else ultimo_a), 0),
-                "acf1": Numero(c_acf[0], 3), "acf2": Numero(c_acf[1], 3), "pacf1": Numero(c_pacf[0], 3),
-                "banda_acf": Numero(banda, 3), "phi_ar": Numero(c_acf[0], 2)}
+        risposte = {"t_f": Numero(t_f, 2), "t_s": Numero(t_s, 2), "t_ds": Numero(t_ds, 2),
+                    "dec_f": dec_f, "dec_s": dec_s, "dec_eg": dec_eg, "coint": "sì" if coint_ok else "no",
+                    "dec_lam": _decide_z(t_lam), "ben_def": "sì" if coint_ok and lam < 0 and t_lam < -Z else "no",
+                    "lam": _cifre(lam), "t_lam": Numero(t_lam, 2), "primo": Numero(-100 * lam, 2),
+                    "phi": Numero(phi, 6), "k": Numero(k, 0), "km": Numero(k - 1, 0),
+                    "obiettivo": Numero(1 - q, 2), "log": Numero(np.log(1 - q) / np.log(phi), 2),
+                    "stazionaria": "sì" if bool(np.all(np.abs(c_acf[6:]) <= banda)) else "no",
+                    "ar": "sì" if e_ar else "no", "ordine": Numero(float(ultimo_p if e_ar else ultimo_a), 0),
+                    "acf1": Numero(c_acf[0], 3), "acf2": Numero(c_acf[1], 3), "pacf1": Numero(c_pacf[0], 3),
+                    "banda_acf": Numero(banda, 3), "phi_ar": Numero(c_acf[0], 2)}
+        for j in range(1, k + 1):
+            risposte[f"ass{j}"] = Numero(-100 * lam * phi ** (j - 1), 2)
+            risposte[f"cum{j}"] = Numero(100 * (1 - phi ** j), 2)
+            risposte[f"res{j}"] = Numero(100 * phi ** j, 2)
+        return risposte
 
     def studente(tabelle):
         """Rebuild the answers from the printed rows of the two ADF tables, the p-value, the row of ``ecm_1`` and the correlogram."""
@@ -741,6 +755,7 @@ def spot_futures(rng):
                  "d10a": Quesito("stazionaria"), "d10b": Quesito("ar"), "d10c": Quesito("ordine")},
         attese=[lambda r: r["dec_f"] == "non rifiuta" and r["dec_s"] == "non rifiuta",
                 lambda r: r["coint"] == "sì", lambda r: r["ben_def"] == "sì",
+                lambda r: r["k"].valore == PASSI_TABELLA_ASSORBIMENTO,
                 lambda r: r["t_ds"].valore < ADF_CRIT_COSTANTE,
                 lambda r: r["stazionaria"] == "sì" and r["ar"] == "sì" and r["ordine"].valore == 1,
                 _p_lontano(s.p), hac_coerente, ricorsione_coerente, teoria_coerente],

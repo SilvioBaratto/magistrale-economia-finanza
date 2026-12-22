@@ -13,8 +13,6 @@ use the same face and colour. Import it before plotting:
 same name that latex/build.py prefers for the dispense.
 """
 
-import shutil
-import subprocess
 from pathlib import Path
 
 import matplotlib
@@ -24,22 +22,15 @@ import matplotlib.pyplot as plt
 from cycler import cycler
 from matplotlib import font_manager
 
+from latin_modern import font_files, latin_modern_dir
+
 # Scripts locate everything from here, so the repository can live anywhere.
 REPO = Path(__file__).resolve().parents[2]
 DATASETS = Path(__file__).resolve().parent / "datasets"
 
-
-def _latin_modern_dir() -> Path:
-    """Folder of the Latin Modern OpenType fonts of the local TeX installation."""
-    if shutil.which("kpsewhich"):
-        hit = subprocess.run(["kpsewhich", "lmroman10-regular.otf"],
-                             capture_output=True, text=True).stdout.strip()
-        if hit:
-            return Path(hit).parent
-    return Path("/usr/local/texlive/2025/texmf-dist/fonts/opentype/public/lm")
-
-
-LM_DIR = _latin_modern_dir()
+# None when no TeX installation has the fonts: the charts then fall back to another face, and
+# latin_modern has already said so on stderr.
+LM_DIR = latin_modern_dir()
 
 BLUE = "#5B8999"      # cmyk(0.4, 0.1, 0, 0.4), bluepoli in template/dispensa.latex
 DARK = "#2B2B2B"
@@ -61,10 +52,10 @@ WIDTH_IN = 5.4
 
 
 def _register_latin_modern() -> None:
-    for name in ("regular", "bold", "italic", "bolditalic"):
-        path = LM_DIR / f"lmroman10-{name}.otf"
-        if path.exists():
-            font_manager.fontManager.addfont(str(path))
+    if LM_DIR is None:
+        return
+    for path in font_files(LM_DIR):
+        font_manager.fontManager.addfont(str(path))
 
 
 _register_latin_modern()

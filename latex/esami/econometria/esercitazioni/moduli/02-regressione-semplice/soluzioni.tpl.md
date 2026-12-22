@@ -99,7 +99,7 @@
 {{testo:e02_05}}
 
 > [!tip] Richiamo
-> Da $\Delta Y=\beta\,\Delta X$, $\Delta X$ anni in più valgono $\beta\,\Delta X$: l'affermazione «$\Delta X$ anni valgono $c$ euro» equivale a $\beta=c/\Delta X$. Per un valore puntuale non nullo, $H_0:\beta=k$ contro $H_1:\beta\neq k$, la statistica è $t=(\hat\beta-k)/\widehat{\text{se}}(\hat\beta)$ e al 5\% si rifiuta se $|t|>1{,}96$. Equivalentemente si rifiuta se $k$ cade fuori dall'intervallo di confidenza $\hat\beta\pm 1{,}96\,\widehat{\text{se}}(\hat\beta)$; l'intervallo dell'effetto di $\Delta X$ anni è $\Delta X$ volte quello di $\beta$.
+> Da $\Delta Y=\beta\,\Delta X$, $\Delta X$ anni in più valgono $\beta\,\Delta X$: l'affermazione «$\Delta X$ anni valgono $c$ euro» equivale a $\beta=c/\Delta X$. Per un valore puntuale non nullo, $H_0:\beta=k$ contro $H_1:\beta\neq k$, la statistica è $t=(\hat\beta-k)/\widehat{\text{se}}(\hat\beta)$ e al 5\% si rifiuta se $|t|>1{,}96$. Equivalentemente si rifiuta se $k$ cade fuori dall'intervallo di confidenza $\hat\beta\pm 1{,}96\,\widehat{\text{se}}(\hat\beta)$; l'intervallo dell'effetto di $\Delta X$ anni è $\Delta X$ volte quello di $\beta$. Al posto di $1{,}96$ il docente usa spesso $2$, che semplifica i conti («basta che me lo scrivete»): si dichiara quale dei due si usa; qui la decisione non cambia.
 
 > [!example] Svolgimento
 > **Impostazione.** L'affermazione riguarda ${{e02_05.dx|m}}\beta$: la si riporta su $\beta$, poi si testa un valore diverso da zero.
@@ -123,7 +123,7 @@
 {{testo:e02_06}}
 
 > [!tip] Richiamo
-> Un'affermazione «almeno $k$» o «più di $k$» si verifica con $H_0:\beta\le k$ contro $H_1:\beta>k$; un'affermazione «meno di $k$» con $H_0:\beta\ge k$ contro $H_1:\beta<k$: si afferma solo ciò che sta in $H_1$, e solo se $H_0$ è rifiutata. Con una soglia $k\neq 0$ la statistica è $t=(\hat\beta-k)/\widehat{\text{se}}(\hat\beta)$ e, con alternativa a sinistra, al 5\% si rifiuta $H_0$ se $t<-1{,}645$, dove $1{,}645$ è il quantile unilaterale della normale standard. Se $H_0$ non è rifiutata non si può affermare nulla: il mancato rifiuto non prova che l'affermazione sia falsa.
+> Un'affermazione «almeno $k$» o «più di $k$» si verifica con $H_0:\beta\le k$ contro $H_1:\beta>k$; un'affermazione «meno di $k$» con $H_0:\beta\ge k$ contro $H_1:\beta<k$: si afferma solo ciò che sta in $H_1$, e solo se $H_0$ è rifiutata. L'uguaglianza sta sempre in $H_0$: metterla in $H_1$ è un errore che il docente segna nel compito. Il verso del sistema è libero, purché si legga la decisione di conseguenza. Con una soglia $k\neq 0$ la statistica è $t=(\hat\beta-k)/\widehat{\text{se}}(\hat\beta)$ e, con alternativa a sinistra, al 5\% si rifiuta $H_0$ se $t<-1{,}645$, dove $1{,}645$ è il quantile unilaterale della normale standard. Se $H_0$ non è rifiutata non si può affermare nulla: il mancato rifiuto non prova che l'affermazione sia falsa.
 
 > [!example] Svolgimento
 > **Impostazione.** Si riporta la soglia su $\beta$ ($k=\Delta Y/\Delta X$) e si mette l'affermazione «meno di» nell'alternativa: test a una coda a sinistra.
@@ -132,12 +132,12 @@
 >
 > **(b)** $t=\dfrac{\hat\beta-k}{\widehat{\text{se}}(\hat\beta)}=\dfrac{ {{e02_06.b|m}}-{{e02_06.k|m}} }{ {{e02_06.se|m}} }={{e02_06.t|m}}$.
 >
-> **(c)** $H_0:\beta\ge k$ contro $H_1:\beta<k$ (l'affermazione va in $H_1$). $t={{e02_06.t|m}}<-1{,}645$: si rifiuta $H_0$.
+> **(c)** $H_0:\beta\ge k$ contro $H_1:\beta<k$ (l'affermazione va in $H_1$). $t={{e02_06.t|m}}<-1{,}645$: si rifiuta $H_0$. Lo stesso dice l'intervallo di confidenza al 95\%, ${{e02_06.b|m}}\pm1{,}96\times{{e02_06.se|m}}=[{{e02_06.ic_lo|m}};\,{{e02_06.ic_hi|m}}]$, tutto sotto $k={{e02_06.k|m}}$. Con un sistema unilaterale l'intervallo al 95\% corrisponde a un test con valore critico $1{,}96$ invece di $1{,}645$, più severo: qui esclude comunque la soglia.
 >
 > **(d)** Al 5\% i dati indicano che ${{e02_06.dx|m}}$ ore di formazione in più valgono meno di ${{e02_06.dy|m}}$ pezzi all'ora: l'effetto stimato è ${{e02_06.dx|m}}\times{{e02_06.b|m}}={{e02_06.eff|m}}$ pezzi.
 
 > [!warning] Errore tipico
-> Guardare il rapporto $t$ della tabella (${{e02_06.t0|m}}$), che verifica $H_0:\beta=0$: è grande e positivo, ma risponde a un'altra domanda. Un altro errore è cercare la regione di rifiuto dalla parte sbagliata, $t>1{,}645$: con l'alternativa $\beta<k$ si rifiuta per valori molto negativi di $t$. Un terzo errore è mettere l'affermazione «meno di» nell'ipotesi nulla: un test al 5\% non dimostra mai $H_0$, quindi l'affermazione si sostiene solo se sta in $H_1$ ed $H_0$ viene rifiutata.
+> Guardare il rapporto $t$ della tabella (${{e02_06.t0|m}}$), che verifica $H_0:\beta=0$: è grande e positivo, ma risponde a un'altra domanda. Un altro errore è cercare la regione di rifiuto dalla parte sbagliata, $t>1{,}645$: con l'alternativa $\beta<k$ si rifiuta per valori molto negativi di $t$. Un terzo errore, che il docente segna nel compito, è scrivere l'uguaglianza nell'alternativa (per esempio $H_1:\beta\le k$): l'uguaglianza sta sempre in $H_0$, perché solo fissando $\beta=k$ si conosce la distribuzione della statistica. Il verso del sistema è invece libero: con $H_0:\beta\le k$ contro $H_1:\beta>k$ il docente accetta l'impostazione («va bene lo stesso») purché si legga la decisione di conseguenza; quel test qui non rifiuta, e il mancato rifiuto non prova nulla, perché un'ipotesi non si accetta mai. Per affermare «meno di» serve rifiutare $H_0:\beta\ge k$.
 
 > [!success] Risposta
 > **(a)** $k={{e02_06.k|m}}$. **(b)** $t={{e02_06.t|m}}$. **(c)** $H_0:\beta\ge{{e02_06.k|m}}$ contro $H_1:\beta<{{e02_06.k|m}}$, con $t=({{e02_06.b|m}}-{{e02_06.k|m}})/{{e02_06.se|m}}={{e02_06.t|m}}<-1{,}645$: al 5\% si rifiuta $H_0$. **(d)** Sì: al 5\% i dati indicano che ${{e02_06.dx|m}}$ ore di formazione in più fanno salire la produttività di meno di ${{e02_06.dy|m}}$ pezzi all'ora, in media circa ${{e02_06.eff|m}}$ pezzi.
@@ -147,7 +147,7 @@
 {{testo:e02_07}}
 
 > [!tip] Richiamo
-> Con la dipendente in logaritmo $\Delta\log(y)=\beta\,\Delta x$ e $\Delta\%\,y\approx 100\,\beta\,\Delta x$. L'intervallo di confidenza al 95\% per $\beta$ è $\hat\beta\pm 1{,}96\,\widehat{\text{se}}(\hat\beta)$; quello per la variazione percentuale dovuta a $\Delta x$ si ottiene moltiplicando entrambi gli estremi per $100\,\Delta x$. Un valore è compatibile con i dati al 5\% se cade nell'intervallo; «perdere il $c$\%» con $\Delta x$ anni equivale a $\beta=-c/(100\,\Delta x)$.
+> Con la dipendente in logaritmo $\Delta\log(y)=\beta\,\Delta x$ e $\Delta\%\,y\approx 100\,\beta\,\Delta x$. L'intervallo di confidenza al 95\% per $\beta$ è $\hat\beta\pm 1{,}96\,\widehat{\text{se}}(\hat\beta)$; quello per la variazione percentuale dovuta a $\Delta x$ si ottiene moltiplicando entrambi gli estremi per $100\,\Delta x$. Un valore è compatibile con i dati al 5\% se cade nell'intervallo; «perdere il $c$\%» con $\Delta x$ anni equivale a $\beta=-c/(100\,\Delta x)$. La variazione esatta è $100\,[\exp(\Delta x\,\beta)-1]$ (logaritmo naturale) e la soglia esatta corrispondente è $\beta=\ln(1-c/100)/\Delta x$: la via approssimata va bene all'esame, ma quando la domanda chiede la variazione esatta si usa questa, che conta soprattutto con $x$ discreta e $|\Delta x\,\beta|$ non piccolo. Poiché la trasformazione è crescente, l'intervallo esatto si ottiene trasformando i due estremi dell'intervallo di $\beta$.
 
 > [!example] Svolgimento
 > **Impostazione.** Si costruisce l'intervallo di $\beta$, lo si trasforma in percentuale e si verifica se il valore del rivenditore vi cade.
@@ -158,13 +158,15 @@
 >
 > **(e)** Perdere il ${{e02_07.claim|m}}\%$ in ${{e02_07.dx|m}}$ anni equivale a $\beta_0=-{{e02_07.claim|m}}/(100\times{{e02_07.dx|m}})={{e02_07.k|m}}$, che sta in $[{{e02_07.lo|m}};\,{{e02_07.hi|m}}]$. Lo stesso dice $t=(\hat\beta-\beta_0)/\widehat{\text{se}}=\dfrac{ {{e02_07.b|m}}-({{e02_07.k|m}}) }{ {{e02_07.se|m}} }={{e02_07.t|m}}$, in valore assoluto minore di $1{,}96$.
 >
-> **Precisazione.** La variazione percentuale esatta è $100\,[\exp(\Delta x\,\beta)-1]$ e non $100\,\Delta x\,\beta$: con la stima vale $100\,\bigl[\exp\bigl({{e02_07.dx|m}}\times({{e02_07.b|m}})\bigr)-1\bigr]={{e02_07.pct_esatto|m}}\%$ invece di ${{e02_07.pct|m}}\%$, e l'intervallo diventa $[{{e02_07.plo_esatto|m}};\,{{e02_07.phi_esatto|m}}]\%$. Il valore $-{{e02_07.claim|m}}\%$ cade ancora dentro. Lo stesso dice la soglia esatta $\beta_0=\ln(1-{{e02_07.claim|m}}/100)/{{e02_07.dx|m}}={{e02_07.k_esatto|m}}$, con $t={{e02_07.t_esatto|m}}$: la conclusione non cambia.
+> **(f)** e **(g)** La variazione esatta è $100\,[\exp(\Delta x\,\beta)-1]$ e non $100\,\Delta x\,\beta$. La trasformazione è crescente, quindi si applica ai due estremi dell'intervallo di $\beta$: $100\,\bigl\{\exp\bigl[{{e02_07.dx|m}}\times\bigl({{e02_07.b|m}}\mp1{,}96\times{{e02_07.se|m}}\bigr)\bigr]-1\bigr\}$ dà $[{{e02_07.plo_esatto|m}};\,{{e02_07.phi_esatto|m}}]\%$. Con la stima puntuale la variazione esatta è $100\,\bigl[\exp\bigl({{e02_07.dx|m}}\times({{e02_07.b|m}})\bigr)-1\bigr]={{e02_07.pct_esatto|m}}\%$ invece di ${{e02_07.pct|m}}\%$: con $x$ discreta e $|\Delta x\,\hat\beta|$ non piccolo la differenza si vede.
+>
+> **(h)** Sì: $-{{e02_07.claim|m}}\%$ cade anche in $[{{e02_07.plo_esatto|m}};\,{{e02_07.phi_esatto|m}}]\%$. Lo stesso dice la soglia esatta $\beta_0=\ln(1-{{e02_07.claim|m}}/100)/{{e02_07.dx|m}}={{e02_07.k_esatto|m}}$, con $t=\dfrac{ {{e02_07.b|m}}-({{e02_07.k_esatto|m}}) }{ {{e02_07.se|m}} }={{e02_07.t_esatto|m}}$, in valore assoluto minore di $1{,}96$: la conclusione non cambia.
 
 > [!warning] Errore tipico
 > Dimenticare il fattore $100\,\Delta x$ e leggere gli estremi di $\beta$ come percentuali, oppure moltiplicare per $100\,\Delta x$ soltanto la stima e non l'errore standard (o un solo estremo). Un altro errore è dedurre dalla compatibilità del ${{e02_07.claim|m}}\%$ che l'affermazione sia vera: l'intervallo contiene molti altri valori.
 
 > [!success] Risposta
-> **(a)** ${{e02_07.lo|m}}$. **(b)** ${{e02_07.hi|m}}$. **(c)** ${{e02_07.plo|m}}\%$. **(d)** ${{e02_07.phi|m}}\%$. **(e)** Sì: il valore $-{{e02_07.claim|m}}\%$ cade nell'intervallo $[{{e02_07.plo|m}};\,{{e02_07.phi|m}}]\%$, quindi al 5\% l'affermazione è compatibile con i dati; il mancato rifiuto non prova che la perdita sia proprio del ${{e02_07.claim|m}}\%$, perché l'intervallo contiene molti altri valori. La stima puntuale è in media ${{e02_07.pct|m}}\%$ per ${{e02_07.dx|m}}$ anni di età in più. *Precisazione:* il valore esatto è ${{e02_07.pct_esatto|m}}\%$, con intervallo $[{{e02_07.plo_esatto|m}};\,{{e02_07.phi_esatto|m}}]\%$, e il verdetto non cambia.
+> **(a)** ${{e02_07.lo|m}}$. **(b)** ${{e02_07.hi|m}}$. **(c)** ${{e02_07.plo|m}}\%$. **(d)** ${{e02_07.phi|m}}\%$. **(e)** Sì: il valore $-{{e02_07.claim|m}}\%$ cade nell'intervallo $[{{e02_07.plo|m}};\,{{e02_07.phi|m}}]\%$, quindi al 5\% l'affermazione è compatibile con i dati; il mancato rifiuto non prova che la perdita sia proprio del ${{e02_07.claim|m}}\%$, perché l'intervallo contiene molti altri valori. La stima puntuale è in media ${{e02_07.pct|m}}\%$ per ${{e02_07.dx|m}}$ anni di età in più. **(f)** ${{e02_07.plo_esatto|m}}\%$. **(g)** ${{e02_07.phi_esatto|m}}\%$. **(h)** Sì: anche con la variazione esatta, che per la stima puntuale vale ${{e02_07.pct_esatto|m}}\%$, il valore $-{{e02_07.claim|m}}\%$ cade nell'intervallo e il verdetto non cambia.
 
 ![Intervallo di confidenza al 95\% per $\beta$ (sopra) e per la variazione percentuale del prezzo dopo ${{e02_07.dx|m}}$ anni (sotto): il valore del rivenditore cade dentro entrambi.]({{e02_07.fig.ic}}){width=85%}
 
@@ -186,7 +188,7 @@
 >
 > **(e)** Nello scenario omoschedastico ${{e02_08.do|m}}/{{e02_08.se_o|m}}={{e02_08.rapporto_omo|m}}$, entro il 10\% da 1: affidabili.
 >
-> **(f)** Nel secondo scenario è violata l'omoschedasticità. La formula usuale sottostima la dispersione di $\hat\beta$ (rapporto maggiore di 1), quindi i rapporti $t$ risultano troppo grandi e il test rifiuta $H_0$ più spesso del 5\% anche quando è vera. Servono errori standard robusti all'eteroschedasticità.
+> **(f)** Nel secondo scenario è violata l'omoschedasticità. La formula usuale sottostima la dispersione di $\hat\beta$ (rapporto maggiore di 1), quindi i rapporti $t$ risultano troppo grandi e il test rifiuta $H_0$ più spesso del 5\% anche quando è vera. Servono errori standard robusti all'eteroschedasticità, che il docente consiglia comunque di usare sempre («se fate una regressione usate sempre gli standard error robusti»): cambiano gli errori standard, e quindi $t$ e p-value, non le stime dei coefficienti.
 
 > [!warning] Errore tipico
 > Concludere dall'eteroschedasticità che le stime siano distorte: non lo sono, la media è ${{e02_08.me|m}}$ contro $\beta={{e02_08.beta|m}}$. Il difetto sta negli errori standard. L'errore opposto è fidarsi del test $t$ perché le stime sono centrate: un errore standard troppo piccolo gonfia il rapporto $t$.
@@ -240,12 +242,14 @@
 >
 > **(d)** «Almeno il ${{e02_10.soglia|m}}\%$»: $H_0:\beta\le\kappa$ contro $H_1:\beta>\kappa$. $t={{e02_10.t|m}}<1{,}645$: non si rifiuta $H_0$.
 >
+> In alternativa all'unilaterale si può guardare l'intervallo di confidenza al 95\% per $\beta$: ${{e02_10.b|m}}\pm1{,}96\times{{e02_10.se|m}}=[{{e02_10.ic_lo|m}};\,{{e02_10.ic_hi|m}}]$ contiene $\kappa={{e02_10.k|m}}$. La soglia sta «in mezzo»: l'uguaglianza non è escludibile e i dati non permettono di affermare né «almeno» né «meno di». L'intervallo al 95\% corrisponde a un test unilaterale con valore critico $1{,}96$ invece di $1{,}645$: quando esclude la soglia decide, quando la contiene, come qui, il test unilaterale resta il riferimento.
+>
 > **(e)** Per affermare «almeno il ${{e02_10.soglia|m}}\%$» si dovrebbe rifiutare $H_0:\beta\le\kappa$, e non succede: no.
 >
 > **Precisazione.** Con la stima la variazione esatta è $100\,[\exp({{e02_10.dx|m}}\times{{e02_10.b|m}})-1]={{e02_10.pct_esatto|m}}\%$ e la soglia esatta è $\kappa=\ln(1+{{e02_10.soglia|m}}/100)/{{e02_10.dx|m}}={{e02_10.k_esatto|m}}$: con questa $t={{e02_10.t_esatto|m}}<1{,}645$, la conclusione non cambia.
 
 > [!warning] Errore tipico
-> Concludere dalla stima puntuale (${{e02_10.pct|m}}\%$ contro ${{e02_10.soglia|m}}\%$) che l'effetto superi la soglia. Lo scarto è di soli ${{e02_10.t|m}}$ errori standard: i dati sono compatibili sia con $\beta\le\kappa$ sia con $\beta\ge\kappa$, nessuna delle due ipotesi si rifiuta. Un altro errore è mettere l'affermazione «almeno» nell'ipotesi nulla e concludere dal mancato rifiuto che sia vera. Un altro ancora è usare il rapporto $t$ della tabella (${{e02_10.t0|m}}$), che verifica $\beta=0$, o confrontare con la coda sbagliata.
+> Concludere dalla stima puntuale (${{e02_10.pct|m}}\%$ contro ${{e02_10.soglia|m}}\%$) che l'effetto superi la soglia. Lo scarto è di soli ${{e02_10.t|m}}$ errori standard: i dati sono compatibili sia con $\beta\le\kappa$ sia con $\beta\ge\kappa$, nessuna delle due ipotesi si rifiuta. Un altro errore, che il docente segna nel compito, è scrivere l'uguaglianza nell'alternativa (per esempio $H_1:\beta\ge\kappa$): l'uguaglianza sta sempre in $H_0$, perché solo fissando $\beta=\kappa$ si conosce la distribuzione della statistica. Il verso del sistema è invece libero: con $H_0:\beta\ge\kappa$ contro $H_1:\beta<\kappa$, cioè il test di (c), il docente accetta l'impostazione purché si legga la decisione di conseguenza; quel test qui non rifiuta, e il mancato rifiuto non prova l'«almeno», perché un'ipotesi non si accetta mai. Un altro ancora è usare il rapporto $t$ della tabella (${{e02_10.t0|m}}$), che verifica $\beta=0$, o confrontare con la coda sbagliata.
 
 > [!success] Risposta
 > Con la dipendente in logaritmo ${{e02_10.dx|m}}$ visite valgono il ${{e02_10.soglia|m}}\%$ se $\beta=\kappa={{e02_10.soglia|m}}/(100\times{{e02_10.dx|m}})={{e02_10.k|m}}$. L'affermazione «almeno il ${{e02_10.soglia|m}}\%$» va in $H_1$: $H_0:\beta\le{{e02_10.k|m}}$ contro $H_1:\beta>{{e02_10.k|m}}$. Statistica: $t=({{e02_10.b|m}}-{{e02_10.k|m}})/{{e02_10.se|m}}={{e02_10.t|m}}<1{,}645$, quindi al 5\% non si rifiuta $H_0$. Non possiamo affermare che ${{e02_10.dx|m}}$ visite in più facciano aumentare le vendite di almeno il ${{e02_10.soglia|m}}\%$: la stima, in media circa ${{e02_10.pct|m}}\%$, supera la soglia ma non in modo significativo, e il mancato rifiuto non prova che l'effetto sia inferiore al ${{e02_10.soglia|m}}\%$. *Precisazione:* il valore esatto è ${{e02_10.pct_esatto|m}}\%$ e con la soglia esatta $t={{e02_10.t_esatto|m}}$, conclusione invariata.
@@ -303,3 +307,33 @@
 > Strategia approssimata: gli intervalli al 95\% sono $[{{e02_12.lo_n|m}};\,{{e02_12.hi_n|m}}]$ per $\beta_N$ e $[{{e02_12.lo_s|m}};\,{{e02_12.hi_s|m}}]$ per $\beta_S$. Si sovrappongono, quindi questa strategia non permette di concludere (la sovrapposizione non implica che la differenza non sia significativa). Test: $H_0:\beta_N=\beta_S$ contro $H_1:\beta_N\neq\beta_S$. I campioni sono indipendenti, quindi $\widehat{\text{se}}(\hat\beta_N-\hat\beta_S)=\sqrt{ {{e02_12.sn|m}}^2+{{e02_12.ss|m}}^2 }={{e02_12.sd|m}}$ e $t=({{e02_12.bn|m}}-{{e02_12.bs|m}})/{{e02_12.sd|m}}={{e02_12.t|m}}>1{,}96$: al 5\% si rifiuta $H_0$. L'intervallo della differenza, $[{{e02_12.lo|m}};\,{{e02_12.hi|m}}]$, non contiene lo zero. Possiamo affermare che il prezzo marginale del metro quadrato è diverso fra Nord e Sud: stimato più alto al Nord di ${{e02_12.d|m}}$ migliaia di euro per metro quadrato, in media.
 
 ![In alto i due intervalli singoli, che si sovrappongono; in basso l'intervallo della differenza $\beta_N-\beta_S$, che non contiene lo zero.]({{e02_12.fig.differenza}}){width=85%}
+
+{{testo:e02_13}}
+
+> [!tip] Richiamo
+> Con la dipendente in logaritmo $\Delta x$ unità in più moltiplicano il valore atteso per $\exp(\beta\,\Delta x)$: la variazione esatta è $100\,[\exp(\beta\,\Delta x)-1]$, l'approssimazione è $100\,\beta\,\Delta x$. «Almeno il $s$\%» per una unità in più è $\beta\ge\ln(1+s/100)$ con il logaritmo naturale (con l'approssimazione, $\beta\ge s/100$); l'affermazione va in $H_1$ e l'uguaglianza in $H_0$, quindi $H_0:\beta\le\kappa$ contro $H_1:\beta>\kappa$, e con $t=(\hat\beta-\kappa)/\widehat{\text{se}}(\hat\beta)$ al 5\% si rifiuta $H_0$ se $t>1{,}645$. Il docente accetta l'approssimazione se il testo non chiede la variazione esatta; qui la chiede, e con una variabile a salti di un'unità (le stelle) le due vie possono dare decisioni diverse.
+
+> [!example] Svolgimento
+> **Impostazione.** Si calcola la variazione esatta, si porta la soglia su $\beta$ con il logaritmo naturale, si fa un'unica statistica $t$ e la si confronta con la coda destra; poi si ripete con l'approssimazione per vedere se la conclusione cambia.
+>
+> **(a)** $100\,[\exp(\hat\beta)-1]=100\,[\exp({{e02_13.b|m}})-1]={{e02_13.pct_e1|m}}\%$.
+>
+> **(b)** $100\,[\exp(2\hat\beta)-1]=100\,[\exp(2\times{{e02_13.b|m}})-1]={{e02_13.pct_e2|m}}\%$: non è il doppio della variazione di una stella, perché l'effetto si compone.
+>
+> **(c)** $\kappa=\ln(1+{{e02_13.s|m}}/100)=\ln({{e02_13.fatt|m}})={{e02_13.k_e|m}}$.
+>
+> **(d)** $t=\dfrac{\hat\beta-\kappa}{\widehat{\text{se}}(\hat\beta)}=\dfrac{ {{e02_13.b|m}}-{{e02_13.k_e|m}} }{ {{e02_13.se|m}} }={{e02_13.t_e|m}}$.
+>
+> **(e)** $H_0:\beta\le{{e02_13.k_e|m}}$ contro $H_1:\beta>{{e02_13.k_e|m}}$: $t={{e02_13.t_e|m}}>1{,}645$, quindi al 5\% si rifiuta $H_0$. Lo conferma l'intervallo di confidenza al 95\%, ${{e02_13.b|m}}\pm1{,}96\times{{e02_13.se|m}}=[{{e02_13.ic_lo|m}};\,{{e02_13.ic_hi|m}}]$, che sta tutto sopra $\kappa$.
+>
+> **(f)** Con l'approssimazione la soglia è $\kappa={{e02_13.s|m}}/100={{e02_13.k_a|m}}$ e $t=({{e02_13.b|m}}-{{e02_13.k_a|m}})/{{e02_13.se|m}}={{e02_13.t_a|m}}$.
+>
+> **(g)** $t={{e02_13.t_a|m}}<1{,}645$: con l'approssimazione non si rifiuta $H_0$.
+
+> [!warning] Errore tipico
+> Usare $100\,\beta$ e concludere «no» perché la stima, circa ${{e02_13.pct_a1|m}}\%$, sta sotto la soglia del ${{e02_13.s|m}}\%$: il testo chiede la variazione esatta, che per una stella in più vale ${{e02_13.pct_e1|m}}\%$. Altri errori: calcolare la soglia con il logaritmo in base $10$ invece che con il logaritmo naturale, scrivere l'uguaglianza in $H_1$ (un errore nel compito: l'uguaglianza sta sempre in $H_0$), decidere dalla sola stima puntuale senza la statistica, e raddoppiare la variazione di una stella per ottenere quella di due ($2\times{{e02_13.pct_e1|m}}\%$ invece di ${{e02_13.pct_e2|m}}\%$).
+
+> [!success] Risposta
+> Con la dipendente in logaritmo una stella in più moltiplica il prezzo atteso per $\exp(\beta)$: la variazione esatta è $100\,[\exp({{e02_13.b|m}})-1]={{e02_13.pct_e1|m}}\%$ per una stella e $100\,[\exp(2\times{{e02_13.b|m}})-1]={{e02_13.pct_e2|m}}\%$ per due. Con la via esatta «almeno il ${{e02_13.s|m}}\%$» significa $\beta\ge\ln({{e02_13.fatt|m}})={{e02_13.k_e|m}}$, e l'uguaglianza va in $H_0$: $H_0:\beta\le{{e02_13.k_e|m}}$ contro $H_1:\beta>{{e02_13.k_e|m}}$. Statistica: $t=({{e02_13.b|m}}-{{e02_13.k_e|m}})/{{e02_13.se|m}}={{e02_13.t_e|m}}>1{,}645$: al 5\% si rifiuta $H_0$, e anche l'intervallo al 95\%, $[{{e02_13.ic_lo|m}};\,{{e02_13.ic_hi|m}}]$, sta tutto sopra ${{e02_13.k_e|m}}$. I dati sostengono l'affermazione: a parità di condizioni, una stella in più fa salire il prezzo atteso di almeno il ${{e02_13.s|m}}\%$. Con l'approssimazione la soglia sarebbe $\beta={{e02_13.k_a|m}}$: $t={{e02_13.t_a|m}}<1{,}645$, non si rifiuta, e la stima stessa, circa ${{e02_13.pct_a1|m}}\%$, sta sotto il ${{e02_13.s|m}}\%$. Le due vie differiscono perché $\hat\beta$ non è piccolo e `stelle` varia a salti di un'unità: $100\,\beta$ sottostima $100\,[\exp(\beta)-1]$. Il testo chiede la via esatta, quindi la risposta è sì.
+
+![In alto la variazione percentuale esatta (linea continua) e quella approssimata (tratteggiata) del prezzo per $\Delta x$ stelle in più: per una stella la prima supera la soglia del ${{e02_13.s|m}}\%$, la seconda no. In basso il rapporto $t={{e02_13.t_e|m}}$ della via esatta, nella regione di rifiuto.]({{e02_13.fig.vie}}){width=85%}

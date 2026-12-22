@@ -49,6 +49,21 @@ def options(block: str) -> dict[str, str]:
     return dict(re.findall(r"^([ABC])\.  (.+)$", block, re.M))
 
 
+def pdf_text(pdf: Path) -> str:
+    """Return the text of ``pdf`` with its layout kept.
+
+    Args:
+        pdf: The built PDF.
+
+    Returns:
+        The text as UTF-8 with ``\\n`` line ends; bytes the tool writes badly become U+FFFD instead of
+        stopping the check. Without ``-enc`` and ``-eol`` the result depends on the operating system.
+    """
+    done = subprocess.run(["pdftotext", "-enc", "UTF-8", "-eol", "unix", "-layout", str(pdf), "-"],
+                          capture_output=True, encoding="utf-8", errors="replace")
+    return done.stdout
+
+
 def check_exam(n: int, show_letters: bool) -> tuple[list[str], str]:
     """Return the problems of exam ``n`` and the text of its answer key."""
     problems: list[str] = []
@@ -56,7 +71,7 @@ def check_exam(n: int, show_letters: bool) -> tuple[list[str], str]:
     key_path = SRC / f"FSTR_Soluzioni_Simulato_{n:02d}.md"
     if not paper_path.exists() or not key_path.exists():
         return [f"[{n:02d}] missing paper or solutions"], ""
-    paper, solutions = paper_path.read_text(), key_path.read_text()
+    paper, solutions = paper_path.read_text(encoding="utf-8-sig"), key_path.read_text(encoding="utf-8-sig")
 
     blocks = QUESTION.findall(paper)
     if [int(h) for h, _ in blocks if h.isdigit()][:20] != list(range(1, 21)):
@@ -107,7 +122,7 @@ def check_exam(n: int, show_letters: bool) -> tuple[list[str], str]:
         if not pdf.exists():
             problems.append(f"[{n:02d}] {pdf_name} not built")
             continue
-        text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True).stdout
+        text = pdf_text(pdf)
         for m in re.finditer(r"\$|\\[a-zA-Z]{2,}|\?\?|\{,\}", text):
             problems.append(f"[{n:02d}] {pdf_name}: stray TeX near {text[max(0, m.start() - 30):m.end() + 30]!r}")
 
@@ -131,7 +146,7 @@ def check_citations(solutions: dict[int, str]) -> list[str]:
         One message per quoted title that the cited note does not contain.
     """
     norm = lambda s: re.sub(r"\s+", " ", s.replace("*", "").replace("`", "")).strip().lower()
-    bodies = {f.name.split()[1][:2]: norm(f.read_text()) for f in NOTES.glob("FSTR *.md")}
+    bodies = {f.name.split()[1][:2]: norm(f.read_text(encoding="utf-8-sig")) for f in NOTES.glob("FSTR *.md")}
     problems = []
     total = 0
     for n, text in solutions.items():
@@ -147,8 +162,9 @@ def check_citations(solutions: dict[int, str]) -> list[str]:
 def check_across(numbers: list[int]) -> list[str]:
     """Duplicate questions, names, comparable rows and notes coverage across the given exams."""
     problems: list[str] = []
-    papers = {n: (SRC / f"FSTR_Esame_Simulato_{n:02d}.md").read_text() for n in numbers}
-    solutions = {n: (SRC / f"FSTR_Soluzioni_Simulato_{n:02d}.md").read_text() for n in numbers}
+    papers = {n: (SRC / f"FSTR_Esame_Simulato_{n:02d}.md").read_text(encoding="utf-8-sig") for n in numbers}
+    solutions = {n: (SRC / f"FSTR_Soluzioni_Simulato_{n:02d}.md").read_text(encoding="utf-8-sig")
+                 for n in numbers}
     norm = lambda s: re.sub(r"\W+", " ", s.lower()).strip()
 
     questions = []
@@ -192,7 +208,7 @@ def check_across(numbers: list[int]) -> list[str]:
         num = note.name.split()[1][:2]
         if num in ("00", "13", "14"):
             continue
-        for line in note.read_text().splitlines():
+        for line in note.read_text(encoding="utf-8-sig").splitlines():
             if line.startswith("## ") and not SKIP_HEADING.match(line[3:].strip()):
                 title = line[3:].strip()
                 total += 1
@@ -218,9 +234,9 @@ def check_volumes() -> list[str]:
                                    ("FSTR_Soluzioni_Simulato_Completo.pdf", "Risultato.", 20)):
         pdf = OUT / name
         if not pdf.exists():
-            problems.append(f"{name} not built (python3 build_esami.py --corso finanza-strategica --volume)")
+            problems.append(f"{name} not built (run build_esami.py --corso finanza-strategica --volume)")
             continue
-        text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True).stdout
+        text = pdf_text(pdf)
         chapters = len(re.findall(r"^\d{1,2} +Appello simulato", text, re.M))
         if chapters != 10 or text.count(marker) != expected:
             problems.append(f"{name}: {chapters} chapters and {text.count(marker)} x {marker!r}, expected 10 and {expected}")
@@ -253,4 +269,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # This script does not import the shared library, so the streams are set here; a Windows pipe
+    # would otherwise reject the minus sign and the quotes of the problems it prints.
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="backslashreplace", newline="\n")
     sys.exit(main())

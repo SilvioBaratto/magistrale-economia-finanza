@@ -55,7 +55,7 @@
 > Un'analisi preliminare indica che entrambe le serie seguono un modello autoregressivo di ordine $p={{e06_04.p}}$, $y_t=\beta_0+\beta_1y_{t-1}+\dots+\beta_py_{t-p}+\epsilon_t$. Per `tasso` l'AR($p$) in livelli è stato stimato con $\hat\beta_1={{e06_04.b1|m}}$, $\hat\beta_2={{e06_04.b2|m}}$ e $\hat\beta_3={{e06_04.b3|m}}$.
 
 > [!question] Testo della domanda
-> **Domanda 4 *(3 punti)*.** Per ciascuna delle due serie si scrivano la regressione di Dickey-Fuller aumentata adeguata e il sistema di ipotesi del test. In particolare: **(a)** per `produzione` la regressione deve includere il trend deterministico? Si risponda sì o no. **(b)** Per `tasso` la regressione deve includere il trend deterministico? Si risponda sì o no. **(c)** Quanti ritardi della differenza $\Delta y_{t-j}$ deve contenere la regressione? **(d)** Quanti coefficienti (costante compresa) ha la regressione di Dickey-Fuller di `produzione`? **(e)** Quanto vale $\delta$ nella regressione di Dickey-Fuller di `tasso`, ottenuta riscrivendo l'AR($p$) stimato?
+> **Domanda 4 *(3 punti)*.** Per ciascuna delle due serie si scrivano la regressione di Dickey-Fuller aumentata adeguata e il sistema di ipotesi del test. In particolare: **(a)** per `produzione` la regressione deve includere il trend deterministico? Si risponda sì o no. **(b)** Per `tasso` la regressione deve includere il trend deterministico? Si risponda sì o no. **(c)** Quanti ritardi della differenza $\Delta y_{t-j}$ deve contenere la regressione? **(d)** Quanti coefficienti (costante compresa) ha la regressione di Dickey-Fuller di `produzione`? **(e)** Quanto vale $\delta$ nella regressione di Dickey-Fuller di `tasso`, ottenuta riscrivendo l'AR($p$) stimato? **(f)** Se una serie salisse nella prima metà del campione e scendesse nella seconda, la regressione di Dickey-Fuller dovrebbe includere il trend deterministico? Si risponda sì o no.
 <!-- /ex -->
 
 <!-- ex e06_05 -->
@@ -71,7 +71,7 @@
 > {{e06_05.tab.dif}}
 
 > [!question] Testo della domanda
-> **Domanda 5 *(3 punti)*.** Per ciascuno dei due test si scrivano la regressione di Dickey-Fuller e il sistema di ipotesi. **(a)** Quanto vale la statistica del test ADF per `prezzo`? **(b)** Al livello del 5\%, si decida se rifiutare o non rifiutare l'ipotesi nulla di radice unitaria per `prezzo`. **(c)** Quanto vale la statistica del test ADF per `dprezzo`? **(d)** Al livello del 5\%, si decida se rifiutare o non rifiutare l'ipotesi nulla di radice unitaria per `dprezzo`, confrontando la statistica con il valore critico della sua regressione. **(e)** Prima di usare `prezzo` come variabile di una regressione, conviene differenziarla? Si risponda sì o no.
+> **Domanda 5 *(3 punti)*.** Per ciascuno dei due test si scrivano la regressione di Dickey-Fuller e il sistema di ipotesi. **(a)** Quanto vale la statistica del test ADF per `prezzo`? **(b)** Al livello del 5\%, si decida se rifiutare o non rifiutare l'ipotesi nulla di radice unitaria per `prezzo`. **(c)** Quanto vale la statistica del test ADF per `dprezzo`? **(d)** Al livello del 5\%, si decida se rifiutare o non rifiutare l'ipotesi nulla di radice unitaria per `dprezzo`, confrontando la statistica con il valore critico della sua regressione. **(e)** Prima di usare `prezzo` come variabile di una regressione, conviene differenziarla? Si risponda sì o no. **(f)** Qual è l'ordine di integrazione di `prezzo`?
 <!-- /ex -->
 
 <!-- ex e06_06 -->
@@ -133,9 +133,15 @@
 > {{e06_09.tab.dopo}}
 >
 > Il test di Chow verifica $H_0$: i parametri sono uguali nei due sottocampioni (nel modello con la dummy $D_t=1$ per $t>\tau$ e le sue interazioni, $\gamma_0=\gamma_1=0$) contro $H_1$: almeno un parametro cambia. È il test $F$ in cui il modello vincolato è il Modello 1 e il non vincolato è la coppia dei Modelli 2 e 3. Il valore critico al 5\% della distribuzione $F$ con i gradi di libertà del test è ${{e06_09.fcrit|m}}$.
+>
+> Lo stesso test si esegue in gretl sull'intero campione, aggiungendo al modello la dummy `splitdum` ($D_t=1$ per $t>\tau$) e la sua interazione con il reddito, `sd_reddito` $=D_t\cdot\text{reddito}_t$: $\text{consumo}_t=\beta_0+\beta_1\,\text{reddito}_t+\gamma_0D_t+\gamma_1D_t\,\text{reddito}_t+\epsilon_t$. L'output è il seguente.
+>
+> {{e06_09.tab.dummy}}
+>
+> {{e06_09.tab.chow}}
 
 > [!question] Testo della domanda
-> **Domanda 9 *(3 punti)*.** **(a)** Quanto vale la statistica $F$ del test di Chow? **(b)** Al livello del 5\%, si decida se rifiutare o non rifiutare $H_0$: si rifiuta se $F$ supera il valore critico. **(c)** Di quanto cambia la stima della pendenza di `reddito` dopo la riforma, cioè $\hat\beta_1$ del Modello 3 meno $\hat\beta_1$ del Modello 2?
+> **Domanda 9 *(3 punti)*.** **(a)** Quanto vale la statistica $F$ del test di Chow? **(b)** Al livello del 5\%, si decida se rifiutare o non rifiutare $H_0$: si rifiuta se $F$ supera il valore critico. **(c)** Di quanto cambia la stima della pendenza di `reddito` dopo la riforma, cioè $\hat\beta_1$ del Modello 3 meno $\hat\beta_1$ del Modello 2? **(d)** Nell'output di gretl, quale coefficiente misura la variazione della pendenza di `reddito` dopo la riforma, e quanto vale? **(e)** Al livello del 5\%, si decida con il p-value del test di Chow riportato da gretl se rifiutare o non rifiutare $H_0$. **(f)** Per decidere se i parametri cambiano bastano i rapporti $t$ di `splitdum` e di `sd_reddito`, presi uno alla volta? Si risponda sì o no.
 <!-- /ex -->
 
 <!-- ex e06_10 -->
@@ -146,10 +152,10 @@
 >
 > {{e06_10.tab.ssr}}
 >
-> La statistica di Chow $F(\tau)$ è il test $F$ di $H_0$: i parametri (costante e pendenza) sono uguali nei due sottocampioni, in cui il modello vincolato è il Modello 1 e il non vincolato è la coppia dei Modelli 2 e 3. Il test QLR ha $H_0$: parametri stabili in ogni data (nessun break) contro $H_1$: break in almeno una data. Il valore critico al 5\% del test QLR per due restrizioni, con il 15\% escluso agli estremi (il valore della nota del corso), è ${{e06_10.qcrit|m}}$. Per confronto, il valore critico al 5\% della $F$ usata per un test di Chow in una data fissata è ${{e06_10.fcrit|m}}$.
+> La statistica di Chow $F(\tau)$ è il test $F$ di $H_0$: i parametri (costante e pendenza) sono uguali nei due sottocampioni, in cui il modello vincolato è il Modello 1 e il non vincolato è la coppia dei Modelli 2 e 3. Il test QLR ha $H_0$: parametri stabili in ogni data (nessun break) contro $H_1$: break in almeno una data. Il valore critico al 5\% del test QLR per due restrizioni, con il 15\% escluso agli estremi (il valore della nota del corso), è ${{e06_10.qcrit|m}}$. Per confronto, il valore critico al 5\% della $F$ usata per un test di Chow in una data fissata è ${{e06_10.fcrit|m}}$. Il programma, che approssima la distribuzione del massimo, riporta per il test QLR un p-value pari a {{e06_10.p_qlr}}, in corrispondenza della data $\hat\tau={{e06_10.tau}}$.
 
 > [!question] Testo della domanda
-> **Domanda 10 *(3 punti)*.** **(a)** Quanto vale la statistica QLR, cioè la statistica $F$ di Chow nella data $\hat\tau$? **(b)** Al livello del 5\%, si decida se rifiutare o non rifiutare $H_0$ con il test QLR: si rifiuta se la statistica supera il valore critico del QLR. **(c)** Un analista confronta invece la statistica con il valore critico della $F$ usuale, ${{e06_10.fcrit|m}}$: con quel confronto rifiuterebbe $H_0$? Si risponda sì o no. **(d)** I break strutturali sono un problema per questa regressione? Si risponda sì o no.
+> **Domanda 10 *(3 punti)*.** **(a)** Quanto vale la statistica QLR, cioè la statistica $F$ di Chow nella data $\hat\tau$? **(b)** Al livello del 5\%, si decida se rifiutare o non rifiutare $H_0$ con il test QLR: si rifiuta se la statistica supera il valore critico del QLR. **(c)** Un analista confronta invece la statistica con il valore critico della $F$ usuale, ${{e06_10.fcrit|m}}$: con quel confronto rifiuterebbe $H_0$? Si risponda sì o no. **(d)** I break strutturali sono un problema per questa regressione? Si risponda sì o no. **(e)** Al livello del 5\%, si decida con il p-value riportato dal programma se rifiutare o non rifiutare $H_0$ con il test QLR.
 <!-- /ex -->
 
 <!-- ex e06_11 -->
@@ -209,7 +215,7 @@
 >
 > {{e06_13.tab.pieno}}
 >
-> Si sospetta un break strutturale in una data ignota. Il test QLR è il massimo delle statistiche di Chow $F(\tau)$ sulle date candidate, escludendo il 15\% iniziale e il 15\% finale del campione: il massimo di $F(2,{{e06_13.gl}})$ vale ${{e06_13.fmax|m}}$ e corrisponde all'osservazione ${{e06_13.tau}}$ (valore critico al 5\% = ${{e06_13.qcrit|m}}$). Il Modello 2 è stimato sulle osservazioni $1,\dots,{{e06_13.tau}}$ e il Modello 3 sulle restanti.
+> Si sospetta un break strutturale in una data ignota. Il test QLR è il massimo delle statistiche di Chow $F(\tau)$ sulle date candidate, escludendo il 15\% iniziale e il 15\% finale del campione: il programma riporta il massimo di $F(2,{{e06_13.gl}})$, ${{e06_13.fmax|m}}$, all'osservazione ${{e06_13.tau}}$, con p-value approssimato {{e06_13.p_qlr}}. Il Modello 2 è stimato sulle osservazioni $1,\dots,{{e06_13.tau}}$ e il Modello 3 sulle restanti.
 >
 > Modello 2:
 >
@@ -222,7 +228,7 @@
 > [!question] Testo della domanda
 > **Domanda 13 *(4 punti)*.** Sulla base del Modello 1, il rendimento del mercato spiega il rendimento del titolo? Si definisca un opportuno sistema di ipotesi. Possiamo affermare che i break strutturali non sono un problema in questo caso? Si motivi la risposta.
 > <!-- (a) Al livello del 5%, si decida se rifiutare o non rifiutare H0: beta=0 contro H1: beta diverso da 0 nel Modello 1 (cioè se il mercato spiega il rendimento del titolo): si rifiuta se |t| > 1,96. -->
-> <!-- (b) Al livello del 5%, si decida se rifiutare o non rifiutare H0 (parametri stabili) con il test QLR: si rifiuta se la statistica supera il valore critico. -->
+> <!-- (b) Al livello del 5%, si decida se rifiutare o non rifiutare H0 (parametri stabili) con il test QLR: si rifiuta se il p-value è minore di 0,05. -->
 > <!-- (c) Il risultato della domanda (a), cioè la conclusione sul ruolo del mercato nel Modello 1, è affidabile? Si risponda sì o no. -->
 > <!-- (d) Di quanto cambia la stima della pendenza dopo la data del massimo, cioè beta del Modello 3 meno beta del Modello 2? -->
 <!-- /ex -->

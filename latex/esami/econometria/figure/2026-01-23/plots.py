@@ -254,8 +254,8 @@ def d02():
     ax.set_ylim(-0.7, 3.2)
     ax.set_xlim(0.12, 0.76)
     ax.set_xlabel(f"coefficiente della dummy (intervallo di confidenza al {CONFIDENCE_LABEL})")
-    ax.set_title("top10 contro r11_25: intervalli sovrapposti, non si rifiuta $H_0$; "
-                 "contro r26_40: disgiunti, si rifiuta", loc="left", fontsize=8.6)
+    ax.set_title("top10 contro r11_25: intervalli sovrapposti, nessuna conclusione; "
+                 "contro r26_40: disgiunti, si rifiuta $H_0$", loc="left", fontsize=8.6)
     ax.grid(axis="y", visible=False)
     es.commas(ax, "x", decimals=2)
     fig.tight_layout()
@@ -272,16 +272,16 @@ def mark_threshold(ax):
 
 
 def d03():
-    """Question 3: left-tailed test of beta1 >= 0,1 and interval of confidence."""
+    """Question 3: right-tailed test of beta1 <= 0,1 and interval of confidence."""
     fig, axes = plt.subplots(2, 1, figsize=(6.1, 4.4),
                              gridspec_kw={"height_ratios": [1.5, 1]})
     threshold = mathtext_number(GPA_THRESHOLD, 1)
     t_observed = (B_GPA - GPA_THRESHOLD) / SE_GPA
-    es.dist_test("z", stat=t_observed, crit=Z_ONE, tail="left", ax=axes[0],
+    es.dist_test("z", stat=t_observed, crit=Z_ONE, tail="right", ax=axes[0],
                  statlabel=f"$t$ osservata = {decimal_comma(t_observed, 4)}",
-                 pvalue=stats.norm.cdf(t_observed),
-                 title=f"(a) $H_0:\\beta_1\\geq {threshold}$ contro "
-                       f"$H_1:\\beta_1<{threshold}$: rifiuto in coda sinistra")
+                 pvalue=stats.norm.sf(t_observed),
+                 title=f"(a) $H_0:\\beta_1\\leq {threshold}$ contro "
+                       f"$H_1:\\beta_1>{threshold}$: rifiuto in coda destra")
     axes[0].set_xlim(-4.2, 4.2)
     headroom(axes[0], 1.42)
     cap_vlines(axes[0], 0.6)

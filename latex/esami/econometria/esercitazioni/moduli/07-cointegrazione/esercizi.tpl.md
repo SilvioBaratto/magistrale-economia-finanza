@@ -45,7 +45,7 @@
 > {{e07_02.tab.statica}}
 
 > [!question] Testo della domanda
-> **Domanda 2 *(3 punti)*.** Al livello del 5\%: **(a)** per la serie `spread`, si decida se rifiutare o non rifiutare $H_0:\delta=0$; **(b)** lo stesso per la serie `bund`; **(c)** la regressione statica di `spread` su `bund` è ben definita, cioè ha senso leggerla come relazione di lungo periodo fra livelli? Si risponda sì o no. **(d)** `spread` e `bund` possono essere cointegrate? Si risponda sì o no.
+> **Domanda 2 *(3 punti)*.** Al livello del 5\%: **(a)** per la serie `spread`, si decida se rifiutare o non rifiutare $H_0:\delta=0$; **(b)** lo stesso per la serie `bund`; **(c)** la regressione statica di `spread` su `bund` è ben definita, cioè ha senso leggerla come relazione di lungo periodo fra livelli? Si risponda sì o no. **(d)** `spread` e `bund` possono essere cointegrate? Si risponda sì o no. **(e)** Se la regressione è ben definita, si verifichi al 5\% l'ipotesi che il rendimento del Bund non abbia effetto sullo spread, $H_0:\beta=0$ contro $H_1:\beta\neq 0$. Si può fare il test con la tabella della regressione statica? Si risponda sì o no.
 <!-- /ex -->
 
 <!-- ex e07_03 -->
@@ -130,7 +130,7 @@
 > [!abstract] Dati
 > Si considerano il prezzo della benzina alla pompa (`benz`, in centesimi al litro) e il prezzo del petrolio (`petr`, in dollari al barile), osservazioni settimanali. I test ADF di radice unitaria ($H_0$: radice unitaria) hanno p-value ${{e07_07.p_y|m}}$ per `benz` e ${{e07_07.p_x|m}}$ per `petr`; il test di Engle-Granger sui residui $\hat u_t$ della relazione di lungo periodo ($H_0$: assenza di cointegrazione) ha p-value ${{e07_07.p_eg|m}}$.
 >
-> La relazione di lungo periodo $\text{benz}_t=\alpha+\beta\,\text{petr}_t+u_t$ è stimata con lo stimatore DOLS, aggiungendo ${{e07_07.ell|m}}$ anticipi, ${{e07_07.ell|m}}$ ritardi e il termine contemporaneo di $\Delta\text{petr}$ (i loro coefficienti sono omessi dalla tabella). Gli errori standard sono HAC di Newey-West, con nucleo di Bartlett e ${{e07_07.banda|m}}$ autocovarianze. La stima usa $n = {{e07_07.n}}$ osservazioni.
+> La relazione di lungo periodo $\text{benz}_t=\alpha+\beta\,\text{petr}_t+u_t$ è stimata con lo stimatore DOLS, aggiungendo ${{e07_07.ell|m}}$ anticipi, ${{e07_07.ell|m}}$ ritardi e il termine contemporaneo di $\Delta\text{petr}$ (i loro coefficienti sono omessi dalla tabella). La stima usa $n = {{e07_07.n}}$ osservazioni.
 >
 > {{e07_07.tab.dols}}
 
@@ -144,7 +144,7 @@
 > [!abstract] Dati
 > Per illustrare la stima di una relazione di lungo periodo si sono simulate ${{e07_08.sim}}$ coppie di serie in due casi, con coefficiente vero $\beta={{e07_08.beta|m}}$.
 >
-> **Caso A (serie cointegrate).** $x_t$ è una passeggiata aleatoria senza deriva, con innovazioni di varianza 1; $y_t=2+\beta\,x_t+u_t$, con $u_t$ un AR(1) di coefficiente ${{e07_08.phi_a|m}}$ e innovazioni di varianza 1.
+> **Caso A (serie cointegrate).** $x_t=x_{t-1}+v_t$ è una passeggiata aleatoria senza deriva, con innovazioni $v_t$ IID di varianza 1; $y_t=2+\beta\,x_t+u_t$, con $u_t=v_t+w_t$ e $w_t$ IID di varianza 1, indipendente da $v_t$: l'errore della relazione è correlato con le innovazioni del trend stocastico di $x$, ma non è autocorrelato.
 >
 > **Caso B (serie stazionarie).** $x_t$ è un AR(1) di coefficiente ${{e07_08.phi_b|m}}$ e innovazioni di varianza 1; $y_t=2+\beta\,x_t+\epsilon_t$, con $\epsilon_t$ IID di varianza 1.
 >
@@ -152,12 +152,12 @@
 >
 > {{e07_08.tab.sd}}
 >
-> Nel caso A, con $T={{e07_08.durata_cop}}$, si è inoltre calcolata la frequenza con cui l'intervallo di confidenza al 95\% per $\beta$ contiene il valore vero, con due metodi: la regressione statica OLS con l'errore standard usuale e il DOLS ({{e07_08.ell|m}} anticipi e {{e07_08.ell|m}} ritardi di $\Delta x$) con errori standard HAC di Newey-West ({{e07_08.banda|m}} autocovarianze).
+> Nel caso A, con $T={{e07_08.durata_cop}}$, si è inoltre calcolata la frequenza con cui l'intervallo di confidenza al 95\% per $\beta$, $\hat\beta\pm1{,}96\,\widehat{\text{se}}$, contiene il valore vero, con due stimatori e l'errore standard usuale stampato dal software: la regressione statica OLS e il DOLS (${{e07_08.ell|m}}$ anticipi e ${{e07_08.ell|m}}$ ritardi di $\Delta x$).
 >
 > {{e07_08.tab.cop}}
 
 > [!question] Testo della domanda
-> **Domanda 8 *(3 punti)*.** **(a)** Nel caso A, quanto vale il rapporto fra la deviazione standard di $\hat\beta$ con $T={{e07_08.durata_cop}}$ e quella con $T=100$? **(b)** E nel caso B? **(c)** Nel caso A l'errore di stima si riduce più rapidamente, all'aumentare di $T$, che nel caso B (cioè il rapporto in (a) è minore di quello in (b))? Si risponda sì o no. **(d)** Di quanti punti percentuali la copertura dell'intervallo OLS con errore standard usuale è inferiore al 95\%? **(e)** Si consideri affidabile un intervallo la cui copertura differisce dal 95\% per non più di ${{e07_08.tolleranza|m}}$ punti percentuali: l'intervallo OLS con errore standard usuale è affidabile? Si risponda sì o no. **(f)** L'intervallo DOLS con errori HAC ha una copertura più vicina al 95\% di quello OLS? Si risponda sì o no.
+> **Domanda 8 *(3 punti)*.** **(a)** Nel caso A, quanto vale il rapporto fra la deviazione standard di $\hat\beta$ con $T={{e07_08.durata_cop}}$ e quella con $T=100$? **(b)** E nel caso B? **(c)** Nel caso A l'errore di stima si riduce più rapidamente, all'aumentare di $T$, che nel caso B (cioè il rapporto in (a) è minore di quello in (b))? Si risponda sì o no. **(d)** Di quanti punti percentuali la copertura dell'intervallo OLS con errore standard usuale è inferiore al 95\%? **(e)** Si consideri affidabile un intervallo la cui copertura differisce dal 95\% per non più di ${{e07_08.tolleranza|m}}$ punti percentuali: l'intervallo OLS con errore standard usuale è affidabile? Si risponda sì o no. **(f)** L'intervallo DOLS ha una copertura più vicina al 95\% di quello OLS? Si risponda sì o no.
 <!-- /ex -->
 
 <!-- ex e07_09 -->
@@ -170,7 +170,7 @@
 >
 > {{e07_09.tab.ols}}
 >
-> **Stima DOLS** con ${{e07_09.ell|m}}$ anticipi, ${{e07_09.ell|m}}$ ritardi e il termine contemporaneo di $\Delta\text{dax}$ (coefficienti omessi), errori standard HAC di Newey-West con ${{e07_09.banda|m}}$ autocovarianze.
+> **Stima DOLS** con ${{e07_09.ell|m}}$ anticipi, ${{e07_09.ell|m}}$ ritardi e il termine contemporaneo di $\Delta\text{dax}$ (coefficienti omessi).
 >
 > {{e07_09.tab.dols}}
 
@@ -179,8 +179,8 @@
 >
 > <!-- (a) Si può parlare di una relazione di cointegrazione fra `mib` e `dax`, al livello del 5%? Si risponda sì o no. -->
 > <!-- (b) Si consideri il sistema di ipotesi H0: beta = {{e07_09.b0}} contro H1: beta diverso da {{e07_09.b0}}. Usando la stima OLS della regressione statica con l'errore standard usuale e i quantili della normale, si decida se rifiutare o non rifiutare H0 al livello del 5%. -->
-> <!-- (c) Quanto vale il rapporto t per H0 ottenuto dalla stima DOLS con errore standard HAC? -->
-> <!-- (d) Al livello del 5%, usando lo stimatore e l'errore standard appropriati per variabili cointegrate, l'affermazione dell'analista è compatibile con i dati? Si risponda sì o no. -->
+> <!-- (c) Quanto vale il rapporto t per H0 ottenuto dalla stima DOLS? -->
+> <!-- (d) Al livello del 5%, usando la stima appropriata per variabili cointegrate, l'affermazione dell'analista è compatibile con i dati? Si risponda sì o no. -->
 <!-- /ex -->
 
 <!-- ex e07_10 -->
@@ -295,11 +295,13 @@
 > stimato con OLS. Salvo diversa indicazione i test sono al livello del 5\%.
 
 > [!question] Testo della domanda
-> **Domanda 14 *(4 punti)*.** Si verifichi che il modello sia bilanciato. Sapendo che $c_{t-1}={{e07_14.c1|m}}$, $y_{t-1}={{e07_14.y1|m}}$ e $\Delta y_t={{e07_14.dy|m}}$, si calcoli il disequilibrio al tempo $t-1$ e la previsione di $\Delta c_t$. Considerando esclusivamente la dinamica generata dal termine di correzione dell'errore, e quindi ponendo pari a zero la costante, le future variazioni del reddito e i nuovi shock, si determini, se possibile, il numero di periodi necessario a riassorbire il ${{e07_14.q|m}}\%$ di un disequilibrio iniziale. Si motivi la risposta.
+> **Domanda 14 *(4 punti)*.** Si verifichi che il modello sia bilanciato. Sapendo che $c_{t-1}={{e07_14.c1|m}}$, $y_{t-1}={{e07_14.y1|m}}$ e $\Delta y_t={{e07_14.dy|m}}$, si calcoli il disequilibrio al tempo $t-1$ e la previsione di $c_t$. Possiamo affermare che i consumi possono aumentare nonostante la riduzione contemporanea del reddito? Considerando esclusivamente la dinamica generata dal termine di correzione dell'errore, e quindi ponendo pari a zero la costante, le future variazioni del reddito e i nuovi shock, si determini, se possibile, il numero di periodi necessario a riassorbire il ${{e07_14.q|m}}\%$ di un disequilibrio iniziale. Si motivi la risposta.
 >
 > <!-- (a) Il modello è bilanciato? Si risponda sì o no. -->
 > <!-- (b) Quanto vale il disequilibrio al tempo t-1? -->
 > <!-- (c) Quanto vale la previsione di Δc_t? -->
-> <!-- (d) Il coefficiente di e_{t-1} ha il segno di un meccanismo di correzione dell'errore? Si risponda sì o no. -->
-> <!-- (e) È possibile determinare il numero di periodi necessario a riassorbire il {{e07_14.q}}% del disequilibrio iniziale? Si risponda sì o no. -->
+> <!-- (d) Quanto vale la previsione di c_t? -->
+> <!-- (e) I consumi possono aumentare in t nonostante la riduzione contemporanea del reddito? Si risponda sì o no. -->
+> <!-- (f) Il coefficiente di e_{t-1} ha il segno di un meccanismo di correzione dell'errore? Si risponda sì o no. -->
+> <!-- (g) È possibile determinare il numero di periodi necessario a riassorbire il {{e07_14.q}}% del disequilibrio iniziale? Si risponda sì o no. -->
 <!-- /ex -->

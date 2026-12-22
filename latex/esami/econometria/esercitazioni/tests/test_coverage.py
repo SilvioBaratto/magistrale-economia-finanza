@@ -80,7 +80,7 @@ class LoadTest(unittest.TestCase):
         text = 'Intro\n\n```json\n{"tipi": [{"id": "t-ic", "modulo": 2}]}\n```\n\nFine'
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "TASSONOMIA.md"
-            path.write_text(text)
+            path.write_text(text, encoding="utf-8", newline="\n")
             self.assertEqual(load_tassonomia(path), [{"id": "t-ic", "modulo": 2}])
 
 

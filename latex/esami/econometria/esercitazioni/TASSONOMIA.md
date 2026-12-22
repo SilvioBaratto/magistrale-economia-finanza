@@ -1,25 +1,25 @@
 # Tassonomia dei tipi di domanda — Econometria EM0004
 
-Perimetro di copertura delle esercitazioni. Il blocco JSON dei tipi è stato generato il 2026-11-12 da un agente `opus-synthesizer` che ha letto i 70 quesiti dei sette appelli allora disponibili (22/12/2022, 17/01/2023, 15/06/2023, 29/08/2023, 21/12/2023, 13/06/2024, 21/01/2025), i loro testi originali, le note ECON 01–07 e i tre ripassi di statistica. I tre appelli del 16/01/2024, del 23/01/2026 e del 17/09/2026 (30 quesiti) sono stati aggiunti il 2026-12-16 e il blocco dei tipi non è stato rigenerato: le loro domande non compaiono nelle `occorrenze`. Un controllo a campione le ha trovate coperte dai tipi esistenti (per esempio 16/01/2024 D5 da `test-eteroschedasticita`, D8 da `regressione-statica-ben-definita`, D9 da `break-strutturale-qlr`; 23/01/2026 D2 da `ic-per-verificare-un-valore`, D8 da `cointegrazione-decisione`; 17/09/2026 D3 da `punto-di-svolta-quadratico`, D7 da `inferenza-coefficiente-lungo-periodo`, D9 da `ecm-velocita-assorbimento`); due tipi di origine `corso` sono ora chiesti anche in un appello vero: `effetto-livello-log` (16/01/2024 D1 e D2) ed `errore-di-misura-endogeneita` (16/01/2024 D6). Le «Convenzioni fissate» sono state riscritte il 2026-12-16, dopo la revisione contro i dieci appelli veri (2022-2026) e le soluzioni ufficiali 2026-27. Il blocco dei tipi è stato **controllato meccanicamente** alla generazione: il JSON è valido, ogni occorrenza esiste come `## Domanda N` nel suo `ECON_Sol_*.md`, ogni quesito dei 70 appartiene ad almeno un tipo, non ci sono id duplicati. Le quattro combinazioni d'appello in fondo al blocco, a loro volta, riportano i tipi delle tuple `tipo` degli `ex.py` degli appelli simulati (riscontro del 2026-12-16) e coprono tutti i 31 tipi `appello`; il codice non le legge (`lib/coverage.py` legge solo `tipi`).
+Perimetro di copertura delle esercitazioni. Il blocco JSON dei tipi è stato generato il 2026-11-12 da un agente `opus-synthesizer` che ha letto i 70 quesiti dei sette appelli allora disponibili (22/12/2022, 17/01/2023, 15/06/2023, 29/08/2023, 21/12/2023, 13/06/2024, 21/01/2025), i loro testi originali, le note ECON 01–07 e i tre ripassi di statistica. I tre appelli del 16/01/2024, del 23/01/2026 e del 17/09/2026 (30 quesiti) sono stati aggiunti il 2026-12-16 e il blocco dei tipi non è stato rigenerato: le loro domande non compaiono nelle `occorrenze`. Un controllo a campione le ha trovate coperte dai tipi esistenti (per esempio 16/01/2024 D5 da `test-eteroschedasticita`, D8 da `regressione-statica-ben-definita`, D9 da `break-strutturale-qlr`; 23/01/2026 D2 da `ic-per-verificare-un-valore`, D8 da `cointegrazione-decisione`; 17/09/2026 D3 da `punto-di-svolta-quadratico`, D7 da `inferenza-coefficiente-lungo-periodo`, D9 da `ecm-velocita-assorbimento`); due tipi nati come `corso` sono chiesti anche in un appello vero e sono stati promossi ad `appello`, con le loro occorrenze nel JSON: `effetto-livello-log` (16/01/2024 D1 e D2) ed `errore-di-misura-endogeneita` (16/01/2024 D6). Le «Convenzioni fissate» sono state riscritte il 2026-12-16, dopo la revisione contro i dieci appelli veri (2022-2026) e le soluzioni ufficiali 2026-27, e aggiornate (convenzioni 1, 3, 5, 7, 8 e 10) dopo l'ascolto delle registrazioni pulite delle lezioni e delle esercitazioni 2026-27. Il blocco dei tipi è stato **controllato meccanicamente** alla generazione: il JSON è valido, ogni occorrenza esiste come `## Domanda N` nel suo `ECON_Sol_*.md`, ogni quesito dei 70 appartiene ad almeno un tipo, non ci sono id duplicati. Le quattro combinazioni d'appello in fondo al blocco, a loro volta, riportano i tipi delle tuple `tipo` degli `ex.py` degli appelli simulati (riscontro del 2026-12-16) e coprono i 31 tipi `appello` nati dai 70 quesiti (non i due promossi dopo, che si esercitano nei moduli 03 e 04); il codice non le legge (`lib/coverage.py` legge solo `tipi`).
 
-Origini dei tipi (66 in tutto):
+Origini dei tipi (68 in tutto):
 
-- `appello` (31): genere di domanda trovato nei 70 quesiti. Servono **almeno 2 esercizi, di cui 1 di livello 3**.
+- `appello` (33): genere di domanda trovato nei 70 quesiti, più i due tipi `corso` promossi perché chiesti nel 16/01/2024. Servono **almeno 2 esercizi, di cui 1 di livello 3**.
 - `ripasso` (16): argomento dei tre ripassi di statistica del docente (modulo 0). Serve almeno 1 esercizio.
-- `corso` (19): competenza insegnata dalle note o dalla soluzione manoscritta del tutorato del 16/01/2024 ma non chiesta nei 70 quesiti (due di questi tipi sono chiesti nel 16/01/2024, vedi sopra), aggiunta da Claude dopo la tassonomia (campo `fonte`). I moduli 01 e 02 nascono quasi solo da qui. Serve almeno 1 esercizio.
+- `corso` (19): competenza insegnata dalle note, a lezione o nelle esercitazioni del corso 2026-27 (slide, PDF digitati) ma non chiesta nei 70 quesiti, aggiunta da Claude dopo la tassonomia (campo `fonte`). I moduli 01 e 02 nascono quasi solo da qui. Serve almeno 1 esercizio.
 
 ## Convenzioni fissate (valgono per ogni esercizio)
 
-1. **Valori critici.** Il testo dell'esercizio dà i valori di Dickey-Fuller ed Engle-Granger come parametri, mai da sapere a memoria. Dickey-Fuller: −2,89 con costante, −3,43 con costante e trend (`ADF_CRIT_COSTANTE` e `ADF_CRIT_TREND` in `lib/config.py`); il −2,38 che compare in quattro testi veri (22/12/2022, 16/01/2024, 13/06/2024, 23/01/2026) non è di tavola (cade vicino al 15%) e non si usa. Engle-Granger ha valori critici propri, diversi da quelli ADF, e si decide con ciò che il testo dà: la statistica con il valore critico −3,34 (`EG_CRIT`, come nel testo del 17/09/2026; così concludono il modulo 07 Es.1, che confronta la statistica EG con −3,34 e non con −2,89, e l'appello simulato 4) oppure il p-value (come la maggior parte dei testi 2023-2025, gli appelli simulati 1-3 e gran parte degli altri esercizi del modulo 07). Il −2,87 del 23/01/2026 D8 è un valore ADF e non si riusa come valore EG; −1,95 non si usa. I quantili normali, 1,96 (bilaterale 5%) e 1,64 (unilaterale 5%, scritto così nel testo), compaiono dichiarati in un solo appello vero su 10 (22/12/2022): negli appelli simulati non si ripetono domanda per domanda, al massimo una nota «Salvo diversa indicazione i test sono al livello del 5%». Nelle soluzioni il quantile unilaterale è 1,645, come nelle soluzioni ufficiali: lo usano il livello d'appello (appelli simulati, `Z_UNI_APPELLO` nel modulo 00 Es.12) e i moduli 02 e 06; solo gli esercizi guidati del modulo 00 (Es.6 e Es.8, `Z_UNI`) hanno 1,64 come dato. Il vincolo del margine resta: ogni statistica sta a più del 15% dal valore critico, così la decisione non dipende dalla specificazione con cui si legge il test.
+1. **Valori critici.** Il testo dell'esercizio dà i valori di Dickey-Fuller ed Engle-Granger come parametri, mai da sapere a memoria. Dickey-Fuller: −2,89 con costante, −3,43 con costante e trend (`ADF_CRIT_COSTANTE` e `ADF_CRIT_TREND` in `lib/config.py`); il −2,38 che compare in quattro testi veri (22/12/2022, 16/01/2024, 13/06/2024, 23/01/2026) non è di tavola (cade vicino al 15%) e non si usa nei dati sintetici del banco; in un appello vero si usa il valore che dà il testo, qualunque sia: il 15/12/2026 il docente decide con −2,38 (ADF, 23/01/2026), −2,87 (Engle-Granger, 23/01/2026), −3,34 (Engle-Granger, 17/09/2026) e −1,95 (Engle-Granger, 15/06/2023) così come il testo li dà. Engle-Granger ha valori critici propri, diversi da quelli ADF, e si decide con ciò che il testo dà: la statistica con il valore critico −3,34 (`EG_CRIT`, come nel testo del 17/09/2026; così concludono il modulo 07 Es.1, che confronta la statistica EG con −3,34 e non con −2,89, e l'appello simulato 4) oppure il p-value (come la maggior parte dei testi 2023-2025, gli appelli simulati 1-3 e gran parte degli altri esercizi del modulo 07). Nel banco il −2,87 del 23/01/2026 D8 non si riusa come valore Engle-Granger, e −1,95, il valore Dickey-Fuller senza costante (note ECON 06; lezione del 10/12/2026), non serve perché le regressioni ADF del banco hanno sempre la costante (si toglie solo se la serie ha media zero, lezioni dell'11/12 e del 15/12). I quantili normali, 1,96 (bilaterale 5%) e 1,64 (unilaterale 5%, scritto così nel testo), compaiono dichiarati in un solo appello vero su 10 (22/12/2022): negli appelli simulati non si ripetono domanda per domanda, al massimo una nota «Salvo diversa indicazione i test sono al livello del 5%». Nelle soluzioni il quantile unilaterale è 1,645, come nelle soluzioni ufficiali: lo usano il livello d'appello (appelli simulati, `Z_UNI_APPELLO` nel modulo 00 Es.12) e i moduli 02 e 06; solo gli esercizi guidati del modulo 00 (Es.6 e Es.8, `Z_UNI`) hanno 1,64 come dato. Il vincolo del margine resta: ogni statistica sta a più del 15% dal valore critico, così la decisione non dipende dalla specificazione con cui si legge il test. Unica eccezione, la significatività debole (tipo `significativita-debole`): un p-value fra 0,05 e 0,10 mette |t| fra 1,645 e 1,96, una finestra in cui nessuna statistica può stare al 15% da entrambi i valori critici. Lì il margine è del 5% da 1,96 e da 1,645 (`MARGINE_DEBOLE` in `lib/config.py`) e il p-value stampato sta fra 0,06 e 0,09: la decisione regge anche con i quantili della t di Student da 60 gradi di libertà in su e con l'intervallo a ±2 errori standard.
 2. **Segno dell'ECM.** Come nei testi: Δy = … + λ·ecm(−1) con λ stimato negativo. Non la convenzione −α con α>0 delle note (ECON 07 righe 290–310).
-3. **Tabelle.** Formato uniforme gretl: 6 cifre significative per coefficienti ed errori standard, 4 per la t, zeri finali compresi («32,0000», «−0,181300»), p-value a 4 decimali (o notazione scientifica a 3 cifre sotto 1e-4), virgola decimale. La riga «Variabile dipendente: `nome`» apre la tabella dove il testo la dà; la SSR non si stampa mai (negli appelli veri 0 volte su 10). Le irregolarità dei testi veri (colonne a 5 cifre, punto decimale, t non coerente con coef/se) non si replicano.
+3. **Tabelle.** Formato uniforme gretl: 6 cifre significative per coefficienti ed errori standard, 4 per la t, zeri finali compresi («32,0000», «−0,181300»), p-value a 4 decimali (o notazione scientifica a 3 cifre sotto 1e-4), virgola decimale. La riga «Variabile dipendente: `nome`» apre la tabella dove il testo la dà; la SSR non si stampa mai (negli appelli veri 0 volte su 10). Le irregolarità dei testi veri (colonne a 5 cifre, punto decimale, t non coerente con coef/se) non si replicano. Le stelle di gretl (colonna senza intestazione dopo il p-value: \* sotto 0,10, \*\* sotto 0,05, \*\*\* sotto 0,01, senza legenda come nei testi del 22/12/2022 D8, del 21/12/2023 D4, D8 e D9 e del 21/01/2025 D9) si stampano con `ols_table(..., stelle=True)` solo dove la domanda le usa, oggi l'esercizio sulla significatività debole.
 4. **Appelli simulati.** L'appello N usa la combinazione N di `combinazioni_appelli`; la verità sui tipi coperti sono le tuple `tipo` negli `ex.py` degli appelli, incrociate in `COPERTURA.md`. Gli appelli 2, 3 e 4 hanno 6 domande di cross-section e 4 di serie storiche, come 7 appelli veri su 10 (15/06/2023, 29/08/2023, 21/12/2023, 16/01/2024, 13/06/2024, 21/01/2025, 23/01/2026); l'appello 1 ha 5 domande di cross-section e 5 di serie storiche, come 22/12/2022, 17/01/2023 e 17/09/2026.
-5. **Lacune delle note.** Modelli log-livello e log-log, elasticità, quadratici, interazioni, VIF e ARMA non compaiono in ECON 01–07. Una soluzione che le usa deve derivare la formula dai due mattoni del corso (ΔY=βΔX e la varianza di una combinazione lineare) e la derivazione va verificata numericamente in `ex.py`. Non si citano righe delle note che non esistono.
+5. **Fonti fuori dalle note.** Modelli log-livello, livello-log e log-log, elasticità e test unilaterali sull'elasticità, variazione percentuale esatta, quadratici, interazioni e centratura, VIF e ARMA non compaiono nelle note ECON 01–07 ma sono insegnati nel corso 2026-27: le quattro forme con i logaritmi, la formula esatta $\Delta x/x_0=e^{c}-1$ (slide 13) e i tre test sull'elasticità (slide 22-29) nelle slide dell'Esercitazione 2 (17/11/2026, Raggi e Peruzzi); la via esatta $100\,[\exp(\beta\Delta x)-1]$ e la soglia $\beta\Delta x=\ln(1+s)$ ricavate da Raggi il 27/11 (15/06/2023 D2) e il 01/12/2026 (13/06/2024 D5); l'effetto marginale con il quadrato e il suo massimo il 27/11 e il 01/12 (15/06/2023 D1, 13/06/2024 D3 e D6); interazioni e centratura nell'Esercitazione 3-4 (slide 32-59, 24/11) e nel «dist − 1» del 27/11; il VIF il 27/11 e il 24/11; AR, MA e ARMA il 03-04/12 e il 15/12 (23/01/2026 D10). Una soluzione che li usa cita queste fonti, ricava la formula dai due mattoni del corso (ΔY=βΔX e la varianza di una combinazione lineare) e la verifica numericamente in `ex.py`. Non si citano righe delle note che non esistono, né si scrive «non presente nelle note» dove la fonte è una lezione o una slide.
 6. **Errori noti da non copiare.** I passaggi di ECON 07 su assorbimento e direzione dell'ECM (le soluzioni non si ricavano da lì: i numeri di riga che li indicavano non corrispondono più al file attuale). La contraddizione ECON 06 sulla varianza dell'MA(1) non c'è più: la varianza giusta è (1+θ²)σ².
-7. **Incoerenze dei testi veri da non riprodurre, forme d'esame da riprodurre.** Da non riprodurre: 2025-01-21 D7 dà p-value 0,001 e 0,022 e D8–D10 procedono comunque con Engle-Granger ed ECM; 2023-08-29 D9 valuta un ECM dopo p-value di cointegrazione alti. Da riprodurre: la combinazione lineare o il test congiunto senza covarianza è forma d'esame (23/01/2026 Q2, 13/06/2024 Q2, 15/06/2023 Q2, 17/01/2023 Q6 e Q7). La risposta dello studente è «si formula ma non si calcola»: si scrive il sistema di ipotesi, la statistica F o Wald χ² con s restrizioni e si spiega perché i test t singoli non bastano. La covarianza si dà solo dove la dà il testo vero (21/01/2025 Q4).
-8. **Ipotesi non dichiarata.** Nei testi veri la domanda non detta né l'ipotesi né la direzione del test (10 appelli su 10): lo studente la ricava dall'affermazione. Nei livelli di base dei moduli può restare dichiarata come guida. Negli esercizi di livello appello e negli appelli simulati il testo chiede «si definisca un opportuno sistema di ipotesi», e le affermazioni del tipo «riduca del 2%» o «migliore del 25%» (15/06/2023 Q4, 29/08/2023 Q5) restano ambigue come nel testo vero; la soluzione sceglie la lettura secondo il metodo del docente («almeno», «più di», «meno di»: unilaterale con l'affermazione in H1; «del X%», «di X»: bilaterale con X in H0) e la dichiara. Eccezione: «H0: β = 1» è scritta nel testo, come nel 17/09/2026 Q7, e l'H0 dei test di eteroschedasticità è dichiarata dalla tabella, come nel 23/01/2026 Q5.
+7. **Incoerenze dei testi veri da non riprodurre, forme d'esame da riprodurre.** Da non riprodurre: 2025-01-21 D7 dà p-value 0,001 e 0,022 e D8–D10 procedono comunque con Engle-Granger ed ECM; 2023-08-29 D9 valuta un ECM dopo p-value di cointegrazione alti. Da riprodurre: la combinazione lineare o il test congiunto senza covarianza è forma d'esame (23/01/2026 Q2, 16/01/2024 Q2, 13/06/2024 Q2, 15/06/2023 Q2, 17/01/2023 Q6 e Q7). La risposta dello studente è «si formula ma non si calcola»: si scrive il sistema di ipotesi, la statistica F o Wald χ² con s restrizioni e si spiega perché i test t singoli non bastano. La covarianza si dà solo dove la dà il testo vero (21/01/2025 Q4).
+8. **Ipotesi non dichiarata.** Nei testi veri la domanda non detta né l'ipotesi né la direzione del test (10 appelli su 10): lo studente la ricava dall'affermazione. Nei livelli di base dei moduli può restare dichiarata come guida. Negli esercizi di livello appello e negli appelli simulati il testo chiede «si definisca un opportuno sistema di ipotesi», e le affermazioni del tipo «riduca del 2%» o «migliore del 25%» (15/06/2023 Q4, 29/08/2023 Q5) restano ambigue come nel testo vero; la soluzione sceglie la lettura secondo il metodo del docente («almeno», «più di», «meno di»: unilaterale con l'affermazione in H1; «del X%», «di X»: bilaterale con X in H0) e la dichiara. Eccezione: «H0: β = 1» è scritta nel testo, come nel 17/09/2026 Q7, e l'H0 dei test di eteroschedasticità è dichiarata dalla tabella, come nel 23/01/2026 Q5. La tabella usa l'etichetta del software («omoschedasticità», «eteroschedasticità non presente»), ma la soluzione precisa che H0 è l'assenza di *quella forma* di eteroschedasticità (coefficienti della regressione ausiliaria congiuntamente nulli), che basta che uno dei due test rifiuti per concludere che c'è eteroschedasticità e che il non rifiuto non prova l'omoschedasticità. In ogni sistema d'ipotesi l'uguaglianza sta in H0 (metterla in H1 è «un errore nel compito», 01/12/2026); il verso dell'unilaterale è libero («se mi mettete maggiore o uguale e minore, va bene lo stesso») purché decisione e conclusione si invertano di conseguenza: dal mancato rifiuto di un'H0 che contiene l'affermazione non si conclude che l'affermazione sia vera.
 9. **Forma d'esame.** I livelli 1 e 2 dei moduli restano guidati, con sotto-quesiti (a), (b), (c). Il livello 3 e gli appelli simulati usano la grammatica dei testi veri: domanda aperta («Si dica», «Possiamo affermare che…?», «Si definisca un opportuno sistema di ipotesi»), «Si motivi la risposta», una o due richieste per domanda (al massimo tre), mai «Si risponda sì o no», mai H0, H1 o regola di decisione dettate. I sotto-quesiti etichettati restano nel sorgente come commenti HTML dentro il callout, uno per quesito (`<!-- (a) … -->`): pandoc li scarta nel PDF, ma il pacchetto per il risolutore cieco li contiene, e le chiavi `Quesito` non cambiano. Il lint non legge i commenti, i segnaposto `{{id.chiave}}` al loro interno vengono comunque espansi.
-10. **Forma delle soluzioni.** Ogni risposta da scrivere in esame segue l'ordine formula parametrica → sostituzione con le cifre piene → risultato arrotondato → H0 e H1 sui parametri → statistica → decisione («al 5% (non) si rifiuta H0») → interpretazione, in 3–8 righe. Al mancato rifiuto segue la riserva («compatibile con i dati, ma il mancato rifiuto non prova che…»): non si scrive mai «accettiamo H0». Nei modelli con logaritmi la risposta principale è «circa 100·β%» e una «Precisazione» dà il valore esatto 100[exp(β)−1]. Per l'ECM si controlla prima il bilanciamento, poi il segno di λ; la convenzione temporale è dichiarata (disequilibrio in t−1) e la quota assorbita in h periodi è 1−(1+λ)^h, mai h·|λ| né l'emivita. Dove il testo dice «se possibile» la risposta può essere «non si può»; le combinazioni lineari e i test F senza covarianza «si formulano ma non si calcolano» (convenzione 7). Ogni richiesta nascosta nei commenti HTML riceve risposta.
+10. **Forma delle soluzioni.** Ogni risposta da scrivere in esame segue l'ordine definizione formale (effetto marginale, o valore atteso per ogni caso delle dummy) → formula parametrica → sostituzione con le cifre piene → risultato arrotondato → H0 e H1 sui parametri → statistica, oppure intervallo di confidenza al 95% (±1,96·SE o ±2·SE, da dichiarare; con un'alternativa unilaterale l'IC al 95% equivale a un test al 2,5%) → decisione («al 5% (non) si rifiuta H0», mai dalla sola stima puntuale) → interpretazione «a parità di tutte le altre condizioni», in 3–8 righe. Al mancato rifiuto seguono la riserva («compatibile con i dati, ma il mancato rifiuto non prova che…») e la conseguenza pratica (dopo un ADF che non rifiuta, la serie si tratta come non stazionaria e non si regredisce in livelli): non si scrive mai «accettiamo H0». Un p-value fra 0,05 e 0,10 si legge «al 5% non si rifiuta, al 10% sì: debolmente significativo», mai «non conta». Con la dipendente in logaritmo la via approssimata, «circa 100·β·Δx %» (soglia β·Δx = s nei test), è accettata all'esame; la via esatta, 100[exp(β·Δx)−1] (soglia β·Δx = ln(1+s), logaritmo naturale), è la richiesta principale, anche come quesito a sé, quando il testo la chiede esplicitamente; quando x è discreta (dummy, conteggi) o β·Δx non è piccolo e le due vie danno numeri o decisioni diversi, va nella risposta accanto all'approssimata; negli altri casi resta in una «Precisazione». Per l'ECM si controlla prima il bilanciamento, poi il segno di λ, che deve essere negativo e maggiore di −1 (con λ>0 alla domanda «in quanti periodi» si risponde che non si può: il tempo sarebbe infinito); la convenzione temporale è dichiarata (disequilibrio in t−1) e la quota assorbita si calcola con la tabella dei passi, ogni periodo |λ| del disequilibrio rimasto (con λ=−0,5: 50, 75, 87,5, 93,75%), rispondendo «in quanti periodi»; la forma chiusa 1−(1+λ)^h serve solo da verifica, mai h·|λ| né l'emivita. Dove il testo dice «se possibile» la risposta può essere «non si può»; le combinazioni lineari e i test F senza covarianza «si formulano ma non si calcolano» (convenzione 7). Ogni richiesta nascosta nei commenti HTML riceve risposta.
 
 Il rapporto completo dell'agente (classificazioni difficili, tabelle riciclate fra appelli) non è conservato: le decisioni che toccano gli esercizi sono le dieci sopra.
 
@@ -124,7 +124,7 @@ Il rapporto completo dell'agente (classificazioni difficili, tabelle riciclate f
    "id": "termine-quadratico-nonlinearita",
    "modulo": 3,
    "origine": "appello",
-   "descrizione": "Verificare la significatività del termine al quadrato per decidere sulla linearità della relazione e stabilire se l'effetto marginale è crescente o decrescente.",
+   "descrizione": "Verificare la significatività del termine al quadrato per decidere sulla linearità della relazione e stabilire se l'effetto marginale è crescente o decrescente con un intervallo di confidenza o un test unilaterale sul coefficiente del quadrato, mai dal solo segno della stima (crescente non vuol dire positivo).",
    "occorrenze": [
     "2022-12-22:D4",
     "2023-01-17:D10",
@@ -222,7 +222,7 @@ Il rapporto completo dell'agente (classificazioni difficili, tabelle riciclate f
    "id": "test-eteroschedasticita",
    "modulo": 5,
    "origine": "appello",
-   "descrizione": "Interpretare un test di eteroschedasticità (White, Breusch-Pagan o regressione ausiliaria dei residui al quadrato) da statistica e p-value, anche quando due test danno esiti diversi.",
+   "descrizione": "Interpretare un test di eteroschedasticità (White, Breusch-Pagan o regressione dei residui al quadrato) da statistica e p-value, o dalla sola tabella della regressione ausiliaria (si legge il coefficiente significativo e si dichiara che il test congiunto non è disponibile), anche quando due test danno esiti diversi: H0 è l'assenza di quella forma di eteroschedasticità, basta che un test rifiuti e il non rifiuto non prova l'omoschedasticità.",
    "occorrenze": [
     "2023-06-15:D5",
     "2023-08-29:D2",
@@ -233,7 +233,7 @@ Il rapporto completo dell'agente (classificazioni difficili, tabelle riciclate f
    "id": "eteroschedasticita-implicazioni",
    "modulo": 5,
    "origine": "appello",
-   "descrizione": "Distinguere che cosa l'eteroschedasticità implica e che cosa no: non dice nulla su E[eps|X], e un grafico compatibile con l'omoschedasticità non basta a escludere gli errori standard robusti.",
+   "descrizione": "Distinguere che cosa l'eteroschedasticità implica e che cosa no: non dice nulla su E[eps|X]; gli errori standard robusti si usano sempre (coefficienti e residui non cambiano, quindi nemmeno Breusch-Pagan e White), e i test servono a capire da quale variabile dipende la varianza condizionale; un grafico compatibile con l'omoschedasticità non basta a escluderli.",
    "occorrenze": [
     "2023-08-29:D2",
     "2023-12-21:D3"
@@ -310,7 +310,7 @@ Il rapporto completo dell'agente (classificazioni difficili, tabelle riciclate f
    "id": "cointegrazione-decisione",
    "modulo": 7,
    "origine": "appello",
-   "descrizione": "Decidere se due serie integrate sono cointegrate dal test di Engle-Granger sui residui della relazione di lungo periodo (statistica con valore critico, o p-value) oppure dal correlogramma di quei residui.",
+   "descrizione": "Decidere se due serie integrate sono cointegrate dal test di Engle-Granger sui residui della relazione di lungo periodo (statistica con valore critico, o p-value) oppure dal correlogramma di quei residui, controllando i due ingredienti: ogni serie è un random walk e la combinazione è stazionaria; il solo p-value di Engle-Granger non basta.",
    "occorrenze": [
     "2022-12-22:D7",
     "2023-01-17:D2",
@@ -378,7 +378,7 @@ Il rapporto completo dell'agente (classificazioni difficili, tabelle riciclate f
    "id": "ecm-velocita-assorbimento",
    "modulo": 7,
    "origine": "appello",
-   "descrizione": "Calcolare dal coefficiente di aggiustamento dell'ECM in quanti periodi viene riassorbita una quota data del disequilibrio, con regressore costante e shock nulli.",
+   "descrizione": "Calcolare dal coefficiente di aggiustamento dell'ECM in quanti periodi viene riassorbita una quota data del disequilibrio, con regressore costante e shock nulli, con la tabella dei passi (ogni periodo |λ| del disequilibrio rimasto); con λ positivo la risposta è che non si può.",
    "occorrenze": [
     "2022-12-22:D10",
     "2023-08-29:D9",
@@ -549,10 +549,12 @@ Il rapporto completo dell'agente (classificazioni difficili, tabelle riciclate f
   {
    "id": "errore-di-misura-endogeneita",
    "modulo": 3,
-   "origine": "corso",
-   "descrizione": "Spiegare perché un errore di misura nel regressore genera endogeneità anche se non è distorto, e che cosa ne segue per la stima.",
-   "fonte": "ECON 03, «Cause di endogeneità: errori di misura»; soluzione manoscritta del tutorato 2024-01-16",
-   "occorrenze": []
+   "origine": "appello",
+   "descrizione": "Spiegare perché un errore di misura nel regressore genera endogeneità anche se non è distorto, e che cosa ne segue per la stima (distorsione e attenuazione verso zero, anche degli altri coefficienti correlati); l'errore di misura sulla dipendente non distorce, aumenta solo gli errori standard.",
+   "fonte": "ECON 03, «Cause di endogeneità: errori di misura»; Raggi, lezione del 19/11/2026; 16/01/2024 D6 nel PDF digitato SoluzioniEx1-6_esame_01_2024 (Moodle 2026-27, 02-Esercitazioni/Esercitazione-5, 03/12/2026) e nell'esercitazione del tutor del 01/12/2026",
+   "occorrenze": [
+    "2024-01-16:D6"
+   ]
   },
   {
    "id": "frisch-waugh-lovell",
@@ -565,9 +567,28 @@ Il rapporto completo dell'agente (classificazioni difficili, tabelle riciclate f
   {
    "id": "effetto-livello-log",
    "modulo": 3,
+   "origine": "appello",
+   "descrizione": "Modello con dipendente in livello e regressore in logaritmo: variazione attesa della dipendente per una variazione percentuale del regressore, e variazione percentuale del regressore necessaria per una variazione data della dipendente, anche quando il coefficiente dipende da una dummy.",
+   "fonte": "16/01/2024 D1 e D2 (ricchezza netta e log del reddito) nel PDF digitato SoluzioniEx1-6_esame_01_2024 (Moodle 2026-27, 02-Esercitazioni/Esercitazione-5, 03/12/2026) e nell'esercitazione del tutor del 01/12/2026; forma livello-log nelle slide dell'Esercitazione 2 (17/11/2026, slide 3); ΔY = β·Δlog X, con Δlog X = ln(1+p) esatto e ≈ p approssimato",
+   "occorrenze": [
+    "2024-01-16:D1",
+    "2024-01-16:D2"
+   ]
+  },
+  {
+   "id": "variazione-percentuale-esatta",
+   "modulo": 2,
    "origine": "corso",
-   "descrizione": "Modello con dipendente in livello e regressore in logaritmo: variazione attesa della dipendente per una variazione percentuale del regressore.",
-   "fonte": "Soluzione manoscritta del tutorato 2024-01-16 (ricchezza netta e log del reddito); formula derivata dai due mattoni ΔY=βΔX e Δlog X≈ΔX/X, non presente nelle note",
+   "descrizione": "Con la dipendente in logaritmo, calcolare la variazione percentuale esatta 100[exp(βΔx)−1] e verificare una soglia percentuale s con la via esatta, βΔx = ln(1+s), quando il testo lo chiede o x è discreta; confrontarla con la via approssimata 100βΔx e dire perché le due vie possono portare a decisioni diverse.",
+   "fonte": "Slide dell'Esercitazione 2 (17/11/2026), slide 13 (Δx/x0 = e^c − 1); Raggi, lezioni del 27/11 (15/06/2023 D2, e^(−0,13) − 1) e del 01/12/2026 (13/06/2024 D5, soglia ln(1,10)); soluzione digitata del docente del 13/06/2024, D5, «Precisazione sul calcolo esatto»",
+   "occorrenze": []
+  },
+  {
+   "id": "significativita-debole",
+   "modulo": 3,
+   "origine": "corso",
+   "descrizione": "Leggere un coefficiente con p-value fra 0,05 e 0,10 (una sola stella nell'output di gretl): al 5% non si rifiuta, al 10% sì, «debolmente significativo»; il mancato rifiuto non prova β = 0 e l'intervallo di confidenza contiene sia lo zero sia effetti rilevanti.",
+   "fonte": "Raggi, lezioni del 12/11 e del 19/11/2026 (classe e reddito: β da −2,27 a −0,64, «debolmente significativo, perché il p-value … è 6,8%»); esercitazione del tutor del 10/11/2026 (p 6,45% liquidato come «non conta», da non imitare)",
    "occorrenze": []
   },
   {
@@ -583,7 +604,7 @@ Il rapporto completo dell'agente (classificazioni difficili, tabelle riciclate f
    "modulo": 4,
    "origine": "corso",
    "descrizione": "Verificare un vincolo su una somma di coefficienti (come β1+β5=κ con κ ricavato dal testo) con la t sulla combinazione, usando la covarianza fra gli stimatori, o con F.",
-   "fonte": "ECON 04, «Restrizioni lineari: definizione generale»; soluzione manoscritta del tutorato 2024-01-16",
+   "fonte": "ECON 04, «Restrizioni lineari: definizione generale»; 16/01/2024 D2 (β1+β5 = 250, «verificabile tramite un test F», senza covarianza) nel PDF digitato SoluzioniEx1-6_esame_01_2024 (03/12/2026) e nell'esercitazione del tutor del 01/12/2026; Raggi, 27/11 e 01/12/2026 («non vi chiedo di calcolare il test perché non avete tutti gli ingredienti»)",
    "occorrenze": []
   },
   {
@@ -614,7 +635,7 @@ Il rapporto completo dell'agente (classificazioni difficili, tabelle riciclate f
    "id": "test-di-chow",
    "modulo": 6,
    "origine": "corso",
-   "descrizione": "Test di Chow per un break strutturale in una data nota: F con le SSR del modello unico e dei due sottocampioni, decisione.",
+   "descrizione": "Test di Chow per un break strutturale in una data nota: regressione con la dummy (1 dalla data in poi) e le sue interazioni, F congiunto sui parametri aggiunti letto dall'output del software o calcolato dalle SSR del modello unico e dei due sottocampioni, decisione e ristima per sottocampioni.",
    "fonte": "ECON 06, «Break strutturali e il test di Chow»",
    "occorrenze": []
   },
@@ -685,7 +706,7 @@ Il rapporto completo dell'agente (classificazioni difficili, tabelle riciclate f
    "valore": -1.95,
    "appello": "2023-06-15",
    "domanda": "D8",
-   "nota": "Unico valore critico per un test sui residui in tutti i testi; coincide con il valore DF senza costante di ECON 06, mentre ECON 07 dice che la distribuzione CDF differisce da quella dei test di radice unitaria classici."
+   "nota": "Primo dei tre valori critici Engle-Granger dei testi (con -2,87 del 2026-01-23 D8 e -3,34 del 2026-09-17 D7); coincide con il valore DF senza costante di ECON 06, mentre ECON 07 dice che la distribuzione CDF differisce da quella dei test di radice unitaria classici."
   },
   {
    "statistica": "test di radice unitaria, valore critico",
@@ -702,6 +723,41 @@ Il rapporto completo dell'agente (classificazioni difficili, tabelle riciclate f
    "nota": "Per gfr e pe (statistiche -3,306 e -2,871); stesso numero del 2022-12-22."
   },
   {
+   "statistica": "Dickey-Fuller aumentato, valore critico al 5%",
+   "valore": -2.38,
+   "appello": "2024-01-16",
+   "domanda": "D7",
+   "nota": "Per gfr e pe (statistiche -3,306 e -2,871), come nel 2024-06-13 D7."
+  },
+  {
+   "statistica": "Dickey-Fuller aumentato, valore critico al 5%",
+   "valore": -2.38,
+   "appello": "2026-01-23",
+   "domanda": "D7",
+   "nota": "Per wage e employ (statistiche 0,119673 e -1,0699); il 15/12/2026 il docente lo usa così come il testo lo dà."
+  },
+  {
+   "statistica": "Engle-Granger, valore critico al 5%",
+   "valore": -2.87,
+   "appello": "2026-01-23",
+   "domanda": "D8",
+   "nota": "Statistica -3,303; il 15/12/2026 il docente decide con questo valore («forse me lo sono inventato») senza sostituirlo."
+  },
+  {
+   "statistica": "Dickey-Fuller aumentato con costante, valore critico al 5%",
+   "valore": -2.89,
+   "appello": "2026-09-17",
+   "domanda": "D6",
+   "nota": "Per c e y in livelli (-1,84 e -2,11) e in differenze prime (-6,42 e -5,98): ordine di integrazione 1."
+  },
+  {
+   "statistica": "Engle-Granger, valore critico al 5%",
+   "valore": -3.34,
+   "appello": "2026-09-17",
+   "domanda": "D7",
+   "nota": "Statistica -3,65 sui residui della stima DOLS; è EG_CRIT di lib/config.py."
+  },
+  {
    "statistica": "Dickey-Fuller / ADF (nessun valore critico)",
    "valore": null,
    "appello": null,
@@ -713,7 +769,7 @@ Il rapporto completo dell'agente (classificazioni difficili, tabelle riciclate f
    "valore": null,
    "appello": null,
    "domanda": null,
-   "nota": "Solo p-value in 2023-01-17 D2 (1,4%), 2023-08-29 D8 (tabella con p-value), 2023-12-21 D9 (0,007%), 2024-06-13 D8 (68%), 2025-01-21 D8 (2,67%); l'unico valore critico è il -1,95 del 2023-06-15 D8. Nessuna nota del corso tabula valori critici EG."
+   "nota": "Solo p-value in 2023-01-17 D2 (1,4%), 2023-08-29 D8 (tabella con p-value), 2023-12-21 D9 (0,007%), 2024-06-13 D8 (68%), 2025-01-21 D8 (2,67%); i valori critici Engle-Granger dati dai testi sono -1,95 (2023-06-15 D8), -2,87 (2026-01-23 D8) e -3,34 (2026-09-17 D7). Nessuna nota del corso tabula valori critici EG."
   },
   {
    "statistica": "chi-quadro (nessun quantile)",

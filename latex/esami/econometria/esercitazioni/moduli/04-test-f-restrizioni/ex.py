@@ -2,11 +2,12 @@
 
 import numpy as np
 import statsmodels.api as sm
-from scipy.stats import f as f_dist
+from scipy.stats import chi2, f as f_dist
 
 from esercitazioni.lib import config, figs
 from esercitazioni.lib.bank import Draft, Margin, Numero, Quesito, exercise
-from esercitazioni.lib.gretl import fmt_p, fmt_sig, fmt_sig_padded, ols_table, parse_table
+from esercitazioni.lib.gretl import (fmt_p, fmt_sig, fmt_sig_padded, ols_table, parse_table,
+                                     parse_vif, vif_table)
 
 TITOLO = "Test F e restrizioni multiple"
 
@@ -14,6 +15,9 @@ TITOLO = "Test F e restrizioni multiple"
 Z = 1.96
 
 ALFA = 0.05
+
+# VIF above which the exam solutions diagnose quasi-collinearity (the lecturer says 10 or 12).
+SOGLIA_VIF = 10.0
 
 
 class _Fit:
@@ -79,6 +83,16 @@ def _decide(t):
 def _crit(s, df):
     """Return the 5% critical value of F(s, df), rounded to the two decimals the text shows."""
     return round(float(f_dist.ppf(1 - ALFA, s, df)), 2)
+
+
+def _vif(columns):
+    """Return the VIF of each column, 1 / (1 - R_j^2) from its regression on the others."""
+    out = {}
+    for name in columns:
+        others = np.column_stack([v for k, v in columns.items() if k != name])
+        r2 = sm.OLS(columns[name], sm.add_constant(others)).fit().rsquared
+        out[name] = 1.0 / (1.0 - r2)
+    return out
 
 
 def _sig(x, cifre=6):
@@ -249,7 +263,10 @@ def servizi_prezzo(rng):
     truth = answers((comp.res.ssr, comp.res.rsquared, 5), (rist.res.ssr, rist.res.rsquared, 3))
     tabelle = {"completo": comp.tab, "ristretto": rist.tab}
     return Draft(
-        dati=None, parametri={"n": Numero(n, 0), "fcrit": Numero(fcrit, 2)},
+        dati=None,
+        parametri={"n": Numero(n, 0), "fcrit": Numero(fcrit, 2),
+                   "f1inf": Numero(float(chi2.ppf(1 - ALFA, 1)), 2),
+                   "f2inf": Numero(float(chi2.ppf(1 - ALFA, 2)) / 2, 2)},
         tabelle=tabelle, risposte=truth, studente=studente,
         quesiti={"a": Quesito("s"), "b": Quesito("df"), "c": Quesito("F"), "d": Quesito("F_r2"),
                  "e": Quesito("dec")},
@@ -387,20 +404,26 @@ def titolo_di_studio(rng):
         figure={"f": figura})
 
 
-@exercise("e04_05", modulo=4, livello=2, tipo="interazione-effetto-marginale-condizionato")
+@exercise("e04_05", modulo=4, livello=2,
+          tipo=("interazione-effetto-marginale-condizionato", "sistema-ipotesi-f-dummy-congiunte",
+                "collinearita-diagnosi", "vif-inflazione-errore-standard"))
 def istruzione_genere(rng):
-    """Read a dummy-by-regressor interaction: two slopes, a test, a gap at a given schooling."""
+    """Read a dummy-by-regressor interaction: two slopes, a test, a gap, the collinearity it creates."""
     n, e0 = 500, 16.0
     istr = rng.integers(8, 21, n).astype(float)
     esper = rng.integers(0, 31, n).astype(float)
     donna = rng.binomial(1, 0.5, n).astype(float)
     y = (1.20 + 0.078 * istr - 0.10 * donna + 0.012 * esper - 0.015 * donna * istr
          + rng.normal(0, 0.40, n))
-    m = _Fit(y, {"istr": istr, "donna": donna, "esper": esper, "d_istr": donna * istr},
-             dipendente="l_salario")
+    cols = {"istr": istr, "donna": donna, "esper": esper, "d_istr": donna * istr}
+    m = _Fit(y, cols, dipendente="l_salario")
+    vifs = _vif(cols)
+    tab_vif = vif_table(vifs)
+    # "Gender does not matter" sets both of these coefficients to zero at once.
+    coefficienti_genere = ("donna", "d_istr")
 
-    def answers(rows):
-        """Return every answer from the printed rows of ``istr``, ``donna`` and ``d_istr``."""
+    def answers(rows, vif):
+        """Return every answer from the printed rows of ``istr``, ``donna`` and ``d_istr`` and the VIFs."""
         b1, b2, b4 = rows["istr"], rows["donna"], rows["d_istr"]
         gap = b2["coef"] + e0 * b4["coef"]
         return {"eff_u": Numero(100 * b1["coef"], 1), "eff_d": Numero(100 * (b1["coef"] + b4["coef"]), 1),
@@ -409,11 +432,14 @@ def istruzione_genere(rng):
                 "dec": _decide(b4["t"]), "gap": Numero(100 * gap, 1), "gap_es": Numero(_pct_esatta(gap), 1),
                 "solo": "no", "b1": _sig(b1["coef"]), "b2": _sig(b2["coef"]),
                 "b4": _sig(b4["coef"]), "t4": Numero(b4["t"], 2),
-                "lo4": Numero(b4["coef"] - Z * b4["se"], 4), "hi4": Numero(b4["coef"] + Z * b4["se"], 4)}
+                "lo4": Numero(b4["coef"] - Z * b4["se"], 4), "hi4": Numero(b4["coef"] + Z * b4["se"], 4),
+                "vif_d": Numero(vif["donna"], 3), "vif_di": Numero(vif["d_istr"], 3),
+                "fattore_d": Numero(np.sqrt(vif["donna"]), 2), "t2": Numero(b2["t"], 2),
+                "divario_nullo": "no", "restrizioni": Numero(len(coefficienti_genere), 0)}
 
     def studente(tabelle):
-        """Rebuild the answers from the printed table."""
-        return answers(tabelle["ols"].rows)
+        """Rebuild the answers from the printed table and the printed VIFs."""
+        return answers(tabelle["ols"].rows, parse_vif(tab_vif))
 
     def effetti_coerenti(r):
         """Check the slopes and the gap against differences of the fitted log wage."""
@@ -450,15 +476,30 @@ def istruzione_genere(rng):
         ax.legend(loc="upper left")
         es.save(fig, path)
 
-    truth = answers(m.rows())
+    def centrata(_risposte):
+        """Check that centring schooling keeps the fit and turns ``donna`` into the gap at mean schooling."""
+        media = istr.mean()
+        c = _Fit(y, {"istr": istr, "donna": donna, "esper": esper, "d_istr_c": donna * (istr - media)})
+        return (np.allclose(c.res.fittedvalues, m.res.fittedvalues, atol=1e-9)
+                and abs(c.b("donna") - (m.b("donna") + m.b("d_istr") * media)) < 1e-9)
+
+    truth = answers(m.rows(), vifs)
     return Draft(
-        dati=None, parametri={"n": Numero(n, 0), "e0": Numero(e0, 0)}, tabelle={"ols": m.tab},
+        dati=None, parametri={"n": Numero(n, 0), "e0": Numero(e0, 0)},
+        tabelle={"ols": m.tab, "vif": tab_vif},
         risposte=truth, studente=studente,
         quesiti={"a": Quesito("eff_u"), "b": Quesito("eff_d"), "c": Quesito("dec"),
-                 "d": Quesito("gap"), "e": Quesito("solo")},
+                 "d": Quesito("gap"), "e": Quesito("solo"), "f": Quesito("divario_nullo"),
+                 "g": Quesito("restrizioni")},
         attese=[lambda r: r["dec"] == "rifiuta", lambda r: r["eff_d"].valore < r["eff_u"].valore,
-                lambda r: r["gap"].valore < 0, effetti_coerenti],
-        margini=[Margin(stat=m.rows()["d_istr"]["t"], crit=Z)], figure={"rette": figura})
+                lambda r: r["gap"].valore < 0, effetti_coerenti,
+                lambda r: r["vif_d"].valore > SOGLIA_VIF and r["vif_di"].valore > SOGLIA_VIF,
+                lambda r: r["b2"].valore > 0, centrata],
+        margini=[Margin(stat=m.rows()["d_istr"]["t"], crit=Z),
+                 Margin(stat=vifs["donna"], crit=SOGLIA_VIF),
+                 Margin(stat=vifs["d_istr"], crit=SOGLIA_VIF),
+                 Margin(stat=vifs["istr"], crit=SOGLIA_VIF)],
+        figure={"rette": figura})
 
 
 @exercise("e04_06", modulo=4, livello=2,
@@ -1020,3 +1061,107 @@ def restrizioni_miste(rng):
                 lambda r: r["s"].valore == 2, identita],
         margini=[Margin(stat=truth["F"].valore, crit=fcrit), Margin(stat=truth["t1"].valore, crit=Z)],
         figure={"f": figura})
+
+
+@exercise("e04_13", modulo=4, livello=3, punti=4,
+          tipo=("effetto-livello-log", "test-su-combinazione-lineare-dei-coefficienti",
+                "interazione-effetto-marginale-condizionato", "unita-di-misura-e-scala",
+                "errore-di-misura-endogeneita"))
+def ricchezza_fondo_pensione(rng):
+    """Invert a level-log effect that depends on a dummy, formulate a test on a sum of coefficients, read measurement error."""
+    n, scala, eta0 = 600, 1000.0, 50.0
+    dy, dy2, p = 1500.0, 6000.0, 4.0
+    dy_k, dy2_k, p_dec = dy / scala, dy2 / scala, p / 100
+    l_red = rng.normal(3.6, 0.5, n)
+    eta = rng.integers(25, 71, n).astype(float)
+    fondo = rng.binomial(1, 0.4, n).astype(float)
+    donna = rng.binomial(1, 0.5, n).astype(float)
+    y = (-110.0 + 22.0 * l_red + 1.1 * eta - 78.0 * fondo - 4.3 * donna + 24.0 * fondo * l_red
+         + rng.normal(0, 25.0, n))
+    cols = {"l_red": l_red, "eta": eta, "fondo": fondo, "donna": donna, "fondo_lred": fondo * l_red}
+    m = _Fit(y, cols, dipendente="ricch")
+
+    def answers(rows):
+        """Return every answer from the printed rows of ``l_red`` and ``fondo_lred``."""
+        b1, b5 = rows["l_red"]["coef"], rows["fondo_lred"]["coef"]
+        dlog_non, dlog_ader = dy_k / b1, dy_k / (b1 + b5)
+        return {"b1": _sig(b1), "b5": _sig(b5), "t5": Numero(rows["fondo_lred"]["t"], 2),
+                "dlog_non": Numero(dlog_non, 4), "dlog_ader": Numero(dlog_ader, 4),
+                "pct_non": Numero(100 * dlog_non, 2), "pct_ader": Numero(100 * dlog_ader, 2),
+                "pct_non_e": Numero(_pct_esatta(dlog_non), 2),
+                "pct_ader_e": Numero(_pct_esatta(dlog_ader), 2),
+                "somma": Numero(b1 + b5, 3), "kappa": Numero(dy2_k / p_dec, 0),
+                "kappa_e": Numero(dy2_k / np.log1p(p_dec), 2),
+                "calcolabile": "no", "distorto": "sì", "attenuazione": "sì"}
+
+    def studente(tabelle):
+        """Rebuild the answers from the printed table; no covariance is printed."""
+        return answers(tabelle["ols"].rows)
+
+    def ricchezza_prevista(reddito, con_fondo):
+        """Return the fitted wealth of a woman of ``eta0`` years at income ``reddito``."""
+        x = np.log(reddito)
+        return float(m.res.params @ np.array([1.0, x, eta0, con_fondo, 1.0, con_fondo * x]))
+
+    def inversione_coerente(r):
+        """Check that the income rise found for each group adds exactly ``dy_k`` to the fitted wealth."""
+        return all(abs(ricchezza_prevista(red * np.exp(r[chiave].valore), g) - ricchezza_prevista(red, g)
+                       - dy_k) < 1e-9
+                   for g, chiave in ((0.0, "dlog_non"), (1.0, "dlog_ader")) for red in (20.0, 60.0))
+
+    def covarianza_necessaria(_risposte):
+        """Check that the standard error of the sum is far from the one that ignores the covariance."""
+        a, b = m.rows()["l_red"]["se"], m.rows()["fondo_lred"]["se"]
+        se_somma = np.sqrt(a**2 + b**2 + 2 * m.cov("l_red", "fondo_lred"))
+        return abs(se_somma / np.hypot(a, b) - 1) > 0.15
+
+    def errore_di_misura_attenua(_risposte):
+        """Check by refitting with an error-ridden age that its coefficient shrinks toward zero."""
+        g = np.random.default_rng(1)
+        sporca = eta + g.normal(0.0, eta.std(), n)
+        r = _Fit(y, {**cols, "eta": sporca})
+        return 0 < r.b("eta") < m.b("eta")
+
+    def figura(path):
+        """Draw the fitted wealth against income for both groups, with the rise that adds ``dy_k`` to each."""
+        es, plt = _stile()
+        from matplotlib.ticker import NullFormatter
+
+        fig, ax = plt.subplots(figsize=(6.1, 3.3))
+        base = 60.0
+        reddito = np.geomspace(15.0, 90.0, 200)
+        for g, nome, colore, chiave in ((0.0, "senza fondo", es.BLUE, "dlog_non"),
+                                        (1.0, "con fondo", es.RED, "dlog_ader")):
+            ax.plot(reddito, [ricchezza_prevista(x, g) for x in reddito], color=colore, lw=1.6, label=nome)
+            fine = base * np.exp(truth[chiave].valore)
+            ax.plot([base, fine], [ricchezza_prevista(base, g), ricchezza_prevista(fine, g)], "o-",
+                    color=colore, lw=2.6, ms=5)
+            ax.annotate(f"+{_virgola(100 * np.expm1(truth[chiave].valore), 1)}% di reddito",
+                        xy=(fine, ricchezza_prevista(fine, g)), xytext=(6, -14),
+                        textcoords="offset points", fontsize=8.5, color=colore, fontweight="bold")
+        ax.set_xscale("log")
+        ax.set_xticks([20, 40, 80])
+        ax.set_xticklabels(["20", "40", "80"])
+        ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.set_xlabel("reddito (migliaia di euro, scala logaritmica)")
+        ax.set_ylabel("ricchezza attesa (migliaia di euro)")
+        es.commas(ax, "y")
+        ax.legend(loc="upper left")
+        es.save(fig, path)
+
+    truth = answers(m.rows())
+    return Draft(
+        dati=None,
+        parametri={"n": Numero(n, 0), "dy": Numero(dy, 0), "dy_k": Numero(dy_k, 1),
+                   "eta0": Numero(eta0, 0), "p": Numero(p, 0), "p_dec": Numero(p_dec, 2),
+                   "dy2": Numero(dy2, 0), "dy2_k": Numero(dy2_k, 0)},
+        tabelle={"ols": m.tab}, risposte=truth, studente=studente,
+        quesiti={"a": Quesito("pct_non", 0.3), "b": Quesito("pct_ader", 0.3), "c": Quesito("kappa"),
+                 "d": Quesito("calcolabile"), "e": Quesito("distorto"),
+                 "f": Quesito("attenuazione")},
+        attese=[lambda r: r["b1"].valore > 0 and r["b5"].valore > 0,
+                lambda r: r["pct_ader"].valore < r["pct_non"].valore,
+                lambda r: r["dlog_non"].valore < 0.10,
+                lambda r: abs(r["kappa"].valore * p_dec - dy2_k) < 1e-9,
+                inversione_coerente, covarianza_necessaria, errore_di_misura_attenua],
+        margini=[Margin(stat=m.rows()["fondo_lred"]["t"], crit=Z)], figure={"curve": figura})

@@ -18,8 +18,14 @@ else is plain matplotlib.
 """
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 import numpy as np
 from scipy import stats
+
+# figure/ -> econometria/ -> esami/ -> latex/
+LATEX_LEVEL = 3
 
 # ------------------------------------------------------------------- palette
 # Tavolozza sobria, coerente con l'impostazione monocromatica del testo:
@@ -47,19 +53,15 @@ def use() -> None:
     matplotlib.use("pdf")
     import matplotlib.pyplot as plt
     from cycler import cycler
-    import shutil
-    import subprocess
     from matplotlib import font_manager
-    from pathlib import Path
 
-    lm = Path("/usr/local/texlive/2025/texmf-dist/fonts/opentype/public/lm")
-    if shutil.which("kpsewhich"):
-        hit = subprocess.run(["kpsewhich", "lmroman10-regular.otf"],
-                             capture_output=True, text=True).stdout.strip()
-        lm = Path(hit).parent if hit else lm
-    for cut in ("regular", "bold", "italic", "bolditalic"):
-        if (lm / f"lmroman10-{cut}.otf").exists():
-            font_manager.fontManager.addfont(str(lm / f"lmroman10-{cut}.otf"))
+    # The font lookup is shared with the dispense charts and lives beside their style module.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[LATEX_LEVEL] / "figure-src"))
+    from latin_modern import font_files, latin_modern_dir
+
+    lm = latin_modern_dir()
+    for path in font_files(lm) if lm is not None else ():
+        font_manager.fontManager.addfont(str(path))
 
     plt.rcParams.update({
         "font.family": "Latin Modern Roman",

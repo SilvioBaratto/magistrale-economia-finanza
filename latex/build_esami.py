@@ -44,15 +44,28 @@ from pathlib import Path
 
 LATEX = Path(__file__).resolve().parent
 REPO = LATEX.parent
+# latex/ sits one level below the repository root, where the shared library lives.
+sys.path.insert(0, str(REPO / "plugin" / "studio" / "lib"))
+
+from studiolib import piattaforma, scrittura  # noqa: E402
+from studiolib.corsi import Corso, carica_corsi  # noqa: E402
+from studiolib.repo import carica_repo  # noqa: E402
+
 TEMPLATE = LATEX / "template" / "dispensa.latex"
 # Exam blocks first: their callout kinds mean something else in the dispense.
 FILTERS = [LATEX / "filters" / "esami.lua", LATEX / "filters" / "callouts.lua"]
 
-UNIVERSITY = "Università Ca' Foscari Venezia"
+_REPO_CONFIG = carica_repo()
+UNIVERSITY = _REPO_CONFIG.universita
 DEPARTMENT = "Dipartimento di Economia"
 DEGREE = "Economia e Finanza"
-AUTHOR = "Silvio Angelo Baratto Roldan"
-ACCADEMICO = "2026/2027"
+AUTHOR = _REPO_CONFIG.autore
+ACCADEMICO = _REPO_CONFIG.anno_accademico
+
+REGISTRY = carica_corsi()
+# Material that belongs to a course without being a course: its file is the parent's.
+PRODUCT_COURSES = {"econometria/esercitazioni": "econometria"}
+DISCLAIMER_KEYS = ("nome", "codice", "docente")
 
 
 @dataclass(frozen=True)
@@ -142,7 +155,7 @@ class Course:
 
     def load(self, path: Path) -> tuple[dict[str, str], str]:
         """Return the title-page fields and the Markdown body of one source."""
-        return (self.prepare or split_frontmatter)(path.read_text(encoding="utf-8"))
+        return (self.prepare or split_frontmatter)(path.read_text(encoding="utf-8-sig"))
 
     @property
     def outdir(self) -> Path:
@@ -153,14 +166,50 @@ class Course:
         return LATEX / "build" / f"esami-{self.slug}"
 
 
+def config_of(slug: str) -> Corso:
+    """Return the configuration of the course that the material of ``esami/<slug>`` belongs to.
+
+    Args:
+        slug: A key of ``COURSES``. Material that is a product of a course, such as the
+            Econometria exercises, answers with the file of that course.
+
+    Raises:
+        KeyError: ``.studio/corsi/`` has no file for the course; the message names the slug.
+    """
+    course_id = PRODUCT_COURSES.get(slug, slug)
+    try:
+        return REGISTRY[course_id]
+    except KeyError:
+        raise KeyError(f"{slug}: manca il file .studio/corsi/{course_id}.toml") from None
+
+
+def config_for_disclaimer(slug: str) -> Corso:
+    """Return the configuration of a course whose disclaimer prints its name, code and teacher.
+
+    Args:
+        slug: A key of ``COURSES``.
+
+    Raises:
+        KeyError: ``.studio/corsi/`` has no file for the course.
+        ValueError: The file does not say one of the three; the message names the slug and the keys,
+            because a missing value would otherwise be printed on the title page as ``None``.
+    """
+    corso = config_of(slug)
+    missing = [key for key in DISCLAIMER_KEYS if not getattr(corso, key)]
+    if missing:
+        raise ValueError(f"{slug}: .studio/corsi/{corso.id}.toml non indica {', '.join(missing)}")
+    return corso
+
+
 def _orale(n: int, points: str) -> Course:
     module = f"mod. {n}"
+    corso = config_for_disclaimer(f"legislazione-bancaria-{n}")
     return Course(
         slug=f"legislazione-bancaria-{n}",
         pattern=f"LEGB{n}_Orale_*.md",
-        coursecode="EM2101",
+        coursecode=corso.codice,
         disclaimer=("Preparazione personale alla prova orale di Legislazione Bancaria "
-                    f"(EM2101, {module}, prof. Alberto Urbani), costruita sul materiale del "
+                    f"({corso.codice}, {module}, prof. {corso.docente}), costruita sul materiale del "
                     "corso e sulle fonti normative. Non è materiale ufficiale del docente."),
         subtitle=points,
         volume=f"LEGB{n}_Orale_Completo",
@@ -282,13 +331,20 @@ def quiz_markdown(raw: str) -> tuple[dict[str, str], str]:
     return meta, "\n".join(out)
 
 
+_ECONOMETRIA = config_for_disclaimer("econometria")
+_ECONOMETRIA_EXERCISES = config_for_disclaimer("econometria/esercitazioni")
+_FINANZA_STRATEGICA = config_for_disclaimer("finanza-strategica")
+_RISCHIO_ASSICURAZIONI = config_for_disclaimer("economia-rischio-assicurazioni")
+_ENTRY_TEST = config_of("test-ingresso")
+
 COURSES = {c.slug: c for c in (
     Course(
         slug="econometria",
         pattern="ECON_Sol_*.md",
-        coursecode="EM0004",
+        coursecode=_ECONOMETRIA.codice,
         disclaimer=("Svolgimento personale a fini di studio, basato sulla teoria del corso "
-                    "(Econometria EM0004, prof. Davide Raggi). Non è una soluzione ufficiale."),
+                    f"({_ECONOMETRIA.nome} {_ECONOMETRIA.codice}, prof. {_ECONOMETRIA.docente}). "
+                    "Non è una soluzione ufficiale."),
         subtitle="Soluzione svolta e commentata",
         volume="ECON_Soluzioni_Raccolta",
         volume_title="Econometria \u2014 soluzioni dei temi d\u2019esame",
@@ -302,7 +358,7 @@ COURSES = {c.slug: c for c in (
     Course(
         slug="test-ingresso",
         pattern="EMR20_Prereq_Test-Completo_*.md",
-        coursecode="",
+        coursecode=_ENTRY_TEST.codice or "",
         disclaimer=("Banca di domande costruita a fini di studio sul programma della prova di "
                     "verifica della personale preparazione (EMR20) e sugli appunti di "
                     "preparazione. Non \u00e8 materiale ufficiale dell\u2019Ateneo."),
@@ -319,10 +375,10 @@ COURSES = {c.slug: c for c in (
     Course(
         slug="finanza-strategica",
         pattern="FSTR_*.md",
-        coursecode="EM5005",
-        disclaimer=("Traccia d’esame di Finanza Strategica (EM5005, prof. Alessandro "
-                    "Genovesi) riportata senza risposte né svolgimenti, a fini di studio. "
-                    "Non è materiale ufficiale del docente."),
+        coursecode=_FINANZA_STRATEGICA.codice,
+        disclaimer=(f"Traccia d’esame di {_FINANZA_STRATEGICA.nome} ({_FINANZA_STRATEGICA.codice}, "
+                    f"prof. {_FINANZA_STRATEGICA.docente}) riportata senza risposte né svolgimenti, "
+                    "a fini di studio. Non è materiale ufficiale del docente."),
         subtitle="Traccia d’esame integrale, senza risposte",
         volume=None,
         volume_title="",
@@ -338,8 +394,8 @@ COURSES = {c.slug: c for c in (
                 title="Finanza Strategica \u2014 dieci appelli simulati",
                 subtitle="Tracce complete, senza risposte",
                 disclaimer=("Appelli simulati costruiti a fini di studio sul modello dei veri appelli e "
-                            "sui contenuti del corso (EM5005, prof. Alessandro Genovesi). Non sono "
-                            "tracce ufficiali del docente."),
+                            f"sui contenuti del corso ({_FINANZA_STRATEGICA.codice}, prof. "
+                            f"{_FINANZA_STRATEGICA.docente}). Non sono tracce ufficiali del docente."),
                 chapter_label="Appello simulato",
             ),
             Volume(
@@ -356,10 +412,11 @@ COURSES = {c.slug: c for c in (
     Course(
         slug="economia-rischio-assicurazioni",
         pattern="ERA_*.md",
-        coursecode="EM2080",
+        coursecode=_RISCHIO_ASSICURAZIONI.codice,
         disclaimer=(
-            "Traccia d’esame di Economia del Rischio e delle Assicurazioni (EM2080, prof. Valerio "
-            "Dotti) simulata a fini di studio, senza risposte. Non è una traccia ufficiale del docente."
+            f"Traccia d’esame di {_RISCHIO_ASSICURAZIONI.nome} ({_RISCHIO_ASSICURAZIONI.codice}, "
+            f"prof. {_RISCHIO_ASSICURAZIONI.docente}) simulata a fini di studio, senza risposte. "
+            "Non è una traccia ufficiale del docente."
         ),
         subtitle="Traccia d’esame simulata, senza risposte",
         volume=None,
@@ -377,7 +434,8 @@ COURSES = {c.slug: c for c in (
                 subtitle="Tracce complete, senza risposte",
                 disclaimer=(
                     "Appelli simulati costruiti a fini di studio sul modello dei veri appelli e sui "
-                    "contenuti del corso (EM2080, prof. Valerio Dotti). Non sono tracce ufficiali del docente."
+                    f"contenuti del corso ({_RISCHIO_ASSICURAZIONI.codice}, prof. "
+                    f"{_RISCHIO_ASSICURAZIONI.docente}). Non sono tracce ufficiali del docente."
                 ),
                 chapter_label="Appello simulato",
             ),
@@ -399,10 +457,11 @@ COURSES = {c.slug: c for c in (
         # One PDF per source: esercitazioni.build writes, for each module and each
         # appello, ECON_Esercizi_NN_<Descrizione>.md and ECON_Soluzioni_NN_<Descrizione>.md.
         pattern="ECON_*.md",
-        coursecode="EM0004",
+        coursecode=_ECONOMETRIA_EXERCISES.codice,
         disclaimer=("Esercizi sintetici costruiti a fini di studio sul modello dei veri appelli e "
-                    "sulla teoria del corso (Econometria EM0004, prof. Davide Raggi). Non sono "
-                    "materiale ufficiale del docente."),
+                    f"sulla teoria del corso ({_ECONOMETRIA_EXERCISES.nome} "
+                    f"{_ECONOMETRIA_EXERCISES.codice}, prof. {_ECONOMETRIA_EXERCISES.docente}). "
+                    "Non sono materiale ufficiale del docente."),
         subtitle="Esercizi di preparazione",
         volume=None,
         volume_title="",
@@ -538,7 +597,22 @@ def normalise(body: str) -> str:
 
 # --------------------------------------------------------------------- render
 def run(cmd: list[str], cwd: Path | None = None) -> None:
-    proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    """Run a build tool and stop the build, with its output, if it fails.
+
+    Args:
+        cmd: Program name (found through ``piattaforma``) followed by its arguments.
+        cwd: Folder to run in.
+
+    Raises:
+        SystemExit: The program is not installed, or it exits with an error.
+    """
+    try:
+        program = piattaforma.risolvi_programma(cmd[0])
+    except (piattaforma.ProgrammaAssente, piattaforma.ProgrammaNonAvviabile) as missing:
+        raise SystemExit(str(missing)) from missing
+    # pandoc and latexmk write UTF-8; the console code page would raise on a closing curly quote.
+    proc = subprocess.run([*program, *cmd[1:]], cwd=cwd, capture_output=True,
+                          encoding=piattaforma.CODIFICA_DEI_PROGRAMMI, errors=piattaforma.ERRORI_DEI_PROGRAMMI)
     if proc.returncode != 0:
         sys.stderr.write(proc.stdout[-8000:])
         sys.stderr.write(proc.stderr[-8000:])
@@ -583,7 +657,7 @@ def render(course: Course, slug: str, body: str, meta: dict[str, str],
     aux = course.build_dir / slug
     aux.mkdir(parents=True, exist_ok=True)
     flat = course.build_dir / f"{slug}.md"
-    flat.write_text(normalise(body), encoding="utf-8")
+    flat.write_text(normalise(body), encoding="utf-8", newline="\n")
     tex = aux / f"{slug}.tex"
 
     n = count_questions(course, body)
@@ -626,12 +700,15 @@ def render(course: Course, slug: str, body: str, meta: dict[str, str],
             cmd += ["-M", f"{key}={value}"]
     run(cmd)
 
+    # The output goes to the working folder itself: an absolute -outdir would put the repository
+    # path, with its spaces or non-ASCII user name, into the paths XeLaTeX reads and writes.
     run(["latexmk", "-xelatex", "-interaction=nonstopmode", "-file-line-error",
-         "-halt-on-error", f"-outdir={aux}", tex.name], cwd=aux)
+         "-halt-on-error", "-outdir=.", tex.name], cwd=aux)
 
     course.outdir.mkdir(parents=True, exist_ok=True)
     dst = course.outdir / f"{slug}.pdf"
-    shutil.copy2(aux / f"{slug}.pdf", dst)
+    built_pdf = aux / f"{slug}.pdf"
+    scrittura.ripeti_se_occupato(lambda: shutil.copy2(built_pdf, dst), dst)
     if not keep:
         flat.unlink(missing_ok=True)
         for junk in aux.iterdir():
@@ -789,4 +866,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    piattaforma.usa_utf8_nei_flussi()
     raise SystemExit(main())

@@ -174,11 +174,13 @@ def write_unit(built: Built, build_dir: Path) -> None:
     answers.mkdir(parents=True, exist_ok=True)
     for old in src.glob(f"ECON_*_{built.unit.modulo:02d}*.md"):
         old.unlink()
-    (src / f"{source_stem(built, 'Esercizi')}.md").write_text(built.esercizi_md, encoding="utf-8")
-    (src / f"{source_stem(built, 'Soluzioni')}.md").write_text(built.soluzioni_md, encoding="utf-8")
+    (src / f"{source_stem(built, 'Esercizi')}.md").write_text(
+        built.esercizi_md, encoding="utf-8", newline="\n")
+    (src / f"{source_stem(built, 'Soluzioni')}.md").write_text(
+        built.soluzioni_md, encoding="utf-8", newline="\n")
     data = render.answers_json({e.id: e for e in built.exercises})
     (answers / f"{built.unit.label}.json").write_text(
-        json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 
 
 def write_blind_pack(built: Built, outdir: Path, root: Path) -> None:
@@ -190,7 +192,7 @@ def write_blind_pack(built: Built, outdir: Path, root: Path) -> None:
     if outdir.exists() and any(outdir.iterdir()):
         raise FileExistsError(f"{outdir} non è vuota")
     outdir.mkdir(parents=True, exist_ok=True)
-    (outdir / "esercizi.md").write_text(built.esercizi_md, encoding="utf-8")
+    (outdir / "esercizi.md").write_text(built.esercizi_md, encoding="utf-8", newline="\n")
     for ref in _IMG_RE.findall(built.esercizi_md):
         source = root / ref
         if not ref.startswith("http") and source.is_file():
@@ -258,7 +260,7 @@ def main(argv: list[str] | None = None, *, root: Path = config.ROOT,
         problems += [f"copertura: {g}" for g in gaps]
         if not args.check:
             body = "# Copertura\n\nGenerato da `esercitazioni.build --all`.\n\n" + table + "\n"
-            (root / "COPERTURA.md").write_text(body, encoding="utf-8")
+            (root / "COPERTURA.md").write_text(body, encoding="utf-8", newline="\n")
     elif args.all:
         print("TASSONOMIA.md assente: copertura non verificata")
     for p in problems:

@@ -27,7 +27,7 @@
 > {{e03_02.tab.ols}}
 
 > [!question] Testo della domanda
-> **Domanda 2 *(3 punti)*.** **(a)** Qual è l'elasticità del prezzo rispetto all'inquinamento? **(b)** Di quanto varia in percentuale il prezzo atteso se `nox` aumenta del ${{e03_02.var}}\%$? **(c)** Al livello del 5\%, si decida se rifiutare o non rifiutare $H_0:\beta_1=0$ contro $H_1:\beta_1\neq 0$.
+> **Domanda 2 *(3 punti)*.** **(a)** Qual è l'elasticità del prezzo rispetto all'inquinamento? **(b)** Di quanto varia in percentuale il prezzo atteso se `nox` aumenta del ${{e03_02.var}}\%$? **(c)** Al livello del 5\%, si decida se rifiutare o non rifiutare $H_0:\beta_1=0$ contro $H_1:\beta_1\neq 0$. **(d)** Un analista sostiene che un aumento del ${{e03_02.var}}\%$ di `nox` riduce il prezzo atteso di più del ${{e03_02.soglia}}\%$. Al livello del 5\%, possiamo affermarlo? Si imposti un opportuno sistema di ipotesi e si motivi la risposta.
 <!-- /ex -->
 
 <!-- ex e03_03 -->
@@ -63,7 +63,7 @@
 > {{e03_04.tab.ols}}
 
 > [!question] Testo della domanda
-> **Domanda 4 *(3 punti)*.** **(a)** Di quanti anni deve aumentare l'istruzione perché il salario atteso cresca del ${{e03_04.obiettivo}}\%$, a parità di esperienza e di stato civile? **(b)** Di quanto è più alto in percentuale, in media, il salario di un lavoratore sposato rispetto a quello di un single con le stesse altre caratteristiche? **(c)** Un single guadagna ${{e03_04.w0}}$ dollari al mese: di quanti dollari in più guadagna in media uno sposato con le stesse altre caratteristiche? **(d)** Si dica, ove possibile, se uno sposato guadagna in media ${{e03_04.riv}}$ dollari al mese in più di un single che ne guadagna ${{e03_04.w0}}$, al livello del 5\%. Si motivi la risposta. **(e)** Si dica, ove possibile, se uno sposato guadagna in media ${{e03_04.riv}}$ dollari al mese in più di un single, senza altre informazioni sul salario di quest'ultimo. Si motivi la risposta.
+> **Domanda 4 *(3 punti)*.** **(a)** Di quanti anni deve aumentare l'istruzione perché il salario atteso cresca del ${{e03_04.obiettivo}}\%$, a parità di esperienza e di stato civile? **(b)** Di quanto è più alto in percentuale, in media, il salario di un lavoratore sposato rispetto a quello di un single con le stesse altre caratteristiche? **(c)** Un single guadagna ${{e03_04.w0}}$ dollari al mese: di quanti dollari in più guadagna in media uno sposato con le stesse altre caratteristiche? **(d)** Si dica, ove possibile, se uno sposato guadagna in media ${{e03_04.riv}}$ dollari al mese in più di un single che ne guadagna ${{e03_04.w0}}$, al livello del 5\%. Si risponda sì o no e si motivi la risposta. **(e)** Si dica, ove possibile, se uno sposato guadagna in media ${{e03_04.riv}}$ dollari al mese in più di un single, senza altre informazioni sul salario di quest'ultimo. Si motivi la risposta. **(f)** Possiamo affermare che due anni di istruzione in più facciano crescere il salario atteso di almeno il ${{e03_04.soglia_pct}}\%$, a parità di esperienza e di stato civile? Si imposti un opportuno sistema di ipotesi traducendo la soglia con l'approssimazione $\Delta\%\,y\approx 100\,\Delta\log(y)$ e si decida al livello del 5\%, rispondendo sì o no. **(g)** Si ripeta la verifica traducendo la soglia in modo esatto, con $\Delta\%\,y=100\,[\exp(\Delta\log(y))-1]$, e si risponda sì o no.
 <!-- /ex -->
 
 <!-- ex e03_05 -->
@@ -135,7 +135,7 @@
 > {{e03_08.tab.dich}}
 
 > [!question] Testo della domanda
-> **Domanda 8 *(3 punti)*.** **(a)** Quanto vale il rapporto $\lambda=\text{Var}(x)/\bigl(\text{Var}(x)+\text{Var}(u)\bigr)$? **(b)** Quale valore ci si aspetta, al limite per $n\to\infty$, per il coefficiente di `red_dich`? **(c)** Si scriva il modello in funzione di $x^*$, $y=\alpha+\gamma\,x^*+\epsilon^*$: quanto vale $\text{Cov}(x^*,\epsilon^*)$? **(d)** L'intervallo di confidenza al 95\% per il coefficiente di `red_dich` contiene il valore vero $\gamma$? Si motivi la risposta. **(e)** Si spieghi perché l'errore di misura rende $x^*$ endogeno anche se $u$ ha media nulla. **(f)** Il reddito dichiarato è una misura non distorta del reddito vero. Quali potrebbero essere le conseguenze, per la stima di $\gamma$, dell'uso di `red_dich` al posto di `red`? Si motivi la risposta.
+> **Domanda 8 *(3 punti)*.** **(a)** Quanto vale il rapporto $\lambda=\text{Var}(x)/\bigl(\text{Var}(x)+\text{Var}(u)\bigr)$? **(b)** Quale valore ci si aspetta, al limite per $n\to\infty$, per il coefficiente di `red_dich`? **(c)** Si scriva il modello in funzione di $x^*$, $y=\alpha+\gamma\,x^*+\epsilon^*$: quanto vale $\text{Cov}(x^*,\epsilon^*)$? **(d)** L'intervallo di confidenza al 95\% per il coefficiente di `red_dich` contiene il valore vero $\gamma$? Si motivi la risposta. **(e)** Si spieghi perché l'errore di misura rende $x^*$ endogeno anche se $u$ ha media nulla. **(f)** Il reddito dichiarato è una misura non distorta del reddito vero. Quali potrebbero essere le conseguenze, per la stima di $\gamma$, dell'uso di `red_dich` al posto di `red`? Si motivi la risposta. **(g)** Se invece il reddito fosse osservato senza errore e fossero i consumi a essere misurati con un errore $v$ a media nulla, incorrelato con $x$ e con $\epsilon$, la stima di $\gamma$ sarebbe distorta? Si motivi la risposta.
 <!-- /ex -->
 
 <!-- ex e03_09 -->
@@ -161,7 +161,7 @@
 > {{e03_09.tab.passo3}}
 
 > [!question] Testo della domanda
-> **Domanda 9 *(3 punti)*.** **(a)** Quanto vale la stima di $\beta_1$ nella regressione completa di `punteggio` su `classe` e `reddito`? **(b)** Al livello del 5\%, si decida se rifiutare o non rifiutare $H_0:\beta_1=0$ contro $H_1:\beta_1\neq 0$. **(c)** Quanto vale il VIF di `classe` nella regressione completa, con $\text{VIF}(j)=1/(1-R_j^2)$ e $R_j^2$ l'$R^2$ della regressione di $x_j$ sugli altri regressori? **(d)** Si spieghi perché la costante del passo (3) è nulla.
+> **Domanda 9 *(3 punti)*.** **(a)** Quanto vale la stima di $\beta_1$ nella regressione completa di `punteggio` su `classe` e `reddito`? **(b)** Al livello del 5\%, si decida se rifiutare o non rifiutare $H_0:\beta_1=0$ contro $H_1:\beta_1\neq 0$. **(c)** Quanto vale il VIF di `classe` nella regressione completa, con $\text{VIF}(j)=1/(1-R_j^2)$ e $R_j^2$ l'$R^2$ della regressione di $x_j$ sugli altri regressori? **(d)** Si spieghi perché la costante del passo (3) è nulla. **(e)** La non significatività di `classe` nella regressione completa dipende da un problema di collinearità con `reddito`? Si motivi la risposta.
 <!-- /ex -->
 
 <!-- ex e03_10 -->
@@ -270,4 +270,35 @@
 > <!-- (b) Si dica, al livello del 5\%, se il Modello 1 soffre di distorsione da variabile omessa. Si risponda sì o no. -->
 > <!-- (c) Si calcoli, in punti percentuali, $100\,\hat\beta_3\,\hat\delta_1$ con i numeri delle tabelle e lo si confronti con la risposta (a). -->
 > <!-- (d) Il Modello 1 sovrastima il rendimento dell'istruzione rispetto al Modello 2? Si risponda sì o no. -->
+<!-- /ex -->
+
+<!-- ex e03_14 -->
+# Esercizio 14 — Classi più piccole, punteggi più alti? Una stella sola *(livello appello)*
+
+> [!abstract] Dati
+> Su $n = {{e03_14.n}}$ distretti scolastici si è stimato, per il punteggio medio a un test standardizzato, il Modello 1
+>
+> $$\text{punteggio} = \alpha + \beta_1\,\text{classe} + \epsilon ,$$
+>
+> dove `classe` è il numero medio di studenti per insegnante,
+>
+> {{e03_14.tab.m1}}
+>
+> e il Modello 2, che aggiunge `reddito`, il reddito medio del distretto in migliaia di dollari:
+>
+> $$\text{punteggio} = \alpha + \beta_1\,\text{classe} + \beta_2\,\text{reddito} + \epsilon$$
+>
+> {{e03_14.tab.m2}}
+>
+> La correlazione campionaria fra `classe` e `reddito` è ${{e03_14.corr|m}}$. Salvo diversa indicazione, i test sono al livello del 5\%.
+
+> [!question] Testo della domanda
+> **Domanda 14 *(4 punti)*.** Nel Modello 2 il coefficiente di `classe` ha una sola stella. Possiamo affermare che, a parità di reddito, la dimensione delle classi influisca sul punteggio medio? Si motivi la risposta, anche con un intervallo di confidenza. Come si spiega la differenza fra le stime di $\beta_1$ nei due modelli?
+> <!-- (a) Al livello del 5%, nel Modello 2 si decida se rifiutare o non rifiutare $H_0:\beta_1=0$ contro $H_1:\beta_1\neq 0$. -->
+> <!-- (b) E al livello del 10%? -->
+> <!-- (c) Qual è l'estremo inferiore dell'intervallo di confidenza al 95% per $\beta_1$ nel Modello 2? -->
+> <!-- (d) E l'estremo superiore? -->
+> <!-- (e) Il mancato rifiuto al 5% dimostra che la dimensione delle classi non ha effetto sul punteggio? Si risponda sì o no. -->
+> <!-- (f) Di quanto cambia la stima di $\beta_1$ passando dal Modello 1 al Modello 2 (Modello 2 meno Modello 1)? -->
+> <!-- (g) Il Modello 1 soffre di distorsione da variabile omessa dovuta a `reddito`? Si risponda sì o no. -->
 <!-- /ex -->

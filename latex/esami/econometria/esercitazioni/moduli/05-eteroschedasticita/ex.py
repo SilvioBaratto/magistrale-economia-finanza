@@ -260,7 +260,7 @@ def breusch_pagan_lm(rng):
         lm = n_oss * r2
         # The line under the table prints R^2 without trailing zeros, so the solution copies those digits.
         return {"lm": Numero(lm, 2), "dec": "rifiuta" if lm > crit_stampato else "non rifiuta",
-                "robusti": "sì" if lm > crit_stampato else "no",
+                "robusti": "sì",
                 "r2": Numero(r2, len(fmt_sig(r2, config.SIG_COEF).partition(",")[2]))}
 
     def studente(tabelle):
@@ -304,7 +304,8 @@ def usuali_contro_robusti(rng):
     def answers(naive, robusta):
         """Return every answer from the printed ``giardino`` rows of the two tables."""
         return {**_risposte_standard_error(naive, robusta, decimali_ic=3),
-                "cambiano": "no" if naive["coef"] == robusta["coef"] else "sì"}
+                "cambiano": "no" if naive["coef"] == robusta["coef"] else "sì",
+                "bp_cambia": "no"}
 
     def studente(tabelle):
         """Rebuild the answers from the ``giardino`` row of both printed tables."""
@@ -323,6 +324,11 @@ def usuali_contro_robusti(rng):
                 and np.allclose(np.sqrt(per_coefficiente), rob.bse, rtol=1e-10)
                 and np.allclose(rob.bse ** 2 / hc0.bse ** 2, n / (n - X.shape[1]), rtol=1e-10))
 
+    def residui_invariati(_risposte):
+        """Check that robust standard errors leave the residuals, hence Breusch-Pagan, unchanged."""
+        return (np.allclose(res.resid, rob.resid)
+                and abs(het_breuschpagan(res.resid, X)[0] - het_breuschpagan(rob.resid, X)[0]) < 1e-9)
+
     def figura(path):
         """Draw the 95% intervals of the garden coefficient with the usual and the robust errors."""
         es, plt = _stile()
@@ -337,9 +343,10 @@ def usuali_contro_robusti(rng):
         dati=None, parametri={"n": Numero(n, 0)}, tabelle={"ols": tab, "rob": tab_rob},
         risposte=truth, studente=studente,
         quesiti={"a": Quesito("fattore"), "b": Quesito("dec_usuale"),
-                 "c": Quesito("dec_robusto"), "d": Quesito("cambiano")},
+                 "c": Quesito("dec_robusto"), "d": Quesito("cambiano"),
+                 "e": Quesito("bp_cambia")},
         attese=[lambda r: r["dec_usuale"] == "rifiuta", lambda r: r["dec_robusto"] == "non rifiuta",
-                lambda r: r["cambiano"] == "no", sandwich_coerente],
+                lambda r: r["cambiano"] == "no", sandwich_coerente, residui_invariati],
         margini=[Margin(stat=res.tvalues[j], crit=Z), Margin(stat=rob.tvalues[j], crit=Z)],
         figure={"intervalli": figura})
 
@@ -364,7 +371,7 @@ def residui_quadrati_su_previsti(rng):
         """Return every answer from the intercept, slope and slope error of the auxiliary regression."""
         ratio, var = b / se_b, a + b * y0
         return {"cresce": "sì" if b > 0 else "no", "dec": _decide(ratio),
-                "sd": Numero(np.sqrt(var), 2), "robusti": "sì" if abs(ratio) > Z else "no",
+                "sd": Numero(np.sqrt(var), 2), "robusti": "sì",
                 "a": _piene(a), "b": _piene(b), "se_b": _piene(se_b), "t": Numero(ratio, 2),
                 "var": Numero(var, 3), "soglia": Numero(-a / b, 1)}
 
@@ -447,7 +454,7 @@ def white_contro_breusch_pagan(rng):
         es.save(fig, path)
 
     truth = {"dec_bp": _decide_p(p_bp), "dec_w": _decide_p(p_w), "accetta": "no",
-             "robusti": "sì", "p_bp": fmt_p(bp.p), "p_w": fmt_p(wh.p),
+             "etero": "sì", "scopo": "no", "p_bp": fmt_p(bp.p), "p_w": fmt_p(wh.p),
              "gl_bp": Numero(bp.gl, 0), "gl_w": Numero(wh.gl, 0)}
     return Draft(
         dati=None, parametri={"n": Numero(n, 0)},
@@ -455,7 +462,7 @@ def white_contro_breusch_pagan(rng):
                  "white": _blocco("Test di White", wh.lm, wh.gl, wh.p)},
         risposte=truth, studente=studente,
         quesiti={"a": Quesito("dec_bp"), "b": Quesito("dec_w"), "c": Quesito("accetta"),
-                 "d": Quesito("robusti")},
+                 "d": Quesito("etero"), "e": Quesito("scopo")},
         attese=[lambda r: r["dec_bp"] == "rifiuta", lambda r: r["dec_w"] == "non rifiuta",
                 coerente_con_statsmodels],
         margini=[Margin(stat=p_bp, crit=ALFA, rel=MARGINE_P),
@@ -856,3 +863,111 @@ def eteroschedasticita_non_e_endogeneita(rng):
                 coerente_con_statsmodels],
         margini=[Margin(stat=p_w, crit=ALFA, rel=MARGINE_P),
                  Margin(stat=p_bp, crit=ALFA, rel=MARGINE_P)])
+
+
+_INTERAZIONE = "figli_lred"
+
+
+def _spesa_viaggi(rng, n):
+    """Draw the travel spending of ``n`` families, with a variance that grows with income only when there are children.
+
+    Returns:
+        The dependent variable and the regressors by name, in the order of the printed tables.
+    """
+    l_red = rng.normal(3.6, 0.45, n)
+    eta = rng.integers(25, 66, n).astype(float)
+    figli = rng.binomial(1, 0.4, n).astype(float)
+    citta = rng.binomial(1, 0.5, n).astype(float)
+    interazione = figli * l_red
+    # Linear in the interaction: an exponential would make the dummy alone significant too, and
+    # the story needs exactly one significant coefficient in the squared-residual regression.
+    sd = 9.0 * np.sqrt(1 + 1.2 * interazione)
+    y = -30 + 12 * l_red + 0.35 * eta - 25 * figli + 2.0 * citta + 6.0 * interazione + sd * rng.normal(0, 1, n)
+    return y, {"l_red": l_red, "eta": eta, "figli": figli, "citta": citta, _INTERAZIONE: interazione}
+
+
+def _righe_stampate(aux, nomi):
+    """Return coefficient, error and printed p-value of each regressor of ``aux``, constant excluded."""
+    return {nome: {"coef": aux.params[i], "se": aux.bse[i], "p": _p_stampato(aux.pvalues[i])}
+            for i, nome in enumerate(nomi, start=1)}
+
+
+def _risposte_ausiliaria(righe):
+    """Return every answer on the squared-residual regression from the ``coef``, ``se`` and ``p`` of its rows.
+
+    The printed output has no R-squared, LM or F, so only single coefficients can be read and the
+    joint test is declared unavailable.
+    """
+    significativi = [nome for nome, riga in righe.items() if _decide_p(riga["p"]) == "rifiuta"]
+    riga = righe[_INTERAZIONE]
+    return {"conta": Numero(len(significativi), 0), "dec5": _decide_p(riga["p"]),
+            "b5": _piene(riga["coef"]), "se5": _piene(riga["se"]),
+            "t5": Numero(riga["coef"] / riga["se"], 2), "p5": fmt_p(riga["p"]),
+            "congiunto": "no", "omosch": "no" if significativi else "sì",
+            "cambia": "no", "rinuncia": "no"}
+
+
+def _residui_invariati(res, rob, aux, X):
+    """Return whether robust errors leave coefficients, residuals and the auxiliary fit unchanged."""
+    ausiliaria_robusta = sm.OLS(rob.resid ** 2, X).fit()
+    return (np.allclose(res.params, rob.params) and np.allclose(res.resid, rob.resid)
+            and np.allclose(ausiliaria_robusta.params, aux.params))
+
+
+def _sandwich_coerente(res, rob, X):
+    """Return whether every robust error equals the coefficient-by-coefficient sandwich formula."""
+    varianze = [_varianza_white(X, res.resid, j) for j in range(X.shape[1])]
+    return np.allclose(np.sqrt(varianze), rob.bse, rtol=1e-10)
+
+
+def _figura_rapporti_t(path, rapporti):
+    """Draw the t ratio of each auxiliary coefficient against the 5% band, the interaction in red.
+
+    Args:
+        path: Where the PDF is written.
+        rapporti: Regressor name to the t ratio of its coefficient.
+    """
+    es, plt = _stile()
+    fig, ax = plt.subplots(figsize=(6.1, 2.6))
+    posizioni = range(len(rapporti))
+    colori = [es.RED if nome == _INTERAZIONE else es.BLUE for nome in rapporti]
+    ax.axvspan(-Z, Z, color=es.GRAY, alpha=0.25, label="banda ±1,96")
+    ax.barh(posizioni, list(rapporti.values()), color=colori)
+    ax.set_yticks(posizioni, list(rapporti))
+    ax.invert_yaxis()
+    ax.set_xlabel(r"rapporto $t$ del coefficiente nella regressione di $\hat\epsilon^2$")
+    es.commas(ax, "x")
+    ax.legend(loc="upper right")
+    es.save(fig, path)
+
+
+@exercise("e05_11", modulo=5, livello=3, punti=4,
+          tipo=("test-eteroschedasticita", "eteroschedasticita-implicazioni", "errori-standard-robusti"))
+def residui_quadrati_cinque_regressori(rng):
+    """Read the squared-residual regression from its table alone, and say what the analysis is for."""
+    n = 600
+    y, cols = _spesa_viaggi(rng, n)
+    res, X, _ = _fit(y, cols, "viaggi")
+    rob, tab_rob = _fit_robusto(y, X, list(cols), "viaggi")
+    aux = sm.OLS(res.resid ** 2, X).fit()
+    tab_aux = ols_table(aux, labels=["const", *cols], stats=("n",), dipendente="e_sq")
+
+    def studente(tabelle):
+        """Rebuild the answers from the printed rows of the auxiliary regression."""
+        return _risposte_ausiliaria({nome: tabelle["aus"].rows[nome] for nome in cols})
+
+    def figura(path):
+        """Draw the t ratios of the auxiliary regression against the 5% band."""
+        _figura_rapporti_t(path, dict(zip(cols, aux.tvalues[1:])))
+
+    return Draft(
+        dati=None, parametri={"n": Numero(n, 0)}, tabelle={"ols": tab_rob, "aus": tab_aux},
+        risposte=_risposte_ausiliaria(_righe_stampate(aux, list(cols))), studente=studente,
+        quesiti={"a": Quesito("conta"), "b": Quesito("t5"), "c": Quesito("dec5"),
+                 "d": Quesito("congiunto"), "e": Quesito("omosch"), "f": Quesito("cambia"),
+                 "g": Quesito("rinuncia")},
+        attese=[lambda r: r["conta"].valore == 1 and r["dec5"] == "rifiuta",
+                lambda r: _residui_invariati(res, rob, aux, X),
+                lambda r: _sandwich_coerente(res, rob, X)],
+        margini=[Margin(stat=t, crit=Z) for t in aux.tvalues[1:]],
+        figure={"ausiliaria": figura})

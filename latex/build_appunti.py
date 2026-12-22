@@ -20,13 +20,14 @@ from __future__ import annotations
 
 import argparse
 import re
-import shutil
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Tuple
 
 import build
+# Only after ``import build``, which puts the library on the path.
+from studiolib.scrittura import sostituisci
 
 MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto",
           "settembre", "ottobre", "novembre", "dicembre"]
@@ -157,7 +158,7 @@ def chapter(path: Path, slug: str, highlights: bool = False) -> Tuple[str, str]:
         slug: Course slug, used for anchors and image folders.
         highlights: Convert ``==marks==`` to highlight spans.
     """
-    meta, body = build.split_frontmatter(path.read_text(encoding="utf-8"))
+    meta, body = build.split_frontmatter(path.read_text(encoding="utf-8-sig"))
     day = str(meta.get("data", path.stem[:10]))
     title, body = split_title(body, path.stem)
     anchor = f"ch:{slug}-{build.slugify(path.stem)}"
@@ -206,7 +207,7 @@ def build_course(folder: Path, notes: List[Path], variant: Variant, toc_depth: i
     rendered = build.render(f"{variant.out_name}-{slug}", "\n".join(md for _, md in chapters), meta,
                             toc_depth, keep, extra_pandoc=variant.extra_pandoc, pdf_dir=out_dir)
     final = out_dir / f"{slug}.pdf"
-    shutil.move(str(rendered), str(final))
+    sostituisci(rendered, final)
     return final
 
 

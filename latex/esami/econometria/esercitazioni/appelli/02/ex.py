@@ -33,7 +33,9 @@ MARGINE_P = 0.5
 DF_C = config.ADF_CRIT_COSTANTE
 MK_C = -2.86
 
-# QLR 5% critical value for two restrictions and 15% trimming (ECON 06, Exelon example).
+# QLR 5% critical value for two restrictions and 15% trimming, from Andrews' tables. The student
+# reads the p-value of the test instead, so this only calibrates the simulation behind it and
+# marks the line of the figure.
 QLR_CRIT = 5.86
 TRIM = 0.15
 
@@ -173,7 +175,8 @@ def _intervalli(ax, es, voci, xlabel, h0=0.0):
 def stipendi_calciatori(rng):
     """Read role dummies, formulate a joint test, a squared term, two heteroskedasticity tests and two effects."""
     # The threshold riv sits far enough from the estimate that the one-sided decision is the
-    # same with classical and with HC1 standard errors, which Question 4 recommends.
+    # same with classical and with HC1 standard errors, so the answer does not depend on which
+    # of the two the student uses.
     n, dgol, obiettivo, riv = 360, 3.0, 20.0, 1.5
     ruolo = rng.choice(3, n, p=[0.38, 0.34, 0.28])
     dif, cen, att = ((ruolo == j).astype(float) for j in range(3))
@@ -212,15 +215,18 @@ def stipendi_calciatori(rng):
                 "pct_att_esatto": Numero(100 * (np.exp(b_att) - 1), 2),
                 "liv_att": Numero(rows["const"]["coef"] + b_att, 3),
                 "q": Numero(float(q), 0), "gl": Numero(float(gl), 0),
-                "dec_q": dec_q, "decr": "sì" if dec_q == "rifiuta" and b_q["coef"] < 0 else "no",
+                "dec_q": dec_q, "decr": "sì" if b_q["t"] < -Z1 else "no",
+                "se_esper2": _numero_sig(b_q["se"], config.SIG_COEF),
+                "ic_q_lo": Numero(b_q["coef"] - Z * b_q["se"], 5),
+                "ic_q_hi": Numero(b_q["coef"] + Z * b_q["se"], 5),
                 "esper_ottimo": Numero(-rows["esper"]["coef"] / (2 * b_q["coef"]), 2),
                 "der2": _numero_sig(2 * b_q["coef"], config.SIG_COEF),
                 "dec_bp": _decide_p(p_bp_s), "dec_w": _decide_p(p_w_s),
                 "p_bp": fmt_p(p_bp_s), "p_w": fmt_p(p_w_s),
                 "gl_bp": Numero(float(bp.gl), 0), "gl_w": Numero(float(wh.gl), 0),
-                "robusti": "sì" if min(p_bp_s, p_w_s) < ALFA else "no",
-                # Heteroskedasticity restricts Var(eps|X), not E(eps|X): theory, not the draw, fixes this.
-                "eps_x": "no",
+                # Robust standard errors are always used, and heteroskedasticity restricts
+                # Var(eps|X), not E(eps|X): theory, not the draw, fixes both answers.
+                "robusti": "sì", "eps_x": "no",
                 "pct_gol": Numero(100 * dgol * b_gol, 2),
                 "pct_gol_esatto": Numero(100 * (np.exp(dgol * b_gol) - 1), 2),
                 "gol_servono": Numero(obiettivo / (100 * b_gol), 2),
@@ -387,6 +393,7 @@ def stipendi_calciatori(rng):
                 lambda r: 0 < r["pct_gol"].valore < obiettivo,
                 senza_costante, gradi_come_statsmodels, test_come_statsmodels, effetto_decrescente],
         margini=[Margin(stat=truth["t_q"].valore, crit=Z),
+                 Margin(stat=truth["t_q"].valore, crit=Z1),
                  Margin(stat=truth["t_riv"].valore, crit=Z1), Margin(stat=t_riv_hc1, crit=Z1),
                  Margin(stat=p_bp, crit=ALFA, rel=MARGINE_P), Margin(stat=p_w, crit=ALFA, rel=MARGINE_P)],
         figure={"ruoli": figura_ruoli, "effetto": figura_effetto,
@@ -443,16 +450,30 @@ def _chow_percorso(y, x, trim=TRIM):
 
 
 @lru_cache(maxsize=None)
-def _qlr_mc(T, reps=3000):
-    """Return the Monte Carlo 95th percentile of the QLR statistic under no break.
+def _qlr_massimi(T, reps=20000):
+    """Return the maximum of the Chow path of ``reps`` simulated samples under no break.
 
     Gaussian errors, a stable regression on one regressor, 15% trimming; the generator
-    is fixed so the checks always see the same value.
+    is fixed so the checks always see the same values.
     """
     g = np.random.default_rng(31)
     x = g.normal(size=(reps, T))
     y = 0.2 + 0.9 * x + g.normal(size=(reps, T))
-    return float(np.quantile(_chow_percorso(y, x)[1].max(axis=1), 0.95))
+    return _chow_percorso(y, x)[1].max(axis=1)
+
+
+def _qlr_mc(T):
+    """Return the Monte Carlo 95th percentile of the QLR statistic under no break."""
+    return float(np.quantile(_qlr_massimi(T), 0.95))
+
+
+def _qlr_p(T, f):
+    """Return the Monte Carlo p-value of a QLR statistic ``f``: the share of no-break maxima that reach it.
+
+    Software reads the p-value off an asymptotic approximation, so the two agree only
+    approximately; the exercise keeps the value far from the 5% threshold.
+    """
+    return float(np.mean(_qlr_massimi(T) >= f))
 
 
 def _dummy_f(y, x, tau):
@@ -554,12 +575,13 @@ def elettricita_e_pil(rng):
     f_ordinaria = float(stats.f.ppf(1 - ALFA, 2, n_d - 4))
     adf_s = [stampato(v, 4) for v in s.t]
     p_eg_s = _p_stampato(s.p_eg)
-    f_s = round(stat_f, 2)
+    p_qlr = _qlr_p(n_d, stat_f)
+    p_qlr_s = round(p_qlr, 4)
     pend = [(stampato(b, 6), stampato(e, 6)) for _, _, b, e, _ in righe_d]
     cc, cp = s.c, s.p
 
-    def answers(t, p_eg, f_max, pendenze, c_acf, c_pacf, riga, r2):
-        """Return every answer from the printed ADF statistics, EG p-value, QLR value, slopes and correlogram.
+    def answers(t, p_eg, p_qlr, pendenze, c_acf, c_pacf, riga, r2):
+        """Return every answer from the printed ADF statistics, EG and QLR p-values, slopes and correlogram.
 
         ``t`` holds the ADF statistics of log(elet) and log(pil) on the level, then on the difference;
         ``riga`` is the row of ``l_pil`` in the level regression and ``r2`` its R-squared.
@@ -570,7 +592,7 @@ def elettricita_e_pil(rng):
 
         o_y, o_x = ordine(t[0], t[2]), ordine(t[1], t[3])
         dec_eg = _decide_p(p_eg)
-        dec_q = "rifiuta" if f_max > QLR_CRIT else "non rifiuta"
+        dec_q = _decide_p(p_qlr)
         ultimo_a, ultimo_p = _ultimo_fuori(c_acf, banda), _ultimo_fuori(c_pacf, banda)
         e_ar = ultimo_p < ultimo_a
         return {"dec_y": _decide_df(t[0]), "dec_x": _decide_df(t[1]),
@@ -585,6 +607,7 @@ def elettricita_e_pil(rng):
                 "stazionaria": "sì" if bool(np.any(np.abs(c_acf) <= banda)) else "no",
                 "ar": "sì" if e_ar else "no",
                 "ordine": Numero(float(ultimo_p if e_ar else ultimo_a), 0),
+                "ordine_ma": Numero(float(ultimo_a), 0),
                 # A reader sees the bars of a plot, not three decimals: two are what can be read off.
                 "acf1": Numero(c_acf[0], 2), "acf2": Numero(c_acf[1], 2),
                 "acf3": Numero(c_acf[2], 2),
@@ -592,15 +615,14 @@ def elettricita_e_pil(rng):
                 "banda": Numero(banda, 3),
                 "t_y": _numero_sig(t[0], config.SIG_T), "t_x": _numero_sig(t[1], config.SIG_T),
                 "t_dy": _numero_sig(t[2], config.SIG_T), "t_dx": _numero_sig(t[3], config.SIG_T),
-                "f_ord": Numero(f_ordinaria, 2),
-                "gl_den": Numero(float(n_d - 4), 0), "r2": _numero_sig(r2, config.SIG_COEF),
+                "r2": _numero_sig(r2, config.SIG_COEF),
                 "b_stat": _numero_sig(riga["coef"], config.SIG_COEF),
                 "t_stat": _numero_sig(riga["t"], config.SIG_T)}
 
     def studente(tabelle):
-        """Rebuild the answers from the printed tables, the EG p-value, the QLR value and the correlogram."""
+        """Rebuild the answers from the printed tables, the EG and QLR p-values and the correlogram."""
         st = tabelle["statica"]
-        return answers(adf_s, p_eg_s, f_s, pend, cc, cp, st.rows["l_pil"], st.stats["r2"])
+        return answers(adf_s, p_eg_s, p_qlr_s, pend, cc, cp, st.rows["l_pil"], st.stats["r2"])
 
     def teoria_coerente(_risposte):
         """Check that an AR(1) has a geometric ACF and a PACF that stops at lag 1."""
@@ -725,14 +747,14 @@ def elettricita_e_pil(rng):
         fig.subplots_adjust(hspace=0.12)
         es.save(fig, path)
 
-    truth = answers(s.t, s.p_eg, stat_f, [(r[2], r[3]) for r in righe_d], cc, cp,
+    truth = answers(s.t, s.p_eg, p_qlr, [(r[2], r[3]) for r in righe_d], cc, cp,
                     _righe(statica, ["const", "l_pil"])["l_pil"], statica.rsquared)
     return Draft(
         dati=None,
         parametri={"T": Numero(T, 0), "anno0": Numero(anno0, 0), "anno1": Numero(anno0 + T - 1, 0),
                    "anno_t": Numero(anno0 + tau, 0), "anno_u": Numero(anno0 + tau + 1, 0),
-                   "cv": Numero(DF_C, 2), "p_eg": Numero(s.p_eg, 4), "F": Numero(f_s, 2),
-                   "qcrit": Numero(QLR_CRIT, 2), "k": Numero(k, 0), "n_d": Numero(n_d, 0)},
+                   "cv": Numero(DF_C, 2), "p_eg": Numero(s.p_eg, 4), "p_qlr": Numero(p_qlr, 4),
+                   "k": Numero(k, 0), "n_d": Numero(n_d, 0)},
         tabelle={"adf": tab_adf, "statica": tab_statica, "qlr": tab_qlr},
         risposte=truth, studente=studente,
         quesiti={"d7a": Quesito("dec_y"), "d7b": Quesito("dec_x"), "d7c": Quesito("ord_y"),
@@ -747,7 +769,7 @@ def elettricita_e_pil(rng):
                 lambda r: s.p_eg < 0.02 or s.p_eg > 0.10,
                 teoria_coerente, qlr_calibrato, massimo_coerente, regressione_spuria, eg_coerente],
         margini=[Margin(stat=t, crit=c) for t in s.t for c in (DF_C, MK_C)]
-        + [Margin(stat=stat_f, crit=QLR_CRIT)]
+        + [Margin(stat=p_qlr, crit=ALFA, rel=MARGINE_P)]
         + [Margin(stat=stat_f, crit=_qlr_mc(n_d))],
         figure={"serie": figura_serie, "correlogramma": figura_correlogramma, "adf": figura_adf,
                 "residui": figura_residui, "qlr": figura_qlr, "teoria": figura_teoria})
