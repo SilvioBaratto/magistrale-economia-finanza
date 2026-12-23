@@ -6,4 +6,4 @@ anno_accademico = "2026/2027"
 file_modalita = "Moodle/Modalita-Esame-Unive_2026-27.md"
 prezzo_minuto = 0.0045
 repo_pubblico = "SilvioBaratto/magistrale-economia-finanza"
-pubblico_ammesso = ["obsidian/*/appunti*/", "dispense/appunti*/", "latex/figure-src/*/appunti-*", "README.md"]
+pubblico_ammesso = ["obsidian/*/appunti*/", "dispense/appunti*/", "latex/figure-src/*/appunti-*", "README.md", "index.html"]
