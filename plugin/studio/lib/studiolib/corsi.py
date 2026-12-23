@@ -25,7 +25,8 @@ TOP_KEYS = ("id", "nome", "codice", "docente", "sigla", "alias", "aggiorna", "ig
 CARTELLE_KEYS = ("moodle", "obsidian", "audio", "pdf")
 ESAME_KEYS = ("modalita", "fonte", "punti", "prodotti")
 PRODOTTO_KEYS = ("tipo", "glob", "verifica", "domande", "generatore")
-DISPENSA_KEYS = ("slide", "materiali", "pagine_testo", "parole_per_pagina", "no_sources")
+DISPENSA_KEYS = ("slide", "materiali", "pagine_testo", "parole_per_pagina", "no_sources", "fonte", "capitoli")
+CAPITOLO_KEYS = ("id", "titolo", "note")
 PAROLE_KEYS = ("seme", "metodo")
 REGISTRAZIONI_KEYS = ("stato", "fonti", "sintesi")
 STILE_KEYS = ("sigle_ue",)
@@ -36,7 +37,12 @@ PUBBLICA_KEYS = ("export",)
 MODALITA_AMMESSE = ("scritto", "orale")
 STATI_REGISTRAZIONE = ("attive", "archivio")
 SIGLE_UE_AMMESSE = ("inglesi", "invariate")
+FONTE_SLIDE = "slide"
+FONTE_APPUNTI = "appunti"
+FONTI_DISPENSA = (FONTE_SLIDE, FONTE_APPUNTI)
 MINIMO_POSITIVO = 1
+# A chapter id ends up in the ``source`` header of a note, where ``:`` and spaces would be ambiguous.
+IDENTIFICATIVO_CAPITOLO = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 
 # What a name or a place is called in the message that refuses two files claiming it.
 RUOLO_ID, RUOLO_SIGLA, RUOLO_ALIAS = "id", "sigla", "alias"
@@ -109,6 +115,22 @@ class ParolePerPagina:
 
 
 @dataclass(frozen=True)
+class Capitolo:
+    """One chapter of a handout written from lecture notes.
+
+    Attributes:
+        id: Stable name of the chapter, lowercase words joined by hyphens; the ``source`` header of the
+            written chapter cites it.
+        titolo: Title of the chapter.
+        note: Patterns of the lecture-note file names (without ``.md``) the chapter is built from.
+    """
+
+    id: str
+    titolo: str
+    note: Tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class Corso:
     """One course, as declared in ``.studio/corsi/<id>.toml``.
 
@@ -143,6 +165,9 @@ class Corso:
         pagine_testo: Target pages of running text.
         parole_per_pagina: Words per page with the method it was measured with.
         no_sources: Whether the handout is built without source decks.
+        dispensa_fonte: What the handout is written from, ``slide`` (the decks) or ``appunti`` (the lecture
+            notes). It is the ``fonte`` key of ``[dispensa]``; ``fonte`` alone is the one of ``[esame]``.
+        capitoli: The chapters of an ``appunti`` handout, in reading order; empty until the user groups the notes.
         registrazioni_stato: ``attive`` or ``archivio`` (no recording will ever belong to it).
         registrazioni_fonti: Where recordings come from, e.g. ``raw``, ``panopto``.
         registrazioni_sintesi: Whether each lecture also gets a summary.
@@ -173,6 +198,8 @@ class Corso:
     pagine_testo: Optional[int] = None
     parole_per_pagina: Optional[ParolePerPagina] = None
     no_sources: bool = False
+    dispensa_fonte: str = FONTE_SLIDE
+    capitoli: Tuple[Capitolo, ...] = ()
     registrazioni_stato: Optional[str] = None
     registrazioni_fonti: Tuple[str, ...] = ()
     registrazioni_sintesi: bool = False
@@ -417,10 +444,46 @@ def _campi_dispensa(documento_corso: Mapping[str, Any], dove: str) -> Dict[str, 
     tabella = _tabella(documento_corso, "dispensa", DISPENSA_KEYS, dove)
     dove = f"{dove} [dispensa]"
     parole = tabella.get("parole_per_pagina")
-    return {"slide": _testi(tabella, "slide", dove), "materiali": _testi(tabella, "materiali", dove),
+    slide = _testi(tabella, "slide", dove)
+    fonte = _scelta(tabella, "fonte", FONTI_DISPENSA, dove) or FONTE_SLIDE
+    capitoli = _capitoli(tabella, dove)
+    if fonte == FONTE_APPUNTI and slide:
+        raise ValueError(f"{dove}: con fonte = {FONTE_APPUNTI!r} «slide» deve essere vuoto")
+    if capitoli and fonte != FONTE_APPUNTI:
+        raise ValueError(f"{dove}: «capitoli» richiede fonte = {FONTE_APPUNTI!r}")
+    return {"slide": slide, "materiali": _testi(tabella, "materiali", dove),
             "pagine_testo": _intero_positivo(tabella, "pagine_testo", dove),
             "parole_per_pagina": None if parole is None else _parole(parole, dove),
-            "no_sources": _booleano(tabella, "no_sources", False, dove)}
+            "no_sources": _booleano(tabella, "no_sources", False, dove),
+            "dispensa_fonte": fonte, "capitoli": capitoli}
+
+
+def _capitoli(tabella: Mapping[str, Any], dove: str) -> Tuple[Capitolo, ...]:
+    """Parse ``capitoli``: a list of chapter tables whose ids are all different."""
+    voci = tabella.get("capitoli", [])
+    if not isinstance(voci, list):
+        raise ValueError(f"{dove}: «capitoli» deve essere un elenco di tabelle")
+    capitoli = tuple(_capitolo(voce, dove) for voce in voci)
+    identificativi = [capitolo.id for capitolo in capitoli]
+    ripetuti = sorted({voce for voce in identificativi if identificativi.count(voce) > 1})
+    if ripetuti:
+        raise ValueError(f"{dove}: «id» ripetuto tra i capitoli: {SEPARATORE_ELENCO.join(ripetuti)}")
+    return capitoli
+
+
+def _capitolo(voce: Any, dove: str) -> Capitolo:
+    """Parse one entry of ``capitoli``; its id, title and at least one note pattern are required."""
+    if not isinstance(voce, dict):
+        raise ValueError(f"{dove}: ogni capitolo deve essere una tabella")
+    controlla_chiavi(voce, CAPITOLO_KEYS, f"{dove} capitoli")
+    identificativo, titolo, note = _testo(voce, "id", dove), _testo(voce, "titolo", dove), _testi(voce, "note", dove)
+    if identificativo is None or IDENTIFICATIVO_CAPITOLO.fullmatch(identificativo) is None:
+        raise ValueError(f"{dove}: «id» {identificativo!r} non valido: servono minuscole, cifre e trattini")
+    if not titolo:
+        raise ValueError(f"{dove}: il capitolo {identificativo!r} vuole un «titolo»")
+    if not note:
+        raise ValueError(f"{dove}: il capitolo {identificativo!r} vuole almeno un modello in «note»")
+    return Capitolo(id=identificativo, titolo=titolo, note=note)
 
 
 def _campi_registrazioni(documento_corso: Mapping[str, Any], dove: str) -> Dict[str, Any]:

@@ -99,6 +99,38 @@
       "university": "Università Ca' Foscari Venezia"
     }
   },
+  "gestione-della-banca": {
+    "edition:GDB_Esame_Simulato_Completo": {
+      "author": "Silvio Angelo Baratto Roldan",
+      "coursecode": "EM2102",
+      "degree": "Economia e Finanza",
+      "department": "Dipartimento di Economia",
+      "disclaimer": "Appelli simulati costruiti a fini di studio sul modello delle istruzioni d’esame e sui contenuti del corso (EM2102, prof.ssa Elisa Cavezzali). Non sono tracce ufficiali della docente.",
+      "subtitle": "Tracce complete, senza risposte",
+      "title": "Gestione della Banca — appelli simulati",
+      "university": "Università Ca' Foscari Venezia"
+    },
+    "edition:GDB_Soluzioni_Simulato_Completo": {
+      "author": "Silvio Angelo Baratto Roldan",
+      "coursecode": "EM2102",
+      "degree": "Economia e Finanza",
+      "department": "Dipartimento di Economia",
+      "disclaimer": "Soluzioni degli appelli simulati, preparate a fini di studio. Non sono soluzioni ufficiali della docente.",
+      "subtitle": "Chiave del test e risposte ragionate alle domande aperte",
+      "title": "Gestione della Banca — soluzioni degli appelli simulati",
+      "university": "Università Ca' Foscari Venezia"
+    },
+    "single": {
+      "author": "Silvio Angelo Baratto Roldan",
+      "coursecode": "EM2102",
+      "degree": "Economia e Finanza",
+      "department": "Dipartimento di Economia",
+      "disclaimer": "Traccia d’esame di Gestione della Banca (EM2102, prof.ssa Elisa Cavezzali) simulata a fini di studio, senza risposte. Non è una traccia ufficiale della docente.",
+      "subtitle": "Traccia d’esame simulata, senza risposte",
+      "title": "sorgente",
+      "university": "Università Ca' Foscari Venezia"
+    }
+  },
   "legislazione-bancaria-1": {
     "single": {
       "author": "Silvio Angelo Baratto Roldan",

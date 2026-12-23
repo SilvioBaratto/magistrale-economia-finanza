@@ -14,7 +14,7 @@ from pathlib import Path, PurePath, PurePosixPath
 from typing import Dict, FrozenSet, List, Optional, Pattern, Sequence, Tuple, TypeVar
 
 from . import lettura, strumenti
-from .corsi import Corso, slide_elencata
+from .corsi import FONTE_APPUNTI, Corso, slide_elencata
 from .esiti import AVVISO, Esito
 from .fonti_corso import (RIFERIMENTO_ESTERNO, SUFFISSO_PDF, FileDiMoodle, FontiCorso, NotaVault, RiferimentoImmagine,
                           pdf_presente)
@@ -24,6 +24,7 @@ from .moduli import importa_da_file
 from .posizioni import cartella_script
 from .stato import (FASE_CALIBRA, FASE_DISPENSA, FASE_FIGURE, FATTO, MANCANTE, NESSUNA_SCANSIONE, SEPARATORE_ELENCO,
                     SEPARATORE_PROBLEMI, STANTIO, Scansione, Voce, avviso_script, elenca, voce_del_corso)
+from .stato_dispensa_appunti import fase_dispensa_appunti
 from .tempi import FileDatato, Orologio
 
 PercorsoPuro = TypeVar("PercorsoPuro", bound=PurePath)
@@ -99,6 +100,8 @@ def fase_dispensa(fonti: FontiCorso, orologio: Orologio) -> Scansione:
     """
     if fonti.vault.cartella is None:
         return NESSUNA_SCANSIONE
+    if fonti.corso.dispensa_fonte == FONTE_APPUNTI:
+        return fase_dispensa_appunti(fonti, orologio)
     if not fonti.moodle.cartelle:
         return Scansione((), (Esito(AVVISO, fonti.corso.id, _motivo_senza_moodle(fonti.corso)),))
     try:

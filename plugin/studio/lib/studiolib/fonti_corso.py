@@ -30,6 +30,7 @@ CARTELLA_SORGENTI = "src"
 SUFFISSO_PDF = ".pdf"
 PARTE_PADRE = ".."
 CHIAVE_FONTE = "source"
+CHIAVE_APPUNTI = "appunti"
 TITOLO = re.compile(r"^#{1,6}\s+(?P<titolo>.+?)\s*$")
 # The two ways a note shows an image, as ``latex/build.py`` ``embed_images`` reads them: a Markdown link,
 # whose path starts from the note's folder, and an Obsidian embed, found by file name under that folder.
@@ -66,6 +67,8 @@ class NotaVault:
         fonte: Value of ``source`` in the header, the slide deck the chapter comes from; empty when absent.
         intestazioni: Titles of its headings, outside code blocks.
         immagini: The images it shows, outside code blocks.
+        appunti: Value of ``appunti`` in the header, the lecture notes a chapter written from notes was built
+            from, as note names joined by ``;``; empty when absent.
     """
 
     percorso: Path
@@ -74,6 +77,7 @@ class NotaVault:
     fonte: str
     intestazioni: Tuple[str, ...]
     immagini: Tuple[RiferimentoImmagine, ...]
+    appunti: str = ""
 
 
 @dataclass(frozen=True)
@@ -328,7 +332,8 @@ def _leggi_nota(root: Path, cartella: Path, percorso: Path) -> Tuple[Optional[No
         immagini.extend(_immagini_della_riga(riga.prosa))
     nota = NotaVault(percorso=percorso, relativo=lettura.relativo(root, percorso),
                      in_radice=percorso.parent == cartella, fonte=meta.get(CHIAVE_FONTE, "").strip(),
-                     intestazioni=tuple(intestazioni), immagini=tuple(immagini))
+                     intestazioni=tuple(intestazioni), immagini=tuple(immagini),
+                     appunti=meta.get(CHIAVE_APPUNTI, "").strip())
     return nota, None
 
 
