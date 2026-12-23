@@ -18,7 +18,7 @@ Un PDF per insegnamento, generato dalle note Obsidian.
 | Insegnamento | Codice | Dispensa | Pagine | Note Obsidian |
 |---|---|---|---|---|
 | Econometria | EM0004 | [PDF](dispense/01-econometria.pdf) | 147 | [note](obsidian/01-Econometria/) |
-| Legislazione Bancaria — modulo 1 | EM2101 | [PDF](dispense/03-legislazione-bancaria-1.pdf) | 197 | [note](obsidian/03-Legislazione-Bancaria-1/) |
+| Legislazione Bancaria — modulo 1 | EM2101 | [PDF](dispense/03-legislazione-bancaria-1.pdf) | 136 | [note](obsidian/03-Legislazione-Bancaria-1/) |
 | Legislazione Bancaria — modulo 2 | EM2101 | [PDF](dispense/04-legislazione-bancaria-2.pdf) | 134 | [note](obsidian/04-Legislazione-Bancaria-2/) |
 | Gestione della Banca | EM2102 | [PDF](dispense/07-gestione-della-banca.pdf) | 122 | [note](obsidian/07-Gestione-della-Banca/) |
 | Finanza Strategica | EM5005 | [PDF](dispense/11-finanza-strategica.pdf) | 170 | [note](obsidian/11-Finanza-Strategica/) |
@@ -38,6 +38,7 @@ tutte le lezioni di un insegnamento in ordine di data.
 | Insegnamento | Appunti | Sintesi |
 |---|---|---|
 | Econometria | [PDF](dispense/appunti/01-econometria.pdf) · 325 pp | [PDF](dispense/appunti-sintetici/01-econometria.pdf) · 177 pp |
+| Legislazione Bancaria — modulo 1 | [PDF](dispense/appunti/03-legislazione-bancaria-1.pdf) · 250 pp | [PDF](dispense/appunti-sintetici/03-legislazione-bancaria-1.pdf) · 131 pp |
 | Legislazione Bancaria — modulo 2 | [PDF](dispense/appunti/04-legislazione-bancaria-2.pdf) · 319 pp | [PDF](dispense/appunti-sintetici/04-legislazione-bancaria-2.pdf) · 172 pp |
 | Gestione della Banca | [PDF](dispense/appunti/07-gestione-della-banca.pdf) · 219 pp | [PDF](dispense/appunti-sintetici/07-gestione-della-banca.pdf) · 130 pp |
 | Finanza Strategica | [PDF](dispense/appunti/11-finanza-strategica.pdf) · 221 pp | [PDF](dispense/appunti-sintetici/11-finanza-strategica.pdf) · 127 pp |
@@ -60,6 +61,23 @@ tutte le lezioni di un insegnamento in ordine di data.
 | 10/12/2026 | Break strutturali, random walk e test di Dickey-Fuller | [nota](obsidian/01-Econometria/appunti/2026-12-10%20Break%20strutturali%2C%20random%20walk%20e%20test%20di%20Dickey-Fuller.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-12-10%20Break%20strutturali%2C%20random%20walk%20e%20test%20di%20Dickey-Fuller.md) |
 | 11/12/2026 | Test di Dickey-Fuller aumentato e componente deterministica | [nota](obsidian/01-Econometria/appunti/2026-12-11%20Test%20di%20Dickey-Fuller%20aumentato%20e%20componente%20deterministica.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-12-11%20Test%20di%20Dickey-Fuller%20aumentato%20e%20componente%20deterministica.md) |
 | 15/12/2026 | Cointegrazione, test di Engle-Granger e correzione dell'errore | [nota](obsidian/01-Econometria/appunti/2026-12-15%20Cointegrazione%2C%20test%20di%20Engle-Granger%20e%20correzione%20dell%27errore.md) | [nota](obsidian/01-Econometria/appunti-sintetici/2026-12-15%20Cointegrazione%2C%20test%20di%20Engle-Granger%20e%20correzione%20dell%27errore.md) |
+
+### Legislazione Bancaria — modulo 1
+
+| Data | Lezione | Appunti | Sintesi |
+|---|---|---|---|
+| 01/10/2026 | Banca d'Italia, legge 262 e finalità della vigilanza | [nota](obsidian/03-Legislazione-Bancaria-1/appunti/2026-10-01%20Banca%20d%27Italia%2C%20legge%20262%20e%20finalit%C3%A0%20della%20vigilanza.md) | [nota](obsidian/03-Legislazione-Bancaria-1/appunti-sintetici/2026-10-01%20Banca%20d%27Italia%2C%20legge%20262%20e%20finalit%C3%A0%20della%20vigilanza.md) |
+| 06/10/2026 | Il caso Giuffrè e l'articolo 10 TUB | [nota](obsidian/03-Legislazione-Bancaria-1/appunti/2026-10-06%20Il%20caso%20Giuffr%C3%A8%20e%20l%27articolo%2010%20TUB.md) | [nota](obsidian/03-Legislazione-Bancaria-1/appunti-sintetici/2026-10-06%20Il%20caso%20Giuffr%C3%A8%20e%20l%27articolo%2010%20TUB.md) |
+| 08/10/2026 | Raccolta del risparmio, casse peote e obbligazioni bancarie | [nota](obsidian/03-Legislazione-Bancaria-1/appunti/2026-10-08%20Raccolta%20del%20risparmio%2C%20casse%20peote%20e%20obbligazioni%20bancarie.md) | [nota](obsidian/03-Legislazione-Bancaria-1/appunti-sintetici/2026-10-08%20Raccolta%20del%20risparmio%2C%20casse%20peote%20e%20obbligazioni%20bancarie.md) |
+| 09/10/2026 | Obbligazioni bancarie, articolo 129 e intermediari finanziari | [nota](obsidian/03-Legislazione-Bancaria-1/appunti/2026-10-09%20Obbligazioni%20bancarie%2C%20articolo%20129%20e%20intermediari%20finanziari.md) | [nota](obsidian/03-Legislazione-Bancaria-1/appunti-sintetici/2026-10-09%20Obbligazioni%20bancarie%2C%20articolo%20129%20e%20intermediari%20finanziari.md) |
+| 13/10/2026 | Autorizzazione all'attività bancaria e forma giuridica | [nota](obsidian/03-Legislazione-Bancaria-1/appunti/2026-10-13%20Autorizzazione%20all%27attivit%C3%A0%20bancaria%20e%20forma%20giuridica.md) | [nota](obsidian/03-Legislazione-Bancaria-1/appunti-sintetici/2026-10-13%20Autorizzazione%20all%27attivit%C3%A0%20bancaria%20e%20forma%20giuridica.md) |
+| 15/10/2026 | Autorizzazione all'attività bancaria e succursali | [nota](obsidian/03-Legislazione-Bancaria-1/appunti/2026-10-15%20Autorizzazione%20all%27attivit%C3%A0%20bancaria%20e%20succursali.md) | [nota](obsidian/03-Legislazione-Bancaria-1/appunti-sintetici/2026-10-15%20Autorizzazione%20all%27attivit%C3%A0%20bancaria%20e%20succursali.md) |
+| 16/10/2026 | Le partecipazioni al capitale delle banche | [nota](obsidian/03-Legislazione-Bancaria-1/appunti/2026-10-16%20Le%20partecipazioni%20al%20capitale%20delle%20banche.md) | [nota](obsidian/03-Legislazione-Bancaria-1/appunti-sintetici/2026-10-16%20Le%20partecipazioni%20al%20capitale%20delle%20banche.md) |
+| 20/10/2026 | Partecipanti al capitale ed esponenti aziendali | [nota](obsidian/03-Legislazione-Bancaria-1/appunti/2026-10-20%20Partecipanti%20al%20capitale%20ed%20esponenti%20aziendali.md) | [nota](obsidian/03-Legislazione-Bancaria-1/appunti-sintetici/2026-10-20%20Partecipanti%20al%20capitale%20ed%20esponenti%20aziendali.md) |
+| 22/10/2026 | Banche cooperative e riforma delle popolari | [nota](obsidian/03-Legislazione-Bancaria-1/appunti/2026-10-22%20Banche%20cooperative%20e%20riforma%20delle%20popolari.md) | [nota](obsidian/03-Legislazione-Bancaria-1/appunti-sintetici/2026-10-22%20Banche%20cooperative%20e%20riforma%20delle%20popolari.md) |
+| 23/10/2026 | Utili delle popolari e disciplina delle BCC | [nota](obsidian/03-Legislazione-Bancaria-1/appunti/2026-10-23%20Utili%20delle%20popolari%20e%20disciplina%20delle%20BCC.md) | [nota](obsidian/03-Legislazione-Bancaria-1/appunti-sintetici/2026-10-23%20Utili%20delle%20popolari%20e%20disciplina%20delle%20BCC.md) |
+| 27/10/2026 | Testimonianza sul credito cooperativo veneto | [nota](obsidian/03-Legislazione-Bancaria-1/appunti/2026-10-27%20Testimonianza%20sul%20credito%20cooperativo%20veneto.md) | [nota](obsidian/03-Legislazione-Bancaria-1/appunti-sintetici/2026-10-27%20Testimonianza%20sul%20credito%20cooperativo%20veneto.md) |
+| 29/10/2026 | Riforma delle BCC e gruppo bancario cooperativo | [nota](obsidian/03-Legislazione-Bancaria-1/appunti/2026-10-29%20Riforma%20delle%20BCC%20e%20gruppo%20bancario%20cooperativo.md) | [nota](obsidian/03-Legislazione-Bancaria-1/appunti-sintetici/2026-10-29%20Riforma%20delle%20BCC%20e%20gruppo%20bancario%20cooperativo.md) |
 
 ### Legislazione Bancaria — modulo 2
 
