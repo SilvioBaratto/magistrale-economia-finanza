@@ -9,6 +9,35 @@ previgente dell'art. 26 TUB, artt. 20-21 l. 262/2005, codice civile (art. 2538 e
 
 Non è un documento di studio: le risposte da studiare sono in `src/` e nei PDF.
 
+## Passaggio del 23/12/2026: errori di diritto e materia non trattata
+
+**Numeri cambiati.** Le voci delle sezioni qui sotto usano i numeri di oggi; la mappa da quelli di prima è:
+
+- Sezione 04: tolte D13 (IMEL e istituti di pagamento) e D14 (Poste); D15→D13, D16→D14.
+- Sezione 07: tolta D14 (autovalutazione); D15→D14.
+- Sezione 08: tolte D7, D10, D13, D21; D8→D7, D9→D8, D11→D9, D12→D10, D14→D11, D15→D12, D16→D13, D17→D14, D18→D15, D19→D16, D20→D17, D22→D18, D23→D19, D24→D20, D25→D21.
+
+**Uscito perché non trattato a lezione, ma vigente: l'esaminatore può chiederlo.**
+
+- 06: art. 20, comma 2-bis; art. 24, comma 3-bis; art. 53, comma 4; in D3, «contratto con la banca o clausola dello statuto».
+- 07: indipendenza di giudizio; gli anni richiesti ad amministratore delegato, direttore generale e presidente; la rimozione ex art. 53-bis.
+- 09: limiti a cambi e derivati delle BCC (Circ. 285); in D13, il contenuto dello statuto ex art. 37-bis, comma 2; in D17, la misura del contributo alle garanzie.
+- 10: art. 132-bis (la nota 04 lo tiene).
+
+**Non riscontrato sul testo.**
+
+- 05: l'«impegno ad aderire» della succursale di banca di Stato terzo (D17); i dati della Circ. 285 in D2, D5, D12, D19.
+- 06: «se imprevedibile» (D7); art. 2, comma 8, d.lgs. 72/2015 (D13); il silenzio-assenso sull'art. 19.
+- 07: il testo previgente dell'art. 26, comma 4.
+- 10: la sentenza Cass. 2071/2009 (reato permanente, riqualificazione, dati di dettaglio del caso Romanelli).
+
+**Da ricontrollare prima del 12/01/2027.**
+
+- Gli artt. 14, 15, 16 e 14-bis sono portati al testo che vale dall'11/1/2027 (d.lgs. 208/2025, art. 4).
+- Le regole previgenti degli artt. 53 e 57 valgono fino alle disposizioni attuative del d.lgs. 208/2025.
+
+**La versione estesa (`src-completo/`) non è stata corretta** e contiene ancora errori tolti da `src/`.
+
 ## Dubbi sezione 01 (Fonti, direttive e Costituzione) — aggiornato dopo la revisione
 
 - D4 (art. 117): il collegamento «lett. l) ordinamento civile → il legislatore statale può dettare anche le regole societarie e contrattuali delle banche, comprese quelle derogatorie del c.c.» è una mia interpretazione, non sta nel banco (01-D22 non cita la lett. l)). Verificare se Urbani/appunti lo usano così. Il primato del diritto UE è fondato su art. 11 Cost. e, dal 2001, art. 117 co. 1 (correzione del revisore). Art. 159: citati commi 1-2 e 4-bis (verificati nel TUB).
@@ -67,7 +96,7 @@ RISOLTI (con fatti_verificati.md e TUB integrale)
 - art. 2483 c.c. (titoli di debito s.r.l. solo a investitori professionali vigilati): confermato (§6).
 - obbligazioni bancarie garantite: oggi Titolo I-bis l. 130/1999, d.lgs. 190/2021 (dir. UE 2019/2162), abrogato l'art. 7-bis: confermato (§7).
 - seconda direttiva abrogata, dir. 2013/36 art. 163: confermato (§8).
-- D15: abrogazione art. 53 co. 1 lett. c) con transitoria art. 4 co. 7 d.lgs. 208/2025 (nota 291) e art. 57-bis (partecipazioni rilevanti, autorizzazione Banca d'Italia): verificati nel TUB.
+- D13: abrogazione art. 53 co. 1 lett. c) con transitoria art. 4 co. 7 d.lgs. 208/2025 (nota 291) e art. 57-bis (partecipazioni rilevanti, autorizzazione Banca d'Italia): verificati nel TUB.
 
 ANCORA APERTI
 1. D3 — allegato I CRD IV, ultima voce (15) = emissione di moneta elettronica: verificato sul testo CRD IV in norme/ (versione 20.03.2014). Da verificare che la CRD VI (dir. 2024/1619) non abbia modificato l'allegato I.
@@ -75,11 +104,9 @@ ANCORA APERTI
 3. D8 — non cito la fonte attuale delle regole su taglio/durata delle obbligazioni bancarie (art. 12 co. 5): il banco rinvia alla Circ. 229 Tit. V Cap. 3, che dice superata.
 4. D5, D7 — soglie del Provvedimento BdI 8 novembre 2016 (Sez. III par. 2; Sez. V: 2% e tre mesi, triplo/quintuplo, 30%, cooperative fino a 50 soci): dal banco (04-D8, 04-D10, 10-D23); testo del Provvedimento non in norme/.
 5. D11 — contenuto del d.m. 53/2015 non verificato: citato solo come fonte del rinvio dell'art. 106 co. 3.
-6. D13 — segregazione patrimoniale (artt. 114-quinquies.1 e 114-duodecies): dal banco (10-D26), non riletta nel TUB integrale. Il riferimento ai conti della Romanelli è ora «stessa logica» (erano conti correnti di una finanziaria, non conti di pagamento).
-7. D14 — art. 2 co. 8 d.p.r. 144/2001 e Circ. 285 Parte Quarta: dal banco (04-D26); il d.p.r. non è in norme/.
-8. D15 — soglie CRR art. 89 (15%, 60%, ponderazione 1.250%) e scelta della Banca d'Italia nella Circ. 285 Parte Terza Cap. 1 Sez. III: dal banco (04-D40); CRR non è in norme/.
-9. D16 — art. 14-bis: scrivo che ogni succursale di banca di Stato terzo richiede l'autorizzazione della Banca d'Italia. 05-D18 precisa che l'art. 14-bis è in vigore dal 9.1.2026 ma applicabile dall'11.1.2027 (fino ad allora il vecchio art. 14 co. 4, prima succursale): non riportato qui, da allineare con la sezione 05 se si vuole la data.
-10. D12/D16/D9 — sovrapposizioni con 05-D13, D15, D16, D18 e 10-D9: differenziato l'angolo (04 = perimetro dei soggetti) con un rinvio di una frase; da ricontrollare in lettura d'insieme del volume.
+8. D13 — soglie CRR art. 89 (15%, 60%, ponderazione 1.250%) e scelta della Banca d'Italia nella Circ. 285 Parte Terza Cap. 1 Sez. III: dal banco (04-D40); CRR non è in norme/.
+9. D14 — art. 14-bis: scrivo che ogni succursale di banca di Stato terzo richiede l'autorizzazione della Banca d'Italia. 05-D18 precisa che l'art. 14-bis è in vigore dal 9.1.2026 ma applicabile dall'11.1.2027 (fino ad allora il vecchio art. 14 co. 4, prima succursale): non riportato qui, da allineare con la sezione 05 se si vuole la data.
+10. D12/D14/D9 — sovrapposizioni con 05-D13, D15, D16, D18 e 10-D9: differenziato l'angolo (04 = perimetro dei soggetti) con un rinvio di una frase; da ricontrollare in lettura d'insieme del volume.
 
 ## Dubbi sezione 05 (Accesso al mercato)
 
@@ -123,7 +150,6 @@ Legenda: id domanda del file nuovo, frase, che cosa verificare.
 - D7: giustificazione del regime BCC dell'art. 8 d.m. («banche piccole e radicate sul territorio, per cui le soglie delle grandi renderebbero difficile rinnovare gli organi»): il testo cita solo la proporzionalità (art. 26 co. 3 lett. b); il resto è ripreso dal banco 07-D9. Nessuna verifica su fonte primaria.
 - D13: la tempistica del Provvedimento della Banca d'Italia del 4 maggio 2021 (nomina non assembleare: non perfezionabile prima di un termine dal ricevimento del verbale, 90 giorni nel banco 07-D13/D25) l'ho lasciata generica («un termine»). Il Provvedimento non è nei file; i termini 30/120/90/5 giorni sono solo dal banco.
 - D13 (corretto dopo revisione): ora scrive che il nuovo comma 6 (e il 6-bis sul rischio di riciclaggio) si applica solo con il nuovo decreto, e che oggi per l'art. 24 d.m. la Banca d'Italia valuta tutte le banche, ferma la BCE per le significative. Resta da verificare, come sopra, che il nuovo decreto non sia stato emanato dopo il 22/1/2026.
-- D14: autovalutazione (cadenza almeno annuale, professionista esterno ogni tre anni come «buona prassi» per le maggiori, piani di formazione e di successione) tutto dal banco 07-D16 che cita la Circolare 285, Parte I, Tit. IV, Cap. 1, Sez. VI. Non ho il testo della Circolare. Da verificare.
 - D2 (art. 25): non ho scritto che i criteri di competenza e correttezza dei partecipanti non siano ancora attuati (il banco 07-D4 lo afferma con il d.m. 144/1998 solo per l'onorabilità): non verificato e omesso. Inoltre non ho trattato l'asimmetria art. 14 co. 2 (Banca d'Italia può negare da sola l'autorizzazione all'attività): fuori tema qui, da rinviare alla sezione 05/06.
 - D12: «Per le banche sotto vigilanza diretta ha un potere analogo la BCE (art. 16 del regolamento 1024/2013)»: verificato (art. 16 par. 2 lett. m); non ho indicato il paragrafo nella risposta.
 - D1: «abrogando i decreti del 1998»: art. 27 d.m. 169/2020 abroga d.m. 161/1998 e d.m. 516/1998; verificato.
@@ -136,28 +162,25 @@ Legenda: id domanda del file nuovo, frase, che cosa verificare.
 
 Corretto rispetto al brief: l'art. 78 TUB (Titolo IV, Capo I, Sezione II) è il divieto di nuove operazioni / chiusura di succursali, NON la revoca né la liquidazione coatta. Revoca: art. 14, comma 3-bis (BCE, su proposta della Banca d'Italia). Liquidazione coatta: art. 80 (decreto del MEF su proposta della Banca d'Italia). Nessuna deroga al voto capitario nel TUB oltre l'art. 150-quater, comma 2; l'art. 149, comma 2, deroga solo al tetto di possesso. Capitale minimo: il TUB non lo fissa (art. 14, comma 1, lett. b, rinvia alla Banca d'Italia).
 
-- D3, D11, D13 (cifre del codice civile): «nove soci» (art. 2522), «trenta per cento» (art. 2545-quater, D6), «dieci soci rappresentabili» (art. 2539, comma 1) vengono dal banco (08-D10, 08-D17, 08-D13). Il codice civile non è fra le fonti del corso: verificare i testi vigenti, in particolare il limite di deleghe dell'art. 2539 e se il «dieci» riguardi le cooperative per azioni.
+- D3, D9 (cifre del codice civile): «nove soci» (art. 2522), «trenta per cento» (art. 2545-quater, D6), «dieci soci rappresentabili» (art. 2539, comma 1) vengono dal banco (08-D10, 08-D17, 08-D13). Il codice civile non è fra le fonti del corso: verificare i testi vigenti, in particolare il limite di deleghe dell'art. 2539 e se il «dieci» riguardi le cooperative per azioni.
 - D3 (art. 2525): dico solo che è escluso e che al suo posto operano art. 29 comma 2 e art. 30 comma 2 (raggruppamento di 08-D51); il contenuto dell'art. 2525 c.c. non è verificato.
 - D4: «dentro il TUB non c'è un terzo tipo» di banca cooperativa. Il banco (08-D3) riferisce una terza figura fuori dal TUB, la banca di garanzia collettiva dei fidi (art. 13, commi 29-31, d.l. 269/2003), tratta dalla Circ. 285; da verificare sul testo del d.l. 269/2003 se esista davvero come banca in forma cooperativa.
 - D5: la decisione sulla limitazione del rimborso spetta all'organo con funzione di supervisione strategica (Circ. 285, Parte III, Cap. 4, Sez. III, da 08-D23); il contenuto dell'art. 29, par. 2, CRR (rifiuto o limitazione del rimborso, non default) viene sempre dal banco. Verificare sul testo della Circolare aggiornata e del CRR.
 - D6: la quota ai fondi mutualistici delle BCC è citata senza percentuale (l'art. 37, comma 2, rinvia alla legge; il 3% della l. 59/1992 resta nel brief ma non nella risposta). L'assenza di un tetto all'accantonamento del 10% è dedotta dal silenzio dell'art. 32 (dal banco 08-D17). L'accantonamento della s.p.a. è citato solo come «tetto del quinto del capitale» (art. 2430), senza la percentuale.
-- D11: capitale minimo di dieci milioni per le popolari e cinque per le BCC: dal banco (08-D6) che cita la Circ. 285, Parte I, Titolo I, Cap. 1, Sez. II; non verificato sul testo della Circolare vigente. La formula «è posta in liquidazione» come ambigua (volontaria o coatta) viene dagli appunti del corso, non dal testo di legge.
-- D12: «resta ferma la tutela giudiziaria» è generica (08-D11); la natura obbligatoria o facoltativa del collegio dei probiviri è lasciata fuori.
-- D14: il contenuto degli artt. 2532 e 2533 c.c. non è descritto, dico solo che si applicano per lettura a contrario dell'art. 150-bis; verificare l'eventuale testo.
-- D15: la Circ. 285 (versione consultata, 50° agg. del 26/08/2025) ripete ancora la soglia di otto miliardi (08-D19): non usato nella risposta, ma vale la pena ricontrollare se è stata aggiornata.
-- D17: il regime anteriore al 2015 dell'art. 31 (autorizzazione della Banca d'Italia con tre condizioni) viene dal banco (08-D15), non dal testo storico dell'articolo.
-- D18: sentenza Corte cost. 99/2018 e Corte di giustizia C-686/18: il contenuto è dal banco (08-D26, D27), che avverte che le sentenze non sono fra le fonti del corso. Il ruolo del Consiglio di Stato (giudice che solleva sia la questione di costituzionalità sia il rinvio pregiudiziale) non compare nel banco, che dice solo «giudice amministrativo»: l'ho inserito perché richiesto nel brief, da confermare. L'esito finale davanti al Consiglio di Stato dopo la Corte di giustizia non è nel materiale; la risposta dice solo che la riforma è in vigore. La formula «ritenendo in sostanza che l'art. 45 tuteli la mutualità effettiva» è prudenziale: verificare sul testo della sentenza.
-- D19: l'elenco nominativo delle dieci banche in 08-D28 comprende Banca Popolare dell'Etruria e del Lazio e Banca Popolare di Bari, che potrebbero non aver superato gli otto miliardi di attivo: non ho citato nomi, salvo Banco BPM (fusione Banco Popolare + Banca Popolare di Milano) e le due venete (d.l. 99/2017, conv. l. 121/2017). «Nessuna delle dieci opera più come popolare» e «dieci banche» vengono dal banco (08-D28, D34). Numero e nomi delle popolari rimaste, e quali siano quotate, non verificati.
-- D20: la diagnosi di autoreferenzialità, le associazioni di soci, le liste e il voto segreto vengono dall'audizione del Presidente Consob dell'11/02/2015 riportata nel banco (08-D29), non verificata alla fonte.
-- D21: d.lgs. 91/2012 e art. 135 TUF (percentuali riferite al numero dei soci nelle cooperative) dal banco (08-D14); testo dell'art. 135 TUF non verificato.
-- D9: la nota alla rubrica dell'art. 30 TUB rinvia all'art. 20, comma 1, lett. c), d.l. 237/2016 (conv. l. 15/2017), testo non letto: non citata nella risposta.
-- D24: «assunzione dei compiti di vigilanza da parte della BCE nel novembre 2014» è dal banco (08-D22).
-- D18 (revisione): rimossa l'attribuzione al Consiglio di Stato e la formula sull'art. 45; la risposta dice solo «giudice amministrativo» e, per la Corte costituzionale, ricorda censure (artt. 77 e 45, potere sul rimborso) ed esito (in parte inammissibili, in parte non fondate) come da 08-D26. Il «soprattutto sull'uso del decreto-legge e sul potere di limitare il rimborso» viene dalla revisione, non dal banco: verificare sulla sentenza.
-- D14 (revisione): i criteri dell'art. 2437-ter c.c. (consistenza patrimoniale, prospettive reddituali, eventuale valore di mercato; correttivi statutari al comma 4; media dei prezzi per le quotate) vengono dalla revisione e dal rinvio dell'art. 32-ter; il testo dell'art. 2437-ter c.c. non è fra le fonti del corso.
-- D17 (revisione): «applicabilità regolata dall'art. 4 del decreto» deriva dalle note [306]-[308] all'art. 57 TUB (art. 4, comma 6, d.lgs. 208/2025); il contenuto dell'art. 4 non è stato letto.
-- D7 (ristorni, nuova): il ristorno come restituzione in proporzione agli scambi mutualistici viene da 08-D17; il testo dell'art. 2545-sexies c.c. non è verificato. «Possibilità e non obbligo» deriva da «può prevedere» dell'art. 150-bis, comma 6.
-- D10 (azioni di finanziamento, nuova): da 150-quater, commi 1-4, letti nel TUB; il limite dell'art. 2526, secondo comma, terzo periodo, c.c. citato dal comma 4 non è descritto. Assenza di disciplina secondaria sul 150-quater non usata nella risposta.
-- Duplicati con il file 09 (D5 art. 28 co. 2-ter, D6 utili, D23 despecializzazione, D24 Unione bancaria): risposte tenute sul taglio popolari, con un cenno finale alle BCC.
+- D9: capitale minimo di dieci milioni per le popolari e cinque per le BCC: dal banco (08-D6) che cita la Circ. 285, Parte I, Titolo I, Cap. 1, Sez. II; non verificato sul testo della Circolare vigente. La formula «è posta in liquidazione» come ambigua (volontaria o coatta) viene dagli appunti del corso, non dal testo di legge.
+- D10: «resta ferma la tutela giudiziaria» è generica (08-D11); la natura obbligatoria o facoltativa del collegio dei probiviri è lasciata fuori.
+- D11: il contenuto degli artt. 2532 e 2533 c.c. non è descritto, dico solo che si applicano per lettura a contrario dell'art. 150-bis; verificare l'eventuale testo.
+- D12: la Circ. 285 (versione consultata, 50° agg. del 26/08/2025) ripete ancora la soglia di otto miliardi (08-D19): non usato nella risposta, ma vale la pena ricontrollare se è stata aggiornata.
+- D14: il regime anteriore al 2015 dell'art. 31 (autorizzazione della Banca d'Italia con tre condizioni) viene dal banco (08-D15), non dal testo storico dell'articolo.
+- D15: sentenza Corte cost. 99/2018 e Corte di giustizia C-686/18: il contenuto è dal banco (08-D26, D27), che avverte che le sentenze non sono fra le fonti del corso. Il ruolo del Consiglio di Stato (giudice che solleva sia la questione di costituzionalità sia il rinvio pregiudiziale) non compare nel banco, che dice solo «giudice amministrativo»: l'ho inserito perché richiesto nel brief, da confermare. L'esito finale davanti al Consiglio di Stato dopo la Corte di giustizia non è nel materiale; la risposta dice solo che la riforma è in vigore. La formula «ritenendo in sostanza che l'art. 45 tuteli la mutualità effettiva» è prudenziale: verificare sul testo della sentenza.
+- D16: l'elenco nominativo delle dieci banche in 08-D28 comprende Banca Popolare dell'Etruria e del Lazio e Banca Popolare di Bari, che potrebbero non aver superato gli otto miliardi di attivo: non ho citato nomi, salvo Banco BPM (fusione Banco Popolare + Banca Popolare di Milano) e le due venete (d.l. 99/2017, conv. l. 121/2017). «Nessuna delle dieci opera più come popolare» e «dieci banche» vengono dal banco (08-D28, D34). Numero e nomi delle popolari rimaste, e quali siano quotate, non verificati.
+- D17: la diagnosi di autoreferenzialità, le associazioni di soci, le liste e il voto segreto vengono dall'audizione del Presidente Consob dell'11/02/2015 riportata nel banco (08-D29), non verificata alla fonte.
+- D8: la nota alla rubrica dell'art. 30 TUB rinvia all'art. 20, comma 1, lett. c), d.l. 237/2016 (conv. l. 15/2017), testo non letto: non citata nella risposta.
+- D20: «assunzione dei compiti di vigilanza da parte della BCE nel novembre 2014» è dal banco (08-D22).
+- D15 (revisione): rimossa l'attribuzione al Consiglio di Stato e la formula sull'art. 45; la risposta dice solo «giudice amministrativo» e, per la Corte costituzionale, ricorda censure (artt. 77 e 45, potere sul rimborso) ed esito (in parte inammissibili, in parte non fondate) come da 08-D26. Il «soprattutto sull'uso del decreto-legge e sul potere di limitare il rimborso» viene dalla revisione, non dal banco: verificare sulla sentenza.
+- D11 (revisione): i criteri dell'art. 2437-ter c.c. (consistenza patrimoniale, prospettive reddituali, eventuale valore di mercato; correttivi statutari al comma 4; media dei prezzi per le quotate) vengono dalla revisione e dal rinvio dell'art. 32-ter; il testo dell'art. 2437-ter c.c. non è fra le fonti del corso.
+- D14 (revisione): «applicabilità regolata dall'art. 4 del decreto» deriva dalle note [306]-[308] all'art. 57 TUB (art. 4, comma 6, d.lgs. 208/2025); il contenuto dell'art. 4 non è stato letto.
+- Duplicati con il file 09 (D5 art. 28 co. 2-ter, D6 utili, D19 despecializzazione, D20 Unione bancaria): risposte tenute sul taglio popolari, con un cenno finale alle BCC.
 
 ## Dubbi sezione 09 (BCC e gruppo cooperativo)
 
@@ -208,33 +231,3 @@ ANCORA APERTI
 - D12 (d.lgs. 208/2025): data di pubblicazione (8 gennaio 2026, GU n. 5), entrata in vigore il giorno dopo e atti UE recepiti (2024/1619, 2024/1623) dal volume vecchio e dal banco; coerenti con le note del TUB consolidato ma non verificati sul d.lgs. originale. L'applicabilità dell'art. 26 è regolata, secondo le note del TUB, dall'art. 4 co. 5 del decreto: ne ho dato solo il riferimento, non il contenuto. Il passaggio «fondato sospetto» → «motivi ragionevoli» dell'art. 19 co. 5 è dal banco (il testo vigente è verificato, quello previgente no).
 - D13 (trasparenza): considerando 29 del Reg. 1024/2013 letto; elenco dei compiti dell'art. 4 non esaminato in dettaglio.
 - D9 (SEVIF): «nato nel 2010-2011» dal banco 03-D28; non verificato su fonti esterne.
-
-
-## Passaggio del 23/12/2026: errori di diritto e materia non trattata
-
-**Numeri cambiati.** Le note qui sopra usano i numeri di prima.
-
-- Sezione 04: tolte D13 (IMEL e istituti di pagamento) e D14 (Poste); D15→D13, D16→D14.
-- Sezione 07: tolta D14 (autovalutazione); D15→D14.
-- Sezione 08: tolte D7, D10, D13, D21; D8→D7, D9→D8, D11→D9, D12→D10, D14→D11, D15→D12, D16→D13, D17→D14, D18→D15, D19→D16, D20→D17, D22→D18, D23→D19, D24→D20, D25→D21.
-
-**Uscito perché non trattato a lezione, ma vigente: l'esaminatore può chiederlo.**
-
-- 06: art. 20, comma 2-bis; art. 24, comma 3-bis; art. 53, comma 4; in D3, «contratto con la banca o clausola dello statuto».
-- 07: indipendenza di giudizio; gli anni richiesti ad amministratore delegato, direttore generale e presidente; la rimozione ex art. 53-bis.
-- 09: limiti a cambi e derivati delle BCC (Circ. 285); in D13, il contenuto dello statuto ex art. 37-bis, comma 2; in D17, la misura del contributo alle garanzie.
-- 10: art. 132-bis (la nota 04 lo tiene).
-
-**Non riscontrato sul testo.**
-
-- 05: l'«impegno ad aderire» della succursale di banca di Stato terzo (D17); i dati della Circ. 285 in D2, D5, D12, D19.
-- 06: «se imprevedibile» (D7); art. 2, comma 8, d.lgs. 72/2015 (D13); il silenzio-assenso sull'art. 19.
-- 07: il testo previgente dell'art. 26, comma 4.
-- 10: la sentenza Cass. 2071/2009 (reato permanente, riqualificazione, dati di dettaglio del caso Romanelli).
-
-**Da ricontrollare prima del 12/01/2027.**
-
-- Gli artt. 14, 15, 16 e 14-bis sono portati al testo che vale dall'11/1/2027 (d.lgs. 208/2025, art. 4).
-- Le regole previgenti degli artt. 53 e 57 valgono fino alle disposizioni attuative del d.lgs. 208/2025.
-
-**La versione estesa (`src-completo/`) non è stata corretta** e contiene ancora errori tolti da `src/`.
