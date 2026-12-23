@@ -12,19 +12,19 @@ generated: 2026-08-30
 
 ## Introduzione e collocazione nel corso
 
-Il capitolo apre il blocco dedicato ai multipli di borsa, il secondo dei due approcci con cui il corso passa dal valore dei singoli investimenti al valore d'impresa. Il primo approccio, basato sui flussi di cassa attualizzati, è trattato nei capitoli sui modelli di valutazione finanziaria, [[FSTR 03 Modelli Valutazione Finanziaria Parte1|prima parte]] e [[FSTR 04-full Modelli Valutazione Finanziaria Parte2|seconda parte]]. L'argomento dei multipli prosegue nel [[FSTR 07 Multipli di Borsa lez02|capitolo successivo]].
+Il capitolo apre il tema dei multipli di borsa, il secondo dei due approcci con cui il corso passa dal valore dei singoli investimenti al valore d'impresa. Il primo, basato sui flussi di cassa attualizzati, è trattato nella [[FSTR 03 Modelli Valutazione Finanziaria Parte1|prima parte]] e nella [[FSTR 04-full Modelli Valutazione Finanziaria Parte2|seconda parte]] sui modelli di valutazione finanziaria. I multipli proseguono nel [[FSTR 07 Multipli di Borsa lez02|capitolo successivo]].
 
-Il corso si articola in cinque argomenti: le decisioni di investimento per l'impresa indebitata; il valore d'impresa con i metodi DCF; il valore d'impresa con i multipli di borsa, oggetto di questo capitolo; la crescita esterna e il valore delle operazioni di integrazione ([[FSTR 12 Valutazione Operazioni di Integrazione|valutazione delle operazioni di integrazione]]); la due diligence come supporto alle acquisizioni ([[FSTR 09 La Due Diligence|due diligence]]).
+Il corso ha cinque argomenti. I primi tre sono decisioni di investimento per l'impresa indebitata, valore d'impresa con i DCF e valore d'impresa con i multipli di borsa, oggetto di questo capitolo. Seguono crescita esterna e valore delle operazioni di integrazione ([[FSTR 12 Valutazione Operazioni di Integrazione|valutazione delle operazioni di integrazione]]) e due diligence a supporto delle acquisizioni ([[FSTR 09 La Due Diligence|due diligence]]).
 
-Si parte da cinque operazioni recenti di acquisizione prezzate con il multiplo EV/EBITDA e da alcune fonti pubbliche di multipli di settore. Seguono la definizione del multiplo, la distinzione tra ottica assets e ottica equity, quella tra multipli di borsa e multipli delle transazioni concluse e l'elenco delle rispettive criticità.
+Si parte da cinque acquisizioni recenti prezzate con EV/EBITDA e da alcune fonti di multipli di settore. Seguono definizione del multiplo, ottiche assets ed equity, multipli di borsa e delle transazioni concluse e rispettive criticità.
 
 ## Esempi reali di operazioni valutate con il multiplo EV/EBITDA
 
-Nelle operazioni di M&A il prezzo viene spesso letto attraverso un multiplo dell'EBITDA. Il valore d'impresa (Enterprise Value, EV) è il prodotto dell'EBITDA per il multiplo:
+Nelle operazioni di M&A il prezzo si legge spesso con un multiplo dell'EBITDA. Il valore d'impresa (Enterprise Value, EV) è il prodotto dell'EBITDA per il multiplo:
 
 $$EV = EBITDA \times \text{Multiplo}$$
 
-Un multiplo pari a $n$ equivale a pagare $n$ volte l'EBITDA corrente, come se si riconoscesse all'impresa la capacità di ripetere quell'EBITDA per $n$ anni. L'EBITDA rettificato su cui si applica il multiplo è proposto dall'acquirente con gli aggiustamenti emersi dalla due diligence e discusso con il venditore fino a concordarne l'ammontare. Anche il multiplo è oggetto di negoziazione, perché il prezzo richiede il consenso di entrambe le parti.
+Un multiplo pari a $n$ equivale a pagare $n$ volte l'EBITDA corrente, come se si riconoscesse all'impresa la capacità di ripetere quell'EBITDA per $n$ anni. L'EBITDA rettificato su cui si applica il multiplo è proposto dall'acquirente con gli aggiustamenti della due diligence e discusso con il venditore fino a concordarne l'ammontare. Anche il multiplo si negozia, perché il prezzo richiede il consenso di entrambe le parti.
 
 ### Carrefour Italia ceduta a NewPrinces
 
@@ -35,9 +35,7 @@ Un multiplo pari a $n$ equivale a pagare $n$ volte l'EBITDA corrente, come se si
 > | Multiplo | 8,7x EBITDA |
 > | EBITDA | 115 milioni di euro |
 
-NewPrinces acquisisce il 100% delle azioni di Carrefour Italia sulla base di un EV di circa 1 miliardo di euro. Tenuto conto degli aggiustamenti contabili, tra cui quelli legati all'IFRS 16, e di un contributo straordinario di 237,5 milioni di euro da parte di Carrefour, l'equity value è pari a 1 euro. L'EV misura il valore dell'attività operativa, l'equity value quello del solo capitale proprio: il passaggio dall'uno all'altro avviene attraverso la posizione finanziaria netta e gli aggiustamenti citati. Nel 2024 Carrefour Italia ha registrato un fatturato di circa 3,7 miliardi di euro e un EBITDA di 115 milioni; il rapporto tra EV ed EBITDA è di circa 8,7x.
-
-NewPrinces discende da Newlat Food, nata nel 2004 nel gruppo Parmalat. Nel 2008 l'Antitrust impose la cessione della società, venduta simbolicamente a 1 euro più i debiti alla svizzera TMT Finance SA, fondata dall'imprenditore salernitano Angelo Mastrolia, oggi presidente del gruppo. Da allora Newlat ha assorbito diversi marchi storici del food italiano: Buitoni (acquistata da Nestlé nel 2008), Delverde (rilevata nel 2019 dalla multinazionale argentina Molinos Río de la Plata) e il Centrale del Latte d'Italia (acquisito nel 2020, con i marchi locali Mukki, Tigullio, Vicenza e Torino). Dal 2024 Newlat ha acquisito la britannica Princes, gruppo alimentare con forte presenza in Regno Unito, Europa e Asia, e nell'aprile 2025 gli azionisti hanno approvato il cambio di denominazione in NewPrinces.
+NewPrinces (nuova denominazione di Newlat Food, approvata nell'aprile 2025) acquisisce il 100% delle azioni di Carrefour Italia con un EV di circa 1 miliardo di euro. Dopo gli aggiustamenti contabili, tra cui quelli legati all'IFRS 16, e un contributo straordinario di 237,5 milioni di euro da parte di Carrefour, l'equity value è pari a 1 euro. L'EV misura il valore dell'attività operativa, l'equity value quello del solo capitale proprio: si passa dall'uno all'altro con la posizione finanziaria netta e gli aggiustamenti citati. Nel 2024 Carrefour Italia ha registrato un fatturato di circa 3,7 miliardi di euro e un EBITDA di 115 milioni; il rapporto EV/EBITDA è di circa 8,7x.
 
 ### Prysmian e Channell Commercial Corporation
 
@@ -48,11 +46,11 @@ NewPrinces discende da Newlat Food, nata nel 2004 nel gruppo Parmalat. Nel 2008 
 > | Multiplo | 8x EBITDA |
 > | EBITDA | 119 milioni di USD (stima) |
 
-Il 25 marzo 2025 è stato annunciato l'accordo con cui Prysmian acquisisce Channell Commercial Corporation, fornitore di soluzioni integrate nel settore della connettività negli Stati Uniti. Il corrispettivo è di 950 milioni di dollari, salvo aggiustamenti, a cui si può aggiungere un corrispettivo potenziale fino a 200 milioni di dollari, legato al raggiungimento di determinati obiettivi di EBITDA di Channell per il 2025. Il corrispettivo di 950 milioni riflette un multiplo inferiore a 8,0x l'EBITDA 2024A.
+Il 25 marzo 2025 è stato annunciato l'accordo con cui Prysmian acquisisce Channell Commercial Corporation, fornitore di soluzioni integrate di connettività negli Stati Uniti. Il corrispettivo è di 950 milioni di dollari, salvo aggiustamenti, più un corrispettivo potenziale fino a 200 milioni, legato a obiettivi di EBITDA di Channell per il 2025. I 950 milioni riflettono un multiplo inferiore a 8,0x l'EBITDA 2024A.
 
-La transazione è subordinata alle usuali condizioni sospensive, tra cui quelle di natura regolamentare, e se ne prevede la chiusura nel secondo trimestre del 2025. Prysmian la finanzierà con un mix equilibrato di debito ed equity, che comprende obbligazioni ibride e la cessione di azioni proprie.
+La transazione è subordinata alle usuali condizioni sospensive, tra cui quelle regolamentari, con chiusura prevista nel secondo trimestre del 2025. Prysmian la finanzierà con un mix equilibrato di debito ed equity, comprese obbligazioni ibride e cessione di azioni proprie.
 
-Poiché 950/8 = 118,75, un multiplo inferiore a 8,0x implica un EBITDA 2024A superiore a 118,75 milioni. La stima di 119 milioni è quindi espressa in dollari, la stessa valuta del prezzo.
+Poiché 950/8 = 118,75, un multiplo inferiore a 8,0x implica un EBITDA 2024A superiore a 118,75 milioni. La stima di 119 milioni è quindi in dollari, la stessa valuta del prezzo.
 
 ### Bormioli Pharma e Gerresheimer
 
@@ -62,7 +60,7 @@ Poiché 950/8 = 118,75, un multiplo inferiore a 8,0x implica un EBITDA 2024A sup
 > | EV | circa 800 milioni di euro |
 > | Multiplo | circa 10x EBITDA rettificato |
 
-Gerresheimer, società tedesca quotata alla Borsa di Francoforte, rileva Bormioli Pharma dal fondo Triton, che la possedeva dal 2017. Il prezzo si basa su un valore aziendale di circa 800 milioni di euro, pari a un multiplo dell'EBITDA rettificato di circa 10 volte. Il titolo Gerresheimer ha registrato un forte rimbalzo dopo l'annuncio. Bormioli Pharma impiega circa 1.500 dipendenti e ha quattro stabilimenti di produzione in Italia, Francia e Germania, per sistemi e soluzioni di plastica destinati al settore farmaceutico, e quattro siti in Italia e Germania nel settore del vetro.
+Gerresheimer, società tedesca quotata a Francoforte, rileva Bormioli Pharma dal fondo Triton, che la possedeva dal 2017. Il valore aziendale è di circa 800 milioni di euro, pari a circa 10 volte l'EBITDA rettificato. Bormioli Pharma impiega circa 1.500 dipendenti, con quattro stabilimenti di plastica per il farmaceutico (Italia, Francia, Germania) e quattro siti nel vetro (Italia, Germania).
 
 I dati economici di Bormioli Pharma sono i seguenti.
 
@@ -73,7 +71,7 @@ I dati economici di Bormioli Pharma sono i seguenti.
 > | Margine EBITDA indicato come adjusted | 21,7% |
 > | EBITDA | 71,14 milioni di euro |
 
-Un estratto di database societario conferma queste grandezze. Riguarda Bormioli Pharma S.p.A. (20123 Milano, società privata, il cui Global Ultimate Owner è Triton Fund IV L.P.) su base consolidata, 12 mesi, in euro, con origine dei dati IFRS.
+Li conferma l'estratto di un database societario su Bormioli Pharma S.p.A. (società privata, Global Ultimate Owner Triton Fund IV L.P.): dati consolidati di origine IFRS, 12 mesi, in euro.
 
 > [!example] Esempio
 > | Voce di bilancio | Valore |
@@ -96,7 +94,7 @@ Un estratto di database societario conferma queste grandezze. Riguarda Bormioli 
 > | Debt/EBITDA ratio | 0,20 |
 > | Rotazione del capitale investito (volte) | 0,52 |
 
-Rapportato all'EBITDA di 71,14 milioni, l'EV di 800 milioni dà un multiplo di circa 11,2x. Il multiplo di circa 10x dichiarato è riferito all'EBITDA rettificato, che risulta quindi di circa 80 milioni (800/10), pari a circa il 24% del fatturato. Il 21,7% indicato come margine EBITDA adjusted coincide invece con il rapporto tra l'EBITDA di 71,14 milioni e il fatturato di 328,285 milioni (21,67%); l'indicatore EBITDA/Vendite dell'estratto, 21,34%, differisce di poco da questo valore.
+Rapportato all'EBITDA di 71,14 milioni, l'EV di 800 milioni dà un multiplo di circa 11,2x. Il multiplo di circa 10x dichiarato è riferito all'EBITDA rettificato, che risulta quindi di circa 80 milioni (800/10), pari a circa il 24% del fatturato. Il 21,7% indicato come margine EBITDA adjusted coincide invece con il rapporto tra i 71,14 milioni di EBITDA e i 328,285 milioni di fatturato (21,67%). L'indicatore EBITDA/Vendite dell'estratto, 21,34%, differisce di poco.
 
 ### Brembo e Öhlins Racing
 
@@ -116,17 +114,15 @@ Rapportato all'EBITDA di 71,14 milioni, l'EV di 800 milioni dà un multiplo di c
 > | EV | 405 milioni di USD (370 milioni di euro) |
 > | Multiplo EBITDA | 13x |
 
-Brembo, gruppo bergamasco dei sistemi frenanti, ha firmato un accordo con Tenneco, società nel portafoglio di fondi gestiti da Apollo Global Management, per l'acquisizione del 100% del capitale di Öhlins Racing. Öhlins è un'azienda svedese leader nelle sospensioni premium ad alte prestazioni per moto e auto, nei segmenti del primo equipaggiamento, del motorsport e dell'aftermarket. L'esborso di 405 milioni di dollari (370 milioni di euro al cambio del momento) è la più grande acquisizione nella storia di Brembo e avviene in assenza di cassa o debito finanziario: per questo il prezzo pagato coincide con l'EV. Per gli analisti il prezzo è un po' elevato. Il presidente Tiraboschi ha definito Öhlins un brand con una reputazione senza pari sia in pista sia su strada.
+Brembo, gruppo bergamasco dei sistemi frenanti, ha firmato un accordo con Tenneco, società nel portafoglio di fondi gestiti da Apollo Global Management, per acquisire il 100% di Öhlins Racing, azienda svedese leader nelle sospensioni premium per moto e auto. L'esborso di 405 milioni di dollari (370 milioni di euro al cambio del momento) è la più grande acquisizione nella storia di Brembo. Avviene in assenza di cassa o debito finanziario: per questo il prezzo pagato coincide con l'EV.
 
-Öhlins dovrebbe chiudere il 2024 con un fatturato di circa 144 milioni di dollari e un margine EBITDA rettificato tra il 21% e il 22%, cioè 30-32 milioni di dollari. Secondo Equita rappresenta il 3% del fatturato stimato per Brembo nel 2024 e il 4% dell'EBITDA adjusted, con margini migliori della media del gruppo, circa il 17%.
+Per gli analisti il prezzo è un po' elevato. Sull'operazione si sono espressi tre intermediari.
 
-Sull'operazione si sono espressi tre intermediari.
+- Equita: il multiplo pagato è di circa 13 volte l'EV/EBITDA, contro circa 5,5 volte a cui tratta Brembo, ed è «un po' caro». L'operazione è però giudicata positiva perché accrescitiva dell'utile per azione (stima circa mid single digit), essendo finanziata principalmente con la liquidità della vendita di azioni Pirelli. Öhlins vale il 3% del fatturato 2024 stimato per Brembo e il 4% dell'EBITDA adjusted, con margini migliori della media del gruppo, circa il 17%.
+- Banca Akros: acquisizione «bolt-on» a un EV/EBITDA 2024 di 13,4/12,8 volte (media 13,1), mentre Brembo scambia a 5,5 volte. È «controdiluitiva dal punto di vista del margine ebitda», perché il margine EBITDA di Brembo (17,3% nel 2023, 17,5% nel primo semestre 2024) è inferiore a quello di Öhlins.
+- Intermonte: 13 volte è elevato rispetto alle valutazioni del settore di riferimento, pari a circa 3,7 volte.
 
-- Equita osserva che il multiplo pagato è di circa 13 volte l'EV/EBITDA, contro circa 5,5 volte a cui tratta Brembo, e lo definisce «un po' caro». Giudica però l'operazione positiva perché accrescitiva a livello di utile per azione (stima circa mid single digit), essendo finanziata principalmente con la liquidità della vendita di azioni Pirelli. Aggiunge che il brand è riconosciuto in tutto il mondo, con una forte tradizione nel racing, e che l'acquisizione è un passo avanti per diventare un solution provider, anche se per componenti diversi da quelli che si erano immaginati.
-- Banca Akros descrive un'acquisizione di tipo «bolt-on» avvenuta a un multiplo EV/EBITDA 2024 di 13,4/12,8 volte, con una media di 13,1 volte, mentre Brembo scambia a 5,5 volte. La giudica «controdiluitiva dal punto di vista del margine ebitda», poiché il margine EBITDA di Brembo (17,3% nel 2023, 17,5% nel primo semestre 2024) è inferiore a quello di Öhlins.
-- Intermonte ritiene elevato il multiplo di 13 volte l'EV/EBITDA rispetto alle valutazioni del settore di riferimento, pari a circa 3,7 volte.
-
-Con un EBITDA di 30-32 milioni di dollari, il rapporto 405/EBITDA è compreso tra 12,7x e 13,5x e vale circa 13,1x al punto medio di 31 milioni, in linea con il 13x dichiarato. Come termine di paragone settoriale per Öhlins si considera la riga Auto Parts della tabella dei multipli di Damodaran, riportata più avanti, che riguarda le imprese statunitensi al gennaio 2024 ed è quindi un riferimento distinto da quello citato da Intermonte: 39 imprese, EV/EBITDAR&D 5,08 ed EV/EBITDA 7,06.
+Con un EBITDA di 30-32 milioni di dollari, il rapporto 405/EBITDA va da 12,7x a 13,5x (circa 13,1x al punto medio di 31 milioni), in linea con il 13x dichiarato. Come paragone settoriale per Öhlins si usa la riga Auto Parts della tabella di Damodaran riportata più avanti, che riguarda le imprese statunitensi al gennaio 2024 ed è quindi un riferimento distinto da quello di Intermonte. La riga riporta 39 imprese, EV/EBITDAR&D 5,08 ed EV/EBITDA 7,06.
 
 ### Prysmian e Atkore
 
@@ -139,24 +135,15 @@ Con un EBITDA di 30-32 milioni di dollari, il rapporto 405/EBITDA è compreso tr
 
 Prysmian, gruppo leader nei cavi, acquisisce Atkore, attiva nelle infrastrutture elettriche (sistemi di protezione e canalizzazione dei cavi, prodotti per la distribuzione elettrica), sulla base di un EV di 3,8 miliardi di dollari. Il multiplo pagato è di 9,8x: dividendo l'EV per il multiplo si ricava un EBITDA implicito di circa 388 milioni di dollari.
 
-Come termine di paragone settoriale per Atkore la categoria più vicina sembra Electrical Equipment, eventualmente affiancata da una categoria dei prodotti per l'edilizia. Nella tavola di Damodaran con dati al gennaio 2026 (imprese con EBITDA positivo) il multiplo EV/EBITDA di Electrical Equipment è 24,59x, per cui Prysmian ha pagato meno della metà del multiplo di settore. Nel caso di Öhlins vale l'opposto, perché Brembo ha pagato un multiplo molto superiore a quello del proprio settore: il prezzo di un'acquisizione può scostarsi dal multiplo di mercato in entrambe le direzioni.
-
-### Verifica dei multipli dichiarati
-
-| Operazione | EV | EBITDA di riferimento | EV/EBITDA ricalcolato | Multiplo dichiarato |
-|---|---|---|---|---|
-| Carrefour Italia | 1.000 milioni di euro | 115 milioni di euro | 8,70x | 8,7x |
-| Prysmian-Channell | 950 milioni di USD | oltre 118,75 milioni di USD | inferiore a 8,0x | inferiore a 8,0x |
-| Bormioli Pharma | 800 milioni di euro | 71,14 milioni di euro (non rettificato) | 11,2x | circa 10x (EBITDA rettificato) |
-| Öhlins Racing | 405 milioni di USD | 30-32 milioni di USD | 12,7x-13,5x | 13x |
+La categoria settoriale più vicina ad Atkore sembra Electrical Equipment, eventualmente affiancata da una categoria dei prodotti per l'edilizia. Nella tavola di Damodaran al gennaio 2026 (imprese con EBITDA positivo) il multiplo EV/EBITDA di Electrical Equipment è 24,59x: Prysmian ha pagato meno della metà del multiplo di settore. Nel caso di Öhlins vale l'opposto, perché Brembo ha pagato un multiplo molto superiore a quello del proprio settore. Il prezzo di un'acquisizione può quindi scostarsi dal multiplo di mercato in entrambe le direzioni.
 
 ## Tabelle di multipli di settore da fonti esterne
 
-Alcuni siti pubblicano multipli medi per settore, utilizzabili come riferimento (benchmark) nella valutazione relativa. Se ne riportano tre, che differiscono per grandezza di riferimento, mercato e dimensione delle imprese.
+Alcuni siti pubblicano multipli medi di settore, utilizzabili come riferimento (benchmark) nella valutazione relativa. I tre riportati differiscono per grandezza di riferimento, mercato e dimensione delle imprese.
 
 ### Intervalli di EV/EBITDA per settore
 
-La prima fonte è nashadvisory.com.au (dati Mergermarket, elaborazione Nash Advisory) e indica, per ogni settore, l'intervallo del multiplo EBITDA e una prospettiva a 3-5 anni.
+La fonte nashadvisory.com.au (dati Mergermarket, elaborazione Nash Advisory) indica per settore l'intervallo del multiplo EBITDA e una prospettiva a 3-5 anni.
 
 > [!example] Esempio
 > | Settore | Intervallo del multiplo EBITDA | Prospettiva a 3-5 anni |
@@ -177,7 +164,7 @@ La fonte precisa che le imprese di eCommerce sono in genere valutate con un mult
 
 ### Multipli mediani delle società quotate USA
 
-La seconda fonte è interpath.com (Top 10 - US Valuation Multiples by Industry) e riporta le mediane di settore delle società quotate sulle borse USA al 30 dicembre 2022. Per ciascun multiplo sono elencati i dieci settori con il valore più alto, con eccezione del P/B, per il quale compaiono tre soli settori. EV/Rev è il rapporto tra EV e ricavi, EV/TotAss il rapporto tra EV e totale attivo.
+La fonte interpath.com (Top 10 - US Valuation Multiples by Industry) riporta le mediane di settore delle quotate sulle borse USA al 30 dicembre 2022. Di ogni multiplo si elencano i dieci settori con il valore più alto, salvo il P/B, che ne ha solo tre. EV/Rev è il rapporto tra EV e ricavi, EV/TotAss il rapporto tra EV e totale attivo.
 
 > [!example] Esempio
 > EV/Rev:
@@ -250,7 +237,7 @@ La seconda fonte è interpath.com (Top 10 - US Valuation Multiples by Industry) 
 
 ### Multipli delle piccole imprese italiane
 
-La terza fonte è nimbo.net/it/multipli e riporta i multipli per le imprese italiane con 2-5 dipendenti. La colonna EBITC compare con questa denominazione nella fonte.
+La fonte nimbo.net/it/multipli riporta i multipli delle imprese italiane con 2-5 dipendenti. La colonna EBITC compare con questa denominazione nella fonte.
 
 > [!example] Esempio
 > | Industria | Multiplo EBITC | Multiplo EBIT | Multiplo EBITDA | Multiplo vendite |
@@ -262,13 +249,12 @@ La terza fonte è nimbo.net/it/multipli e riporta i multipli per le imprese ital
 > | Commercio | 3,5 | 5,5 | 3,4 | 0,6 |
 > | Artigianato/Edilizia | 3,3 | 4,8 | 3,1 | 0,7 |
 
-
 ## Valutazione finanziaria relativa: definizione di multiplo
 
 > [!abstract] Definizione
 > I multipli sono strumenti di **valutazione relativa** con finalità orientative, in vista di transazioni da realizzare in orizzonti temporali ravvicinati.
 >
-> Usarli al di fuori della prospettiva della finanza di mercato e degli analisti finanziari equivale ad assumere implicitamente due condizioni:
+> Usarli fuori dalla prospettiva della finanza di mercato e degli analisti finanziari presuppone implicitamente due condizioni:
 >
 > - i **prezzi di mercato** delle società comparabili rappresentano una stima non distorta del loro valore fondamentale;
 > - il valore fondamentale può essere spiegato da un'unica principale grandezza aziendale.
@@ -276,11 +262,11 @@ La terza fonte è nimbo.net/it/multipli e riporta i multipli per le imprese ital
 ## Funzionamento dei multipli
 
 > [!abstract] Definizione
-> Ipotesi di base: il valore degli assets o dell'equity è una funzione di una grandezza economica o patrimoniale, e tale relazione è lineare:
+> Ipotesi di base: il valore di assets o equity è funzione lineare di una grandezza economica o patrimoniale:
 >
 > $$\text{Valore assets o Valore equity} = f(\text{grandezza economica o patrimoniale}) = k \times (\text{grandezza economica o patrimoniale})$$
 >
-> Il coefficiente $k$ sintetizza i **driver di generazione del valore**. Il multiplo si ricava come rapporto tra il valore osservato (assets o equity) e la grandezza economica o patrimoniale di riferimento:
+> Il coefficiente $k$ sintetizza i **driver di generazione del valore**. Il multiplo è il rapporto tra valore osservato (assets o equity) e grandezza di riferimento:
 >
 > $$K \ (\text{multiplo}) = \frac{\text{Valore assets o equity}}{\text{grandezza economica o patrimoniale}}$$
 
@@ -290,7 +276,7 @@ La terza fonte è nimbo.net/it/multipli e riporta i multipli per le imprese ital
 ## L'ottica della valutazione: assets side ed equity side
 
 > [!abstract] Definizione
-> I multipli si distinguono in base all'aggregato di valore posto al numeratore. Nell'**ottica assets** il numeratore è il valore d'impresa (Enterprise Value, EV). Nell'**ottica equity** è il valore del capitale proprio, cioè il prezzo o la capitalizzazione di borsa.
+> I multipli si distinguono per l'aggregato di valore al numeratore. Nell'**ottica assets** è il valore d'impresa (Enterprise Value, EV), nell'**ottica equity** il valore del capitale proprio, cioè il prezzo o la capitalizzazione di borsa.
 >
 > | Ottica assets | Ottica equity |
 > |---|---|
@@ -299,22 +285,29 @@ La terza fonte è nimbo.net/it/multipli e riporta i multipli per le imprese ital
 > | EV/EBIT | P/E adjusted |
 > | EV/CIN | P/BV |
 
-Il valore d'impresa e il valore del capitale proprio sono legati dalla posizione finanziaria netta (PFN): EV = equity value + PFN, e quindi equity value = EV - PFN. Questo passaggio chiude la valutazione quando si parte da un multiplo di ottica assets.
+EV ed equity value sono legati dalla posizione finanziaria netta (PFN): EV = equity value + PFN, quindi equity value = EV - PFN. Questo passaggio chiude la valutazione quando si parte da un multiplo di ottica assets.
 
-La scelta del denominatore segue quella del numeratore. Un multiplo di ottica assets si calcola su grandezze riferite all'intera attività: ricavi di vendita (Sales), EBITDA, EBIT, capitale investito netto (CIN). Le prime tre sono definite prima degli oneri finanziari e delle imposte. Un multiplo di ottica equity si calcola su grandezze riferite al capitale proprio: utile netto, cash flow reddituale (utile netto al lordo dei costi non monetari, in primo luogo gli ammortamenti), utile netto rettificato (P/E adjusted), patrimonio netto contabile (book value, BV). Il CIN è una grandezza contabile mentre l'EV è un valore di mercato, e i due possono differire in misura sensibile; il rapporto EV/CIN confronta quindi un valore di mercato con un valore contabile.
+Il denominatore segue il numeratore. L'ottica assets usa grandezze riferite all'intera attività: ricavi di vendita (Sales), EBITDA, EBIT e capitale investito netto (CIN), le prime tre definite prima di oneri finanziari e imposte. L'ottica equity usa grandezze riferite al capitale proprio: utile netto, cash flow reddituale (utile netto al lordo dei costi non monetari, in primo luogo gli ammortamenti), utile netto rettificato (P/E adjusted), patrimonio netto contabile (book value, BV). Il CIN è contabile, l'EV di mercato, e i due possono differire in misura sensibile: EV/CIN confronta un valore di mercato con uno contabile.
 
-Le imprese non quotate sono spesso sottocapitalizzate e presentano utili poco significativi: non dovendo, a differenza delle quotate, mostrare utili al mercato, tendono, soprattutto in Italia, a redigere il bilancio in modo da contenere l'utile e quindi le imposte, e un multiplo calcolato sull'utile le penalizza. Per questo si preferisce l'ottica assets, applicando multipli di settore o di imprese simili.
+Due multipli per lato, con l'impiego tipico:
+
+- **EV/EBIT**: molto usato nel settore industriale; assume il valore proporzionale al margine operativo netto ed è adatto quando investimenti in capitale fisso e politiche di ammortamento sono simili tra impresa e campione.
+- **EV/CIN**: molto appropriato quando il valore dell'impresa è fortemente influenzato dagli asset inclusi nel capitale investito netto.
+- **P/E**: utile per le imprese industriali mature e per le imprese finanziarie.
+- **P/BV**: prezzo sul patrimonio netto contabile, frequente nel settore finanziario, soprattutto per le banche.
+
+Le imprese non quotate sono spesso sottocapitalizzate e hanno utili poco significativi. A differenza delle quotate non devono mostrare utili al mercato e tendono, soprattutto in Italia, a redigere il bilancio contenendo l'utile e quindi le imposte. Un multiplo sull'utile le penalizza: per questo si preferisce l'ottica assets, con multipli di settore o di imprese simili.
 
 ## Focus sul rapporto P/E
 
 > [!abstract] Definizione
-> Il **P/E** (Price/Earnings) è il rapporto tra la quotazione, cioè il prezzo di mercato, dell'azione di una società e gli utili per azione. Si può esprimere anche come rapporto tra la capitalizzazione di borsa dell'emittente e gli utili conseguiti.
+> Il **P/E** (Price/Earnings) è il rapporto tra la quotazione, cioè il prezzo di mercato, dell'azione e gli utili per azione, oppure tra la capitalizzazione di borsa dell'emittente e gli utili conseguiti.
 >
-> Indica quante volte il prezzo dell'azione incorpora gli utili attesi, e quindi quante volte l'utile della società è contenuto nel valore che il mercato le attribuisce.
+> Indica quante volte il prezzo dell'azione incorpora gli utili attesi, cioè quante volte l'utile è contenuto nel valore che il mercato attribuisce alla società.
 
-Quanto più il P/E è alto, tanto maggiori sono le aspettative degli investitori sulla crescita della società: un valore elevato indica che il mercato è disposto a pagare molto per il livello di utili al denominatore, perché confida nella capacità dell'azienda di incrementarli ulteriormente.
+Più il P/E è alto, maggiori sono le aspettative degli investitori sulla crescita della società: il mercato è disposto a pagare molto per il livello di utili al denominatore, perché confida che l'azienda li incrementi ulteriormente.
 
-Se gli utili restano costanti, il P/E rappresenta il numero di anni necessari all'investitore per recuperare il capitale investito. Con un P/E di 5, per esempio, servono cinque anni di utili per pareggiare il prezzo pagato.
+Se gli utili restano costanti, il P/E è il numero di anni necessari all'investitore per recuperare il capitale investito. Con un P/E di 5 servono cinque anni di utili per pareggiare il prezzo pagato.
 
 ## Fonti informative dei multipli
 
@@ -329,35 +322,37 @@ Se gli utili restano costanti, il P/E rappresenta il numero di anni necessari al
 
 ### Calcolo dei multipli di borsa
 
-Il numeratore ha come riferimento il prezzo, che può essere:
+Il numeratore è il prezzo:
 
-- il prezzo puntuale alla stessa data di chiusura del bilancio;
-- la media dei prezzi dei 6 o 12 mesi precedenti.
+- puntuale, alla stessa data di chiusura del bilancio;
+- oppure medio dei 6 o 12 mesi precedenti.
 
-Nell'ottica assets il prezzo viene tradotto in EV aggiungendo la PFN alla capitalizzazione.
+Nell'ottica assets il prezzo diventa EV aggiungendo la PFN alla capitalizzazione.
 
-Il denominatore è la grandezza economica o patrimoniale di riferimento, disponibile in tre versioni:
+Il denominatore, la grandezza economica o patrimoniale di riferimento, ha tre versioni:
 
-- storica, detta versione **current**;
-- previsionale, detta versione **leading**;
-- cumulata dei dodici mesi precedenti, detta versione **trailing**, applicabile solo ai dati economici, perché la cumulazione ha senso soltanto per grandezze di flusso.
+- storica (**current**);
+- previsionale (**leading**);
+- cumulata dei dodici mesi precedenti (**trailing**), solo per dati economici, perché la cumulazione ha senso solo per i flussi.
 
 ## Multipli di borsa: procedimento applicativo per le imprese non quotate
 
-Per valutare un'impresa non quotata con i multipli di borsa si procede in quattro passi.
+Un'impresa non quotata si valuta con i multipli di borsa in quattro passi.
 
-1. Si selezionano i multipli che possono essere considerati, più di altri, driver di valore rispetto al settore o alla condizione dell'impresa.
+1. Si selezionano i multipli che possono essere considerati, più di altri, driver di valore per il settore o la condizione dell'impresa.
 2. Si sceglie un campione di riferimento o l'intero settore e si determina la media dei multipli selezionati.
 3. Si moltiplica il riferimento medio per la grandezza patrimoniale o economica propria dell'impresa.
-4. Se i multipli sono di ottica assets, si sottrae all'EV così ottenuto la posizione finanziaria netta dell'impresa da valutare, per arrivare al valore del capitale proprio.
+4. Se i multipli sono di ottica assets, si sottrae all'EV ottenuto la PFN dell'impresa da valutare, per arrivare al valore del capitale proprio. Se i multipli sono stati depurati dello scudo fiscale (unlevered), prima si somma all'EV lo scudo fiscale dell'impresa da valutare, $D \times t_c$.
 
-Il metodo incontra due ordini di problemi: la comparabilità tra l'impresa da valutare e le comparable, e l'impiego del singolo multiplo sulle comparable.
+I problemi del metodo sono di due ordini: comparabilità e singolo multiplo.
 
 ## Fonti dei dati per i comparabili di borsa: il sito di Damodaran
 
-Le fonti professionali standard dei dati sui comparabili sono Bloomberg, Datastream e FactSet, oltre ai siti finanziari. Damodaran (Stern School of Business, NYU) mette invece gratuitamente a disposizione i multipli medi di settore e fornisce indicazioni sulla composizione delle imprese di ciascun settore, in modo che il valutatore possa analizzare le singole imprese: https://pages.stern.nyu.edu/~adamodar/
+Le fonti professionali standard sui comparabili sono Bloomberg, Datastream e FactSet, oltre ai siti finanziari. Damodaran (Stern School of Business, NYU) offre invece gratuitamente i multipli medi di settore e la composizione di ciascun settore, per analizzare le singole imprese: https://pages.stern.nyu.edu/~adamodar/
 
-Il file *Enterprise Value Multiples by Sector (US)*, con dati al gennaio 2024, ha il seguente aspetto (estratto).
+Le tavole di Damodaran riportate qui riguardano le quotate americane, i cui multipli sono di norma molto alti rispetto a quelli italiani: per un'impresa italiana si rivedono al ribasso. In un esercizio d'esame il multiplo può essere dato, oppure si sceglie dalla tavola quello del settore più vicino all'impresa.
+
+Estratto del file *Enterprise Value Multiples by Sector (US)*, con dati al gennaio 2024:
 
 | Industry Name | Numero di imprese | EV/EBITDAR&D | EV/EBITDA* | EV/EBIT* |
 |---|---|---|---|---|
@@ -385,13 +380,13 @@ Il file *Enterprise Value Multiples by Sector (US)*, con dati al gennaio 2024, h
 | Construction Supplies | 45 | 9,89 | 11,12 | 14,03 |
 | Diversified | 23 | 8,57 | 8,93 | 10,51 |
 
-\* Le colonne EV/EBITDA ed EV/EBIT si riferiscono solo alle imprese con EBITDA positivo («Only positive EBITDA firms»). La tabella originale prosegue con altri settori, non riportati qui.
+\* EV/EBITDA ed EV/EBIT si riferiscono solo alle imprese con EBITDA positivo («Only positive EBITDA firms»).
 
-Le tavole di settore non offrono una categoria per ogni attività economica: occorre ricondurre il business della target alla categoria più vicina e, se una sola non basta, può essere opportuno considerare congiuntamente più categorie affini. Come prima valutazione si consiglia il multiplo dell'intero settore. Poiché spesso si tratta di valori sovrastimati, conviene passare poi a una valutazione basata sui singoli concorrenti.
+Le tavole non hanno una categoria per ogni attività economica: occorre ricondurre il business della target alla categoria più vicina e, se una non basta, può essere opportuno considerare insieme più categorie affini. Come prima valutazione si consiglia il multiplo dell'intero settore. Poiché spesso si tratta di valori sovrastimati, conviene poi passare ai singoli concorrenti.
 
 ## Multipli di borsa: le criticità
 
-L'impiego dei multipli presenta criticità di due famiglie. La prima riguarda la comparabilità tra l'impresa da valutare e le comparable. La seconda riguarda il singolo multiplo, calcolato sulle comparable.
+Le criticità sono di due famiglie: comparabilità tra l'impresa da valutare e le comparable, e singolo multiplo calcolato su queste.
 
 > [!abstract] Definizione
 > | Comparabilità | Criticità del singolo multiplo |
@@ -402,25 +397,19 @@ L'impiego dei multipli presenta criticità di due famiglie. La prima riguarda la
 > | Principi contabili | Perdite |
 > | Profili fiscali | Bilanci consolidati |
 
-Gli elementi straordinari alterano utili ed EBITDA e richiedono rettifiche per leggere correttamente il multiplo. In presenza di perdite il P/E perde significato e si ricorre ad altri multipli, come EV/Sales o EV/EBITDA rettificato.
+Gli elementi straordinari alterano utili ed EBITDA: per leggere correttamente il multiplo servono rettifiche. Con perdite il P/E perde significato e si ricorre ad altri multipli, come EV/Sales o EV/EBITDA rettificato.
 
 ## Multipli delle transazioni concluse: calcolo
 
-Il numeratore ha come riferimento il prezzo concordato dalle controparti. Il denominatore è la grandezza economica o patrimoniale di riferimento, nelle stesse tre versioni già viste per i multipli di borsa:
-
-- storica (**current**);
-- previsionale (**leading**);
-- cumulata dei dodici mesi precedenti (**trailing**), solo per dati economici.
-
-I dati sulle transazioni sono spesso incompleti, perché riguardano operazioni private.
+Il numeratore è il prezzo concordato dalle controparti. Il denominatore, grandezza economica o patrimoniale di riferimento, ha le stesse tre versioni dei multipli di borsa: **current**, **leading** e **trailing** (solo per dati economici). I dati sulle transazioni sono spesso incompleti, perché riguardano operazioni private.
 
 ## Multipli delle transazioni concluse: esempi di database
 
-La prassi si appoggia a database di transazioni comparabili (precedent transactions), che possono descrivere il settore della target con più dettaglio delle tavole di multipli di settore: un retailer di abbigliamento femminile, per esempio, è più specifico del settore moda nel suo complesso. Se ne riportano quattro esempi.
+La prassi si appoggia a database di transazioni comparabili (precedent transactions), che possono descrivere il settore della target con più dettaglio delle tavole di multipli di settore. Un retailer di abbigliamento femminile, per esempio, è più specifico del settore moda nel suo complesso. Se ne riportano quattro esempi.
 
 ### Retailer a prevalente attività online
 
-La tabella, intitolata «Retailers with mostly online business», raccoglie acquisizioni di retailer di abbigliamento, calzature e articoli sportivi tra il 2012 e il 2017. L'EV è in milioni di euro. Il multiplo EV/EBITDA è collegato a EV/Sales e al margine EBITDA dalla relazione EV/EBITDA = (EV/Sales) / margine EBITDA; i margini della tabella sono arrotondati all'unità percentuale. Per Zalando il margine EBITDA è negativo e l'EV/EBITDA non è disponibile (n/a).
+La tabella «Retailers with mostly online business» raccoglie acquisizioni di retailer di abbigliamento, calzature e articoli sportivi tra il 2012 e il 2017, con EV in milioni di euro. Vale la relazione EV/EBITDA = (EV/Sales) / margine EBITDA; i margini sono arrotondati all'unità percentuale. Per Zalando il margine EBITDA è negativo e l'EV/EBITDA non è disponibile (n/a).
 
 > [!example] Esempio
 > | Anno | Società target | Paese target | Attività della target | Acquirente | Paese acquirente | Quota acquisita (%) | EV (milioni di euro) | Margine EBITDA (%) | EV/Sales | EV/EBITDA |
@@ -444,11 +433,9 @@ La tabella, intitolata «Retailers with mostly online business», raccoglie acqu
 > | 2012 | Groupe Go Sport SA | FR | Sportswear retailer | Rallye SA | FR | 67% | 98 | 16% | 1,35x | 8,71x |
 > | 2012 | Zalando SE | DE | Online retailer of apparel and shoes | Investment AB Kinnevik | SE | 10% | 2.768 | -11% | 5,40x | n/a |
 
-Sui 16 casi con EV/EBITDA disponibile il multiplo va da 6,42x a 35,00x, con mediana di 12,55x e media di 14,71x. I 18 valori di EV/Sales vanno da 0,62x a 5,40x, con mediana di 1,33x.
-
 ### Produttori statunitensi di acciaio (Steel Dynamics Inc.)
 
-Il secondo esempio è il database delle transazioni comparabili di Steel Dynamics Inc.: cedenti produttori di acciaio con sede negli Stati Uniti, con enterprise value di transazione superiore a 500 milioni di USD, annunciate tra il 1° agosto 2011 e il 31 luglio 2021. Gli importi sono in milioni di USD; sono incluse solo acquisizioni di almeno il 50% e anche le cessioni di attivi e le dismissioni. TEV indica il valore d'impresa della transazione e LTM i dati degli ultimi dodici mesi, cioè la versione trailing dei multipli.
+Il database di Steel Dynamics Inc. raccoglie transazioni con cedenti produttori di acciaio statunitensi, con enterprise value oltre 500 milioni di USD, annunciate tra il 1° agosto 2011 e il 31 luglio 2021. Gli importi sono in milioni di USD; sono incluse solo acquisizioni di almeno il 50% e anche cessioni di attivi e dismissioni. TEV è il valore d'impresa della transazione; LTM indica i dati degli ultimi dodici mesi, cioè la versione trailing dei multipli.
 
 > [!example] Esempio
 > | Acquirente | Società target | Data di annuncio | Quota acquisita | TEV | Ricavi LTM | EBITDA LTM | TEV/Ricavi LTM | TEV/EBITDA LTM |
@@ -469,11 +456,9 @@ Il secondo esempio è il database delle transazioni comparabili di Steel Dynamic
 > | Reliance Steel & Aluminum Co. | Metals USA Holdings Corp. | 2013-02-06 | 100,0% | 1.216,5 | 1.983,6 | 143,3 | 0,6x | 8,5x |
 > | Nucor Corporation | Skyline Steel, LLC | 2012-05-17 | 100,0% | 684,0 | 873,0 | N/A | 0,8x | N/A |
 
-Per i 13 casi con TEV/EBITDA disponibile, il multiplo va da 5,6x a 25,5x, con mediana di 9,8x e media di circa 11,9x.
-
 ### Operazioni nel settore farmaceutico (Jazz Pharmaceuticals plc)
 
-Il terzo esempio è il database delle transazioni comparabili di Jazz Pharmaceuticals plc. Gli importi sono in milioni di USD. Alle metriche operative e ai multipli si aggiungono i premi pagati rispetto al prezzo azionario non perturbato, rilevato un giorno, una settimana e un mese prima dell'annuncio. I valori tra parentesi sono negativi. N/A indica un dato non disponibile e NM un multiplo non significativo: nella tabella NM compare per i due casi con EBITDA negativo (Amylin e Onyx) e per i tre in cui il rapporto supera 100 volte (Cepheid, Pharmacyclics, Salix).
+Il database di Jazz Pharmaceuticals plc, in milioni di USD, aggiunge a metriche e multipli i premi pagati rispetto al prezzo azionario non perturbato, rilevato un giorno, una settimana e un mese prima dell'annuncio. I valori tra parentesi sono negativi. N/A indica un dato non disponibile, NM un multiplo non significativo: qui per EBITDA negativo (Amylin e Onyx) o per rapporto oltre 100 volte (Cepheid, Pharmacyclics, Salix).
 
 > [!example] Esempio
 > | Acquirente | Società target | Data | TEV | Ricavi LTM | EBITDA LTM | TEV/Ricavi LTM | TEV/EBITDA LTM | Premio 1 giorno prima | Premio 1 settimana prima | Premio 1 mese prima |
@@ -496,17 +481,10 @@ Il terzo esempio è il database delle transazioni comparabili di Jazz Pharmaceut
 > | Amgen Inc. | Onyx Pharmaceuticals, Inc. | 2013-08-25 | 9.253,8 | 516,0 | (151,5) | 17,9x | NM | 44,0% | 52,8% | 29,8% |
 > | Valeant Pharmaceuticals International Inc. (nka: Bausch Health Americas, Inc.) | Medicis Pharmaceutical Corporation | 2012-09-03 | 2.328,8 | 763,7 | 191,4 | 3,0x | 12,2x | 39,4% | 35,4% | 33,7% |
 
-I 12 casi con TEV/EBITDA disponibile vanno da 10,3x a 52,9x, con mediana di 16,35x e media di circa 22,7x. Il premio a un giorno varia da 25,3% a 118,0% sui 15 casi con dato disponibile, con mediana del 43,9%.
-
 ### Operazioni nella moda in Italia
 
-Il quarto esempio riguarda le operazioni di M&A nel settore moda in Italia: otto operazioni nei primi sei mesi del 2024 per 296 milioni di euro complessivi, senza indicazione dei multipli. Le operazioni principali sono le seguenti.
-
-- Il delisting del gruppo Tod's, concluso il 7 giugno 2024 dopo 24 anni di quotazione del marchio del lusso marchigiano su Piazza Affari.
-- L'acquisizione al 100% del marchio di alta gioielleria Vhernier, eccellenza del distretto italiano di Valenza, da parte del gruppo svizzero Richemont (già proprietario di Cartier e Van Cleef & Arpels, che ha appena ceduto Ynap a Mytheresa).
-- L'acquisto della casa del levriero Trussardi da parte del gruppo Miroglio, finalizzato a marzo «nel contesto di un'operazione di ristrutturazione avviata dalla società milanese, con l'obiettivo di valorizzare il marchio e garantire la continuità industriale».
-- L'accordo di aprile tra l'imprenditrice bolognese Elisabetta Franchi, la cui Betty Blue ha indicato per il 2023 un fatturato di 170 milioni di euro e un EBIT del 31,8%, e l'ex amministratore delegato di Gucci Marco Bizzarri. Bizzarri ha costituito la holding di investimenti Nessifashion, attraverso la quale ha investito una quota che potrà salire fino al 23% dell'azienda. La stessa holding avrebbe acquisito anche una quota di minoranza del marchio Maccapani di Margherita Missoni.
+Il quarto esempio riguarda l'M&A nella moda in Italia: otto operazioni nei primi sei mesi del 2024 per 296 milioni di euro complessivi. Per queste operazioni i multipli non sono indicati.
 
 ## Multipli delle transazioni concluse: criticità
 
-Ai multipli delle transazioni concluse si applicano le criticità già viste per i multipli di borsa, cioè la comparabilità e il singolo multiplo. Se ne aggiunge una terza: la **specificità della transazione**. Un multiplo di transazione deriva da un'unica compravendita, di un pacchetto di maggioranza o di minoranza qualificata, a un prezzo concordato tra le sole controparti, e non dall'incontro di numerose negoziazioni come il multiplo di borsa. Per questo il valore osservato è difficilmente trasferibile ad altre valutazioni.
+Ai multipli delle transazioni concluse si applicano le criticità dei multipli di borsa, comparabilità e singolo multiplo, più una terza: la **specificità della transazione**. Il multiplo di transazione nasce da un'unica compravendita, di un pacchetto di maggioranza o di minoranza qualificata, a un prezzo concordato tra le sole controparti: per questo il valore osservato è difficilmente trasferibile ad altre valutazioni. Il multiplo di borsa nasce invece dall'incontro di numerose negoziazioni.

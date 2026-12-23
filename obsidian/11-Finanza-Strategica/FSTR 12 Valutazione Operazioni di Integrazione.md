@@ -12,31 +12,31 @@ generated: 2026-08-30
 
 ## Introduzione e riferimenti
 
-Il capitolo quantifica il valore creato da un'operazione di integrazione. Il valore di acquisizione è la somma del valore *stand alone* del target e del valore delle sinergie, $W_{acq} = W_S + W_D$, con la notazione del capitolo sulle [[FSTR 11 Le Sinergie|sinergie]]. Qui $W_D$ si scompone in tre strati e si stima su un esempio numerico. Il confronto con il prezzo pagato dà il valore creato per l'acquirente e il premio massimo che questi può riconoscere al venditore. Seguono i rapporti di concambio minimo e massimo in una fusione per incorporazione e le motivazioni economiche, valide e dubbie, delle fusioni.
+Il capitolo quantifica il valore creato da un'operazione di integrazione. Il valore di acquisizione è la somma del valore *stand alone* del target e del valore delle sinergie, $W_{acq} = W_S + W_D$, con la notazione del capitolo sulle [[FSTR 11 Le Sinergie|sinergie]].
 
 Lettura di riferimento: capitolo 9 del testo BBS.
 
 ## I tre effetti delle sinergie sul valore
 
-Le sinergie di un'operazione di integrazione, fusione o acquisizione, incidono sul valore dell'impresa risultante attraverso tre differenziali rispetto alla situazione delle imprese separate.
+Rispetto alle imprese separate, le sinergie di una fusione o acquisizione incidono sul valore dell'impresa risultante attraverso tre differenziali.
 
 | Differenziale | Su che cosa incide | Sinergie corrispondenti |
 |---|---|---|
 | A. Quantità | i flussi di cassa | operative |
 | B. Qualità | il rischio, quindi il tasso di attualizzazione | finanziarie |
-| C. Struttura finanziaria | il rapporto debt/equity obiettivo, quindi il debito e i suoi scudi fiscali | fiscali |
+| C. Struttura finanziaria | il rapporto debt/equity obiettivo, quindi debito e scudi fiscali | fiscali |
 
-Le denominazioni operative, finanziarie e fiscali sono quelle della [[FSTR 11 Le Sinergie|classificazione delle sinergie per effetto sul valore]].
+Le denominazioni sono quelle della [[FSTR 11 Le Sinergie|classificazione delle sinergie per effetto sul valore]].
 
 ## Il modello di stratificazione del valore
 
-La quantificazione delle sinergie si effettua con il **modello di stratificazione del valore**, che presuppone il [[FSTR 04-full Modelli Valutazione Finanziaria Parte2|modello del valore attuale modificato]] in *steady state*. In questa ipotesi il valore *unlevered* di un flusso operativo al netto delle imposte (FCFO) è $W_U = FCFO / r_0$, dove $r_0$ è il costo del capitale *unlevered* (indicato anche con $K_{eu}$). Con debito costante e perpetuo $D$, lo scudo fiscale vale $D\,t_c$, dove $t_c$ è l'aliquota dell'imposta societaria. Il valore *levered* è quindi $W_L = W_U + D\,t_c$ e il valore dell'equity è $W_E = W_L - D$.
+Le sinergie si quantificano con il **modello di stratificazione del valore**, che presuppone il [[FSTR 04-full Modelli Valutazione Finanziaria Parte2|modello del valore attuale modificato]] in *steady state*. In questa ipotesi un flusso operativo al netto delle imposte (FCFO) ha valore *unlevered* $W_U = FCFO / r_0$, con $r_0$ (o $K_{eu}$) costo del capitale *unlevered*. Con debito $D$ costante e perpetuo lo scudo fiscale vale $D\,t_c$ ($t_c$ è l'aliquota dell'imposta societaria). Quindi il valore *levered* è $W_L = W_U + D\,t_c$ e il valore dell'equity è $W_E = W_L - D$.
 
 > [!abstract] Definizione
-> Date due imprese A e B, il valore delle sinergie $W_D$ è la somma di tre strati, elencati in ordine di difficoltà di stima crescente.
+> Date due imprese A e B, il valore delle sinergie $W_D$ è la somma di tre strati, in ordine di difficoltà di stima crescente.
 >
 > 1. **Valore dei flussi incrementali**
-> Capitalizza, al costo del capitale unlevered dell'entità combinata $r_{0,A+B}$, i maggiori flussi operativi $\Delta FCFO_A$ e $\Delta FCFO_B$ prodotti dall'integrazione:
+> Capitalizza i maggiori flussi operativi $\Delta FCFO_A$ e $\Delta FCFO_B$ al costo del capitale unlevered dell'entità combinata, $r_{0,A+B}$:
 > $$W_{flussi} = \frac{\Delta FCFO_A}{r_{0,A+B}} + \frac{\Delta FCFO_B}{r_{0,A+B}}$$
 >
 > 2. **Valore del debito incrementale**
@@ -44,26 +44,34 @@ La quantificazione delle sinergie si effettua con il **modello di stratificazion
 > $$W_{TS} = \Delta D \cdot t_c$$
 >
 > 3. **Valore della modifica del costo del capitale**
-> È la differenza tra il valore unlevered dei flussi stand alone $FCFO_A + FCFO_B$ attualizzati al tasso dell'entità combinata e la somma dei valori unlevered stand alone, ciascuno attualizzato al tasso della propria impresa:
+> È il valore unlevered dei flussi stand alone attualizzati al tasso dell'entità combinata, meno la somma dei valori unlevered stand alone, ciascuno al tasso della propria impresa:
 > $$W_{c.cap.} = \frac{FCFO_A+FCFO_B}{r_{0,A+B}} - \left(\frac{FCFO_A}{r_{0,A}}+\frac{FCFO_B}{r_{0,B}}\right)$$
 >
-> Il valore delle sinergie è la somma dei tre strati:
+> Il terzo strato nasce dal fatto che il nuovo complesso può essere meno rischioso delle imprese separate.
+>
+> La somma dei tre strati è:
 > $$W_D = W_{flussi} + W_{TS} + W_{c.cap.}$$
 
-I flussi incrementali $\Delta FCFO$ derivano da maggiori ricavi, come quelli della vendita incrociata di prodotti, oppure da costi eliminati, come l'affitto di un deposito: un costo evitato è un flusso di cassa in più, al netto delle imposte come ogni FCFO. Si manifestano nell'entità combinata e non nelle imprese di partenza, e per questo si attualizzano al tasso $r_{0,A+B}$ anziché a quelli di A e di B, come rendita perpetua se il maggior flusso è permanente.
+I flussi incrementali $\Delta FCFO$ derivano da maggiori ricavi (vendita incrociata) o da costi eliminati (l'affitto di un deposito): un costo evitato è un flusso in più, al netto delle imposte come ogni FCFO. Si manifestano nell'entità combinata, perciò si attualizzano a $r_{0,A+B}$ e non ai tassi di A e di B, come rendita perpetua se permanenti.
 
-Il debito incrementale $\Delta D$ può derivare dalla maggiore credibilità dell'entità combinata presso le banche, ad esempio quando un'impresa giovane si unisce a una consolidata. Se il nuovo debito finanzia interamente un investimento addizionale, il valore del debito incrementale comprende, oltre allo scudo fiscale, il valore attuale netto di tale investimento, calcolato al tasso $r_{0,A+B}$ con un esborso iniziale pari a $\Delta D$. Per un flusso operativo perpetuo $FCFO_{inv}$ vale $W_{inv} = FCFO_{inv}/r_{0,A+B} - \Delta D$, che si somma a $W_{TS}$ nel secondo strato. Ad esempio, con $\Delta D = 1.950.000$, $FCFO_{inv} = 202.000$ e $r_{0,A+B} = 9{,}4\%$ si ha $W_{inv} = 2.148.936 - 1.950.000 = 198.936$.
+Il debito incrementale $\Delta D$ può derivare dalla maggiore credibilità dell'entità combinata presso le banche, ad esempio quando un'impresa giovane si unisce a una consolidata. Se il nuovo debito finanzia interamente un investimento addizionale, il secondo strato comprende, oltre allo scudo fiscale, il valore attuale netto dell'investimento, con esborso iniziale $\Delta D$. Per un flusso operativo perpetuo $FCFO_{inv}$ vale $W_{inv} = FCFO_{inv}/r_{0,A+B} - \Delta D$. Ad esempio, con $\Delta D = 1.950.000$, $FCFO_{inv} = 202.000$ e $r_{0,A+B} = 9{,}4\%$ si ha $W_{inv} = 2.148.936 - 1.950.000 = 198.936$.
 
-Il modello non include i benefici privati trattati nel capitolo sul [[FSTR 11 Le Sinergie|valore di una quota di controllo]]. Si pone quindi $W_{PB} = W_{PB^*} = 0$, da cui $W_{DIV} = W_D$ e $W_{IND} = 0$, e il valore di acquisizione di una quota $\alpha$ del capitale è $\alpha\,(W_S + W_D)$. L'esempio che segue riguarda l'acquisto dell'intero capitale ($\alpha = 1$).
+Il modello non include i benefici privati trattati nel capitolo sul [[FSTR 11 Le Sinergie|valore di una quota di controllo]]. Si pone quindi $W_{PB} = W_{PB^*} = 0$, da cui $W_{DIV} = W_D$ e $W_{IND} = 0$. Nella forma teorica il valore di acquisizione di una quota $\alpha$ del capitale è $\alpha\,(W_S + W_D)$; l'esempio che segue riguarda l'intero capitale ($\alpha = 1$).
+
+Negli esercizi d'esame con $\alpha < 1$ si calcola invece $W_{acq} = \alpha\,W_S + W_D$, dove $W_S$ è il valore degli attivi di B meno la sua PFN. I flussi incrementali, lo scudo fiscale e il VAN dell'investimento addizionale entrano per intero. Nella modifica del costo del capitale il flusso di B è pesato per la quota acquisita:
+
+$$W_{c.cap.} = \frac{FCFO_A+\alpha\,FCFO_B}{r_{0,A+B}} - \left(\frac{FCFO_A}{r_{0,A}}+\frac{\alpha\,FCFO_B}{r_{0,B}}\right)$$
+
+Il NPV per A è $W_{acq} - P$ e il prezzo massimo è $W_{acq}$. Nella fusione per incorporazione le sinergie si ricalcolano con $\alpha = 1$, e anche $W_A$ e $W_B$ sono attivi meno PFN.
 
 > [!note] Dimostrazione
-> Il valore delle sinergie è la differenza tra il valore levered dell'entità combinata e la somma dei valori levered stand alone di A e di B. Con $\Delta FCFO = \Delta FCFO_A + \Delta FCFO_B$ e $W_L = W_U + D\,t_c$:
+> $W_D$ è la differenza tra il valore levered dell'entità combinata e la somma dei valori levered stand alone. Con $\Delta FCFO = \Delta FCFO_A + \Delta FCFO_B$ e $W_L = W_U + D\,t_c$:
 >
 > $$W_{L,A+B} = \frac{FCFO_A+FCFO_B+\Delta FCFO}{r_{0,A+B}} + (D_A+D_B+\Delta D)\,t_c$$
 >
 > $$W_{L,A}+W_{L,B} = \frac{FCFO_A}{r_{0,A}}+\frac{FCFO_B}{r_{0,B}} + (D_A+D_B)\,t_c$$
 >
-> Nella differenza i termini $(D_A+D_B)\,t_c$ si elidono. Resta il termine $\Delta FCFO / r_{0,A+B}$, che è $W_{flussi}$, il termine $\Delta D\,t_c$, che è $W_{TS}$, e la differenza tra $(FCFO_A+FCFO_B)/r_{0,A+B}$ e $FCFO_A/r_{0,A}+FCFO_B/r_{0,B}$, che è $W_{c.cap.}$. Quindi
+> Nella differenza i termini $(D_A+D_B)\,t_c$ si elidono. Restano $\Delta FCFO / r_{0,A+B} = W_{flussi}$, $\Delta D\,t_c = W_{TS}$ e la differenza tra i valori dei flussi stand alone al nuovo tasso e ai tassi propri, cioè $W_{c.cap.}$:
 >
 > $$W_{L,A+B}-(W_{L,A}+W_{L,B}) = W_{flussi}+W_{TS}+W_{c.cap.} = W_D$$
 
@@ -136,67 +144,59 @@ Nell'esempio numerico il premio massimo è 12.220 e il prezzo massimo per l'equi
 
 ## NPV di investimenti e acquisizioni
 
-Il problema di valutazione è lo stesso per un investimento e per un'acquisizione: verificare l'effetto dell'iniziativa sul valore dell'impresa. Il valore attuale netto (NPV) si definisce perciò in modo analogo nei due casi.
+Investimenti e acquisizioni pongono lo stesso problema di valutazione: l'effetto dell'iniziativa sul valore dell'impresa. Il valore attuale netto (NPV) si definisce in modo analogo nei due casi.
 
 > [!abstract] Definizione
 > $$NPV(\text{investimento}) = \text{V.A. lordo} - \text{Inv. iniziale}$$
 >
 > $$NPV(\text{acquisizione}) = W_{acq} - P$$
 >
-> Il valore attuale lordo è il valore attuale dei flussi dell'investimento prima di sottrarre l'esborso iniziale. $W_{acq} = W_S + W_D$ è il valore complessivo dell'acquisizione, comprensivo delle sinergie stimate con il modello di stratificazione, e $P$ è il prezzo pagato.
+> Il valore attuale lordo è il valore attuale dei flussi dell'investimento prima di sottrarre l'esborso iniziale. $W_{acq} = W_S + W_D$ è il valore di acquisizione, sinergie comprese, e $P$ è il prezzo pagato.
 
 Poiché $W_{acq} = W_S + W_D$, il NPV dell'acquisizione si riscrive come
 
 $$NPV(\text{acquisizione}) = W_D - (P - W_S)$$
 
-La differenza $P - W_S$ è il premio pagato sul valore stand alone, cioè il guadagno degli azionisti del target. Il valore delle sinergie si ripartisce quindi tra il venditore, che incassa il premio, e l'acquirente, che trattiene il resto. La somma dei due guadagni è $W_D$ qualunque sia il prezzo, che ne determina solo la ripartizione.
+La differenza $P - W_S$ è il premio pagato sul valore stand alone, cioè il guadagno degli azionisti del target. Il valore delle sinergie si ripartisce quindi tra il venditore, che incassa il premio, e l'acquirente, che trattiene il resto.
 
-L'acquisizione crea valore per l'acquirente se $P < W_{acq}$, cioè se il premio è inferiore al valore delle sinergie. Al prezzo $P = W_{acq}$ il NPV è nullo e le sinergie passano per intero al venditore; oltre questo prezzo l'acquisizione distrugge valore per gli azionisti dell'acquirente. Nell'esempio il NPV è positivo per ogni prezzo inferiore a 27.180.
+L'acquisizione crea valore per l'acquirente se il NPV è positivo. Ciò accade se $P < W_{acq}$, cioè se il premio è inferiore al valore delle sinergie. Al prezzo $P = W_{acq}$ il NPV è nullo e le sinergie passano per intero al venditore; oltre questo prezzo l'acquisizione distrugge valore per gli azionisti dell'acquirente.
 
 ## Il rapporto di concambio: RC massimo e RC minimo
 
 Si considera la fusione tra società indipendenti, realizzata per incorporazione di B in A.
 
 > [!note] Dimostrazione
-> **Definizione.** Il rapporto di concambio (RC) è il numero di azioni dell'incorporante (A) ottenute per ogni azione dell'incorporata (B). È un prezzo negoziato tra le parti. Gli azionisti di B ricevono $N_B\,RC$ nuove azioni di A, e dopo la fusione il numero di azioni in circolazione è $N_A + N_B\,RC$.
+> **Definizione.** Il rapporto di concambio (RC) è il numero di azioni dell'incorporante (A) ottenute per ogni azione dell'incorporata (B). È un prezzo negoziato tra le parti. Gli azionisti di B ricevono $N_B\,RC$ nuove azioni di A, e dopo la fusione le azioni in circolazione sono $N_A + N_B\,RC$.
 >
-> Si indicano con $N_A$ e $N_B$ il numero di azioni in circolazione di A e B, con $W_A$ e $W_B$ il valore stand alone del capitale degli azionisti di A e di B e con $W_{A+B}$ il valore del capitale dell'entità combinata dopo la fusione.
+> $N_A$ e $N_B$ sono le azioni in circolazione di A e B, $W_A$ e $W_B$ il valore stand alone del capitale dei rispettivi azionisti. Il valore del capitale dell'entità combinata dopo la fusione, $W_{A+B}$, comprende le sinergie: $W_{A+B} = W_A + W_B + W_D$.
 >
 > **RC massimo, per gli azionisti dell'incorporante.**
 > Gli azionisti di A detengono la frazione $N_A/(N_A+N_B\,RC)$ di $W_{A+B}$. Al limite la loro ricchezza dopo la fusione eguaglia quella precedente, $W_A$:
 >
 > $$W_{A+B}\,\frac{N_A}{N_A+N_B\,RC_{MAX}} = W_A$$
 >
-> Moltiplicando per il denominatore si ha $W_{A+B}N_A = W_A N_A + W_A N_B\,RC_{MAX}$, da cui
+> da cui
 >
-> $$RC_{MAX} = \frac{N_A}{N_B}\left(\frac{W_{A+B}-W_A}{W_A}\right)$$
->
-> che si può riscrivere come
->
-> $$RC_{MAX} = \frac{N_A}{N_B}\frac{W_{A+B}}{W_A} - \frac{N_A}{N_B} = \frac{W_{A+B}}{N_B\dfrac{W_A}{N_A}} - \frac{N_A}{N_B}$$
+> $$RC_{MAX} = \frac{N_A}{N_B}\left(\frac{W_{A+B}-W_A}{W_A}\right) = \frac{W_{A+B}}{N_B\dfrac{W_A}{N_A}} - \frac{N_A}{N_B}$$
 >
 > **RC minimo, per gli azionisti dell'incorporata.**
 > Gli azionisti di B detengono la frazione $N_B\,RC/(N_A+N_B\,RC)$ di $W_{A+B}$. Al limite la loro ricchezza eguaglia $W_B$:
 >
 > $$W_{A+B}\,\frac{N_B\,RC_{MIN}}{N_A+N_B\,RC_{MIN}} = W_B$$
 >
-> Moltiplicando per il denominatore si ha $W_{A+B}N_B\,RC_{MIN} = W_B N_A + W_B N_B\,RC_{MIN}$, da cui
+> da cui
 >
-> $$RC_{MIN} = \frac{W_B\,N_A}{N_B(W_{A+B}-W_B)}$$
->
-> che si può riscrivere come
->
-> $$RC_{MIN} = \frac{\dfrac{W_B}{N_B}\,N_A}{W_{A+B}-W_B}$$
+> $$RC_{MIN} = \frac{W_B\,N_A}{N_B(W_{A+B}-W_B)} = \frac{\dfrac{W_B}{N_B}\,N_A}{W_{A+B}-W_B}$$
 
 Un RC più alto aumenta la frazione del capitale combinato spettante agli azionisti di B e riduce quella degli azionisti di A. Oltre $RC_{MAX}$ gli azionisti di A scendono sotto $W_A$; sotto $RC_{MIN}$ gli azionisti di B ricevono meno di $W_B$. Il rapporto negoziato cade quindi tra $RC_{MIN}$ e $RC_{MAX}$.
 
-L'intervallo esiste solo se $W_{A+B} \ge W_A + W_B$. Poiché il valore combinato comprende le sinergie, $W_{A+B} = W_A + W_B + W_D$, la condizione equivale a $W_D \ge 0$. Agli estremi l'intero $W_D$ va a una sola delle due parti: con $RC_{MAX}$ gli azionisti di A hanno esattamente $W_A$ e quelli di B hanno $W_B + W_D$; con $RC_{MIN}$ vale il contrario. Il rapporto negoziato all'interno dell'intervallo ripartisce $W_D$ tra le due compagini.
+L'intervallo esiste solo se $W_{A+B} \ge W_A + W_B$, cioè se $W_D \ge 0$. Agli estremi l'intero $W_D$ va a una sola delle due parti: con $RC_{MAX}$ gli azionisti di A hanno esattamente $W_A$ e quelli di B hanno $W_B + W_D$; con $RC_{MIN}$ vale il contrario. Il rapporto negoziato all'interno dell'intervallo ripartisce $W_D$ tra le due compagini.
 
 ## Validi motivi per una fusione
 
 Le motivazioni economicamente valide per una fusione sono quattro.
 
-Le **economie di scala** abbassano i costi medi unitari: un'impresa più grande aumenta le quantità prodotte e ripartisce i costi fissi su un volume di produzione maggiore, con minori inefficienze operative e amministrative.
+Le **economie di scala** abbassano i costi medi unitari. Un'impresa più grande aumenta le quantità prodotte e ripartisce i costi fissi su un volume maggiore, con minori inefficienze operative e amministrative.
 
 Le **economie di integrazione verticale** riducono i costi aumentando l'efficienza. L'integrazione può essere a monte, sul lato della fornitura, oppure a valle, verso il cliente finale; il controllo dei fornitori può ridurre i costi. È la soluzione migliore quando due attività sono strettamente collegate.
 
@@ -206,4 +206,4 @@ Un quarto motivo è l'**eccesso di fondi**. Le imprese mature (*cash cows*) hann
 
 ## Ragioni dubbie per una fusione: la diversificazione
 
-Tra le ragioni addotte per una fusione ma economicamente dubbie rientra la **diversificazione**. La diversificazione in sé è positiva, ma è più facile per l'azionista, che può diversificare da solo il proprio portafoglio, che per l'impresa. Per l'impresa diversificare significa integrare nuove aziende, con le loro persone, procedure e processi, e la complessità di gestione che ne deriva si contrappone al beneficio della diversificazione. Gli investitori non pagano un premio per le aziende diversificate: si osserva anzi il cosiddetto *discount* di gruppo.
+Tra le ragioni addotte per una fusione ma economicamente dubbie rientra la **diversificazione**. In sé è positiva, ma è più facile per l'azionista, che può diversificare da solo il proprio portafoglio, che per l'impresa. Per l'impresa diversificare significa integrare nuove aziende, con le loro persone, procedure e processi, e la complessità di gestione si contrappone al beneficio. Gli investitori non sempre pagano di più le aziende diversificate: si osserva anzi il cosiddetto *discount* di gruppo.

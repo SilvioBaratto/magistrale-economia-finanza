@@ -58,7 +58,9 @@ Un investimento che rende meno di $r$ (tasso privo di rischio) distrugge ricchez
 | $+/-$ | aumento / riduzione dei debiti finanziari |
 | $=$ | **FCFE** (free cash flow to equity) |
 
-$$\text{Cash flow gestionale lordo}=MOL-\Delta CCNO\qquad\qquad CCN=\text{crediti commerciali}+\text{rimanenze}-\text{debiti verso fornitori}$$
+$$\text{Cash flow gestionale lordo}=MOL-\Delta CCNO\qquad\qquad CCC=\text{crediti commerciali}+\text{rimanenze}-\text{debiti verso fornitori}$$
+
+Il capitale circolante netto (CCN) aggiunge al commerciale (CCC) gli altri crediti e debiti operativi: ratei e risconti, crediti e debiti tributari e previdenziali, acconti.
 
 **Come si decide quale flusso usare.** Il flusso e il tasso devono essere coerenti: FCFF con il WACC (dà il valore dell'impresa, EV); FCFE con il costo dell'equity $r_E$ (dà direttamente il valore del capitale proprio); FCFO con $r_0$ (VAM).
 
@@ -114,13 +116,13 @@ $$\text{valore dell'opzione}=VAN_{\text{con opzione}}-VAN_{\text{senza opzione}}
 | Opzione | Quando conviene | Come cambiano i flussi |
 |---|---|---|
 | **Espansione** | lo scenario buono dà accesso a un nuovo investimento | l'esborso della seconda linea è un flusso di $T_1$ (si attualizza di un anno), non di $T_0$; i suoi incassi seguono |
-| **Attesa** | rinviare il lancio di un progetto già sviluppato, per vedere il riscontro | l'investimento resta in $I_0$; nello scenario avverso il flusso del primo anno è zero e gli incassi slittano di un anno |
+| **Attesa** | rinviare il lancio di un progetto già sviluppato, per vedere il riscontro | l'investimento resta in $I_0$; nello scenario avverso il flusso del primo anno è zero e gli incassi slittano di un anno; se anche l'esborso è rinviato a $T_1$, il VAN di ogni scenario si calcola in $T_1$ e si divide per $(1+WACC)$ |
 | **Abbandono** | lo scenario cattivo fa perdere più di quanto vale chiudere | si interrompono i flussi e si incassa il valore di realizzo dell'impianto |
 
 **Trappole.**
 
 1. Il VAN senza opzione si calcola sempre e non cambia con l'opzione.
-2. Nell'abbandono, se si chiude alla fine del primo anno, si discute se aggiungere al valore di realizzo anche il flusso operativo incassato in quell'anno. Controllare la traccia.
+2. Nell'abbandono alla fine del primo anno, dopo un anno di attività, al valore di realizzo si somma il flusso operativo di quell'anno: è la regola d'esame. Se la traccia dice che la produzione si interrompe nel corso dell'anno, si considera il solo realizzo.
 3. Le opzioni reali sono forzature della realtà: probabilità difficili da stimare e progetti poco comparabili. Servono a ragionare in modo flessibile.
 
 # Costo del capitale
@@ -187,7 +189,7 @@ $$r_E=r_0+(r_0-r_D)(1-t_c)\frac{D}{E}$$
 | Capitale investito netto | $CIN=CCN+\text{immobilizzazioni caratteristiche nette}=\text{Patrimonio netto}+PFN$ |
 | PFN | $PFN=\text{debiti finanziari}-\text{disponibilità liquide}$ |
 | ROE | $\dfrac{\text{utile}}{\text{patrimonio netto}}$ |
-| ROI | $\dfrac{EBIT}{CIN}$ (vedi le decisioni aperte) |
+| ROI | $\dfrac{EBIT}{CIN}$ (vedi «Dove le fonti divergono») |
 | ROS | $\dfrac{EBIT}{Sales}$ |
 | EPS, DPS | $EPS=\dfrac{\text{utile}}{n^\circ\text{ azioni}}\qquad DPS=EPS\,(1-b)$, con $b$ quota di utile trattenuta |
 | Book value per azione | $\dfrac{\text{patrimonio netto}}{n^\circ\text{ azioni}}$ |
@@ -277,11 +279,13 @@ $$V=V_{U,\text{esplicita}}+V_{TS,\text{esplicita}}+TV_U+TV_{TS}$$
 
 $$V_{U,\text{esplicita}}=\sum_{i=1}^{N}\frac{FCFO_i}{(1+r_0)^i}\qquad V_{TS,\text{esplicita}}=\sum_{i=1}^{N}\frac{\text{Oneri fin.}_i\cdot t_c}{(1+r_D)^i}$$
 
-$$TV_U=\frac{EBIT_N(1-t_c)(1+g)-g\cdot CIN_N}{r_0-g}\cdot\frac{1}{(1+r_0)^N}\qquad TV_{TS}=\frac{D_N\,r_D\,t_c}{r_D-g}\cdot\frac{1}{(1+r_D)^N}$$
+$$TV_U=\frac{EBIT_N(1-t_c)(1+g)-g\cdot CIN_N}{r_0-g}\cdot\frac{1}{(1+r_0)^N}\qquad TV_{TS}=\frac{D_N\,r_D\,t_c(1+g)}{r_D-g}\cdot\frac{1}{(1+r_D)^N}$$
+
+$D_N$ è la PFN alla fine del piano: se non è data, si parte da quella dell'ultimo bilancio e si sommano le variazioni di PFN previste negli anni del piano.
 
 **Vantaggi del VAM.** Non richiede il valore di mercato dell'equity; $r_0$ non cambia se cambia l'indebitamento; è trasparente (valore unlevered e scudo fiscale restano addendi distinti).
 
-**Trappola.** Il $TV_{TS}$ qui sopra non ha il fattore $(1+g)$. Se $D_N$ fosse il debito su cui maturano gli oneri dell'anno $N$, il primo flusso sarebbe $D_N\,r_D\,t_c(1+g)$ (vedi le decisioni aperte).
+**Trappola.** Il $TV_{TS}$ analitico ha il fattore $(1+g)$ (primo flusso calcolato sul debito $D_N(1+g)$); il secondo addendo della formula sintetica non lo ha (flusso calcolato su $D_N$). Con $g=0$ il termine è $D_N\,t_c/(1+r_D)^N$.
 
 # Multipli di mercato (valutazione relativa)
 
@@ -298,9 +302,20 @@ $$K\ (\text{multiplo})=\frac{\text{valore (assets o equity)}}{\text{grandezza ec
 1. Scegliere i comparabili (campione o settore).
 2. Calcolare il multiplo di ciascuno e la **media** (o mediana) del campione.
 3. Moltiplicare il multiplo medio per la grandezza dell'impresa da valutare (EBITDA, Sales, CIN…): si ottiene l'**EV**.
-4. Sottrarre la PFN: $E=EV-PFN$.
+4. Sottrarre la PFN: $E=EV-PFN$. Se il multiplo è unlevered (depurato dello scudo fiscale), prima si somma all'EV lo scudo dell'impresa da valutare, $D\times t_c$.
 
 Legame utile: $\dfrac{EV}{EBITDA}=\dfrac{EV/Sales}{\text{margine EBITDA}}$.
+
+**Multiplo EV/Sales unlevered dai comparabili.** Per ogni comparabile $EV/Sales\ UL=(EV-PFN\times t_c)/Sales$. Media dei multipli $\times$ ricavi dell'impresa $=EV\,UL$; poi $EV=EV\,UL+D\times t_c$ (con $D=PFN$ dell'impresa da valutare) ed $E=EV-PFN$.
+
+| Multiplo | Impiego tipico |
+|---|---|
+| EV/EBIT | settore industriale; investimenti in capitale fisso e ammortamenti simili tra impresa e campione |
+| EV/CIN | valore fortemente legato agli asset del capitale investito netto |
+| P/E | imprese industriali mature e finanziarie |
+| P/BV | settore finanziario, soprattutto banche |
+
+I multipli di Damodaran sulle quotate americane sono di norma alti rispetto a quelli italiani: per un'impresa italiana si rivedono al ribasso.
 
 **Origine dei multipli.** *Di borsa*: prezzi di transazioni di minoranza, risultato di molte negoziazioni. *Delle transazioni concluse*: pacchetti di maggioranza o di minoranza qualificata, risultato di una sola operazione. Per i prezzi di borsa si può usare la media dei 6 o 12 mesi precedenti.
 
@@ -362,7 +377,7 @@ I tre indicatori da analizzare sono **EBITDA, PFN e CCN**.
 
 $$EBITDA=\text{A) Valore della produzione}-\text{B) Costi della produzione}+\text{Ammortamenti e svalutazioni delle immobilizzazioni}$$
 
-**Normalizzare** significa eliminare gli elementi eccezionali o estranei al core business, positivi e negativi, per avere una redditività sostenibile. Tre categorie: elementi **non ricorrenti**, **politiche di bilancio** (per esempio capitalizzazioni), **costi o ricavi mal collocati** (per esempio spese bancarie).
+**Normalizzare** significa eliminare gli elementi eccezionali o estranei al core business, positivi e negativi, per avere una redditività sostenibile. Tre categorie: elementi **non ricorrenti**, **politiche di bilancio** (per esempio capitalizzazioni), **costi o ricavi mal collocati** (per esempio spese bancarie). Nella domanda aperta le tre lenti della due diligence sono: non ricorrente, non inerente e depurazione della **stagionalità**.
 
 **Regola dei segni.** $EBITDA_{rettificato}=EBITDA_{civilistico}+\text{rettifiche}$: una rettifica **positiva** (costo non ricorrente da riaggiungere) aumenta l'EBITDA; una **negativa** (ricavo non ricorrente o non inerente, costo di competenza non ancora a bilancio) lo riduce.
 
@@ -417,9 +432,9 @@ $$W_D=W_{flussi}+W_{TS}+W_{c.cap.}$$
 
 | Strato | Effetto | Formula |
 |---|---|---|
-| Flussi incrementali (sinergie operative) | quantità | $W_{flussi}=\dfrac{\Delta FCFO_A+\Delta FCFO_B}{r_{0,A+B}}$ |
-| Debito incrementale (sinergie fiscali) | struttura finanziaria | $W_{TS}=\Delta D\cdot t_c$ |
-| Modifica del costo del capitale (sinergie finanziarie) | qualità, cioè rischio | $W_{c.cap.}=\dfrac{FCFO_A+FCFO_B}{r_{0,A+B}}-\left(\dfrac{FCFO_A}{r_{0,A}}+\dfrac{FCFO_B}{r_{0,B}}\right)$ |
+| Flussi incrementali (sinergie operative, o di flusso) | quantità | $W_{flussi}=\dfrac{\Delta FCFO_A+\Delta FCFO_B}{r_{0,A+B}}$ |
+| Debito incrementale (sinergie fiscali, o di debito) | struttura finanziaria | $W_{TS}=\Delta D\cdot t_c$ |
+| Modifica del costo del capitale (sinergie finanziarie, o di tasso) | qualità, cioè rischio | $W_{c.cap.}=\dfrac{FCFO_A+FCFO_B}{r_{0,A+B}}-\left(\dfrac{FCFO_A}{r_{0,A}}+\dfrac{FCFO_B}{r_{0,B}}\right)$ |
 
 **Verifica.** $W_D=W_{L,A+B}-(W_{L,A}+W_{L,B})$.
 
@@ -433,13 +448,13 @@ L'acquisizione crea valore per l'acquirente se $P<W_{acq}$, cioè se il premio $
 
 ## Procedura per l'esercizio di acquisizione con sinergie
 
-1. Calcolare il valore stand alone di ciascuna impresa: $W_U=FCFO/r_0$, poi $W_L=W_U+D\,t_c$, poi $W_E=W_L-D$. Il $W_S$ del target è il suo $W_E$.
+1. Calcolare il valore stand alone di ciascuna impresa: $W_U=FCFO/r_0$, poi $W_L=W_U+D\,t_c$, poi $W_E=W_L-D$. Il $W_S$ del target è il suo $W_E$. Se la traccia dà il valore degli attivi, $W_S$ = attivi $-$ PFN.
 2. Calcolare i tre strati: $W_{flussi}$ (a $r_{0,A+B}$), $W_{c.cap.}$ (nuovo tasso contro i tassi separati), $W_{TS}=\Delta D\cdot t_c$.
 3. $W_D$ è la somma; $W_{acq}=W_S+W_D$.
 4. Premio massimo $=W_D$, prezzo massimo $=W_{acq}$, $NPV=W_{acq}-P$ per il prezzo dato.
-5. Se la traccia dà una quota $\alpha<100\%$, scalare il valore secondo $W_\alpha$ (vedi la nota sotto).
+5. Se la traccia dà una quota $\alpha<100\%$: $W_{acq}=\alpha\,W_S+W_D$. In $W_D$ flussi, scudo fiscale e VAN dell'investimento entrano per intero; in $W_{c.cap.}$ il flusso di B è pesato per $\alpha$.
 
-**Nota sul metodo.** Nei simulati e negli esercizi del docente la quota $\alpha$ scala **solo la sinergia di tasso**. La nota del corso scrive invece $\alpha\,(W_S+W_D)$. Il segno del NPV non cambia nei dieci simulati, i valori sì: con $\alpha<100\%$ mostrare entrambe le letture e indicare quale segue la chiave. La scelta è da confermare con il docente.
+**Nota sul metodo.** La formula $\alpha\,(W_S+W_D)$ è la forma teorica. Negli esercizi d'esame (appello del 23/12/2022 e lezione del 4/12/2026) vale la procedura del punto 5. Nella fusione per incorporazione le sinergie si ricalcolano con $\alpha=1$.
 
 ## Rapporto di concambio
 
@@ -455,19 +470,18 @@ Dopo la fusione le azioni sono $N_A+N_B\,RC$. $RC_{MAX}$ è il massimo accettabi
 
 Ragioni valide: **economie di scala**, **integrazione verticale** (a monte o a valle), **risorse complementari**, **eccesso di fondi** (le *cash cows* hanno pochi progetti a VAN positivo). Ragione dubbia: la **diversificazione**, perché l'azionista può diversificare da solo e il mercato applica un *discount* di gruppo.
 
-# Decisioni aperte: dove nota e slide divergono
+# Dove le fonti divergono: che cosa usare
 
-Per queste voci non c'è ancora una scelta definitiva. Se un esercizio le tocca, esporre le due letture e seguire la chiave.
+Se un esercizio tocca una di queste voci, usare la colonna centrale. L'altra versione circola nel materiale: riconoscerla.
 
-| # | Argomento | Nota del corso | Slide, dataset o esercizi del docente |
-|---|---|---|---|
-| 1 | EV con PFN negativa | capitalizzazione di mercato $+$ PFN (95 e 74) | intero attivo (105 e 84) |
-| 2 | ROI | $EBIT/CIN$ | utile netto/CIN |
-| 3 | Plusvalenza nella normalizzazione dell'EBITDA | totale 169.917 con rettifica di 5.000 | dati con plusvalenza di 95.000 (EBITDA rettificato 79.917) |
-| 4 | Razionamento di capitale, flussi di B | 900.000 (dedotti) | 700.000 |
-| 5 | FCFE di DeLonghi | 90.791.207 | 176.605.112, senza FCFF |
-| 6 | TV dello scudo fiscale | senza $(1+g)$ | da confermare sul libro (formula 8.30) |
-| 7 | Quota $\alpha$ nell'acquisizione | $\alpha\,(W_S+W_D)$ | $\alpha$ solo sulla sinergia di tasso (simulati, docente) |
-| 8 | Eni e Matrìca-Novamont | fusione per incorporazione (fonti) | fusione per unione |
+| Argomento | Da usare | Altra versione |
+|---|---|---|
+| EV con PFN negativa | capitalizzazione di mercato $+$ PFN (95 e 74) | intero attivo (105 e 84) |
+| ROI | $EBIT/CIN$ | utile netto/CIN |
+| Plusvalenza nella normalizzazione dell'EBITDA | 95.000, EBITDA rettificato 79.917 | rettifica di 5.000, totale 169.917 |
+| Razionamento di capitale, flussi di B | 900.000 (coerenti con il VAN di 127.216) | 700.000 |
+| FCFE di DeLonghi | 90.791.207 | 176.605.112, senza FCFF |
+| TV dello scudo fiscale (VAM analitico) | con $(1+g)$ | senza $(1+g)$ |
+| Eni e Matrìca-Novamont | fusione per incorporazione | fusione per unione |
 
 **Errore noto.** Nella soluzione dell'esercizio 4 (abbandono) delle dispense di esercizi extra il flusso del primo anno è scontato due volte, perché si calcola $(900-38)/(1+r)$. L'appello simulato 08 usa il calcolo corretto.

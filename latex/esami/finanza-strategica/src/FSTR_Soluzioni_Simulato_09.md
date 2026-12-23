@@ -161,7 +161,7 @@ NPV_A &= -\text{prezzo} + \text{Valore stand alone} + V_{\text{sin}} + V_{bp} \\
 
 ## Domanda A: punti essenziali della risposta
 
-**a) Portafogli ampi di marchi** *(FSTR 10, «Portafogli ampi di marchi»: «Il gruppo Virgin», «Il gruppo Nestlé», «Procter & Gamble e Unilever», «Portafogli che cambiano»; FSTR 11, «Tipi di integrazione»)*
+**a) Portafogli ampi di marchi** *(FSTR 10, «Portafogli ampi di marchi»: «Il gruppo Virgin», «Il gruppo Nestlé», «Procter & Gamble e Unilever»; FSTR 11, «Tipi di integrazione»)*
 
 - Criterio: la correlazione tra i settori in cui il gruppo opera. Settori non correlati danno un'integrazione conglomerale (come il gruppo Tata); imprese della stessa linea di business una orizzontale.
 - Virgin: marchi in trasporti, media, ospitalità, salute, servizi finanziari, attività non correlate dal punto di vista industriale: integrazione conglomerale.
