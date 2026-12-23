@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import fnmatch
+import math
 import re
 import unicodedata
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path, PurePosixPath
 from typing import Any, Collection, Dict, List, Mapping, Optional, Sequence, Tuple
 
@@ -21,9 +23,12 @@ LEADING_NUMBER = re.compile(r"\d+")
 
 TOP_KEYS = ("id", "nome", "codice", "docente", "sigla", "alias", "aggiorna", "ignora",
             "ancora_lettori", "cartelle", "esame", "dispensa", "registrazioni", "stile",
-            "pubblica", "estensioni")
+            "pubblica", "estensioni", "studio")
 CARTELLE_KEYS = ("moodle", "obsidian", "audio", "pdf")
-ESAME_KEYS = ("modalita", "fonte", "punti", "prodotti")
+ESAME_KEYS = ("modalita", "fonte", "punti", "prodotti", "data", "durata_minuti", "ammessi", "formato", "parti")
+PARTE_CHIAVI_INTERE = ("quesiti", "a_scelta_tra", "alternative", "righe", "minuti")
+PARTE_KEYS = ("forma", "punti", "punti_errata", *PARTE_CHIAVI_INTERE)
+STUDIO_KEYS = ("banche", "riservati", "regole")
 PRODOTTO_KEYS = ("tipo", "glob", "verifica", "domande", "generatore")
 DISPENSA_KEYS = ("slide", "materiali", "pagine_testo", "parole_per_pagina", "no_sources", "fonte", "capitoli")
 CAPITOLO_KEYS = ("id", "titolo", "note")
@@ -37,6 +42,9 @@ PUBBLICA_KEYS = ("export",)
 MODALITA_AMMESSE = ("scritto", "orale")
 STATI_REGISTRAZIONE = ("attive", "archivio")
 SIGLE_UE_AMMESSE = ("inglesi", "invariate")
+# Where the exam format was learnt: only an official one, or a mock, can be imitated.
+FORMATI_ESAME = ("ufficiale", "da-simulazione", "ignoto")
+FORME_PROVA = ("orale", "scelta-multipla", "esercizio", "aperta", "progetto")
 FONTE_SLIDE = "slide"
 FONTE_APPUNTI = "appunti"
 FONTI_DISPENSA = (FONTE_SLIDE, FONTE_APPUNTI)
@@ -131,6 +139,31 @@ class Capitolo:
 
 
 @dataclass(frozen=True)
+class ParteEsame:
+    """One part of an exam, as an entry of ``[esame].parti`` declares it.
+
+    Attributes:
+        forma: How the part is answered, one of ``FORME_PROVA``.
+        quesiti: Number of questions to answer.
+        a_scelta_tra: Number of questions offered when the student picks ``quesiti`` of them.
+        punti: Marks the professor gives to the part, ``None`` when not stated.
+        punti_errata: Marks a wrong answer takes away, below zero; ``None`` when there is no penalty.
+        alternative: Options of each multiple-choice question.
+        righe: Lines an answer may take.
+        minuti: Time the part is meant to take.
+    """
+
+    forma: str
+    quesiti: Optional[int] = None
+    a_scelta_tra: Optional[int] = None
+    punti: Optional[float] = None
+    punti_errata: Optional[float] = None
+    alternative: Optional[int] = None
+    righe: Optional[int] = None
+    minuti: Optional[int] = None
+
+
+@dataclass(frozen=True)
 class Corso:
     """One course, as declared in ``.studio/corsi/<id>.toml``.
 
@@ -174,6 +207,14 @@ class Corso:
         stile_sigle_ue: How the handout writes EU acronyms, ``inglesi`` or ``invariate``.
         pubblica_export: Whether the course goes into the public export.
         estensioni: Paths of data that only a course-specific extension reads, by name.
+        data: Day of the next sitting of the exam.
+        durata_minuti: Length of the exam.
+        ammessi: What may be brought to the exam.
+        formato: How the exam format is known, one of ``FORMATI_ESAME``.
+        parti: The parts of the exam, in order.
+        banche: Folders of question banks the study skills draw from, relative to the root.
+        riservati: Bank files kept for a timed mock.
+        regole: File of free-text rules the study skills follow for this course.
     """
 
     id: str
@@ -207,6 +248,14 @@ class Corso:
     pubblica_export: bool = False
     # Excluded from the hash: a dict cannot be hashed and no caller needs to hash a course.
     estensioni: Mapping[str, str] = field(default_factory=dict, hash=False)
+    data: Optional[date] = None
+    durata_minuti: Optional[int] = None
+    ammessi: Tuple[str, ...] = ()
+    formato: Optional[str] = None
+    parti: Tuple[ParteEsame, ...] = ()
+    banche: Tuple[str, ...] = ()
+    riservati: Tuple[str, ...] = ()
+    regole: Optional[str] = None
 
     def mancanti(self) -> List[str]:
         """Return the required keys this course does not set, as ``table.key`` names.
@@ -436,7 +485,12 @@ def _campi_esame(documento_corso: Mapping[str, Any], dove: str) -> Dict[str, Any
         raise ValueError(f"{dove}: «prodotti» deve essere un elenco di tabelle")
     return {"modalita": _scelta(tabella, "modalita", MODALITA_AMMESSE, dove),
             "fonte": _testo(tabella, "fonte", dove), "punti": _testo(tabella, "punti", dove),
-            "prodotti": tuple(_prodotto(voce, dove) for voce in prodotti)}
+            "prodotti": tuple(_prodotto(voce, dove) for voce in prodotti),
+            "data": _giorno(tabella, "data", dove),
+            "durata_minuti": _intero_positivo(tabella, "durata_minuti", dove),
+            "ammessi": _testi(tabella, "ammessi", dove),
+            "formato": _scelta(tabella, "formato", FORMATI_ESAME, dove),
+            "parti": _parti(tabella, dove)}
 
 
 def _campi_dispensa(documento_corso: Mapping[str, Any], dove: str) -> Dict[str, Any]:
@@ -511,8 +565,37 @@ def _campi_estensioni(documento_corso: Mapping[str, Any], dove: str) -> Dict[str
     return {"estensioni": dict(tabella)}
 
 
+def _campi_studio(documento_corso: Mapping[str, Any], dove: str) -> Dict[str, Any]:
+    """Return the ``Corso`` fields that come from the ``[studio]`` table."""
+    tabella = _tabella(documento_corso, "studio", STUDIO_KEYS, dove)
+    dove = f"{dove} [studio]"
+    return {"banche": _testi(tabella, "banche", dove), "riservati": _testi(tabella, "riservati", dove),
+            "regole": _testo(tabella, "regole", dove)}
+
+
 _LETTORI_DI_TABELLA = (_campi_cartelle, _campi_esame, _campi_dispensa, _campi_registrazioni,
-                       _campi_stile_e_pubblica, _campi_estensioni)
+                       _campi_stile_e_pubblica, _campi_estensioni, _campi_studio)
+
+
+def _parti(tabella: Mapping[str, Any], dove: str) -> Tuple[ParteEsame, ...]:
+    """Parse ``parti``: a list of tables, one for each part of the exam."""
+    voci = tabella.get("parti", [])
+    if not isinstance(voci, list):
+        raise ValueError(f"{dove}: «parti» deve essere un elenco di tabelle")
+    return tuple(_parte(voce, dove) for voce in voci)
+
+
+def _parte(voce: Any, dove: str) -> ParteEsame:
+    """Parse one entry of ``parti``; how it is answered is required."""
+    if not isinstance(voce, dict):
+        raise ValueError(f"{dove}: ogni parte deve essere una tabella")
+    controlla_chiavi(voce, PARTE_KEYS, f"{dove} parti")
+    forma = _scelta(voce, "forma", FORME_PROVA, dove)
+    if forma is None:
+        raise ValueError(f"{dove}: una parte vuole «forma», tra: {', '.join(FORME_PROVA)}")
+    interi = {chiave: _intero_positivo(voce, chiave, dove) for chiave in PARTE_CHIAVI_INTERE}
+    return ParteEsame(forma=forma, punti=_punteggio(voce, "punti", dove),
+                      punti_errata=_punteggio(voce, "punti_errata", dove, negativo=True), **interi)
 
 
 def _prodotto(voce: Any, dove: str) -> Prodotto:
@@ -585,6 +668,26 @@ def _intero_positivo(tabella: Mapping[str, Any], chiave: str, dove: str) -> Opti
     if not isinstance(valore, int) or isinstance(valore, bool) or valore < MINIMO_POSITIVO:
         raise ValueError(f"{dove}: «{chiave}» deve essere un intero positivo")
     return valore
+
+
+def _giorno(tabella: Mapping[str, Any], chiave: str, dove: str) -> Optional[date]:
+    """Return the calendar day at ``chiave``, ``None`` when absent."""
+    valore = tabella.get(chiave)
+    # A TOML value with a time loads as a ``datetime``, a subclass of ``date`` that does not compare with one.
+    if valore is not None and type(valore) is not date:
+        raise ValueError(f"{dove}: «{chiave}» deve essere una data AAAA-MM-GG, senza virgolette e senza ora")
+    return valore
+
+
+def _punteggio(tabella: Mapping[str, Any], chiave: str, dove: str, negativo: bool = False) -> Optional[float]:
+    """Return the marks at ``chiave``, ``None`` when absent: above zero, or below it for a penalty."""
+    valore = tabella.get(chiave)
+    if valore is None:
+        return None
+    numero = isinstance(valore, (int, float)) and not isinstance(valore, bool)
+    if not numero or not math.isfinite(valore) or valore == 0 or (valore < 0) != negativo:
+        raise ValueError(f"{dove}: «{chiave}» deve essere un numero {'negativo' if negativo else 'positivo'}")
+    return float(valore)
 
 
 def _booleano(tabella: Mapping[str, Any], chiave: str, predefinito: bool, dove: str) -> bool:

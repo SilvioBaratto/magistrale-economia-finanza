@@ -179,6 +179,38 @@
       "university": "Università Ca' Foscari Venezia"
     }
   },
+  "politiche-finanziarie-aziendali": {
+    "edition:PFA_Esame_Simulato_Completo": {
+      "author": "Silvio Angelo Baratto Roldan",
+      "coursecode": "EM0010",
+      "degree": "Economia e Finanza",
+      "department": "Dipartimento di Economia",
+      "disclaimer": "Simulazioni costruite a fini di studio sul modello delle simulazioni ufficiali e sui contenuti del corso (EM0010, prof.ssa Gloria Gardenal). Non sono tracce ufficiali della docente.",
+      "subtitle": "Tracce complete, senza risposte",
+      "title": "Politiche Finanziarie Aziendali — simulazioni scritte",
+      "university": "Università Ca' Foscari Venezia"
+    },
+    "edition:PFA_Soluzioni_Simulato_Completo": {
+      "author": "Silvio Angelo Baratto Roldan",
+      "coursecode": "EM0010",
+      "degree": "Economia e Finanza",
+      "department": "Dipartimento di Economia",
+      "disclaimer": "Soluzioni delle simulazioni, preparate a fini di studio. Non sono soluzioni ufficiali della docente.",
+      "subtitle": "Chiave del test con le motivazioni",
+      "title": "Politiche Finanziarie Aziendali — soluzioni delle simulazioni",
+      "university": "Università Ca' Foscari Venezia"
+    },
+    "single": {
+      "author": "Silvio Angelo Baratto Roldan",
+      "coursecode": "EM0010",
+      "degree": "Economia e Finanza",
+      "department": "Dipartimento di Economia",
+      "disclaimer": "Simulazione scritta di Politiche Finanziarie Aziendali (EM0010, prof.ssa Gloria Gardenal) costruita a fini di studio. Non è una traccia ufficiale della docente.",
+      "subtitle": "Simulazione della prova scritta",
+      "title": "sorgente",
+      "university": "Università Ca' Foscari Venezia"
+    }
+  },
   "test-ingresso": {
     "quiz:esame": {
       "author": "Silvio Angelo Baratto Roldan",

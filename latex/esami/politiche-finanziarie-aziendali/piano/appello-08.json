@@ -1,0 +1,310 @@
+{
+  "appello": 8,
+  "punti_totali": 15,
+  "domande": [
+    {
+      "id": "T.1",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Il fabbisogno e le risorse disponibili"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Prestito residuo: impianto e circolante permanente meno cassa oltre la riserva e capitale dei soci; picco escluso.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U19"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "Le opzioni"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Opzione americana o europea e stato in, at o out of the money di una put.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U14"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Valore dell'impresa, quota, nuove azioni e prezzo"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Numero di nuove azioni per dare al fondo una quota data: esistenti per q/(1−q), quota non arrotondata.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "Il circuito della finanza aziendale e la scelta della struttura finanziaria"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: il manager vende un investimento profittevole per pagare un dividendo straordinario; se massimizza il valore e perché.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Strumenti valutari strutturati"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Che cosa caratterizza un dual currency bond quanto a valute di capitale, cedole e rimborso.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.6",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Un'impresa senza liquidità per distribuire dividendi"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Gettito e cassa netta agli azionisti quando si emettono azioni solo per pagare un pari dividendo.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.7",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Il prezzo teorico optato e il valore del diritto"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita il prezzo cum-diritto implicito, dati prezzo teorico optato, prezzo di emissione e rapporto.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.8",
+      "unita": [
+        "U09"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Il principio del matching"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: attivo con flussi crescenti e lontani; quale fra quattro finanziamenti rispetta il matching.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.9",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "Il cap: un esempio"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Cap su più periodi: compensazioni totali meno premio e flusso complessivo del periodo più costoso.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.10",
+      "unita": [
+        "U15"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "La greenshoe"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: dopo il collocamento il prezzo scende; che cosa fa l'underwriter e che ne è della greenshoe.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.11",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Dissesto, fallimento e costi del dissesto"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Distinzione fra dissesto (attivo inferiore al debito) e fallimento (status legale) con responsabilità limitata.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.12",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Gli indici di bilancio"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Indice di liquidità prima e dopo la riclassificazione del debito in scadenza, con soglia uno.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.13",
+      "unita": [
+        "U02"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "La proposizione II e il WACC con imposte"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Capitale proprio da FCFO perpetuo, R_0, R_D, T_C e D/E: WACC, poi V_L, poi E.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.14",
+      "unita": [
+        "U18"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Le motivazioni dei dividendi elevati"
+        },
+        {
+          "nota": "PFA 08",
+          "sezione": "Stabilità dei dividendi e motivazioni dei dividendi elevati"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Quale motivazione dei dividendi elevati riguarda il conflitto fra azionisti e manager.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.15",
+      "unita": [
+        "U06"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 03",
+          "sezione": "La formula con le imposte personali"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Senza imposte personali: RTAD numerico e incremento di valore su un debito con la sola aliquota societaria.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    }
+  ]
+}

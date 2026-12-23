@@ -336,6 +336,7 @@ _ECONOMETRIA_EXERCISES = config_for_disclaimer("econometria/esercitazioni")
 _FINANZA_STRATEGICA = config_for_disclaimer("finanza-strategica")
 _RISCHIO_ASSICURAZIONI = config_for_disclaimer("economia-rischio-assicurazioni")
 _GESTIONE_BANCA = config_for_disclaimer("gestione-della-banca")
+_POLITICHE_FINANZIARIE = config_for_disclaimer("politiche-finanziarie-aziendali")
 _ENTRY_TEST = config_of("test-ingresso")
 
 COURSES = {c.slug: c for c in (
@@ -493,6 +494,50 @@ COURSES = {c.slug: c for c in (
                     "soluzioni ufficiali della docente."
                 ),
                 chapter_label="Appello simulato",
+            ),
+        ),
+    ),
+    Course(
+        slug="politiche-finanziarie-aziendali",
+        pattern="PFA_*.md",
+        coursecode=_POLITICHE_FINANZIARIE.codice,
+        disclaimer=(
+            f"Simulazione scritta di {_POLITICHE_FINANZIARIE.nome} "
+            f"({_POLITICHE_FINANZIARIE.codice}, prof.ssa {_POLITICHE_FINANZIARIE.docente}) "
+            "costruita a fini di studio. Non è una traccia ufficiale della docente."
+        ),
+        subtitle="Simulazione della prova scritta",
+        volume=None,
+        volume_title="",
+        volume_subtitle="",
+        parts=False,
+        question_re=r'kind="question"',
+        unit="simulazioni",
+        dated=False,
+        volumes=(
+            Volume(
+                stem="PFA_Esame_Simulato_Completo",
+                pattern="PFA_Esame_Simulato_*.md",
+                title="Politiche Finanziarie Aziendali — simulazioni scritte",
+                subtitle="Tracce complete, senza risposte",
+                disclaimer=(
+                    "Simulazioni costruite a fini di studio sul modello delle simulazioni "
+                    "ufficiali e sui contenuti del corso "
+                    f"({_POLITICHE_FINANZIARIE.codice}, prof.ssa "
+                    f"{_POLITICHE_FINANZIARIE.docente}). Non sono tracce ufficiali della docente."
+                ),
+                chapter_label="Simulazione",
+            ),
+            Volume(
+                stem="PFA_Soluzioni_Simulato_Completo",
+                pattern="PFA_Soluzioni_Simulato_*.md",
+                title="Politiche Finanziarie Aziendali — soluzioni delle simulazioni",
+                subtitle="Chiave del test con le motivazioni",
+                disclaimer=(
+                    "Soluzioni delle simulazioni, preparate a fini di studio. Non sono "
+                    "soluzioni ufficiali della docente."
+                ),
+                chapter_label="Simulazione",
             ),
         ),
     ),
@@ -822,8 +867,8 @@ def edition_markdown(course: Course, spec: Volume) -> tuple[str, dict[str, str]]
     paths = sorted(course.src_dir.glob(spec.pattern))
     for md in paths:
         meta, body = course.load(md)
-        tests += len(re.findall(r'heading="\d+"', body))
-        answers += len(re.findall(r"\*\*\d+\) [ABC]\.", body))
+        tests += len(re.findall(r'heading="(?:T\.)?\d+"', body))
+        answers += len(re.findall(r"\*\*(?:T\.)?\d+\) [A-D]\.", body))
         questions += count_questions(course, body)
         body = namespace_references(body, md.stem)
         body = re.sub(r"^(#{1,5}) ", r"\1# ", body, flags=re.M)

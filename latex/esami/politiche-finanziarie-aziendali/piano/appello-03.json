@@ -1,0 +1,310 @@
+{
+  "appello": 3,
+  "punti_totali": 15,
+  "domande": [
+    {
+      "id": "T.1",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "La proposizione II e il costo medio ponderato del capitale senza imposte"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "VAN di un progetto perpetuo a rischio pari all'impresa: WACC da R_E, R_D e pesi di mercato, senza imposte.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Un'impresa senza liquidità per distribuire dividendi"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Rendimento lordo da dividendo necessario per eguagliare il netto di una plusvalenza tassata meno.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U19"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "Gli swap"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: riconoscere fra IRS, currency swap e CDS lo strumento adatto a un'esposizione descritta.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Fase 1: allineare i flussi"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Abbinare la variabile del matching (scadenza, tasso, valuta, conversione, clausole) allo strumento corrispondente.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U03"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Il vantaggio fiscale relativo del debito"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Indice RTAD da tre aliquote (societaria, personale sugli interessi, sul capitale proprio) e verdetto sulla convenienza.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.6",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Fase 3: rating, analisti e regolatori"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita il debito aggiuntivo massimo compatibile con il covenant usando l'EBITDA storico al closing.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.7",
+      "unita": [
+        "U18"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "La catering theory"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Catering theory: come si misura il premio al dividendo e quando le imprese iniziano a pagare.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.8",
+      "unita": [
+        "U15"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "La greenshoe"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Azioni e proventi massimi se la greenshoe è esercitata al limite tipico, dato il numero offerto.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.9",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Obbligazioni e private debt"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Obbligazioni contro private debt: come si definiscono le condizioni e con chi si negozia.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.10",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "I rischi di mercato e le coperture"
+        },
+        {
+          "nota": "PFA 09",
+          "sezione": "L'uso dei derivati per il rischio di tasso"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Strumento di copertura indicato per ciascun rischio di mercato (tasso, cambio, materie prime).",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.11",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Il prezzo teorico optato e il valore del diritto"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita il prezzo di sottoscrizione, dati valore del diritto, prezzo cum e diritti per azione.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.12",
+      "unita": [
+        "U02"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "La proposizione II e il WACC con imposte"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Proposizione II con e senza imposte: quale termine riduce il fattore (1 − T_C) e con quale effetto.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.13",
+      "unita": [
+        "U14"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Il TIR obiettivo"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "TIR con multiplo di uscita diverso e un anno in più di permanenza, a EBITDA invariato.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.14",
+      "unita": [
+        "U09"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Il debito non è una categoria omogenea"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Clausola di cross default: come funziona e perché tutela i creditori non garantiti.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.15",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Risk shifting"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita la probabilità minima dello stato favorevole perché gli azionisti preferiscano il progetto rischioso.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "appello": 10,
+  "punti_totali": 15,
+  "domande": [
+    {
+      "id": "T.1",
+      "unita": [
+        "U12"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Il debito, lo scudo fiscale e il prezzo massimo"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "V_L con debito dato (senior a multiplo dell'EBITDA più mezzanino) e scudo fiscale perpetuo.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U15"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Rendimenti per paese e fasi calde"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Fasi calde delle IPO: come si muovono rendimenti del primo giorno e proventi, e ragioni proposte.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U07"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Che cosa genera il fabbisogno"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Massimo fabbisogno di cassa cumulato da entrate e uscite mensili di un'impresa in utile nell'anno.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "Leva finanziaria e valore dell'impresa: l'esempio di Autoveloce SpA"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "ROE nello scenario sfavorevole dopo un riacquisto di azioni finanziato a debito: dati attivo, quota di debito, R_D, EBIT.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U18"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "L'effetto clientela"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Effetto clientela: quali fattori spingono verso dividendi bassi o alti e con quale esito.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.6",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Incentivo a sottoinvestire"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: gli azionisti rifiutano di conferire capitale per un progetto che rende più del costo; spiegazione.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.7",
+      "unita": [
+        "U19"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "Il payoff di una put"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Prezzo di pareggio di una put e risultato netto a una quotazione finale data.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.8",
+      "unita": [
+        "U13"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Bootstrapping"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: fondatori senza investitori esterni con prodotto minimo e riscontri dei clienti; nome e implicazioni.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.9",
+      "unita": [
+        "U05"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "La teoria dei segnali"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Condizione di struttura ottimale nella teoria dei segnali di Ross: sussidio fiscale e costo marginali.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.10",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Il prezzo allo stacco"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Allo stacco senza frizioni: ricchezza di un azionista e capitalizzazione totale prima e dopo.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.11",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "La regola decisionale"
+        },
+        {
+          "nota": "PFA 04",
+          "sezione": "Il caso Aurora: dal fabbisogno al mix"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Regola decisionale: perché la fase del ciclo di vita non basta a scegliere lo strumento.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.12",
+      "unita": [
+        "U02"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "Le imposte societarie: scudo fiscale e proposizione I"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita R_0 implicito in stato stazionario, dati V_U, EBIT e T_C, con FCFO = EBIT(1 − T_C).",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.13",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Il prezzo teorico optato e il valore del diritto"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Valore complessivo dei diritti di un socio con un dato pacchetto, noto il rapporto di emissione m/n.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.14",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "Vantaggi e svantaggi dell'IRS"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Svantaggio dell'IRS rispetto a un cap per un debitore variabile quando i tassi scendono.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.15",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Il profilo dei flussi e il DSCR"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita il flusso disponibile minimo per cui il DSCR non scende sotto uno in alcun anno.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    }
+  ]
+}

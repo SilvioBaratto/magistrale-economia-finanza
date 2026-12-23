@@ -1,0 +1,314 @@
+{
+  "appello": 4,
+  "punti_totali": 15,
+  "domande": [
+    {
+      "id": "T.1",
+      "unita": [
+        "U02"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "La proposizione II e il WACC con imposte"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita il rapporto D/V che porta il WACC a un obiettivo, da R_WACC = R_0(1 − T_C·D/V).",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Tasso fisso o variabile"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: impresa i cui ricavi seguono l'inflazione; quando il tasso variabile è copertura naturale e quando no.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "L'indifferenza dell'investitore in presenza di imposte"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita il dividendo, data la caduta allo stacco e due aliquote con dividendi tassati meno.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U19"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "Il payoff di una call"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita la quotazione finale che dà a una call un payoff netto prefissato.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "Leva finanziaria e valore dell'impresa: l'esempio di Autoveloce SpA"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso con grafico UPA/EBIT descritto a parole: effetto della leva su UPA e ROA sotto e sopra il pareggio.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.6",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Un approfondimento: il costo della revolving"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Costo annuo percentuale sull'utilizzato di una revolving: interessi più commissione sul plafond non utilizzato.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.7",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Il collocamento privato"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: emittente che vende a pochi investitori istituzionali per ridurre costi e tempi; strumento e contropartita.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.8",
+      "unita": [
+        "U09"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Rischio e costo: la mappa del debito"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Due prestiti identici salvo la garanzia: quale ha il tasso più basso e perché.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.9",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Il livello ottimale di debito"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita il valore attuale dei costi del dissesto, dati V_L, V_U, debito perpetuo e aliquota.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.10",
+      "unita": [
+        "U13"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Il private equity e il rischio di dissesto"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: perché le imprese partecipate da un fondo risolvono meglio il dissesto (le tre ragioni).",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.11",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Fase 2: le implicazioni fiscali"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Capacità di deduzione al 30% del ROL e percentuale assorbita dagli oneri totali dopo un nuovo prestito.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.12",
+      "unita": [
+        "U05"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "La teoria dell'ordine di scelta"
+        },
+        {
+          "nota": "PFA 02",
+          "sezione": "L'ordine di scelta e i segnali"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Le due regole dell'ordine di scelta: preferenza per il finanziamento interno, poi per i titoli più sicuri.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.13",
+      "unita": [
+        "U18"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "La stabilizzazione dei dividendi e il modello di Lintner"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Dividendo dopo tre anni di Lintner con utili per azione diversi ogni anno.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.14",
+      "unita": [
+        "U14"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Il TIR obiettivo"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita l'EBITDA minimo all'uscita per un TIR obiettivo, dati investimento, quota, multiplo e anni.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.15",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "Vantaggi e svantaggi del cap"
+        },
+        {
+          "nota": "PFA 09",
+          "sezione": "Il cap"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Relazione fra livello dello strike e premio del cap e criterio per scegliere lo strike.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    }
+  ]
+}

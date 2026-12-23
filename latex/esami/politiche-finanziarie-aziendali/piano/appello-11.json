@@ -1,0 +1,306 @@
+{
+  "appello": 11,
+  "punti_totali": 15,
+  "domande": [
+    {
+      "id": "T.1",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "Leva finanziaria e valore dell'impresa: l'esempio di Autoveloce SpA"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "UPA attesa con debito su tre scenari di EBIT: azioni residue dopo il riacquisto da calcolare dal prezzo.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Interpretare costo e flessibilità"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Capitale medio in essere e oneri nominali di un prestito con quote capitale crescenti.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U13"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Round di serie A, B e C"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Abbinare serie A, B e C all'obiettivo di crescita che ciascuna finanzia.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Il livello ottimale di debito"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Che cosa accade al valore spingendo il debito oltre l'ottimo, in termini di benefici e costi marginali.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U18"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Dividendo nominale costante e payout ratio costante"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Anno di utili in calo: dividendo e payout con dividendo nominale costante contro payout costante.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.6",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "L'IRS plain vanilla: un esempio di passaggio dal tasso variabile al fisso"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita il tasso fisso dello swap che pareggia, spread incluso, il costo di un mutuo fisso alternativo.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.7",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Risk shifting"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: impresa quasi insolvente punta l'attivo su un progetto speculativo di valore atteso inferiore; comportamento e perdenti.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.8",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Il contesto statunitense e quello europeo"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Azioni nuove pari alle vecchie: prezzo dopo e, se il valore reale è più basso, se ai vecchi soci conviene.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.9",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Fase 2: le implicazioni fiscali"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "I rischi che minacciano il beneficio fiscale: creatività finanziaria, strumenti ibridi, cambiamenti normativi.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.10",
+      "unita": [
+        "U05"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "L'ordine di scelta e i segnali"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Riconoscere quale teoria pone una gerarchia delle fonti e quale legge il debito come informazione sul valore.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.11",
+      "unita": [
+        "U14"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Valore dell'impresa, quota, nuove azioni e prezzo"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Quota che il fondo deve ottenere, dati investimento, TIR obiettivo e valore terminale, senza debito.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.12",
+      "unita": [
+        "U12"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Il valore dell'impresa non indebitata"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Perché il valore terminale pesa molto su V_U e quale flusso va al suo numeratore.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.13",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Dividendi e capital gain"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Netto da dividendo contro netto da plusvalenza, con aliquote diverse e acquisto sotto il prezzo cum.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.14",
+      "unita": [
+        "U03"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "I tre limiti del teorema con imposte"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Quali sono i tre limiti che correggono la conclusione del debito al 100% del teorema con imposte.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.15",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "La valuta"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Calo percentuale del flusso netto in euro per una svalutazione del dollaro, debito in dollari contro euro.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    }
+  ]
+}

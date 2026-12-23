@@ -1,0 +1,318 @@
+{
+  "appello": 20,
+  "punti_totali": 15,
+  "domande": [
+    {
+      "id": "T.1",
+      "unita": [
+        "U12"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Il debito, lo scudo fiscale e il prezzo massimo"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Con D/E = 0,5 già al closing, D = V_U/(3 − T_C): quota mezzanino, dato il tetto senior.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "Il circuito della finanza aziendale e la scelta della struttura finanziaria"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Perché il valore dell'impresa si misura ai valori di mercato e non di bilancio (per esempio con l'ammortamento accelerato).",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "L'indifferenza dell'investitore in presenza di imposte"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita l'aliquota sui dividendi implicita, dati prezzo cum, prezzo ex, dividendo, aliquota sulle plusvalenze.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "La torta del valore dell'impresa"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Chi sono i pretendenti L nella torta del valore e perché il totale non si esaurisce in E + D.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U18"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Il modello di Lintner cinquant'anni dopo"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Velocità di aggiustamento e payout obiettivo dai coefficienti stimati della regressione di Lintner.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.6",
+      "unita": [
+        "U13"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Il ciclo di vita e la sequenza delle fonti"
+        },
+        {
+          "nota": "PFA 06",
+          "sezione": "Le fasi del finanziamento di una start-up"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Nel ciclo di vita della start-up: fonte tipica di espansione, crescita elevata, maturità o declino.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.7",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "La scadenza e la duration"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Duration di un'obbligazione triennale con cedola annua, a un rendimento diverso dalla cedola.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.8",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Il prezzo teorico optato e il valore del diritto"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Nuove azioni, vecchie azioni e capitalizzazione teorica dopo l'aumento, da importo, prezzo e rapporto.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.9",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "Il collar"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: impresa che vuole un cap meno costoso; composizione del collar e beneficio a cui rinuncia.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.10",
+      "unita": [
+        "U15"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Definizione ed esempio"
+        },
+        {
+          "nota": "PFA 07",
+          "sezione": "L'underpricing"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Denaro lasciato sul tavolo: azioni vendute, prezzo al pubblico e chiusura del primo giorno.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.11",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Esercizio svolto: motivare il mix di Aurora"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso Aurora: quale previsione di cassa rende ragionevole il prestito ammortizzato e quale rischio resta.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.12",
+      "unita": [
+        "U06"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 03",
+          "sezione": "Perché il 24% è probabilmente una sovrastima"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Aliquota effettiva sul capitale proprio ridotta dal differimento: quanto valore si perde rispetto all'ipotesi nominale.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.13",
+      "unita": [
+        "U07"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Il mix lungo le fasi"
+        },
+        {
+          "nota": "PFA 04",
+          "sezione": "Declino, ristrutturazione e rilancio"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Abbinamento corretto fra fase del ciclo di vita, andamento della cassa e mix tipico, declino compreso.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.14",
+      "unita": [
+        "U02"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "La proposizione II e il WACC con imposte"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Guadagno di valore quando D/E raddoppia, metodo aggregato FCFO/WACC, R_D costante, WACC non arrotondato.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.15",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Il verdetto su Aurora e la checklist"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Esito del confronto fra le due offerte di Aurora: se una domina e da che cosa dipende la scelta.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    }
+  ]
+}

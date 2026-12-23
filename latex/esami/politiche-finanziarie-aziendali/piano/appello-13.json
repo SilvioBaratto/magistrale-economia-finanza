@@ -1,0 +1,318 @@
+{
+  "appello": 13,
+  "punti_totali": 15,
+  "domande": [
+    {
+      "id": "T.1",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "I quattro modi per raccogliere fondi dopo la quotazione"
+        },
+        {
+          "nota": "PFA 07",
+          "sezione": "Le offerte di azioni successive"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Le quattro vie per raccogliere capitale dopo la quotazione.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U18"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Riacquisto o dividendo"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Perché il riacquisto è flessibile rispetto al dividendo e come si lega a stock option e diluizione.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Il livello ottimale di debito"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Debito ottimale fra quattro livelli: per ciascuno scudo T_C·D meno costi attesi (probabilità per costo).",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U09"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Debito breve e debito lungo"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Capitale proprio in due scenari di valore dell'impresa con debito a breve fisso: quando diventa insolvente.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U13"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Le aree del private equity"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Venture capital contro buy-out per quota acquisita, stadi del venture capital e differenza dagli hedge fund.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.6",
+      "unita": [
+        "U12"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Il debito, lo scudo fiscale e il prezzo massimo"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "VAN dell'acquirente che paga un premio sul V_U, finanziandosi con un debito dato in partenza.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.7",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "La proposizione II e il costo medio ponderato del capitale senza imposte"
+        },
+        {
+          "nota": "PFA 01",
+          "sezione": "Il circuito della finanza aziendale e la scelta della struttura finanziaria"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "WACC senza imposte con R_E da CAPM e pesi: dati valori contabili e di mercato, da usare i secondi.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.8",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Fase 3: rating, analisti e regolatori"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Conflitto fra analisti (utile per azione) e agenzie di rating davanti a più debito.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.9",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Redditività degli investimenti e quota da distribuire"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Rapporto dividendi/FCFE di tre imprese: quale distribuisce più della liquidità disponibile.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.10",
+      "unita": [
+        "U05"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "La teoria dei segnali"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: annuncio di nuovo debito giudicato oltre il livello ottimale; effetto sul prezzo delle azioni e motivo.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.11",
+      "unita": [
+        "U14"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Valore dell'impresa, quota, nuove azioni e prezzo"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Valore pre-money: terminale da multiplo del flusso, sconto al TIR obiettivo, poi sottrazione dell'investimento.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.12",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "Vantaggi e svantaggi del cap"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Tasso effettivo annuo con cap e premio rateizzato quando l'Euribor è sopra lo strike.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.13",
+      "unita": [
+        "U07"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Debito e capitale proprio"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Debito contro capitale proprio: diritti di chi finanzia e chi assorbe per primo le perdite economiche.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.14",
+      "unita": [
+        "U02"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "La proposizione II e il WACC con imposte"
+        },
+        {
+          "nota": "PFA 01",
+          "sezione": "Le imposte societarie: scudo fiscale e proposizione I"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita E scontando a R_E il flusso agli azionisti (EBIT − interessi)(1 − T_C), dati debito e R_D.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.15",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Strumenti valutari strutturati"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Riconoscere fra dual currency bond, PERLS e ICONs quello con payoff non lineare.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    }
+  ]
+}

@@ -209,11 +209,16 @@ def _e_numero_non_negativo(valore: Any) -> bool:
     return isinstance(valore, (int, float)) and not isinstance(valore, bool) and valore >= 0
 
 
-def _nome_file_registro(host: Optional[str]) -> str:
-    """Return the file name of the ledger of ``host``, with only the characters a file name may safely carry."""
+def nome_host(host: Optional[str] = None) -> str:
+    """Return ``host``, or the name of this machine, with only the characters a file name may safely carry."""
     nome = host if host is not None else socket.gethostname()
     pulito = CARATTERI_NON_AMMESSI_NEL_NOME_HOST.sub(SOSTITUTO_DEL_CARATTERE, nome)[:LUNGHEZZA_MASSIMA_NOME_HOST]
-    return f"{PREFISSO_REGISTRO}{pulito or HOST_SCONOSCIUTO}{SUFFISSO_REGISTRO}"
+    return pulito or HOST_SCONOSCIUTO
+
+
+def _nome_file_registro(host: Optional[str]) -> str:
+    """Return the file name of the ledger of ``host``."""
+    return f"{PREFISSO_REGISTRO}{nome_host(host)}{SUFFISSO_REGISTRO}"
 
 
 def _file_di_registro(root: Path, avvisi: List[Esito]) -> List[Path]:

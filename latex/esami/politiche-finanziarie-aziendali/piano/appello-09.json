@@ -1,0 +1,318 @@
+{
+  "appello": 9,
+  "punti_totali": 15,
+  "domande": [
+    {
+      "id": "T.1",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "L'IRS plain vanilla: posizioni e caratteristiche del contratto"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Costo netto del debito di un emittente a cedola fissa che riceve fisso e paga variabile.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Il profilo dei flussi e il DSCR"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "DSCR del primo e dell'ultimo anno di un prestito ammortizzato, interessi sul saldo, flusso disponibile costante.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U19"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "Che cosa determina il valore di un'opzione"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Effetto di un aumento della volatilità o del tasso privo di rischio sul valore di call e put.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Un esempio: la società Alpha"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Politica con dividendo alto finanziato da nuove azioni: azioni emesse e dividendo per azione successivo.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Incentivo a sottoinvestire"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Quota dell'incremento di valore di un progetto che va ai creditori, dati debito, due stati e costo.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.6",
+      "unita": [
+        "U15"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Metodi di collocamento"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Impegno fermo contro best effort nel prezzo fisso: su chi ricade il rischio dell'invenduto.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.7",
+      "unita": [
+        "U02"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "La proposizione II e il WACC con imposte"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "R_E con imposte societarie dati R_0, R_D, T_C e D/E: (1 − T_C) solo sul differenziale.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.8",
+      "unita": [
+        "U13"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Chi è il business angel"
+        },
+        {
+          "nota": "PFA 06",
+          "sezione": "I business angel"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Distinguere virgin, active e latent angel in base all'esperienza di investimento.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.9",
+      "unita": [
+        "U03"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Il valore dell'impresa con le imposte personali"
+        },
+        {
+          "nota": "PFA 02",
+          "sezione": "Imposte personali e modello di Miller"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita V_L nel modello di Miller, dati V_U, debito perpetuo e tre aliquote con T_p sopra T_pe.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.10",
+      "unita": [
+        "U09"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Il debito non è una categoria omogenea"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Evidenze sulla composizione: differenze di tipo di debito fra imprese investment grade e speculative grade.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.11",
+      "unita": [
+        "U06"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 03",
+          "sezione": "La formula con le imposte personali"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Vantaggio 1 − 1/RTAD e incremento di valore su debito perpetuo, con aliquote personali diverse fra loro.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.12",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Fase 5: i costi di agenzia"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: dopo il prestito l'impresa passa ad attività più rischiose; rimedio contrattuale coerente.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.13",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "La proposizione II e il costo medio ponderato del capitale senza imposte"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: un produttore di microchip valuta un progetto farmaceutico col proprio WACC; perché è errato.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.14",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Labello Spa: diritto di opzione e irrilevanza del prezzo di emissione"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Socio che lascia scadere i diritti senza venderli: perdita di ricchezza e nuova quota.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.15",
+      "unita": [
+        "U07"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Perché il ciclo di vita cambia il mix"
+        },
+        {
+          "nota": "PFA 04",
+          "sezione": "Il ciclo di vita e il mix di risorse"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: impresa di vent'anni che lancia un'attività nuova; perché l'età da sola non decide le fonti.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    }
+  ]
+}
