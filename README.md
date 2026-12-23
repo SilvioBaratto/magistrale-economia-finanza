@@ -19,7 +19,7 @@ Un PDF per insegnamento, generato dalle note Obsidian.
 |---|---|---|---|---|
 | Econometria | EM0004 | [PDF](dispense/01-econometria.pdf) | 147 | [note](obsidian/01-Econometria/) |
 | Legislazione Bancaria — modulo 1 | EM2101 | [PDF](dispense/03-legislazione-bancaria-1.pdf) | 197 | [note](obsidian/03-Legislazione-Bancaria-1/) |
-| Legislazione Bancaria — modulo 2 | EM2101 | [PDF](dispense/04-legislazione-bancaria-2.pdf) | 196 | [note](obsidian/04-Legislazione-Bancaria-2/) |
+| Legislazione Bancaria — modulo 2 | EM2101 | [PDF](dispense/04-legislazione-bancaria-2.pdf) | 134 | [note](obsidian/04-Legislazione-Bancaria-2/) |
 | Gestione della Banca | EM2102 | [PDF](dispense/07-gestione-della-banca.pdf) | 122 | [note](obsidian/07-Gestione-della-Banca/) |
 | Finanza Strategica | EM5005 | [PDF](dispense/11-finanza-strategica.pdf) | 185 | [note](obsidian/11-Finanza-Strategica/) |
 | Economia del Rischio e delle Assicurazioni | EM2080 | [PDF](dispense/14-economia-rischio-assicurazioni.pdf) | 114 | [note](obsidian/14-Economia-Rischio-Assicurazioni/) |
@@ -201,12 +201,12 @@ gli articoli di riferimento).
 | 01 | Basilea e il valore degli standard | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_01_Basilea-e-Valore-degli-Standard.pdf) | 7 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_01_Basilea-e-Valore-degli-Standard.md) |
 | 02 | Le forme di vigilanza: informativa, regolamentare, ispettiva | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_02_Forme-di-Vigilanza-La-Cornice.pdf) | 6 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_02_Forme-di-Vigilanza-La-Cornice.md) |
 | 03 | La vigilanza ispettiva | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_03_Vigilanza-Ispettiva.pdf) | 6 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_03_Vigilanza-Ispettiva.md) |
-| 04 | Segnalazioni di vigilanza e bilancio | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_04_Segnalazioni-e-Bilancio.pdf) | 6 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_04_Segnalazioni-e-Bilancio.md) |
+| 04 | Segnalazioni di vigilanza e bilancio | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_04_Segnalazioni-e-Bilancio.pdf) | 5 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_04_Segnalazioni-e-Bilancio.md) |
 | 05 | Organi di controllo, whistleblowing e controlli interni | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_05_Organi-di-Controllo-e-Controlli-Interni.pdf) | 7 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_05_Organi-di-Controllo-e-Controlli-Interni.md) |
-| 06 | Il governo societario | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_06_Governo-Societario.pdf) | 7 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_06_Governo-Societario.md) |
+| 06 | Il governo societario | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_06_Governo-Societario.pdf) | 6 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_06_Governo-Societario.md) |
 | 06b | Le obbligazioni degli esponenti bancari | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_06b_Obbligazioni-degli-Esponenti.pdf) | 3 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_06b_Obbligazioni-degli-Esponenti.md) |
 | 07 | Fondi propri e requisiti patrimoniali | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_07_Fondi-Propri.pdf) | 7 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_07_Fondi-Propri.md) |
-| 08 | I requisiti per tipo di rischio | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_08_Requisiti-per-Tipo-di-Rischio.pdf) | 7 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_08_Requisiti-per-Tipo-di-Rischio.md) |
+| 08 | I requisiti per tipo di rischio | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_08_Requisiti-per-Tipo-di-Rischio.pdf) | 6 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_08_Requisiti-per-Tipo-di-Rischio.md) |
 | 09 | Concentrazione e liquidità | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_09_Concentrazione-e-Liquidita.pdf) | 7 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_09_Concentrazione-e-Liquidita.md) |
 | 10 | Credito deteriorato e Centrale dei rischi | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_10_Credito-Deteriorato-e-Centrale-dei-Rischi.pdf) | 7 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_10_Credito-Deteriorato-e-Centrale-dei-Rischi.md) |
 | 10b | La segnalazione di un'altra banca e i rapporti fra banche | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_10b_Segnalazione-Altrui-e-Rapporti-fra-Banche.pdf) | 4 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_10b_Segnalazione-Altrui-e-Rapporti-fra-Banche.md) |
@@ -214,19 +214,19 @@ gli articoli di riferimento).
 | 12 | I poteri di intervento (artt. 53-bis e 53-ter) | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_12_Poteri-di-Intervento.pdf) | 5 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_12_Poteri-di-Intervento.md) |
 | 13 | Le partecipazioni detenibili | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_13_Partecipazioni-Detenibili.pdf) | 7 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_13_Partecipazioni-Detenibili.md) |
 | 13b | Le partecipazioni detenibili: l'art. 57-bis e il collocamento con garanzia | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_13b_Partecipazioni-57-bis-e-Collocamento.pdf) | 4 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_13b_Partecipazioni-57-bis-e-Collocamento.md) |
-| 14 | Il sistema sanzionatorio | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_14_Sanzioni.pdf) | 8 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_14_Sanzioni.md) |
-| 14b | Il cumulo con le sanzioni penali, le penalità di mora e la pubblicazione delle sanzioni | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_14b_Cumulo-e-Penalita-di-Mora.pdf) | 5 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_14b_Cumulo-e-Penalita-di-Mora.md) |
-| 15 | Modifiche statutarie, fusioni e cessioni (artt. 56-58) | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_15_Fusioni-Cessioni-e-Modifiche-Statutarie.pdf) | 7 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_15_Fusioni-Cessioni-e-Modifiche-Statutarie.md) |
+| 14 | Il sistema sanzionatorio | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_14_Sanzioni.pdf) | 7 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_14_Sanzioni.md) |
+| 14b | Il cumulo con le sanzioni penali, le penalità di mora e la pubblicazione delle sanzioni | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_14b_Cumulo-e-Penalita-di-Mora.pdf) | 4 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_14b_Cumulo-e-Penalita-di-Mora.md) |
+| 15 | Modifiche statutarie, fusioni e cessioni (artt. 56-58) | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_15_Fusioni-Cessioni-e-Modifiche-Statutarie.pdf) | 6 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_15_Fusioni-Cessioni-e-Modifiche-Statutarie.md) |
 | 16 | L'antitrust bancario | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_16_Antitrust-Bancario.pdf) | 4 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_16_Antitrust-Bancario.md) |
-| 17 | Il gruppo bancario | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_17_Gruppo-Bancario.pdf) | 6 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_17_Gruppo-Bancario.md) |
+| 17 | Il gruppo bancario | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_17_Gruppo-Bancario.pdf) | 5 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_17_Gruppo-Bancario.md) |
 | 18 | La vigilanza consolidata | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_18_Vigilanza-Consolidata.pdf) | 5 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_18_Vigilanza-Consolidata.md) |
 | 19 | La crisi, il risanamento e l'intervento precoce | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_19_Crisi-Risanamento-e-Intervento-Precoce.pdf) | 6 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_19_Crisi-Risanamento-e-Intervento-Precoce.md) |
 | 20 | Amministrazione straordinaria e liquidazione coatta | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_20_Amministrazione-Straordinaria-e-LCA.pdf) | 6 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_20_Amministrazione-Straordinaria-e-LCA.md) |
-| 21 | La risoluzione: principi e presupposti | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_21_Risoluzione-Principi-e-Presupposti.pdf) | 7 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_21_Risoluzione-Principi-e-Presupposti.md) |
-| 22 | Strumenti di risoluzione e bail-in | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_22_Strumenti-di-Risoluzione-e-Bail-in.pdf) | 7 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_22_Strumenti-di-Risoluzione-e-Bail-in.md) |
+| 21 | La risoluzione: principi e presupposti | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_21_Risoluzione-Principi-e-Presupposti.pdf) | 6 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_21_Risoluzione-Principi-e-Presupposti.md) |
+| 22 | Strumenti di risoluzione e bail-in | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_22_Strumenti-di-Risoluzione-e-Bail-in.pdf) | 6 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_22_Strumenti-di-Risoluzione-e-Bail-in.md) |
 | 23 | Percorsi fra gli argomenti (I) | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_23_Percorsi-I.pdf) | 6 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_23_Percorsi-I.md) |
 | 24 | Percorsi fra gli argomenti (II) | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_24_Percorsi-II.pdf) | 6 | [sorgente](latex/esami/legislazione-bancaria-2/src/LEGB2_Orale_24_Percorsi-II.md) |
-| | **Tutte le tracce** | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_Completo.pdf) | 121 | |
+| | **Tutte le tracce** | [PDF](esami/legislazione-bancaria-2/LEGB2_Orale_Completo.pdf) | 112 | |
 
 ## Test di ingresso — prova di verifica EMR20
 

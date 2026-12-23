@@ -72,6 +72,14 @@ Il volume ha ora 161 domande in 28 sedute. Gli argomenti esclusi per il criterio
 (atti minori, storia, esempi) e quelli lasciati da parte sono elencati in `OLTRE-LA-DISPENSA.md`,
 sezioni D ed E.
 
+**Correzioni del 23/12/2026.** Dopo la calibrazione delle note sono stati corretti gli errori di
+diritto e tolte dalle risposte le parti che il docente non ha trattato a lezione; le 161 domande
+restano tutte. Ogni gruppo di sedute è stato ricontrollato da un verificatore indipendente contro le
+lezioni e il testo di legge, con un giro solo. Il volume è passato da 121 a 112 pagine. Le domande
+rimaste quasi tutte fuori lezione, e che per questo non sono state accorciate, sono `05-D4`, `07-D8`,
+`08-D6`, `09-D3`, `09-D5`, `10-D2`, `10-D4`, `11-D3`, `11-D4`, `12-D4`, `12-D5`, `13-D4`, `13-D6`,
+`15-D7`, `17-D3` e `18-D2`. `copertura.md` è precedente a queste correzioni e non le riflette.
+
 ## Vincolo temporale sulla seconda prova
 
 Chi ha superato la prova intermedia sui punti 1-7 può completare l'esame sulla parte rimanente
