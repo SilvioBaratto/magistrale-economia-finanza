@@ -53,6 +53,11 @@ uscito un criterio, applicato a tutte le 195 domande: 16 sono state tolte. Due n
 - **Aperture riscritte**: la domanda cita l'articolo ma non comma, lettera o allegato; il comma sta
   nella risposta. I commi-chiave si chiamano a parole, come fa l'esaminatore («quello del morto»).
 
+**Terzo passaggio (23/12/2026).** Corretti gli errori di diritto e tolta la materia non trattata a lezione: 172 domande
+(7 tolte nelle sezioni 04, 07 e 08, che hanno cambiato numerazione). Restano le parti che poggiano sulle disposizioni di
+vigilanza assegnate da leggere e sulle sentenze Giuffrè e Romanelli. Gli artt. 14-16 e 14-bis sono al testo che vale
+dall'11/1/2027. Le sezioni 01 e 02 non sono cambiate. Dubbi e materia uscita ma vigente: `dubbi-verifica.md`.
+
 ## Il vincolo che rende utile questa cartella
 
 Chi supera la prova intermedia può completare l'esame sui punti 8-11 **solo al primo o al
@@ -67,15 +72,15 @@ decide quanto programma si porterà all'orale finale.
 | `LEGB1_Orale_01_Evoluzione-Storica-e-Fonti.pdf` | 1 | 13 | 9 |
 | `LEGB1_Orale_02_Autorita-Creditizie.pdf` | 2 | 15 | 10 |
 | `LEGB1_Orale_03_Unione-Bancaria-e-SSM.pdf` | 2 | 16 | 11 |
-| `LEGB1_Orale_04_Attivita-e-Soggetti.pdf` | 3 | 16 | 11 |
+| `LEGB1_Orale_04_Attivita-e-Soggetti.pdf` | 3 | 14 | 10 |
 | `LEGB1_Orale_05_Accesso-al-Mercato.pdf` | 4 | 19 | 12 |
 | `LEGB1_Orale_06_Assetti-Proprietari.pdf` | 5 | 17 | 11 |
-| `LEGB1_Orale_07_Esponenti-Aziendali.pdf` | 6 | 15 | 11 |
-| `LEGB1_Orale_08_Banche-Popolari.pdf` | 7 | 25 | 15 |
-| `LEGB1_Orale_09_BCC-e-Gruppo-Cooperativo.pdf` | 7 | 20 | 14 |
-| `LEGB1_Orale_10_Abusivismo-e-Giurisprudenza.pdf` | 3 e 7 | 13 | 10 |
+| `LEGB1_Orale_07_Esponenti-Aziendali.pdf` | 6 | 14 | 10 |
+| `LEGB1_Orale_08_Banche-Popolari.pdf` | 7 | 21 | 13 |
+| `LEGB1_Orale_09_BCC-e-Gruppo-Cooperativo.pdf` | 7 | 20 | 13 |
+| `LEGB1_Orale_10_Abusivismo-e-Giurisprudenza.pdf` | 3 e 7 | 13 | 9 |
 | `LEGB1_Orale_11_Temi-Trasversali.pdf` | 1-7 | 10 | 8 |
-| **`LEGB1_Orale_Completo.pdf`** | **1-7** | **179** | **107** |
+| **`LEGB1_Orale_Completo.pdf`** | **1-7** | **172** | **100** |
 
 Il punto 2 è diviso in due sezioni (autorità nazionali, Unione Bancaria) e il punto 7 in altre
 due (banche popolari, BCC), perché in entrambi i casi le due metà hanno fonti e logiche distinte.
@@ -95,7 +100,7 @@ La forma è quella della «risposta ideale» della skill `capire-legb-1`. La Spi
 stata tolta: restano solo Domanda e Risposta. `verifica_orale.py` segnala una domanda senza uno
 dei due blocchi, o con un blocco `[!info]`; non controlla la lunghezza delle risposte.
 
-Questa è la **versione da studiare**: 179 domande, ciascuna con la sola risposta da dire. I
+Questa è la **versione da studiare**: 172 domande, ciascuna con la sola risposta da dire. I
 riquadri *Fonti da citare*, *Attenzione* e *Rilancio* stanno nella versione estesa.
 
 ## La versione estesa
@@ -186,4 +191,4 @@ benissimo e produce un PDF dall'aria perfetta con metà del contenuto.
 Preparazione personale a fini di studio. Non è materiale ufficiale del docente e non è stata
 verificata da lui. Le fonti normative vanno sempre ricontrollate nella versione vigente al
 momento dell'esame: il diritto bancario cambia spesso, e queste tracce fotografano il TUB al
-22 gennaio 2026.
+22 gennaio 2026, salvo gli artt. 14-16 e 14-bis, portati al testo che vale dall'11 gennaio 2027.

@@ -202,15 +202,15 @@ gli articoli di riferimento).
 | 01 | Fonti, direttive e Costituzione | [PDF](esami/legislazione-bancaria-1/LEGB1_Orale_01_Evoluzione-Storica-e-Fonti.pdf) | 9 | [sorgente](latex/esami/legislazione-bancaria-1/src/LEGB1_Orale_01_Evoluzione-Storica-e-Fonti.md) |
 | 02 | Le autorità creditizie | [PDF](esami/legislazione-bancaria-1/LEGB1_Orale_02_Autorita-Creditizie.pdf) | 10 | [sorgente](latex/esami/legislazione-bancaria-1/src/LEGB1_Orale_02_Autorita-Creditizie.md) |
 | 03 | Unione bancaria, SSM e ESFS | [PDF](esami/legislazione-bancaria-1/LEGB1_Orale_03_Unione-Bancaria-e-SSM.pdf) | 11 | [sorgente](latex/esami/legislazione-bancaria-1/src/LEGB1_Orale_03_Unione-Bancaria-e-SSM.md) |
-| 04 | Le attività e i soggetti nell'ordinamento bancario | [PDF](esami/legislazione-bancaria-1/LEGB1_Orale_04_Attivita-e-Soggetti.pdf) | 11 | [sorgente](latex/esami/legislazione-bancaria-1/src/LEGB1_Orale_04_Attivita-e-Soggetti.md) |
+| 04 | Le attività e i soggetti nell'ordinamento bancario | [PDF](esami/legislazione-bancaria-1/LEGB1_Orale_04_Attivita-e-Soggetti.pdf) | 10 | [sorgente](latex/esami/legislazione-bancaria-1/src/LEGB1_Orale_04_Attivita-e-Soggetti.md) |
 | 05 | L'accesso al mercato bancario | [PDF](esami/legislazione-bancaria-1/LEGB1_Orale_05_Accesso-al-Mercato.pdf) | 12 | [sorgente](latex/esami/legislazione-bancaria-1/src/LEGB1_Orale_05_Accesso-al-Mercato.md) |
 | 06 | Gli assetti proprietari | [PDF](esami/legislazione-bancaria-1/LEGB1_Orale_06_Assetti-Proprietari.pdf) | 11 | [sorgente](latex/esami/legislazione-bancaria-1/src/LEGB1_Orale_06_Assetti-Proprietari.md) |
-| 07 | Gli esponenti aziendali | [PDF](esami/legislazione-bancaria-1/LEGB1_Orale_07_Esponenti-Aziendali.pdf) | 11 | [sorgente](latex/esami/legislazione-bancaria-1/src/LEGB1_Orale_07_Esponenti-Aziendali.md) |
-| 08 | Le banche popolari | [PDF](esami/legislazione-bancaria-1/LEGB1_Orale_08_Banche-Popolari.pdf) | 15 | [sorgente](latex/esami/legislazione-bancaria-1/src/LEGB1_Orale_08_Banche-Popolari.md) |
-| 09 | Le banche di credito cooperativo e il gruppo bancario cooperativo | [PDF](esami/legislazione-bancaria-1/LEGB1_Orale_09_BCC-e-Gruppo-Cooperativo.pdf) | 14 | [sorgente](latex/esami/legislazione-bancaria-1/src/LEGB1_Orale_09_BCC-e-Gruppo-Cooperativo.md) |
-| 10 | Abusivismo bancario e giurisprudenza del corso | [PDF](esami/legislazione-bancaria-1/LEGB1_Orale_10_Abusivismo-e-Giurisprudenza.pdf) | 10 | [sorgente](latex/esami/legislazione-bancaria-1/src/LEGB1_Orale_10_Abusivismo-e-Giurisprudenza.md) |
+| 07 | Gli esponenti aziendali | [PDF](esami/legislazione-bancaria-1/LEGB1_Orale_07_Esponenti-Aziendali.pdf) | 10 | [sorgente](latex/esami/legislazione-bancaria-1/src/LEGB1_Orale_07_Esponenti-Aziendali.md) |
+| 08 | Le banche popolari | [PDF](esami/legislazione-bancaria-1/LEGB1_Orale_08_Banche-Popolari.pdf) | 13 | [sorgente](latex/esami/legislazione-bancaria-1/src/LEGB1_Orale_08_Banche-Popolari.md) |
+| 09 | Le banche di credito cooperativo e il gruppo bancario cooperativo | [PDF](esami/legislazione-bancaria-1/LEGB1_Orale_09_BCC-e-Gruppo-Cooperativo.pdf) | 13 | [sorgente](latex/esami/legislazione-bancaria-1/src/LEGB1_Orale_09_BCC-e-Gruppo-Cooperativo.md) |
+| 10 | Abusivismo bancario e giurisprudenza del corso | [PDF](esami/legislazione-bancaria-1/LEGB1_Orale_10_Abusivismo-e-Giurisprudenza.pdf) | 9 | [sorgente](latex/esami/legislazione-bancaria-1/src/LEGB1_Orale_10_Abusivismo-e-Giurisprudenza.md) |
 | 11 | Temi trasversali e percorsi fra gli argomenti | [PDF](esami/legislazione-bancaria-1/LEGB1_Orale_11_Temi-Trasversali.pdf) | 8 | [sorgente](latex/esami/legislazione-bancaria-1/src/LEGB1_Orale_11_Temi-Trasversali.md) |
-| | **Tutte le tracce** | [PDF](esami/legislazione-bancaria-1/LEGB1_Orale_Completo.pdf) | 106 | |
+| | **Tutte le tracce** | [PDF](esami/legislazione-bancaria-1/LEGB1_Orale_Completo.pdf) | 100 | |
 
 ### Modulo 2 — punti 8-11 (seconda prova)
 

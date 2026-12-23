@@ -144,7 +144,7 @@ Per l'art. 56 la Banca d'Italia accerta che le modifiche statutarie non contrast
 
 **Comma 1**: *Le banche popolari devono destinare almeno il dieci per cento degli utili netti annuali a riserva legale.*
 
-La riserva assicura un'adeguata patrimonializzazione. Il codice civile impone alle altre cooperative il 30 per cento, senza tetto (art. 2545-quater, escluso per le popolari), mentre nella SpA l'obbligo cessa al quinto del capitale. Anche nelle popolari l'accantonamento non ha un limite superiore. La norma, più severa del diritto comune quando fu scritta, oggi lo è meno: paradossalmente la popolare deve accantonare meno delle altre cooperative, un'omissione del legislatore da correggere. Il divario con il 70 per cento delle BCC misura la diversa intensità mutualistica.
+La riserva assicura un'adeguata patrimonializzazione. Il codice civile impone alle altre cooperative il 30 per cento, senza tetto (art. 2545-quater, escluso per le popolari), mentre nella SpA l'obbligo cessa al quinto del capitale. Anche nelle popolari l'accantonamento non ha un limite superiore. La soglia è più bassa di quella del diritto comune, già quando il TUB fu scritto (allora un quinto): paradossalmente la popolare deve accantonare meno delle altre cooperative, un'omissione del legislatore da correggere. Il divario con il 70 per cento delle BCC misura la diversa intensità mutualistica.
 
 **Comma 2**: *La quota di utili non assegnata a riserva legale, ad altre riserve, ad altre destinazioni previste dallo statuto o non distribuita ai soci, è destinata a beneficenza o assistenza.*
 

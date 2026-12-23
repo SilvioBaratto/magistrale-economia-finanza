@@ -209,3 +209,32 @@ ANCORA APERTI
 - D13 (trasparenza): considerando 29 del Reg. 1024/2013 letto; elenco dei compiti dell'art. 4 non esaminato in dettaglio.
 - D9 (SEVIF): «nato nel 2010-2011» dal banco 03-D28; non verificato su fonti esterne.
 
+
+## Passaggio del 23/12/2026: errori di diritto e materia non trattata
+
+**Numeri cambiati.** Le note qui sopra usano i numeri di prima.
+
+- Sezione 04: tolte D13 (IMEL e istituti di pagamento) e D14 (Poste); D15→D13, D16→D14.
+- Sezione 07: tolta D14 (autovalutazione); D15→D14.
+- Sezione 08: tolte D7, D10, D13, D21; D8→D7, D9→D8, D11→D9, D12→D10, D14→D11, D15→D12, D16→D13, D17→D14, D18→D15, D19→D16, D20→D17, D22→D18, D23→D19, D24→D20, D25→D21.
+
+**Uscito perché non trattato a lezione, ma vigente: l'esaminatore può chiederlo.**
+
+- 06: art. 20, comma 2-bis; art. 24, comma 3-bis; art. 53, comma 4; in D3, «contratto con la banca o clausola dello statuto».
+- 07: indipendenza di giudizio; gli anni richiesti ad amministratore delegato, direttore generale e presidente; la rimozione ex art. 53-bis.
+- 09: limiti a cambi e derivati delle BCC (Circ. 285); in D13, il contenuto dello statuto ex art. 37-bis, comma 2; in D17, la misura del contributo alle garanzie.
+- 10: art. 132-bis (la nota 04 lo tiene).
+
+**Non riscontrato sul testo.**
+
+- 05: l'«impegno ad aderire» della succursale di banca di Stato terzo (D17); i dati della Circ. 285 in D2, D5, D12, D19.
+- 06: «se imprevedibile» (D7); art. 2, comma 8, d.lgs. 72/2015 (D13); il silenzio-assenso sull'art. 19.
+- 07: il testo previgente dell'art. 26, comma 4.
+- 10: la sentenza Cass. 2071/2009 (reato permanente, riqualificazione, dati di dettaglio del caso Romanelli).
+
+**Da ricontrollare prima del 12/01/2027.**
+
+- Gli artt. 14, 15, 16 e 14-bis sono portati al testo che vale dall'11/1/2027 (d.lgs. 208/2025, art. 4).
+- Le regole previgenti degli artt. 53 e 57 valgono fino alle disposizioni attuative del d.lgs. 208/2025.
+
+**La versione estesa (`src-completo/`) non è stata corretta** e contiene ancora errori tolti da `src/`.
