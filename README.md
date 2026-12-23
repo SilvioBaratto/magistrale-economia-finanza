@@ -1,5 +1,7 @@
 # Economia e Finanza — appunti e dispense
 
+**[Sfoglia e scarica i documenti](https://silviobaratto.github.io/magistrale-economia-finanza/)**: la pagina semplice, se non conosci GitHub.
+
 Appunti di studio per la Laurea Magistrale in **Economia e Finanza**
 dell'Università Ca' Foscari Venezia, A.A. 2026/2027: le note di ogni
 insegnamento in formato Obsidian, le dispense PDF composte da quelle note, i
