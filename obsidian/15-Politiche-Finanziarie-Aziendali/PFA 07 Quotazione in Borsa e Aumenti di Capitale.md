@@ -20,7 +20,7 @@ La prima parte riguarda l'offerta pubblica iniziale (IPO, *Initial Public Offeri
 
 ### Che cos'è un'IPO
 
-Un'IPO è la vendita sul mercato di azioni di una società, con l'obiettivo di raccogliere cassa. Nell'**offerta primaria** le azioni sono nuove e la cassa va alla società. Nell'**offerta secondaria** le azioni sono già esistenti e la cassa va agli azionisti che le vendono. In generale un'IPO è un misto delle due.
+Un'IPO è la vendita sul mercato di azioni di una società, con l'obiettivo di raccogliere cassa. Nell'**offerta primaria** le azioni sono nuove e la cassa va alla società. Nell'**offerta secondaria** le azioni sono già esistenti e la cassa va agli azionisti che le vendono. In generale un'IPO è un misto delle due. In italiano l'offerta primaria prende il nome di offerta pubblica di sottoscrizione (OPS) e quella secondaria di offerta pubblica di vendita (OPV). Di norma un'impresa si quota in una fase avanzata della crescita, quando è consolidata e nota e ha già fatto ricorso a finanziatori di vario tipo; la quotazione le apre l'accesso alla gamma più ampia di strumenti finanziari. La ragione è che una società quotata comunica periodicamente ad azionisti, investitori e mercato che cosa sta facendo, tramite gli *investor relator*. L'asimmetria informativa si riduce, e più investitori hanno gli elementi per decidere se apportare capitale di rischio o di debito, anche subordinato, e partecipare agli aumenti di capitale.
 
 ### Ragioni per quotarsi
 
@@ -30,9 +30,11 @@ Le ragioni per quotarsi si ordinano per la percentuale di direttori finanziari (
 
 **Figura 1** — Percentuale di CFO che concordano o concordano fortemente con ciascuna motivazione a quotarsi: la più condivisa è creare azioni quotate per acquisizioni future (59,4%), la meno condivisa è che il debito stia diventando troppo costoso (14,3%).
 
+Il prezzo di un titolo quotato si aggiorna con le compravendite, che incorporano le aspettative degli investitori: in assenza di euforia o di irrazionalità, è una valutazione in tempo reale del valore dell'impresa. Per questo le azioni quotate possono servire a pagare, al posto del denaro, i proprietari di una società da acquisire: si fissa un rapporto di concambio, in base al quale chi vende cede la società, riceve un certo numero di azioni dell'acquirente ed entra nella compagine societaria. Il costo del capitale può ridursi perché il rischio si diversifica: chi si finanzia con una sola banca le lascia tutto il rischio di insolvenza, mentre fra molti investitori, di debito e di capitale, che si scambiano i titoli, il rischio si ripartisce. Gli analisti finanziari, che valutano le imprese e ne parlano, possono attirare nuovi investitori e l'attenzione del mercato. Quanto al private equity, l'accesso può essere già esaurito: l'impresa può esserne stata finanziata ed essere passata da un fondo a un altro, e questi passaggi non possono proseguire all'infinito.
+
 ### Ragioni per non quotarsi
 
-I costi diretti della quotazione sono quelli dell'IPO, cioè le commissioni. Il costo indiretto è il rischio che le azioni siano vendute a un prezzo inferiore al loro valore reale: è l'underpricing, trattato più avanti. Gli svantaggi principali sono la maggiore pressione sul management perché riporti utili e la burocrazia nella gestione di una società quotata, di cui il Sarbanes-Oxley Act statunitense (SOX) è un esempio: il suo processo di applicazione procede per scoping, documentation, testing, issue evaluation, remediation ed effectiveness of ICOFR. La scelta non è irreversibile: una società può quotarsi e poi tornare privata (*companies can go public and turn back private*).
+I costi diretti della quotazione sono quelli dell'IPO, cioè le commissioni. Il costo indiretto è il rischio che le azioni siano vendute a un prezzo inferiore al loro valore reale: è l'underpricing, trattato più avanti. Gli svantaggi principali sono la maggiore pressione sul management perché riporti utili e la burocrazia nella gestione di una società quotata, con obblighi di trasparenza informativa che vanno oltre i bilanci; ne è un esempio il Sarbanes-Oxley Act statunitense (SOX), introdotto dopo grandi scandali finanziari: il suo processo di applicazione procede per scoping, documentation, testing, issue evaluation, remediation ed effectiveness of ICOFR. La produzione delle informazioni destinate a finanziatori e mercato è costosa: richiede persone dedicate, che una società non quotata non ha. La scelta non è irreversibile: una società può quotarsi e poi tornare privata (*companies can go public and turn back private*).
 
 ## Il processo di quotazione
 
@@ -49,18 +51,22 @@ La procedura descritta è quella statunitense, in cui l'autorità di regolamenta
 3. Circa tre mesi prima dell'emissione la società deposita presso la SEC la dichiarazione di registrazione (*registration statement*); si emette il prospetto preliminare (*red herring*) e si propone un intervallo di prezzo preliminare.
 4. Con il *roadshow* l'operazione è presentata al mercato. L'underwriter principale costruisce il libro della domanda potenziale e può fissare un nuovo intervallo di prezzo.
 5. Quando la SEC approva la dichiarazione di registrazione, società e underwriter concordano il prezzo di emissione.
-6. Il giorno dopo gli underwriter assegnano le azioni, tipicamente con sovrallocazione, e inizia la negoziazione.
+6. Il giorno dopo gli underwriter assegnano le azioni, tipicamente con sovrallocazione, e inizia la negoziazione. Le azioni vanno in larga parte a grandi investitori istituzionali e in parte agli investitori al dettaglio.
 7. Gli underwriter coprono la posizione corta acquistando sul mercato oppure esercitando la greenshoe.
 8. Dopo il *quiet period* di 40 giorni gli underwriter possono fare dichiarazioni prospettiche e raccomandazioni sul titolo.
 
-Il prospetto è il documento legale che descrive società ed emissione: fattori di rischio, strategia, vantaggio competitivo, qualità del management, uso dei proventi. Per l'Unione europea il riferimento è il Regolamento Prospetti e la sua revisione. Nel *bookbuilding* gli investitori presentano offerte non vincolanti, raccolte nel libro; a libro chiuso le banche di investimento sottoscrivono l'emissione e la negoziazione comincia il giorno dopo. Il rischio di sottoscrizione dura 24 ore.
+Il prospetto è il documento legale che descrive società ed emissione: fattori di rischio, strategia, vantaggio competitivo, qualità del management, uso dei proventi. Può contare centinaia di pagine e serve a ridurre le asimmetrie informative e a convincere gli investitori. Per l'Unione europea il riferimento è il Regolamento Prospetti e la sua revisione; in Italia sulle quotazioni vigila la CONSOB. Con quel regolamento, dal 2019, hanno grande rilievo i rischi: un'ampia sezione identifica quelli a cui l'impresa è esposta, come il rischio di cambio o la concentrazione nella catena di fornitura, e il documento indica come l'impresa li gestisce o intende gestirli, il che incide sulla rischiosità percepita e sul prezzo. In Italia, alle società medio-piccole che si quotano in mercati a loro dedicati può bastare un documento di ammissione più breve, con costi e obblighi informativi più contenuti.
+
+Nel *bookbuilding* l'underwriter interpella grandi investitori istituzionali, come fondi e banche, e chiede quante azioni acquisterebbero e a quale prezzo, o entro quale intervallo. Le risposte sono offerte non vincolanti, raccolte nel libro.
+
+Il libro è anche una fonte di informazione. Mostra quanto i prezzi proposti si discostano dalla valutazione iniziale dell'underwriter e quanto sono dispersi: se i principali investitori sono disposti a pagare poco sopra o poco sotto quella valutazione, l'intervallo è stretto e il prezzo è abbastanza ben individuato; se i prezzi sono molto dispersi, è più difficile trovare quello che ottimizza la raccolta, cioè che permette di collocare tutti i titoli previsti raccogliendo il massimo capitale possibile. La raccolta dipende dal numero dei titoli e dal prezzo, che vanno quindi bilanciati. L'underwriter, per non restare con titoli invenduti, ha interesse a collocarli tutti; all'emittente interessa anche che il prezzo resti alto. A libro chiuso le banche di investimento sottoscrivono l'emissione e la negoziazione comincia il giorno dopo; il rischio di sottoscrizione dura 24 ore.
 
 ### La greenshoe
 
 > [!abstract] Definizione
 > La **greenshoe** (opzione di sovrallocazione) è l'opzione che l'emittente concede agli underwriter di acquistare, entro circa 30 giorni, azioni aggiuntive rispetto a quelle offerte, tipicamente fino al 15% in più. Il suo scopo è la stabilizzazione del prezzo.
 
-Gli underwriter possono sovrallocare: vendono sul mercato più azioni di quante ne siano offerte, con una vendita allo scoperto (*short selling*). L'opzione è una call sulle azioni «prese a prestito» (le opzioni sono trattate nel [[PFA 09 Gestione dei Rischi e Derivati|capitolo sui derivati]]).
+Gli underwriter possono sovrallocare: vendono sul mercato più azioni di quante ne siano offerte, con una vendita allo scoperto (*short selling*). Accade quando l'interesse degli investitori supera le attese: d'accordo con la società, le azioni in più possono venire dalle quote degli azionisti attuali, per esempio della famiglia fondatrice, disposti a cederne una parte. L'opzione è una call sulle azioni «prese a prestito» (le opzioni sono trattate nel [[PFA 09 Gestione dei Rischi e Derivati|capitolo sui derivati]]).
 
 | Scenario | Prezzo dopo l'IPO | Che cosa fa l'underwriter | Greenshoe |
 |---|---|---|---|
@@ -76,6 +82,8 @@ Il prezzo di offerta si può formare in tre modi.
 | Bookbuilding | Le offerte potenziali determinano il prezzo di offerta; le regole di prezzo e di allocazione sono discrezionali | Il più diffuso |
 | Prezzo fisso | Il prezzo di offerta è fissato prima che siano richieste azioni | Impegno fermo (più rischioso) o *best effort* |
 | Asta | Il prezzo di compensazione è determinato dopo che tutte le offerte vincolanti sono state presentate; le regole di prezzo e di allocazione sono chiare | Prezzo discriminatorio o uniforme; diffusa in Francia e in Giappone |
+
+Con l'impegno fermo l'underwriter sottoscrive in anticipo l'intera emissione, versa il capitale alla società e assume il rischio del collocamento: i titoli che non riesce a vendere gli restano. Con il *best effort* non c'è sottoscrizione preventiva: l'underwriter colloca ciò che riesce, e il rischio sull'invenduto rimane all'impresa.
 
 ### Durata del processo
 
@@ -94,6 +102,8 @@ In generale il processo di IPO dura da 4 a 6 mesi. Il calendario di quattro mesi
 
 È un costo nascosto per l'emittente, ma può essere elevato: secondo le stime presentate nel corso, tra il 1960 e il 2017 l'underpricing medio è stato del 16,8%.
 
+La scelta più delicata della quotazione è il prezzo di offerta, che dovrebbe riflettere i flussi futuri, la crescita attesa e la rischiosità dell'impresa. Se il mercato lo giudica troppo alto, i titoli rischiano di restare invenduti e, quando il rischio del collocamento rimane all'impresa, questa sostiene i costi senza raccogliere il capitale. Stimato il valore equo, il prezzo di offerta è perciò di norma fissato più in basso: serve a superare lo scetticismo di investitori che non sanno come andrà l'impresa, ad attrarne il maggior numero e a vendere tutti i titoli. Spesso già nel primo giorno le contrattazioni sul mercato secondario spingono il prezzo verso il valore equo, e chi ha sottoscritto al prezzo di offerta ottiene subito un rendimento elevato.
+
 > [!example] Esempio
 > Una società sostiene 1 milione di dollari di altre spese per vendere 3 milioni di azioni a 40 dollari ciascuna a un underwriter, che le rivende al pubblico a 43 dollari. A fine primo giorno il prezzo è salito a 70 dollari.
 >
@@ -109,7 +119,7 @@ I costi diretti (10 milioni di dollari) e il costo dell'underpricing (81 milioni
 
 ### Rendimenti per paese e fasi calde
 
-Il rendimento del primo giorno varia molto fra i paesi. Nel grafico, che ne copre circa 50, va da circa il 3% della Russia a circa il 270% degli Emirati Arabi Uniti, con l'Arabia Saudita intorno al 240%, la Cina al 170%, l'India all'85%, gli Stati Uniti a circa il 18% e l'Italia a circa il 13%.
+Il rendimento del primo giorno varia molto fra i paesi. Nel grafico, che ne copre circa 50, va da circa il 3% della Russia a circa il 270% degli Emirati Arabi Uniti, con l'Arabia Saudita intorno al 240%, la Cina al 170%, l'India all'85%, gli Stati Uniti a circa il 18% e l'Italia a circa il 13%. Nel confronto fra paesi, un underpricing molto ampio segnala di norma un mercato poco efficiente e opaco sul piano informativo, in cui lo scetticismo degli investitori pesa di più.
 
 ![](assets/pfa-07/fig03.png)
 
@@ -117,7 +127,7 @@ Il rendimento del primo giorno varia molto fra i paesi. Nel grafico, che ne copr
 
 Poiché l'underpricing è un costo per l'emittente, un valore elevato pone la domanda se debba preoccupare gli azionisti esistenti. Una tesi opposta sostiene che l'underpricing sia vantaggioso perché fa salire il prezzo nei giorni successivi all'offerta, e che la sorpresa positiva compensi le considerazioni sui costi del collocamento.
 
-Il rendimento del primo giorno cambia anche nel tempo. Nel grafico dal 1990 agli anni 2020 i proventi delle IPO, in miliardi di dollari, e il rendimento sono positivamente associati: i tre anni con il rendimento più alto (1999, 2000 e 2020) sono anche i tre con i proventi più alti. Nel 1990 i proventi sono circa 4 miliardi e il rendimento circa l'11%; nel 1999-2000 circa 65 miliardi, con un rendimento di circa il 71% nel 1999 e il 57% nel 2000; nel 2009-2010 fra circa 13 e 30 miliardi, con un rendimento di circa il 10%; nel 2020 circa 62 miliardi e circa il 42%. Come ragioni di questi periodi caldi (*hot periods*) si propongono motivi comportamentali, come l'ottimismo eccessivo, e un quadro economico migliore.
+Il rendimento del primo giorno cambia anche nel tempo. Nel grafico dal 1990 agli anni 2020 i proventi delle IPO, in miliardi di dollari, e il rendimento sono positivamente associati: i tre anni con il rendimento più alto (1999, 2000 e 2020) sono anche i tre con i proventi più alti. Nel 1990 i proventi sono circa 4 miliardi e il rendimento circa l'11%; nel 1999-2000 circa 65 miliardi, con un rendimento di circa il 71% nel 1999 e il 57% nel 2000; nel 2009-2010 fra circa 13 e 30 miliardi, con un rendimento di circa il 10%; nel 2020 circa 62 miliardi e circa il 42%. Come ragioni di questi periodi caldi (*hot periods*) si propongono motivi comportamentali, come l'ottimismo eccessivo, e un quadro economico migliore. Anche il numero delle quotazioni varia a ondate: quando gli investitori sono poco ottimisti e gli scenari incerti, anche sul piano geopolitico, le società si quotano di meno.
 
 ![](assets/pfa-07/fig04.png)
 
@@ -127,7 +137,7 @@ Il rendimento del primo giorno cambia anche nel tempo. Nel grafico dal 1990 agli
 
 ### I quattro modi per raccogliere fondi dopo la quotazione
 
-Le **offerte di azioni successive** (*seasoned equity offerings*, SEO, o *follow-on*) sono offerte di azioni nuove o già esistenti dopo l'IPO. Come nelle IPO, possono essere primarie, secondarie o, spesso, una combinazione delle due. Dopo la quotazione una società ha quattro modi per raccogliere fondi esterni:
+Le **offerte di azioni successive** (*seasoned equity offerings*, SEO, o *follow-on*) sono offerte di azioni nuove o già esistenti dopo l'IPO. Si dicono «stagionate» (*seasoned*) perché l'emittente è già presente e noto sul mercato. Come nelle IPO, possono essere primarie, secondarie o, spesso, una combinazione delle due. Dopo la quotazione una società ha quattro modi per raccogliere fondi esterni:
 
 1. le offerte in contanti generiche (*general cash offers*), di azioni e obbligazioni offerte al pubblico generico;
 2. le emissioni di titoli a livello internazionale (*international security issues*);
@@ -136,7 +146,7 @@ Le **offerte di azioni successive** (*seasoned equity offerings*, SEO, o *follow
 
 ### Le offerte in contanti generiche
 
-Le offerte in contanti generiche sono emissioni di debito o di capitale proprio. La procedura è molto simile a quella di un'IPO: registrazione dell'emissione, vendita all'intermediario (l'underwriter), offerta pubblica da parte dell'underwriter, bookbuilding. Con la *shelf registration* una sola dichiarazione di registrazione copre piani di finanziamento per un periodo fino a tre anni; è usata più spesso per le obbligazioni che per le azioni.
+Le offerte in contanti generiche sono emissioni di debito o di capitale proprio. La procedura è molto simile a quella di un'IPO: registrazione dell'emissione, vendita all'intermediario (l'underwriter), offerta pubblica da parte dell'underwriter, bookbuilding. Con la *shelf registration* una sola dichiarazione di registrazione copre piani di finanziamento per un periodo fino a tre anni; è usata più spesso per le obbligazioni che per le azioni. Il capitale si raccoglie così in più riprese, quando gli investimenti programmati lo richiedono e nei momenti più convenienti, dato che il prezzo dei titoli quotati oscilla.
 
 ### Le emissioni a livello internazionale
 
@@ -144,7 +154,7 @@ Per il capitale proprio una società può quotarsi nel proprio paese o in mercat
 
 1. l'emittente opera in una nicchia i cui concorrenti sono tutti quotati in un mercato specifico, come le imprese high-tech sul NASDAQ: gli investitori, gli analisti e le attività di negoziazione di quel settore sono concentrati in quel mercato, quindi conviene quotarsi lì;
 2. l'emittente persegue fusioni e acquisizioni in un paese estero: le azioni quotate fungono da moneta di acquisizione e la quotazione nel paese dell'impresa da acquisire è più vantaggiosa;
-3. il mercato domestico è piccolo o poco credibile (molte imprese di economie emergenti si quotano a Londra o a New York);
+3. il mercato domestico è piccolo o poco credibile (molte imprese di economie emergenti si quotano a Londra o a New York): dove gli scambi sono scarsi il prezzo può allontanarsi dal valore equo, e conviene un mercato più grande, con volumi maggiori;
 4. l'emittente non soddisfa i requisiti di quotazione del mercato domestico.
 
 ### Spread di sottoscrizione e costi diretti
@@ -164,9 +174,9 @@ Lo spread di sottoscrizione varia con la dimensione dell'emissione e con il tipo
 | Offerta successiva | UniQure | 225 | 6,0 |
 | Offerta successiva | iRhythm Technologies | 100 | 6,0 |
 
-Nelle IPO dell'elenco lo spread di sottoscrizione è il 7% fino a 180 milioni di dollari e scende a 2,1% e 1,2% per le due emissioni più grandi. Nelle offerte successive diminuisce al crescere dell'importo: 6% per 100 e 225 milioni di dollari, 4% per 396 milioni, 3% per 1.000 milioni.
+Nelle IPO dell'elenco lo spread di sottoscrizione è il 7% fino a 180 milioni di dollari e scende a 2,1% e 1,2% per le due emissioni più grandi. Nelle offerte successive diminuisce al crescere dell'importo: 6% per 100 e 225 milioni di dollari, 4% per 396 milioni, 3% per 1.000 milioni. Il motivo sono le economie di scala: in un'emissione grande il collocamento costa, in proporzione, meno.
 
-I costi diretti totali sono lo spread di sottoscrizione più i costi amministrativi. Per IPO e SEO diminuiscono al crescere dei proventi: per le IPO da circa il 9,3% (proventi sotto i 250 milioni di dollari) a circa il 4,3% (oltre 1.000 milioni), per le SEO da circa l'11,4% a circa l'1,7%. Le obbligazioni convertibili costano circa il 6,5% nella classe più piccola e circa il 2% nelle altre; le obbligazioni meno dell'1% in ogni classe.
+I costi diretti totali sono lo spread di sottoscrizione più i costi amministrativi. Per IPO e SEO diminuiscono al crescere dei proventi: per le IPO da circa il 9,3% (proventi sotto i 250 milioni di dollari) a circa il 4,3% (oltre 1.000 milioni), per le SEO da circa l'11,4% a circa l'1,7%. Le obbligazioni convertibili costano circa il 6,5% nella classe più piccola e circa il 2% nelle altre; le obbligazioni meno dell'1% in ogni classe. Sono dati del mercato statunitense: altrove i livelli possono cambiare, ma l'andamento resta lo stesso.
 
 ![](assets/pfa-07/fig05.png)
 
@@ -180,11 +190,11 @@ Ai costi diretti si aggiungono i costi indiretti. Per le SEO c'è un underpricin
 
 Un aumento di capitale è la vendita di titoli da parte di un'impresa quotata: nuovo capitale proprio, emesso e venduto sul mercato, con o senza diritto di opzione. Il **diritto di opzione** (sottoscrizione privilegiata) è emesso a favore degli azionisti esistenti, che hanno la facoltà di acquistare un numero determinato di nuovi titoli a un prezzo predefinito (prezzo di offerta o di sottoscrizione), in un periodo determinato, in genere di 30 giorni. I diritti sono solitamente quotati nei mercati per circa 2-3 settimane.
 
-La reazione del mercato a un aumento di capitale è spesso negativa, per l'informazione asimmetrica: i titoli sono percepiti come sopravvalutati, perché altrimenti l'impresa emetterebbe debito invece di capitale proprio ([[PFA 02 Limiti di Modigliani-Miller e Teorie della Struttura Finanziaria|capitolo sull'ordine di scelta e sui segnali]]). Si aggiungono il rischio di diluizione, se mancano i diritti, e la riduzione del valore dei titoli per l'emissione a sconto del nuovo capitale proprio.
+La reazione del mercato a un aumento di capitale è spesso negativa, per l'informazione asimmetrica: i titoli sono percepiti come sopravvalutati, perché altrimenti l'impresa emetterebbe debito invece di capitale proprio ([[PFA 02 Limiti di Modigliani-Miller e Teorie della Struttura Finanziaria|capitolo sull'ordine di scelta e sui segnali]]). Si aggiungono il rischio di diluizione, se mancano i diritti, e la riduzione del valore dei titoli per l'emissione a sconto del nuovo capitale proprio. Lo sconto ha le stesse ragioni dell'underpricing di un'IPO.
 
 ### Il contesto statunitense e quello europeo
 
-Negli Stati Uniti i diritti di opzione non sono usati di frequente, per la struttura proprietaria dispersa delle cosiddette *public company*; si ricorre alla *shelf registration*. Un esempio mostra che cosa accade ai vecchi azionisti senza diritti.
+Negli Stati Uniti i diritti di opzione non sono usati di frequente, per la struttura proprietaria dispersa delle cosiddette *public company*; si ricorre alla *shelf registration*. Chi controlla una *public company* può farlo con una quota ben inferiore al 50% più uno, e la tutela dalla diluizione è meno sentita. In Europa, e in Italia, una grossa parte del capitale è invece spesso detenuta dalla famiglia o dai fondatori, che vogliono mantenere la propria quota anche per ragioni di controllo. Un esempio mostra che cosa accade ai vecchi azionisti senza diritti.
 
 > [!example] Esempio
 > Il prezzo di mercato prima dell'aumento di capitale è 20 dollari, con 1 milione di azioni. Si emette 1 milione di nuove azioni a 18 dollari. Il prezzo di emissione è inferiore a quello di mercato: a un prezzo pari o superiore a 20 dollari nessun investitore parteciperebbe all'aumento, perché acquisterebbe l'azione sul mercato. Il valore reale (*fair value*) dell'azione è 17 dollari.
@@ -193,7 +203,7 @@ Negli Stati Uniti i diritti di opzione non sono usati di frequente, per la strut
 >
 > $$\frac{20 + 18}{2} = 19$$
 >
-> I vecchi azionisti sono danneggiati: il prezzo scende da 20 a 19 dollari, anche se il valore reale è 17 dollari.
+> I vecchi azionisti sono danneggiati: il prezzo di mercato scende da 20 a 19 dollari. Misurata sul valore reale di 17 dollari, l'emissione a 18 resta però conveniente anche per i vecchi azionisti, perché le nuove azioni sono vendute sopra quel valore.
 
 Nel contesto europeo, per esempio in Italia, l'aumento di capitale è offerto in opzione. I diritti proteggono i vecchi azionisti dal rischio di diluizione delle loro quote, che si evita esercitandoli, e dalla perdita di valore del prezzo di mercato dell'azione che segue l'aumento: in Europa i vecchi azionisti non perdono ricchezza, a differenza del caso statunitense dell'esempio (da 20 a 19 dollari). Se i diritti sono esercitati o venduti, il prezzo di emissione è irrilevante.
 
@@ -216,6 +226,8 @@ L'aumento in opzione si descrive con i simboli della tabella.
 > [!abstract] Definizione
 > Il **prezzo teorico optato** $P_{TO}$ è il primo prezzo ex diritto, cioè il primo prezzo di mercato subito dopo lo stacco del diritto, nell'ipotesi di conservazione della ricchezza.
 
+Nei giorni successivi le contrattazioni continuano a muovere il prezzo, e $P_{ex}$ può quindi discostarsi da $P_{TO}$.
+
 Il numero di nuove azioni da emettere è $m = \Delta E / P_e$. Per ricavare $P_{TO}$ si osserva che prima dell'aumento il capitale proprio vale $n\,P_{cum}$ e che l'aumento fa entrare $m\,P_e$ di nuove risorse. Se la ricchezza si conserva, il valore dopo l'aumento è la somma dei due importi, e si divide fra $n + m$ azioni:
 
 $$P_{TO} = \frac{n\,P_{cum} + m\,P_e}{n + m}$$
@@ -231,9 +243,18 @@ Il valore di un diritto è la perdita di prezzo che l'azione subisce con lo stac
 >
 > $$d = \frac{P_{cum} - P_e}{x + 1}$$
 
+Quando il numero di vecchie azioni non è dato, lo si ricava dal rapporto di emissione: calcolato $m = \Delta E / P_e$, si ha $n = x\,m$.
+
+> [!example] Esempio
+> Lafarge deve raccogliere 1,28 miliardi di euro di capitale proprio. Il prezzo di mercato è 60 euro e l'aumento offre in opzione 4 nuove azioni ogni 17 diritti, cioè ogni 17 vecchie azioni, a 41 euro ciascuna. Con sottoscrizione integrale, il prezzo teorico optato e il valore di un diritto sono
+>
+> $$P_{TO} = \frac{17 \cdot 60 + 4 \cdot 41}{17 + 4} \approx 56{,}38 \text{ euro} \qquad d = 60 - 56{,}38 = 3{,}62 \text{ euro}$$
+>
+> Le nuove azioni sono $m = 1{,}28 \cdot 10^9 / 41 \approx 31{,}22$ milioni. Con $x = 17/4$ le vecchie sono $n = x\,m \approx 132{,}68$ milioni, e dopo l'aumento le azioni sono circa $163{,}9$ milioni.
+
 ## Il collocamento privato
 
-Il **collocamento privato** è una compravendita privata di titoli. I titoli non sono liquidi e sono difficili da rivendere, quindi funziona bene soprattutto per le emissioni piccole e per i titoli di debito. Costa meno degli aumenti di capitale, con o senza diritto di opzione, perché le procedure sono più semplici e l'informativa è minore: è di fatto un contratto fra due o più parti, non una vera sollecitazione all'investimento. Per il debito collocato privatamente i tassi cedolari sono più alti, per la minore liquidità e quindi la maggiore rischiosità.
+Il **collocamento privato** è una compravendita privata di titoli, di capitale proprio o di debito, con determinati investitori istituzionali interpellati direttamente; vi ricorre anche un'impresa non quotata, che evita così i costi di un'IPO. I titoli non sono liquidi e sono difficili da rivendere, quindi funziona bene soprattutto per le emissioni piccole e per i titoli di debito. Costa meno degli aumenti di capitale, con o senza diritto di opzione, perché le procedure sono più semplici e l'informativa è minore: è di fatto un contratto fra due o più parti, non una vera sollecitazione all'investimento. Per il debito collocato privatamente i tassi cedolari sono più alti, per la minore liquidità e quindi la maggiore rischiosità.
 
 ## Gli aumenti di capitale in Italia
 
@@ -246,7 +267,7 @@ Gli aumenti di capitale sono deliberati dall'assemblea straordinaria. I vincoli 
 
 A differenza del contesto statunitense, la reazione del mercato è spesso positiva: grazie al diritto di opzione gli azionisti non sono danneggiati né dalla diluizione né dalla riduzione del prezzo.
 
-Il **quasi-split effect** (QSE) è l'aumento percentuale del tasso di dividendo causato da un aumento di capitale offerto in opzione. Il tasso di dividendo è il dividendo per azione, $\mathrm{Div}$, diviso per il prezzo.
+Il **quasi-split effect** (QSE) è l'aumento percentuale del tasso di dividendo causato da un aumento di capitale offerto in opzione. Il tasso di dividendo è il dividendo per azione, $\mathrm{Div}$, diviso per il prezzo. Se il dividendo per azione resta invariato, anche il rialzo del tasso contribuisce alla reazione favorevole all'annuncio.
 
 > [!tip] Teorema
 > $$\mathrm{QSE} = \frac{P_{cum}}{P_{TO}} - 1$$
@@ -267,7 +288,7 @@ Le azioni da emettere sono
 
 $$m = \frac{\Delta E}{P_e} = \frac{15.000.000}{18} \approx 833.333$$
 
-Il prezzo prima dell'aumento è la capitalizzazione per azione:
+Il prezzo prima dell'aumento, indicato con $P_{cum}$ anche quando non ci sono diritti, è la capitalizzazione per azione:
 
 $$P_{cum} = \frac{180.000.000}{9.000.000} = 20 \text{ dollari}$$
 

@@ -25,7 +25,7 @@ Un PDF per insegnamento, generato dalle note Obsidian.
 | Gestione della Banca | EM2102 | [PDF](dispense/07-gestione-della-banca.pdf) | 122 | [note](obsidian/07-Gestione-della-Banca/) |
 | Finanza Strategica | EM5005 | [PDF](dispense/11-finanza-strategica.pdf) | 170 | [note](obsidian/11-Finanza-Strategica/) |
 | Economia del Rischio e delle Assicurazioni | EM2080 | [PDF](dispense/14-economia-rischio-assicurazioni.pdf) | 114 | [note](obsidian/14-Economia-Rischio-Assicurazioni/) |
-| Politiche Finanziarie Aziendali | EM0010 | [PDF](dispense/15-politiche-finanziarie-aziendali.pdf) | 114 | [note](obsidian/15-Politiche-Finanziarie-Aziendali/) |
+| Politiche Finanziarie Aziendali | EM0010 | [PDF](dispense/15-politiche-finanziarie-aziendali.pdf) | 136 | [note](obsidian/15-Politiche-Finanziarie-Aziendali/) |
 
 ## Appunti delle lezioni
 

@@ -14,7 +14,7 @@ generated: 2026-12-23
 
 Il capitolo tratta il finanziamento delle imprese giovani, le start-up, e le fonti di capitale che si succedono mentre crescono: le risorse personali del fondatore, i business angel, i fondi di venture capital e di private equity. Riprende le fasi del ciclo di vita descritte nel [[PFA 04 Scelta del Mix di Risorse Finanziarie|capitolo sulla scelta del mix di risorse]], dove venture capital e private equity sono richiamati come capitale proprio, e ne sviluppa la parte che va dalle prime raccolte alla crescita. La parte sul debito è nel [[PFA 05 Composizione del Debito e Matching|capitolo sulla composizione del debito]].
 
-La prima sezione descrive le fasi del finanziamento, dal bootstrapping ai round di serie A, B e C. La seconda è dedicata ai business angel e la terza ai fondi, con la loro struttura e il processo di investimento e di uscita. La quarta svolge due esempi numerici: il calcolo del tasso interno di rendimento di un fondo e la determinazione della quota che il fondo richiede, del numero di nuove azioni e del loro prezzo. La quotazione in borsa, che per un fondo è una delle due vie di uscita, è il tema del [[PFA 07 Quotazione in Borsa e Aumenti di Capitale|capitolo sulla quotazione in borsa]].
+La prima sezione descrive le fasi del finanziamento, dal bootstrapping ai round di serie A, B e C. La seconda è dedicata ai business angel e la terza ai fondi, con la loro struttura e il processo di investimento e di uscita. La quarta svolge tre esempi numerici: il calcolo del tasso interno di rendimento di un fondo; la determinazione della quota che il fondo richiede, del numero di nuove azioni e del loro prezzo; il rendimento di un fondo che sottoscrive un aumento di capitale. La quinta riguarda il private equity e il rischio di dissesto delle imprese partecipate. La quotazione in borsa, che per un fondo è una delle vie di uscita, è il tema del [[PFA 07 Quotazione in Borsa e Aumenti di Capitale|capitolo sulla quotazione in borsa]].
 
 ## Le fasi del finanziamento di una start-up
 
@@ -141,15 +141,15 @@ Un fondo di PE si distingue da un hedge fund per l'oggetto dell'investimento: gl
 
 ### Struttura e funzionamento dei fondi
 
-I fondi di PE e di VC non sono società ma partnership di durata limitata, circa 10 anni. I partner sono vincolati da impegni contrattuali per tutta la durata del fondo e sono di due tipi.
+I fondi di PE e di VC non sono società ma partnership di durata limitata, circa 10 anni. Sul piano normativo rientrano fra gli organismi di investimento collettivo del risparmio (OICR). I partner sono vincolati da impegni contrattuali per tutta la durata del fondo e sono di due tipi.
 
-I **general partner** (GP) sono i gestori: hanno il potere di gestione e mettono una quota molto piccola del capitale, di solito l'1%. La loro responsabilità è illimitata, almeno in teoria. Sono compensati con la **management fee**, pari all'1-2% annuo sul capitale, e con il **carried interest**, pari a circa il 20% dei profitti.
+I **general partner** (GP) sono i gestori: hanno il potere di gestione, cercano le imprese in cui investire e ne seguono la crescita, e mettono una quota molto piccola del capitale, di solito l'1%, che li incentiva a gestire nell'interesse di chi apporta il resto. La loro responsabilità è illimitata, almeno in teoria. Sono compensati con la **management fee**, pari all'1-2% annuo sul capitale raccolto, e con il **carried interest**, pari a circa il 20% dei profitti.
 
 I **limited partner** (LP) sono gli investitori: apportano la maggior parte del capitale, il 99%, senza poteri di gestione, e rispondono solo di quanto hanno versato. Ricevono indietro il capitale più una quota degli utili, tipicamente l'80%. Le cifre sono convenzioni di mercato («di solito», «circa», «tipicamente»), non vincoli di legge.
 
 Gli investitori tipici dei fondi sono fondi pensione, banche, assicurazioni, *family office*, fondazioni (*endowments*), gestori di fondi bilanciati, fondi di fondi, società per azioni e individui con altissimo patrimonio.
 
-Il funzionamento del fondo ha tre componenti. Il comitato consultivo controlla l'operato dei GP: gli LP non partecipano alla gestione diretta. Nella fase di investimento i capitali sono richiamati progressivamente, quando servono: gli LP e i GP, con il 99% e l'1% del capitale, costituiscono la partnership, che investe nelle società e paga le management fee ai GP. Nella fase di pay-out, quando si realizza un'uscita con la vendita o la quotazione delle società, i proventi tornano alla partnership: i GP ricevono il carried interest del 20% dei profitti, gli LP ricevono prima il capitale investito e poi l'80% dei profitti. La Figura 3 mostra i flussi delle due fasi.
+Il funzionamento del fondo ha tre componenti. Il comitato consultivo controlla l'operato dei GP: gli LP non partecipano alla gestione diretta. Nella fase di investimento i capitali sono richiamati progressivamente, quando servono: gli LP e i GP, con il 99% e l'1% del capitale, costituiscono la partnership, che investe nelle società e paga le management fee ai GP. In ciascuna impresa l'investimento procede a tappe, al raggiungimento di determinati obiettivi, e il capitale impegnato e non ancora investito (*dry powder*) è una riserva di liquidità del fondo. Nella fase di pay-out, quando si realizza un'uscita con la vendita o la quotazione delle società, i proventi tornano alla partnership: i GP ricevono il carried interest del 20% dei profitti, gli LP ricevono prima il capitale investito e poi l'80% dei profitti. La distribuzione dei profitti non avviene necessariamente tutta alla fine della vita del fondo: secondo le clausole contrattuali può avvenire anche nel corso di essa. La Figura 3 mostra i flussi delle due fasi.
 
 ![](assets/pfa-06/fig03.png)
 
@@ -159,19 +159,29 @@ Il funzionamento del fondo ha tre componenti. Il comitato consultivo controlla l
 
 Il processo con cui un fondo entra in un'impresa (*way in*) e ne esce (*way out*) ha cinque passi:
 
-1. suscitare l'interesse (*provoke interests*): contano il tipo di business, perché alcuni sono «hot» e altri no, e il *track record* manageriale;
-2. valutazione e stima del rendimento (*valuation and return assessment*): nel metodo standard del VC si stima l'utile in un anno futuro, a 3-5 anni, si applica un multiplo basato su quello a cui si scambiano le società quotate e si attualizza con il tasso di rendimento obiettivo del fondo;
-3. definizione delle condizioni dell'operazione (*set the terms of the deal*): si stima quanto capitale il fondo porta nell'impresa e si negozia la quota di proprietà ottenuta in cambio;
-4. gestione dopo l'operazione (*post-deal management*): il fondo può fornire management e accesso ad altri finanziamenti;
-5. uscita (*exit*): se l'impresa cresce come previsto, il fondo cerca di incassare vendendo a una società quotata o portando l'impresa in borsa con una IPO.
+1. suscitare l'interesse (*provoke interests*): contano il tipo di business, perché alcuni sono «hot» e altri no, e il *track record* manageriale. I fondi, come i business angel, spesso si specializzano per settore, e chi vi opera trova più facilmente ascolto. Una garanzia può venire dalla presenza, nel team fondatore o manageriale, di chi ha già sviluppato e scalato una start-up, e un ulteriore motivo di interesse da quella di chi per mestiere accompagna le start-up alla raccolta di capitali;
+2. valutazione e stima del rendimento (*valuation and return assessment*): nel metodo standard del VC si stima l'utile in un anno futuro, a 3-5 anni, si applica un multiplo basato su quello a cui si scambiano le società quotate e si attualizza con il tasso di rendimento obiettivo del fondo, non con un tasso di mercato che rifletta il rischio dell'impresa. L'orizzonte di 3-5 anni si addice al private equity più che al venture capital, che deve accompagnare l'impresa lungo la fase iniziale, la più critica, e di norma resta più a lungo;
+3. definizione delle condizioni dell'operazione (*set the terms of the deal*): si stima quanto capitale il fondo porta nell'impresa e si negozia la quota di proprietà ottenuta in cambio. La quota fissa anche il peso del fondo nelle decisioni future: gli equilibri cambiano se il fondo ha il 20%, il 40% o più del 50% del capitale, e se i fondi sono più d'uno;
+4. gestione dopo l'operazione (*post-deal management*): il fondo può fornire management e accesso ad altri finanziamenti, oltre alle proprie competenze e alla propria rete di contatti, per raggiungere il rendimento obiettivo;
+5. uscita (*exit*): se l'impresa cresce come previsto, il fondo cerca di incassare vendendo a una società quotata o portando l'impresa in borsa con una IPO. La quota può essere ceduta anche a un altro fondo disposto a continuare a sostenere l'impresa, mentre il primo monetizza: queste cessioni a catena sono più frequenti nel private equity che nel venture capital.
 
-I due esempi della sezione seguente applicano il passo 2: la grandezza futura, l'EBITDA nel primo esempio e il flusso di cassa netto nel secondo, è moltiplicata per un multiplo. Nel primo si ricava il TIR; nel secondo si parte dal TIR obiettivo e si attualizza.
+I primi due dei tre esempi numerici del capitolo applicano il passo 2: la grandezza futura, l'EBITDA nel primo e il flusso di cassa operativo nel secondo, è moltiplicata per un multiplo. Nel primo si ricava il TIR; nel secondo si parte dal TIR obiettivo e si attualizza.
 
-## Il rendimento di un fondo di venture capital: due esempi
+### Flussi di cassa scontati e multipli
+
+La valutazione di un'impresa segue di solito due strade. Con i flussi di cassa scontati si proiettano i flussi futuri, si attualizzano a un tasso e si ottiene il valore dell'impresa, $V$; tolto il debito, $D$, resta il valore del capitale proprio, $E = V - D$. Con i multipli si sceglie la grandezza più adatta alla valutazione, per esempio l'EBITDA, gli utili o le vendite, si prende sulle società comparabili il rapporto fra il valore e quella grandezza e lo si applica all'impresa da valutare: se per le comparabili il valore dell'impresa è quattro volte l'EBITDA, e il rapporto dell'impresa può ritenersi simile, $V$ si stima in quattro volte il suo EBITDA.
+
+I multipli con al numeratore il valore dell'impresa, come quelli sull'EBITDA e sul flusso di cassa operativo, stimano $V$, cioè il valore di tutto l'attivo. Il prezzo/utili (P/E) e il prezzo/fatturato (P/S) partono invece dal prezzo delle azioni e stimano il solo capitale proprio.
+
+Con i flussi di cassa scontati la difficoltà è stimare i flussi e il costo del capitale; con i multipli è trovare comparabili adatte, cosa più facile in un mercato ricco di imprese e di dati. Il fondo confronta un'impresa non quotata con società quotate, diverse per dimensione, volume di attività e riconoscibilità: la scelta del multiplo e i suoi eventuali aggiustamenti non sono banali. Ricavare il valore terminale da un multiplo significa poi assumere che alla data di uscita l'impresa valga, in rapporto alla grandezza scelta, quanto le comparabili.
+
+In pratica si usano entrambi i metodi, insieme a quelli reddituali. Poggiando su presupposti diversi, di norma non danno lo stesso risultato: la stima finale è una media, eventualmente ponderata a favore del metodo ritenuto più affidabile, e si ragiona su un intervallo di valori, costruito anche con scenari e simulazioni.
+
+## Il rendimento di un fondo: tre esempi
 
 ### Il TIR obiettivo
 
-Il valore attuale netto (VAN) di un investimento è il valore attuale dei flussi che produce meno la somma investita. Il tasso interno di rendimento (**TIR**) è il tasso di attualizzazione che rende nullo il VAN. Per un fondo il TIR è il rendimento obiettivo dell'investimento. Si indicano con $I_0$ l'investimento iniziale, con $W$ il valore a scadenza della quota del fondo e con $T$ l'orizzonte in anni.
+Il valore attuale netto (VAN) di un investimento è il valore attuale dei flussi che produce meno la somma investita. Il tasso interno di rendimento (**TIR**) è il tasso di attualizzazione che rende nullo il VAN. Per un fondo il TIR è il rendimento obiettivo dell'investimento. L'obiettivo si misura sull'insieme del capitale raccolto, suddiviso fra più imprese: quelle di grande successo devono compensare le perdite di quelle che ne hanno poco o nessuno. Si indicano con $I_0$ l'investimento iniziale, con $W$ il valore a scadenza della quota del fondo e con $T$ l'orizzonte in anni.
 
 > [!tip] Teorema
 > Se il fondo versa $I_0$ all'epoca 0 e incassa solo $W$ all'epoca $T$, il TIR è
@@ -185,7 +195,7 @@ Il valore attuale netto (VAN) di un investimento è il valore attuale dei flussi
 
 La formula vale a tre condizioni: il fondo non riceve flussi intermedi, non subisce diluizione successiva e la sua quota resta costante fino all'uscita.
 
-Il multiplo $\mathrm{EV/EBITDA}$ è il rapporto fra il valore dell'impresa (*enterprise value*, EV) e l'EBITDA, il margine operativo lordo definito nel [[PFA 04 Scelta del Mix di Risorse Finanziarie|capitolo sul mix di risorse]]. Il valore terminale (*terminal value*), $V_T$, è il valore atteso dell'impresa alla fine dell'orizzonte e si ottiene moltiplicando l'EBITDA di quell'anno per il multiplo.
+Il multiplo $\mathrm{EV/EBITDA}$ è il rapporto fra il valore dell'impresa (*enterprise value*, EV) e l'EBITDA, il margine operativo lordo definito nel [[PFA 04 Scelta del Mix di Risorse Finanziarie|capitolo sul mix di risorse]]. Il valore terminale (*terminal value*), $V_T$, è il valore atteso dell'impresa alla fine dell'orizzonte e si ottiene moltiplicando per un multiplo una grandezza di quell'anno, qui l'EBITDA.
 
 > [!example] Esempio
 > Un fondo investe 2,1 milioni di euro in una start-up e ottiene il 40,8% del capitale proprio, per un investimento di 5 anni. Il valore dell'impresa ottenuto con i flussi di cassa scontati (*discounted cash flow*, DCF) è 7,192 milioni di euro, in linea con un multiplo storico $\mathrm{EV/EBITDA}$ di 4. L'EBITDA atteso all'anno 5 è 2,836 milioni di euro, e il valore terminale atteso, con un multiplo $\mathrm{EV/EBITDA}$ di 5, è 14,18 milioni. L'impresa non ha debito. Si chiede il TIR obiettivo del fondo.
@@ -216,7 +226,7 @@ A parità di orizzonte il TIR cresce con il multiplo, perché cresce il valore f
 Il secondo esempio percorre il calcolo nel verso opposto: il TIR obiettivo è dato e se ne ricava la quota che il fondo deve chiedere. Il valore dell'impresa a oggi si indica con $V_{post}$ e non con $W$, che nel primo esempio è il valore della quota del fondo.
 
 > [!example] Esempio
-> Un fondo di venture capital investe 1,5 milioni di euro in una start-up informatica per 8 anni, con un TIR obiettivo del 50%. L'impresa ha un capitale proprio di 1 milione di euro, diviso in 1.000 azioni con valore contabile di 1.000 euro ciascuna. Il flusso di cassa atteso alla fine dell'orizzonte, al netto delle imposte (NCF), è 6,4 milioni di euro e il multiplo per le start-up tecnologiche è 15. L'impresa non ha debito. Si chiedono: il valore dell'impresa all'anno 8 e oggi; la quota richiesta dal fondo; il numero di nuove azioni che il fondo deve acquistare; il prezzo per azione che paga.
+> Un fondo di venture capital investe 1,5 milioni di euro in una start-up informatica per 8 anni, con un TIR obiettivo del 50%. L'impresa ha un capitale proprio di 1 milione di euro, diviso in 1.000 azioni con valore contabile di 1.000 euro ciascuna. Il flusso di cassa operativo atteso alla fine dell'orizzonte, al netto delle imposte (FCFO, qui NCF), è 6,4 milioni di euro e il multiplo per le start-up tecnologiche, un rapporto EV/FCFO, è 15. L'impresa non ha debito. Si chiedono: il valore dell'impresa all'anno 8 e oggi; la quota richiesta dal fondo; il numero di nuove azioni che il fondo deve acquistare; il prezzo per azione che paga.
 
 Non ci sono flussi puntuali da attualizzare: si usano il flusso dell'anno 8 e il multiplo, che danno il valore terminale $V_8$, poi attualizzato al TIR obiettivo.
 
@@ -246,3 +256,38 @@ Il fondo versa 1.500.000 euro per 667 azioni, quindi il prezzo per azione è
 $$\frac{1.500.000}{667} = 2.249 \text{ euro per azione}$$
 
 Il prezzo di 2.249 euro deriva dall'arrotondamento della quota al 40%. Con la quota esatta, 40,045%, le nuove azioni sarebbero circa 667,9 e il prezzo 2.245,77 euro, che è il valore pre-money per azione, $2.245.770/1.000$: il valore post-money è il prezzo per azione moltiplicato per tutte le azioni e il valore pre-money lo stesso prezzo moltiplicato per le sole azioni preesistenti. La differenza di circa 3 euro per azione dipende solo dall'arrotondamento.
+
+### Aumento di capitale sottoscritto da un fondo
+
+Nel terzo esempio il valore dell'impresa si ottiene scontando i flussi al costo del capitale, e non al TIR obiettivo, e il fondo entra sottoscrivendo un aumento di capitale: il TIR risulta dal valore della quota all'uscita.
+
+> [!example] Esempio
+> Un fondo di private equity vuole investire in una società che produce magliette. I flussi di cassa attesi negli anni da 1 a 5 sono 1, 1, 5, 10 e 20 milioni di euro e in media valgono il 10% delle vendite. L'impresa non ha debito e ha beta 4; il tasso privo di rischio è il 5% e il premio per il rischio di mercato il 5,6%. Le imprese si vendono a un rapporto prezzo/fatturato di 3, da usare per il valore terminale. Il fondo sottoscrive per intero un aumento di capitale di 30 milioni e cede la quota dopo 2 anni con una IPO, quando l'impresa è valutata 300 milioni e ha una posizione finanziaria netta (debito netto) di 30 milioni. Si chiedono il valore dell'impresa, la quota del fondo e il TIR.
+>
+> Valore dell'impresa. Senza debito, il costo del capitale è $R_0$, che il CAPM dà come
+>
+> $$R_0 = R_f + \beta\,(R_M - R_f) = 5\% + 4 \cdot 5{,}6\% = 27{,}4\%$$
+>
+> Le vendite all'anno 5 sono $20/0{,}10 = 200$ milioni e il valore terminale è $V_5 = 3 \cdot 200 = 600$ milioni: il multiplo prezzo/fatturato dà il valore delle azioni, che senza debito è anche quello dell'impresa. Il valore di oggi è
+>
+> $$V = \frac{1}{1{,}274} + \frac{1}{1{,}274^2} + \frac{5}{1{,}274^3} + \frac{10}{1{,}274^4} + \frac{20 + 600}{1{,}274^5} = 192{,}35 \text{ milioni di euro}$$
+>
+> Quota del fondo. La cassa versata con l'aumento di capitale si aggiunge al valore dell'impresa: $V$ è il valore pre-money, il valore post-money è $V_{post} = 192{,}35 + 30 = 222{,}35$ milioni e
+>
+> $$q = \frac{I_0}{V_{post}} = \frac{30}{222{,}35} = 13{,}49\%$$
+>
+> Ai vecchi azionisti resta l'86,51%.
+>
+> TIR del fondo. All'anno 2 il capitale proprio vale $300 - 30 = 270$ milioni e la quota del fondo $W = q \cdot 270 = 36{,}43$ milioni, da cui
+>
+> $$\mathrm{TIR} = \left(\frac{36{,}43}{30}\right)^{1/2} - 1 = 10{,}20\%$$
+
+## Il private equity e il rischio di dissesto
+
+Il private equity in senso stretto, distinto dal venture capital, interviene di norma su imprese già cresciute, vicine alla maturità, con obiettivi diversi. Può apportare capitale a un'impresa sana perché continui a crescere. Nelle operazioni di risanamento (*turnaround*) entra in un'impresa con problemi di organizzazione o di modello di business, o a corto di fonti di finanziamento, per rilanciarla. Nel buy-out a leva (*leveraged buyout*, LBO) tende ad acquisire l'intera società servendosi in larga parte di debito, che viene posto in capo all'impresa acquisita e rimborsato con i suoi flussi operativi, sostenuti dal supporto manageriale del fondo.
+
+Dopo un LBO l'impresa è più indebitata e il rischio di dissesto, trattato nel [[PFA 02 Limiti di Modigliani-Miller e Teorie della Struttura Finanziaria|capitolo sui limiti del teorema di Modigliani-Miller]], aumenta: se i flussi operativi non crescono abbastanza, il debito non si ripaga e si può arrivare al fallimento. Gli studi empirici, a parità di leva, non trovano però tassi di fallimento più alti che nelle imprese senza fondi, e le imprese da cui un fondo è uscito da meno di cinque anni hanno una probabilità di fallire quasi dimezzata rispetto alle altre. Quando il dissesto si manifesta, si risolve più in fretta, spesso con accordi stragiudiziali invece che con la liquidazione o il fallimento, e i creditori di un'impresa oggetto di buy-out hanno una probabilità di essere rimborsati circa doppia di quelli di un'impresa quotata in dissesto. L'evidenza sembra così ridimensionare il timore che il fondo sprema l'impresa per realizzare il proprio rendimento e, all'uscita, la lasci senza risorse.
+
+Le ragioni di questi risultati sono tre. La proprietà è concentrata e la governance attiva: decidono in pochi, il coordinamento è più facile che in una società con azionariato diffuso e i problemi si affrontano meglio. Il fondo dispone del *dry powder*, con cui può ricapitalizzare in fretta un'impresa in difficoltà del proprio portafoglio. Infine la sua credibilità sul mercato dipende dalle operazioni che porta a buon fine, il che lo spinge a evitare il fallimento delle partecipate. Alla rapidità nell'uscire dalla crisi contribuiscono anche l'esperienza del fondo e la sua rete di banche e consulenti di alto profilo.
+
+I fondi di private equity individuano sistematicamente imprese che da quotate, o con la proprietà tradizionale, non riescono a esprimere il loro potenziale. Quando il dissesto è gestito da fondi specializzati in risanamenti, le imprese raggiungono una redditività superiore a quella ottenuta con investitori non specializzati. Resta aperto, e poco studiato, se un portafoglio con diverse imprese in forte difficoltà distolga l'attenzione del fondo dalle altre e ne eroda la performance complessiva. Per i regolatori può essere utile agevolare il contatto fra imprese e operatori specializzati, anche con incentivi economici, con un possibile effetto stabilizzante sul sistema economico.

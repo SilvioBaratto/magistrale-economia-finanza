@@ -20,11 +20,13 @@ Il [[PFA 07 Quotazione in Borsa e Aumenti di Capitale|capitolo sulla quotazione 
 
 Nella forma base un dividendo è una distribuzione in contanti di utili agli azionisti. Se ne distinguono tre tipi:
 
-1. i dividendi ordinari in contanti, che riducono la liquidità dell'impresa e gli utili trattenuti e sono pagati a cadenze regolari;
-2. i dividendi straordinari, pagati a cadenze irregolari;
+1. i dividendi ordinari in contanti, che riducono la liquidità dell'impresa e gli utili trattenuti e sono pagati a cadenze regolari, in Italia prevalentemente una volta l'anno e in altri mercati anche ogni semestre, trimestre o mese;
+2. i dividendi straordinari, pagati a cadenze irregolari, per esempio con la liquidità recuperata in via eccezionale dalla vendita di cespiti o da altre operazioni particolari, oppure con quella prodotta da risultati particolarmente elevati: per la loro natura non inducono gli investitori ad attendersi che il pagamento sia mantenuto nel tempo;
 3. i dividendi in azioni, cioè titoli emessi a favore degli azionisti, che aumentano il numero di azioni e ne riducono il valore unitario.
 
-Ogni pagamento diretto dalla società ai propri azionisti fa parte della politica dei dividendi. Le decisioni su di essa determinano quante risorse l'impresa trattiene per reinvestirle e quante ne distribuisce.
+Ogni pagamento diretto dalla società ai propri azionisti fa parte della politica dei dividendi. Le decisioni su di essa determinano quante risorse l'impresa trattiene per reinvestirle e quante ne distribuisce. Il dividendo annuale si delibera di norma dopo la chiusura dell'esercizio, in sede di approvazione del bilancio, e dipende dagli utili dell'esercizio chiuso.
+
+Nei modelli di valutazione delle azioni la politica dei dividendi è un'ipotesi. Per l'impresa a crescita zero, che ha già effettuato i suoi investimenti, si assume che tutti gli utili siano distribuiti; nel modello di Gordon, in cui l'impresa cresce a un tasso costante, che una parte sia trattenuta e il resto distribuito. La difficoltà di questi modelli è sapere quale sarà la politica effettiva, che è l'impresa a decidere. La si ricostruisce dai bilanci e dai pagamenti passati, e su questa base si giudica se il prezzo di mercato è coerente o se il titolo è sopravvalutato o sottovalutato.
 
 ### Il calendario
 
@@ -93,7 +95,7 @@ Il prezzo di un'azione dipende dai dividendi futuri e dal loro rischio:
 
 $$P_0 = \sum_{t=0}^{T} \frac{\mathrm{Div}_t}{(1+r)^t}$$
 
-dove $\mathrm{Div}_t$ è il flusso distribuito come dividendo all'epoca $t$, $r$ è il tasso di attualizzazione, $T$ è l'ultima epoca considerata e $P_0$ è il prezzo cum dividendo, che include il dividendo pagato oggi ($t=0$).
+dove $\mathrm{Div}_t$ è il flusso distribuito come dividendo all'epoca $t$, $r$ è il tasso di attualizzazione, $T$ è l'ultima epoca considerata e $P_0$ è il prezzo cum dividendo, che include il dividendo pagato oggi ($t=0$). Per un'azione, che non ha scadenza, l'orizzonte della valutazione è infinito.
 
 ### Un esempio: la società Alpha
 
@@ -106,7 +108,7 @@ dove $\mathrm{Div}_t$ è il flusso distribuito come dividendo all'epoca $t$, $r$
 >
 > $$P_0 = 2 + \frac{4{,}8}{0{,}12} = 2 + 40 = 42$$
 >
-> Politica 2: Alpha distribuisce 48 milioni già oggi, e poi 48 milioni ogni anno. Oggi il *free cash flow* è 20 milioni, quindi mancano $48 - 20 = 28$ milioni, che Alpha raccoglie emettendo nuove azioni a 42 dollari. Le nuove azioni sono $28/42 \approx 0{,}667$ milioni e il totale sale a circa 10,667 milioni. Il dividendo per azione è $48/10{,}667 \approx 4{,}5$ dollari, oggi e negli anni successivi, e
+> Politica 2: per offrire fin da subito un dividendo stabile, gradito agli investitori che cercano un reddito regolare, Alpha distribuisce 48 milioni già oggi, e poi 48 milioni ogni anno. Oggi il *free cash flow* è 20 milioni, quindi mancano $48 - 20 = 28$ milioni, che Alpha raccoglie emettendo nuove azioni a 42 dollari. Le nuove azioni sono $28/42 \approx 0{,}667$ milioni e il totale sale a circa 10,667 milioni. Il dividendo per azione è $48/10{,}667 \approx 4{,}5$ dollari, oggi e negli anni successivi, e
 >
 > $$P_0 = 4{,}5 + \frac{4{,}5}{0{,}12} = 4{,}5 + 37{,}5 = 42$$
 >
@@ -115,13 +117,30 @@ dove $\mathrm{Div}_t$ è il flusso distribuito come dividendo all'epoca $t$, $r$
 > | Politica 1 | 42 | 2,00 | 4,80 | 4,80 | 4,80 |
 > | Politica 2 | 42 | 4,50 | 4,50 | 4,50 | 4,50 |
 
-Alpha può pagare un dividendo più alto all'inizio, ma il dividendo per azione degli anni successivi è allora più basso, 4,5 dollari invece di 4,8. Le due politiche non cambiano il valore attuale dei dividendi e quindi non cambiano il prezzo dell'azione: 42 dollari in entrambi i casi. Con la politica 2 il valore complessivo cum dividendo sale a $10{,}667 \cdot 42 \approx 448$ milioni perché comprende i 28 milioni raccolti, e la ricchezza dei vecchi azionisti, che detengono 10 milioni di azioni da 42 dollari, resta 420 milioni.
+Alpha può pagare un dividendo più alto all'inizio, ma il dividendo per azione degli anni successivi è allora più basso, 4,5 dollari invece di 4,8. Le due politiche non cambiano il valore attuale dei dividendi e quindi non cambiano il prezzo dell'azione: 42 dollari in entrambi i casi. Con la politica 2 il valore complessivo cum dividendo sale a $10{,}667 \cdot 42 \approx 448$ milioni perché comprende i 28 milioni raccolti, e la ricchezza dei vecchi azionisti, che detengono 10 milioni di azioni da 42 dollari, resta 420 milioni. Il risultato è lo stesso a stacco avvenuto: il prezzo scende a $42 - 2 = 40$ dollari con la politica 1 e a $42 - 4{,}5 = 37{,}5$ con la politica 2, e chi detiene 1.000 azioni ha, fra titoli e dividendo incassato, $1.000 \cdot 40 + 2.000 = 42.000$ dollari nel primo caso e $1.000 \cdot 37{,}5 + 4.500 = 42.000$ nel secondo.
 
-In un mercato perfetto, dato il livello degli investimenti, la scelta della politica dei dividendi è quindi irrilevante. Nell'esempio non esiste alcun progetto a VAN positivo in cui impiegare i *free cash flow*. Il VAN (valore attuale netto) è il valore attuale dei flussi di un progetto meno l'investimento. La proposizione suggerisce che un'impresa non dovrebbe mai rinunciare a un progetto a VAN positivo per distribuire dividendi.
+In un mercato perfetto, dato il livello degli investimenti, la scelta della politica dei dividendi è quindi irrilevante: il prezzo dipende dagli attivi dell'impresa e dai flussi operativi che generano, e la distribuzione non cambia la natura di quegli attivi né apporta risorse per nuovi investimenti. Nell'esempio non esiste alcun progetto a VAN positivo in cui impiegare i *free cash flow*. Il VAN (valore attuale netto) è il valore attuale dei flussi di un progetto meno l'investimento. La proposizione suggerisce che un'impresa non dovrebbe mai rinunciare a un progetto a VAN positivo per distribuire dividendi.
+
+## Redditività degli investimenti e quota da distribuire
+
+Se la politica degli investimenti non è data, la quota di risorse da distribuire si valuta insieme al rendimento di quelle trattenute, con due indicatori. Il primo è il rapporto fra i dividendi pagati e il *free cash flow* per gli azionisti (FCFE, *free cash flow to equity*), cioè la liquidità che può essere distribuita loro: sotto 1 l'impresa ne trattiene una parte, sopra 1 distribuisce più di quanta ne abbia disponibile. Il secondo è il confronto fra il rendimento del capitale proprio (ROE) medio, la redditività contabile che gli investimenti già fatti danno agli azionisti, e il costo del capitale di rischio $R_E$, il rendimento che gli azionisti si attendono da titoli di rischio analogo, stimato con il CAPM ([[PFA 01 Struttura Finanziaria e Modigliani-Miller|capitolo sul teorema di Modigliani-Miller]]).
+
+Un ROE superiore a $R_E$ indica che l'impresa investe in progetti a VAN positivo, e allora può scegliere abbastanza liberamente quanto distribuire. Con un ROE inferiore a $R_E$ gli utili trattenuti non rendono abbastanza e conviene distribuirli. Trattenere e reinvestire crea valore solo se il rendimento degli investimenti supera quello richiesto dagli azionisti, come nel modello di Gordon.
+
+> [!example] Esempio
+> Per tre società si hanno i dati della tabella, con *free cash flow* per gli azionisti e dividendi in milioni. Il titolo di Stato a lungo termine rende il 6% e il premio per il rischio di mercato è del 5,5%: per la società A è quindi $R_E = 6\% + 1{,}5 \cdot 5{,}5\% = 14{,}25\%$.
+>
+> | Società | FCFE | Dividendi | Dividendi/FCFE | ROE medio | Beta | $R_E$ |
+> |---|---:|---:|---:|---:|---:|---:|
+> | A | 85 | 56 | 0,66 | 26% | 1,5 | 14,25% |
+> | B | 36 | 30 | 0,83 | 9% | 1,7 | 15,35% |
+> | C | 50 | 85 | 1,70 | 5% | 1,2 | 12,60% |
+>
+> Nella società A il ROE è molto superiore a $R_E$: gli investimenti rendono bene e una parte del flusso è trattenuta, ma l'impresa può anche distribuire di più. Nella società B il ROE è inferiore a $R_E$ e le risorse trattenute sono impiegate male: conviene distribuire di più. Nella società C il ROE è inferiore a $R_E$ e i dividendi superano il flusso disponibile: va rivista la politica degli investimenti e vanno ridotti i dividendi.
 
 ## Il ruolo della fiscalità
 
-L'irrilevanza si basa sull'assenza di imposte. Nella realtà un azionista può preferire una politica di distribuzione a un'altra in base al livello di tassazione. I confronti da fare sono due: le imposte sui dividendi contro quelle sui capital gain, e le imposte sulle persone fisiche contro quelle sulle persone giuridiche.
+L'irrilevanza si basa sull'assenza di imposte. Nella realtà un azionista può preferire una politica di distribuzione a un'altra in base al livello di tassazione. I confronti da fare sono due: le imposte sui dividendi contro quelle sui capital gain, e le imposte sulle persone fisiche contro quelle sulle persone giuridiche. Il dividendo sopporta inoltre una doppia tassazione: esce da utili già tassati in capo all'impresa ed è tassato di nuovo in capo all'azionista.
 
 ### Dividendi e capital gain
 
@@ -135,7 +154,11 @@ Il capital gain (plusvalenza) è il guadagno realizzato vendendo il titolo a un 
 >
 > Poiché $4 > 3{,}5$, l'investitore preferisce il capital gain.
 
+La vendita di azioni con cui l'investitore si procura la cassa che l'impresa non distribuisce è il dividendo fatto in casa (*homemade dividend*). Chi vende, però, non riceve più alcun flusso futuro dalle azioni cedute.
+
 ### Un'impresa senza liquidità per distribuire dividendi
+
+Emettere nuove azioni per distribuire come dividendo la somma raccolta è, senza imposte, un'operazione senza effetti (*wash transaction*): gli investitori versano il denaro e lo ricevono indietro. Con un'imposta personale del 25% sui dividendi, invece, di 100 raccolti e distribuiti agli investitori tornano 75, e 25 vanno al fisco.
 
 Se una società non ha risorse sufficienti per distribuire dividendi e le imposte sui dividendi superano quelle sui capital gain, non ha convenienza a emettere nuove azioni per procurarsi le risorse necessarie. Dovrebbe offrire agli investitori un rendimento prima delle imposte più alto, per dare loro lo stesso rendimento dopo le imposte.
 
@@ -200,7 +223,7 @@ Si consideri un'azione che sta per pagare un dividendo $\mathrm{Div}$ noto con c
 >
 > $$\frac{P_{cum} - P_{ex}}{\mathrm{Div}} = \frac{1 - t_o}{1 - t_{cg}}$$
 
-Il rapporto fra la caduta del prezzo e il dividendo dipende solo dalle due aliquote. Senza imposte, o con $t_o = t_{cg}$, vale 1 e si ritrova la caduta del prezzo pari al dividendo. Con $t_o > t_{cg}$ è minore di 1: il prezzo scende meno del dividendo.
+Il rapporto fra la caduta del prezzo e il dividendo dipende solo dalle due aliquote. Senza imposte, o con $t_o = t_{cg}$, vale 1 e si ritrova la caduta del prezzo pari al dividendo, come per le persone fisiche in Italia, dove oggi le due aliquote coincidono. Con $t_o > t_{cg}$ è minore di 1: il prezzo scende meno del dividendo. Con $t_o < t_{cg}$ è maggiore di 1 e il prezzo scende più del dividendo.
 
 ## Modalità di pagamento dei dividendi
 
@@ -208,7 +231,7 @@ Una società può pagare dividendi monetari o non monetari. I dividendi monetari
 
 ### Il riacquisto di azioni proprie
 
-Il riacquisto di azioni proprie può avvenire in tre modi:
+Il riacquisto di azioni proprie può avvenire in tre modi, la cui disciplina cambia con la legislazione del mercato in cui l'impresa opera:
 
 1. *open market purchase*: l'impresa acquista le azioni sul mercato come un investitore qualsiasi;
 2. *tender offer*: offerta pubblica di acquisto a un prezzo e per un numero di azioni annunciati;
@@ -229,9 +252,9 @@ Il prezzo per azione non cambia, perché il valore del capitale proprio, che dim
 
 Le ragioni per preferire il riacquisto al dividendo, o il contrario, sono cinque.
 
-- Flessibilità. Le imprese con flussi stabilmente elevati preferiscono i dividendi, quelle con flussi temporaneamente elevati preferiscono il riacquisto.
-- Remunerazione dei manager. Con le *stock option* i riacquisti sono preferiti perché, a differenza dei dividendi, non riducono il valore delle azioni.
-- Compensazione della diluizione. Il riacquisto compensa la diluizione dovuta all'esercizio delle *stock option*.
+- Flessibilità. Le imprese con flussi stabilmente elevati preferiscono i dividendi, quelle con flussi temporaneamente elevati preferiscono il riacquisto. Il riacquisto non impegna a ripeterlo: l'impresa lo attua quando lo ritiene opportuno, anche per stabilizzare il prezzo con la propria domanda di titoli.
+- Remunerazione dei manager. Con le *stock option* i riacquisti sono preferiti perché, a differenza dei dividendi, non riducono il valore delle azioni. Esercitare l'opzione conviene solo se il prezzo di mercato supera quello di esercizio, e lo stacco di un dividendo abbassa il prezzo di mercato.
+- Compensazione della diluizione. Il riacquisto compensa la diluizione dovuta all'esercizio delle *stock option*. Se l'esercizio richiede di emettere nuove azioni, un riacquisto contemporaneo può ritirarne altrettante e mantenere invariato il numero in circolazione. Le azioni riacquistate possono anche restare nel portafoglio dell'impresa ed essere poi assegnate ai manager, senza un nuovo aumento di capitale.
 - Sottovalutazione. Un'impresa che si ritiene sottovalutata riacquista azioni proprie.
 - Imposte. Il riacquisto può avere vantaggi fiscali: l'imposizione è differita e colpisce solo chi vende.
 
@@ -252,7 +275,7 @@ Nel frazionamento $2\times 1$ il numero di azioni raddoppia e il prezzo si dimez
 
 ### La distribuzione di beni aziendali
 
-Con la distribuzione di beni aziendali il valore dell'impresa diminuisce, perché si riduce il valore delle attività, mentre il numero di azioni resta costante. Come per i dividendi in contanti, la distribuzione di beni riduce il valore del capitale proprio dell'importo distribuito. I dividendi in azioni e i frazionamenti, invece, non modificano il valore dell'impresa: cambiano soltanto il numero di azioni e il prezzo unitario. Servono a portare il prezzo al livello desiderato e a rendere il titolo più appetibile per gli investitori piccoli. La distribuzione di beni è più frequente nelle imprese più piccole, che talvolta hanno vantaggi fiscali.
+Con la distribuzione di beni aziendali, per esempio gli immobili di una società immobiliare, il valore dell'impresa diminuisce, perché si riduce il valore delle attività, mentre il numero di azioni resta costante. Come per i dividendi in contanti, la distribuzione di beni riduce il valore del capitale proprio dell'importo distribuito. I dividendi in azioni e i frazionamenti, invece, non modificano il valore dell'impresa: cambiano soltanto il numero di azioni e il prezzo unitario. Servono a portare il prezzo al livello desiderato e a rendere il titolo più appetibile per gli investitori piccoli. La distribuzione di beni è più frequente nelle imprese più piccole, che talvolta hanno vantaggi fiscali.
 
 ## Stabilità dei dividendi e motivazioni dei dividendi elevati
 
@@ -283,7 +306,7 @@ La tabella confronta le due politiche su cinque periodi, con 100 azioni in circo
 
 Con il dividendo nominale costante il payout ratio si muove in senso opposto agli utili: quando gli utili calano, da 130 a 80 fra il secondo e il terzo periodo, il payout ratio sale da 0,31 a 0,50, e quando crescono scende. A fronte della stabilità dei pagamenti, questa politica toglie risorse all'impresa quando gli utili calano e porta ad accumularne negli anni di crescita.
 
-Con il payout ratio costante gli azionisti ricevono un dividendo che varia con i risultati, per esempio da 0,52 a 0,32 fra il secondo e il terzo periodo. Il vantaggio è che i flussi di dividendi seguono gli utili e non creano pressioni sulle risorse dell'impresa. Il prezzo è l'incertezza sul valore nominale del dividendo futuro.
+Con il payout ratio costante gli azionisti ricevono un dividendo che varia con i risultati, per esempio da 0,52 a 0,32 fra il secondo e il terzo periodo. Il vantaggio è che i flussi di dividendi seguono gli utili e non creano pressioni sulle risorse dell'impresa. Il prezzo è l'incertezza sul valore nominale del dividendo futuro. La scelta fra le due politiche dipende da quale l'impresa ritiene di poter sostenere e dalle preferenze dei suoi investitori.
 
 ### Le motivazioni dei dividendi elevati
 
@@ -322,9 +345,29 @@ dove $s$ è la velocità di aggiustamento.
 
 Poiché $s = 0{,}5$ e l'utile per azione resta a 20 euro, ogni anno il divario dal dividendo obiettivo si dimezza: da 3 euro a 1,5 e a 0,75.
 
+### Il modello di Lintner cinquant'anni dopo
+
+Brav, Graham, Harvey e Michaely (2005) riprendono l'indagine di Lintner nei primi anni Duemila e chiedono come si decidano dividendi e riacquisti e che cosa pensino i manager delle teorie sul payout. Si basano su un questionario compilato da 384 manager finanziari di imprese quotate e non quotate (le quotate sono 256) e su 23 interviste approfondite, contro la trentina di grandi imprese di Lintner. Il questionario riguarda sia i dividendi sia i riacquisti, così che le due scelte si possano confrontare.
+
+Al tempo di Lintner la distribuzione passava quasi solo per i dividendi in contanti. Il riacquisto di azioni proprie, allora praticamente assente, è diventato un'alternativa molto usata, in pratica un sostituto del dividendo. È cambiata anche la variabile da cui parte la decisione: il payout ratio obiettivo non è più centrale, e contano il livello del dividendo per azione in termini monetari o la sua crescita. Gli utili, la loro crescita e la loro stabilità futura restano un riferimento, perché utili stabili sostengono la continuità del dividendo e i suoi aumenti graduali.
+
+Resta la prudenza di allora: un dividendo in contanti, una volta deciso, non si taglia inaspettatamente. Il suo livello è per i manager una priorità al pari degli investimenti, e pur di mantenerlo preferiscono raccogliere capitale esterno, vendere attività o rinunciare a progetti a VAN positivo: gli investimenti finiscono così per dipendere dai dividendi, contro la terza ipotesi di M&M. Da un taglio i manager si attendono una reazione del mercato immediata e pesante, più forte di quella favorevole a un aumento. I riacquisti sono invece residuali, seguono gli investimenti e si attuano quando c'è liquidità in eccesso. Per la sua rigidità il dividendo in contanti è guardato con un certo sospetto, e le imprese preferiscono la flessibilità.
+
+La gradualità con cui il dividendo si adegua agli utili si misura con una regressione:
+
+$$\Delta\mathrm{Div}_t = \alpha + \beta_1\,\mathrm{Div}_{t-1} + \beta_2\,\mathrm{UPA}_t + \varepsilon_t$$
+
+dove $\alpha$ è una costante e $\varepsilon_t$ l'errore. Nel modello di Lintner il coefficiente di $\mathrm{Div}_{t-1}$ è $-s$ e quello di $\mathrm{UPA}_t$ è il prodotto di $s$ per il payout obiettivo, quindi $s = -\beta_1$ e il payout obiettivo è $-\beta_2/\beta_1$. Fra le imprese che pagano dividendi entrambe le stime si sono ridotte dagli anni Cinquanta ai primi anni Duemila: il dividendo si adegua agli utili più lentamente, verso un obiettivo più basso.
+
 ### L'effetto clientela
 
-Le imposte personali favoriscono una politica di bassi dividendi, per esempio per la doppia tassazione. Altri fattori favoriscono dividendi elevati. Secondo l'effetto clientela i due effetti si compensano: le imprese con dividendi alti attraggono investitori il cui scaglione d'imposta è vantaggioso per i dividendi, e le altre imprese soddisfano i rimanenti.
+Le imposte personali favoriscono una politica di bassi dividendi, per esempio per la doppia tassazione. Altri fattori favoriscono dividendi elevati. Secondo l'effetto clientela i due effetti si compensano: le imprese con dividendi alti attraggono investitori il cui scaglione d'imposta è vantaggioso per i dividendi, e le altre imprese soddisfano i rimanenti. Oltre che dalle imposte, le preferenze di una clientela possono dipendere dalla natura degli investitori e dal mercato, e l'impresa può scegliere la propria politica per soddisfarle.
+
+### Le teorie alla prova dei manager
+
+Nell'indagine del 2005 le risposte dei manager sostengono le teorie sul payout in misura diversa. La teoria fiscale, per cui i dividendi sono penalizzati quando sono tassati più dei capital gain, ha un sostegno solo parziale: le imposte sono un fattore di secondo ordine. Sono deboli le conferme sia dell'effetto clientela, cioè della scelta di distribuire per soddisfare categorie di investitori, tipicamente gli istituzionali, sia della disciplina dei manager ottenuta riducendo la liquidità a loro disposizione. Anche il dividendo come segnale costoso, un impegno con cui l'impresa mostra di essere solida e di contare di restarlo, trova poco sostegno.
+
+Dividendi e riacquisti trasmettono comunque al mercato informazione sulle politiche di distribuzione e rafforzano l'immagine dell'impresa. Fra le spiegazioni messe a confronto, le due che i manager confermano di più sono questa informazione e la scelta del momento del riacquisto, da effettuare quando il titolo è sottovalutato. L'ipotesi che asimmetrie informative e costi di agenzia pesino di più nelle imprese quotate che in quelle non quotate ha un sostegno parziale.
 
 ### La catering theory
 

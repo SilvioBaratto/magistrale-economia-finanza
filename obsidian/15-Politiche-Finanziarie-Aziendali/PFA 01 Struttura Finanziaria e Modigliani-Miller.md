@@ -24,11 +24,17 @@ L'attività dell'impresa si rappresenta come un circuito fra impieghi e fonti. D
 
 **Figura 1** — Il circuito della finanza aziendale: l'attivo (impieghi, capitale investito netto), il passivo (fonti, debiti finanziari e capitale proprio), il mercato dei capitali che collega le fonti agli impieghi alternativi, e l'investimento con la remunerazione (attese all'attivo, diritti contingenti al passivo).
 
+Le risorse raccolte devono essere impiegate in investimenti redditizi, perché chi le apporta si aspetta una remunerazione adeguata al rischio assunto e in linea con quella di strumenti simili sul mercato: altrimenti l'impresa non trova investitori. Se mantiene le promesse, il circuito continua a funzionare e raccogliere nuovi capitali diventa più facile; se entra in dissesto, perché non riesce a far fronte ai pagamenti sul debito, o non soddisfa gli azionisti, la raccolta può diventare più difficile e il circuito può incepparsi.
+
 La struttura finanziaria riguarda il lato del passivo. Il problema è quale rapporto fra debito e capitale proprio l'impresa debba scegliere. Il valore di mercato dell'impresa, $V$, è la somma del valore di mercato del debito, $D$, e del valore di mercato del capitale proprio, $E$:
 
 $$V = D + E$$
 
-Si può immaginare $V$ come una torta divisa in due fette, $D$ ed $E$. L'obiettivo del manager è massimizzare la torta. Resta da stabilire chi ne tragga il guadagno, se i creditori o gli azionisti. Il manager deve quindi massimizzare il valore dell'impresa.
+Si può immaginare $V$ come una torta divisa in due fette, $D$ ed $E$. L'obiettivo del manager è massimizzare la torta. Resta da stabilire chi ne tragga il guadagno, se i creditori o gli azionisti. Il manager deve quindi massimizzare il valore dell'impresa, e questo criterio dovrebbe guidare ogni decisione: le scelte che lo accrescono soddisfano sia gli azionisti sia i finanziatori. La vendita di un investimento per pagare un dividendo straordinario accontenta nell'immediato i soli azionisti, che ricevono liquidità, mentre l'impresa ha ceduto un'attività e la torta si è ridotta. Di norma decisioni di questo tipo non massimizzano il valore, a differenza dei nuovi investimenti con valore attuale netto positivo o delle fusioni e acquisizioni che creano valore grazie alle sinergie.
+
+Il valore di mercato va distinto dal valore contabile, che si legge nei documenti di bilancio. Quest'ultimo deriva da come l'impresa si è dotata di capitali, da come ha investito e da come ha applicato i principi contabili, e risente quindi delle scelte di redazione del bilancio, come l'adozione di un ammortamento accelerato. Per questo non coincide necessariamente con il valore di mercato, che è il prezzo al quale si potrebbero rivendere oggi il capitale proprio, il debito o le attività dell'impresa.
+
+Il prezzo di un titolo quotato si muove con la domanda e l'offerta e può discostarsi dal valore che un analista stima studiando l'impresa, le sue possibilità di crescita e il rischio che affronta. Se un'azione è scambiata a 15 e, con analisi e scenari corretti, risulta valere 20, il mercato la sottovaluta, e le prospettive di crescita possono renderne conveniente l'acquisto. In linea di principio, quanto più numerosi sono gli scambi, tanto più il prezzo si avvicina al valore equo, perché chi compra e chi vende hanno aspettative opposte.
 
 ## Il teorema di Modigliani-Miller senza imposte: la proposizione I
 
@@ -37,8 +43,8 @@ Si può immaginare $V$ come una torta divisa in due fette, $D$ ed $E$. L'obietti
 Una struttura finanziaria è ottimale se massimizza il valore dell'impresa. M&M studiano se esista una struttura ottimale in un mondo senza frizioni, cioè sotto sei ipotesi:
 
 1. assenza di imposte;
-2. assenza di costi di agenzia;
-3. assenza di costi di transazione;
+2. assenza di costi di agenzia, cioè di conflitti di interessi come quelli fra gli azionisti, che apportano il capitale, e i manager, che decidono (il disallineamento cresce nelle imprese grandi e strutturate);
+3. assenza di costi di transazione, cioè di costi per partecipare al mercato, negoziare gli strumenti e accedere alle risorse finanziarie;
 4. assenza di asimmetria informativa;
 5. assenza di costi di dissesto;
 6. accesso simmetrico al credito.
@@ -47,7 +53,7 @@ Fino alla sezione sulle imposte vale l'intero elenco. Là cade l'ipotesi 1; i co
 
 ### Il principio di irrilevanza
 
-Nel mondo senza frizioni il valore dell'impresa non dipende da come è finanziata. Un'impresa si dice non indebitata (*unlevered*) se si finanzia solo con capitale proprio, indebitata (*levered*) se ricorre anche al debito. I pedici $U$ e $L$ indicano il valore delle due imprese.
+Nel mondo senza frizioni il valore dell'impresa non dipende da come è finanziata: è il risultato della prima versione del teorema, pubblicata nel 1958. Un'impresa si dice non indebitata (*unlevered*) se si finanzia solo con capitale proprio, indebitata (*levered*) se ricorre anche al debito. I pedici $U$ e $L$ indicano il valore delle due imprese.
 
 > [!tip] Teorema
 > Proposizione I di M&M, o **principio di irrilevanza**. In un mondo senza frizioni il valore di un'impresa indebitata è uguale a quello della stessa impresa non indebitata:
@@ -55,6 +61,8 @@ Nel mondo senza frizioni il valore dell'impresa non dipende da come è finanziat
 > $$V_L = V_U$$
 
 Il valore è determinato dalle attività reali, il lato dell'attivo del circuito, e non dalla struttura finanziaria, che sta sul lato del passivo. Ne segue che le decisioni di investimento sono separate dalle decisioni di finanziamento. Il flusso di cassa generato dalle attività si può dividere fra creditori e azionisti in modi diversi, ma la somma dei flussi spettanti al debito e al capitale proprio è uguale al flusso non diviso (conservazione del valore).
+
+Con decisioni separate, un investimento si giudica per il suo valore attuale netto (VAN), che deve essere positivo, e non per chi fornisce il denaro: nel VAN i flussi di cassa, incrementali e al netto delle imposte, sono presi al lordo degli oneri finanziari.
 
 ### L'argomento di arbitraggio
 
@@ -131,7 +139,7 @@ I dati di Autoveloce si accordano con l'argomento di arbitraggio. Con migliaia d
 
 ## La proposizione II e il costo medio ponderato del capitale senza imposte
 
-Con la leva il valore dell'impresa resta uguale e cambia il rischio degli azionisti. Le tre grandezze del costo del capitale sono il costo del debito, $R_D$, il costo del capitale proprio, $R_E$, e il costo del capitale dell'impresa non indebitata, $R_0$. Il modello assume che $R_D$ non dipenda da $D/E$.
+Con la leva il valore dell'impresa resta uguale e cambia il rischio degli azionisti. Le tre grandezze del costo del capitale sono il costo del debito, $R_D$, il costo del capitale proprio, $R_E$, e il costo del capitale dell'impresa non indebitata, $R_0$. Il modello assume che $R_D$ non dipenda da $D/E$. È una semplificazione che regge finché l'indebitamento resta contenuto: se l'impresa si indebita troppo e diventa più rischiosa, potenzialmente insolvente, la banca può tutelarsi alzando il tasso.
 
 > [!abstract] Definizione
 > Il **costo medio ponderato del capitale** (*weighted average cost of capital*, WACC) è la media dei costi del debito e del capitale proprio, ciascuno pesato con l'incidenza della fonte sul valore dell'impresa. Poiché $V = D + E$, i pesi sono le quote di $D$ e di $E$ su $V$:
@@ -140,7 +148,9 @@ Con la leva il valore dell'impresa resta uguale e cambia il rischio degli azioni
 >
 > In un'impresa non indebitata, per cui $D = 0$, si ha $R_{WACC} = R_E = R_0$.
 
-La proposizione I si legge anche in termini di costo del capitale: senza imposte il WACC non dipende dalla struttura finanziaria e, per un'impresa indebitata, è uguale a $R_0$. Da questa uguaglianza discende la proposizione II.
+Il valore di mercato è il valore attuale dei flussi di cassa futuri attesi: quello del debito si ottiene dai flussi ai creditori scontati a $R_D$, quello del capitale proprio dai flussi agli azionisti scontati a $R_E$, quello dell'attivo dai flussi operativi (*free cash flow from operations*, FCFO), prodotti dalla gestione corrente e dagli investimenti, scontati a $R_{WACC}$. Poiché chi presta rischia meno di chi apporta capitale proprio, $R_D$ è di norma inferiore a $R_E$.
+
+La proposizione I si legge anche in termini di costo del capitale: senza imposte il WACC non dipende dalla struttura finanziaria e, per un'impresa indebitata, è uguale a $R_0$. I flussi operativi sono infatti gli stessi con qualunque struttura: se il WACC cambiasse, gli stessi flussi scontati a tassi diversi darebbero valori di mercato diversi. Al variare di $D/E$ cambiano i pesi e possono cambiare i costi delle fonti, ma la loro media ponderata resta $R_0$. Da questa uguaglianza discende la proposizione II.
 
 > [!tip] Teorema
 > Proposizione II di M&M senza imposte. Il costo del capitale proprio cresce linearmente con il rapporto debito su capitale proprio:
@@ -156,7 +166,7 @@ La proposizione I si legge anche in termini di costo del capitale: senza imposte
 >
 > $$R_E = R_0 + \frac{D}{E}\,R_0 - \frac{D}{E}\,R_D = R_0 + \frac{D}{E}\,(R_0 - R_D)$$
 
-A parità di ogni altra condizione, un rapporto $D/E$ più alto aumenta $R_E$ se la differenza $R_0 - R_D$ è positiva. Il rischio per gli azionisti cresce con l'indebitamento, e il costo del capitale proprio cresce con lui. In Autoveloce lo mostra la dispersione dei rendimenti: con debito il ROE varia fra 0% e 40% nei tre scenari, senza debito fra 5% e 25%. La formula separa due componenti. Il termine $R_0$ misura il rischio operativo (*business risk*), che deriva dalla natura dell'attività. Il termine $(R_0 - R_D)\,D/E$ misura il rischio finanziario (*financial risk*), che deriva dalla scelta di struttura finanziaria.
+A parità di ogni altra condizione, un rapporto $D/E$ più alto aumenta $R_E$ se la differenza $R_0 - R_D$ è positiva, come di norma accade. Il rischio per gli azionisti cresce con l'indebitamento, perché gli interessi si pagano prima e agli azionisti va il residuo: maggiori oneri finanziari lasciano meno risorse per loro. Il costo del capitale proprio cresce con questo rischio. In Autoveloce lo mostra la dispersione dei rendimenti: con debito il ROE varia fra 0% e 40% nei tre scenari, senza debito fra 5% e 25%. La formula separa due componenti. Il termine $R_0$ misura il rischio operativo (*business risk*), che deriva dalla natura dell'attività. Il termine $(R_0 - R_D)\,D/E$ misura il rischio finanziario (*financial risk*), che deriva dalla scelta di struttura finanziaria.
 
 > [!example] Esempio
 > Per Autoveloce SpA il costo del debito è $R_D = 10\%$. Nello scenario normale, che coincide con il valore atteso dei tre scenari equiprobabili, il costo del capitale proprio è il rapporto fra utile netto atteso e capitale proprio.
@@ -179,9 +189,38 @@ Il debito costa meno del capitale proprio, ma il suo costo più basso è compens
 
 **Figura 3** — Costo del capitale in funzione di $D/E$ senza imposte, con $R_0 = 15\%$ e $R_D = 10\%$ (valori di Autoveloce SpA): $R_E = R_0 + (R_0 - R_D)\,D/E$ parte da $R_0$ e cresce linearmente, $R_{WACC} = R_0$ e $R_D$ sono costanti. Le frecce misurano la distanza di $R_E$ da $R_{WACC}$, pari a $(R_0 - R_D)\,D/E$, e quella di $R_{WACC}$ da $R_D$, pari a $R_0 - R_D$.
 
+> [!example] Esempio
+> El Paso Corporation, che vende gas naturale, ha un rapporto $D/E$ di mercato pari a 2, $R_D = 6\%$ e $R_E = 12\%$. Emette azioni e con il ricavato ripaga parte del debito, portando $D/E$ a 1, e il costo del debito scende al 5,5%. Il mercato dei capitali è perfetto, cioè senza imposte e senza costi, e gli investimenti restano quelli di prima. Si cercano i nuovi valori di $R_E$ e del WACC.
+>
+> I pesi iniziali sono due terzi di debito e un terzo di capitale proprio:
+>
+> $$R_{WACC} = \frac{2}{3}\cdot 6\% + \frac{1}{3}\cdot 12\% = 8\% = R_0$$
+>
+> Il WACC resta all'8% anche dopo l'operazione, perciò la proposizione II, applicata con il nuovo costo del debito, dà direttamente il nuovo costo del capitale proprio:
+>
+> $$R_E = 8\% + 1\cdot(8\% - 5{,}5\%) = 10{,}5\%$$
+>
+> Con i nuovi pesi, un mezzo e un mezzo, si ritrova $0{,}5\cdot 5{,}5\% + 0{,}5\cdot 10{,}5\% = 8\%$. Con la leva ridotta $R_E$ scende dal 12% al 10,5%.
+
+Il rischio operativo è presente anche nel WACC, benché i pesi vengano dalla struttura finanziaria, perché entra nei due costi che la media pondera. Nel fissare il tasso sul debito la banca guarda anche al settore in cui l'impresa opera. Il costo del capitale proprio si può misurare con il *capital asset pricing model* (CAPM):
+
+$$R_E = R_f + \beta_i\,(R_M - R_f)$$
+
+$R_f$ è il rendimento di un investimento privo di rischio, come i titoli di Stato; $R_M$ è il rendimento del mercato azionario di riferimento, misurato da un indice di borsa, e $R_M - R_f$ è il premio per il rischio di mercato. $\beta_i$ misura la sensibilità dei titoli dell'impresa $i$ agli andamenti del mercato e dell'economia: è basso per un'attività che ne risente poco, alto per una che vi reagisce molto.
+
+Poiché incorpora il rischio dell'attività in corso, il WACC dell'impresa è il tasso adatto al VAN di un nuovo investimento solo se il rischio di questo è in linea con quello dell'impresa e degli investimenti fatti finora, come per un macchinario di nuova generazione destinato all'attività principale. Per un investimento che diversifica, per esempio un impianto con cui un produttore di microchip entra nel farmaceutico, il tasso deve riflettere il rischio delle imprese del nuovo settore.
+
 ## Le imposte societarie: scudo fiscale e proposizione I
 
-Le ipotesi di M&M sono irrealistiche: nessuna imposta, nessun costo di dissesto o di agenzia, lo stesso tasso di interesse per imprese e individui. Qui si toglie la prima. L'impresa indebitata paga meno imposte di quella priva di debito, perché gli interessi riducono l'imponibile. La parte della torta che va alle imposte è un costo puro. Poiché la torta complessiva è la stessa per ogni struttura (proposizione I), il valore è massimo con la struttura finanziaria che paga meno imposte. L'aliquota dell'imposta societaria si indica con $T_C$.
+Le ipotesi di M&M sono irrealistiche: nessuna imposta, nessun costo di dissesto o di agenzia, lo stesso tasso di interesse per imprese e individui. Qui si toglie la prima, come fecero gli stessi Modigliani e Miller in un lavoro successivo. L'impresa indebitata paga meno imposte di quella priva di debito, perché gli interessi riducono l'imponibile. La parte della torta che va alle imposte è un costo puro. Poiché la torta complessiva è la stessa per ogni struttura (proposizione I), il valore è massimo con la struttura finanziaria che paga meno imposte. L'aliquota dell'imposta societaria si indica con $T_C$.
+
+La valutazione di un'impresa, a differenza di quella di un investimento con vita utile finita, presuppone che essa continui in perpetuo. Se i flussi cambiano di anno in anno, si prevedono analiticamente per un certo numero di anni, secondo le attese di crescita e il piano industriale, e oltre quell'orizzonte si assume una rendita perpetua. Il caso più semplice è l'impresa matura, in stato stazionario (*steady state*): le variazioni patrimoniali (capitale circolante, immobilizzazioni operative nette, nuovo debito, nuovo capitale proprio) sono nulle, i flussi si ricavano dal solo conto economico e il FCFO è $\mathrm{EBIT}(1 - T_C)$ (senza imposte, l'EBIT).
+
+Il risultato si ricava dalla composizione del FCFO. Il flusso della gestione corrente, quello del ciclo di acquisto, trasformazione e vendita, parte dal margine operativo lordo (EBITDA), cioè i ricavi meno i costi operativi monetari, e sottrae le imposte teoriche $T_C\,\mathrm{EBIT}$ e la variazione del [[PFA 04 Scelta del Mix di Risorse Finanziarie|capitale circolante netto operativo]] (CCNO). A esso si somma il flusso degli investimenti in immobilizzazioni operative, come macchinari, impianti, brevetti e marchi:
+
+$$\text{flusso degli investimenti} = -\,\text{ammortamenti} - \Delta\,\text{immobilizzazioni operative nette}$$
+
+Questo flusso è nullo se le immobilizzazioni nette diminuiscono soltanto degli ammortamenti, negativo se l'impresa investe e positivo se disinveste. Le variazioni si misurano fra l'ultimo esercizio e il precedente. Nello stato stazionario restano invariati il CCNO e le immobilizzazioni operative nette, che insieme formano il capitale investito netto operativo: dal margine operativo lordo si tolgono allora le imposte e gli ammortamenti, e rimane $\mathrm{EBIT}\,(1 - T_C)$. Il FCFO può essere negativo quando l'impresa investe molto, anche in circolante, ma per l'impresa in stato stazionario deve essere positivo.
 
 > [!example] Esempio
 > La società D&E ha aliquota $T_C = 35\%$ e un EBIT di 1.000.000 euro all'anno. Tutti gli utili netti sono distribuiti come dividendi. Nel Piano I non ha debito; nel Piano II ha un debito $D = 4.000.000$ euro, con costo $R_D = 10\%$. Si cerca il flusso di cassa totale per azionisti e creditori nei due piani.
@@ -214,7 +253,7 @@ Il risultato vale in generale. Il flusso di cassa si indica con $CF$, con pedice
 > [!abstract] Definizione
 > Lo **scudo fiscale** (*tax shield*) del debito è il risparmio di imposta societaria dovuto alla deducibilità degli interessi: $T_C R_D D$ all'anno.
 
-Si assumono flussi perpetui e debito perpetuo: l'EBIT è costante e dura per sempre, il debito $D$ non viene mai rimborsato, e gli interessi $R_D D$, con lo scudo che ne deriva, si pagano ogni anno senza scadenza. Il valore dello scudo è allora il valore attuale di una perpetuità, scontata al costo del debito:
+Si assumono flussi perpetui e debito perpetuo: l'EBIT è costante e dura per sempre, il debito $D$ non viene mai rimborsato, e gli interessi $R_D D$, con lo scudo che ne deriva, si pagano ogni anno senza scadenza. Il valore dello scudo è allora il valore attuale di una perpetuità, scontata al costo del debito, perché lo scudo esiste in quanto esiste il debito e ne ha il rischio:
 
 $$\frac{T_C R_D D}{R_D} = T_C D$$
 
@@ -225,7 +264,7 @@ Nell'esempio di D&E lo scudo di 140.000 euro all'anno vale, scontato al 10%, 1.4
 >
 > $$V_U = \frac{\mathrm{EBIT}\,(1 - T_C)}{R_0} \qquad V_L = \frac{\mathrm{EBIT}\,(1 - T_C)}{R_0} + \frac{R_D D\,T_C}{R_D} = V_U + T_C D$$
 
-Con le imposte, dunque, $V_L = V_U$ non vale più: $V_L$ supera $V_U$ di $T_C D$. Il maggior valore viene dallo scudo fiscale del debito e va agli azionisti. Il valore dell'impresa indebitata si scompone in $V_U$ e nella parte $T_C D$, e il tutto si ripartisce fra $D$ ed $E$. Al crescere del debito il valore cresce linearmente: la retta ha intercetta $V_U$ e pendenza $T_C$.
+Con le imposte, dunque, $V_L = V_U$ non vale più: $V_L$ supera $V_U$ di $T_C D$. Il maggior valore viene dallo scudo fiscale del debito e va agli azionisti. Il costo del debito è fissato nel contratto quando il debito è negoziato, e i creditori non ricevono di più se l'impresa vale di più: dalla sua crescita ricavano la maggiore sicurezza di essere rimborsati. Agli azionisti restano invece titoli di un'impresa che vale di più, con un prezzo più elevato. Il valore dell'impresa indebitata si scompone in $V_U$ e nella parte $T_C D$, e il tutto si ripartisce fra $D$ ed $E$. La parte preponderante è di norma $V_U$, che dipende solo dai flussi e dal rischio operativi. Al crescere del debito il valore cresce linearmente: la retta ha intercetta $V_U$ e pendenza $T_C$.
 
 ![](assets/pfa-01/fig04.png)
 
@@ -268,6 +307,30 @@ Confrontando questa espressione con $\mathrm{EBIT}\,(1 - T_C) = R_0 V_U$ e con $
 $$R_{WACC} = R_0\,\frac{V_U}{V_L} = R_0\left(1 - T_C\,\frac{D}{V_L}\right) \qquad \frac{D}{V_L} = \frac{D/E}{1 + D/E}$$
 
 Con il debito il WACC è quindi minore di $R_0$, e diminuisce al crescere del peso del debito $D/V_L$, cioè di $D/E$. L'aumento dell'indebitamento riduce il WACC e quindi aumenta il valore.
+
+Il valore dell'impresa indebitata si ottiene così per due strade. Il metodo disaggregato somma le due componenti, il valore operativo $V_U$, cioè i flussi operativi scontati a $R_0$, e il valore attuale degli scudi fiscali, $T_C D$. Il metodo aggregato sconta i flussi operativi direttamente al WACC, che tiene già conto della struttura finanziaria. Se i calcoli sono corretti i due risultati coincidono, e la scelta dipende dai dati disponibili.
+
+> [!example] Esempio
+> La società Omega ha flussi operativi costanti e perpetui pari a 750, $R_0 = 8{,}5\%$, costo del debito $R_D = 5{,}2\%$ e aliquota $T_C = 27{,}5\%$. Il rapporto $D/E$ sale da 1 a 2, e si assume che il costo del debito resti invariato. La variazione riguarda solo la struttura finanziaria, quindi i flussi operativi non cambiano. Si cercano gli effetti su $V_L$ e sul valore di mercato del capitale proprio, $E$.
+>
+> L'ammontare di $D$ non è dato, quindi $T_C D$ non si calcola direttamente e si usa il metodo aggregato, $V_L = \mathrm{FCFO}/R_{WACC}$: prima $R_E$ dalla proposizione II con imposte, poi il WACC. Il rapporto $750/R_E$ non darebbe $E$, perché a $R_E$ si scontano i flussi agli azionisti e non i flussi operativi. $E$ si ricava invece come quota di $V_L$: metà con $D/E = 1$, un terzo con $D/E = 2$.
+>
+> Con $D/E = 1$:
+>
+> $$R_E = 8{,}5\% + 1\cdot(1 - 0{,}275)\,(8{,}5\% - 5{,}2\%) = 10{,}89\%$$
+>
+> $$R_{WACC} = \frac{1}{2}\cdot 5{,}2\%\,(1 - 0{,}275) + \frac{1}{2}\cdot 10{,}89\% = 7{,}33\%$$
+>
+> Lo stesso procedimento con $D/E = 2$ e pesi di due terzi e un terzo dà la seconda colonna ($V_L$ ed $E$ si calcolano con i WACC arrotondati come in tabella):
+>
+> | | $D/E = 1$ | $D/E = 2$ |
+> |---|---:|---:|
+> | $R_E$ | 10,89% | 13,29% |
+> | $R_{WACC}$ | 7,33% | 6,943% |
+> | $V_L = 750/R_{WACC}$ | 10.232 | 10.802 |
+> | $E$ | 5.116 | 3.601 |
+>
+> Con più debito $R_E$ sale, il WACC scende, $V_L$ cresce ed $E$ si riduce. Queste direzioni, note prima di calcolare, servono a controllare la coerenza dei risultati.
 
 Rispetto a $D/E$, in sintesi: $R_D$ è costante per l'ipotesi del modello; $R_0$ è costante, perché il valore dell'impresa non indebitata, $V_U$, non dipende da $D/E$; $R_E$ aumenta con $D/E$; $R_{WACC}$ diminuisce con $D/E$ per effetto del maggiore scudo fiscale.
 
