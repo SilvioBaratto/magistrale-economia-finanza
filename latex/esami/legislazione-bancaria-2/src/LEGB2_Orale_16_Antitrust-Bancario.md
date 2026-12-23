@@ -15,7 +15,7 @@ Questa seduta è dedicata al rapporto fra stabilità del sistema bancario e conc
 > [!success] Risposta ideale
 > Fino al 2005 la concorrenza fra banche la tutelava la Banca d'Italia; oggi è dell'AGCM, e alla Banca d'Italia resta la stabilità. La legge 287/1990 disciplina intese, abuso di posizione dominante e concentrazioni, e istituisce l'AGCM. Per le banche, però, l'art. 20, comma 2, faceva una deroga: i poteri antitrust spettavano alla Banca d'Italia, e l'AGCM dava solo un parere non vincolante, perché si riteneva che la Banca d'Italia conoscesse il settore molto meglio. Con il TUB emersero due problemi: il riparto, perché dopo la despecializzazione una banca può vendere anche un prodotto assicurativo, e il conflitto fra i criteri. Il caso è la Banca Popolare di Sassari: la fusione con il Banco di Sardegna non dava problemi di sana e prudente gestione, perché una banca sana ne assorbiva una in difficoltà, ma ne dava enormi per la concorrenza, perché le due avevano le maggiori quote in un'isola, mercato chiuso. L'AGCM espresse parere negativo e la Banca d'Italia autorizzò lo stesso.
 >
-> Oggi la deroga non c'è più: la l. 262/2005, all'art. 19, comma 11, ha abrogato l'art. 20, comma 2, anche perché l'Italia era l'unico paese ad averla, e la tutela della concorrenza è tornata all'AGCM; come si compongano le due competenze lo vediamo sulle concentrazioni.
+> Oggi quella deroga, che non tutti i paesi dell'Unione avevano adottato, non c'è più: la l. 262/2005, all'art. 19, comma 11, ha abrogato l'art. 20, comma 2, e la tutela della concorrenza è tornata all'AGCM; come si compongano le due competenze lo vediamo sulle concentrazioni.
 
 ## D2 — Il riparto fra AGCM e Banca d'Italia oggi
 

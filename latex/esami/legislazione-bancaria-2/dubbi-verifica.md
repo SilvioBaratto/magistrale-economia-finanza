@@ -523,3 +523,18 @@ Il registro sopra parla con i vecchi id (sezioni 01-14). Questa sezione usa gli 
 - 22-D1 — artt. 16-bis e seguenti e 16-quinquies d.lgs. 180/2015, art. 50 abrogato dal d.lgs. 193/2021: non in locale (nota 12:282). BRRD art. 45 e 45-quater, CRR art. 92-bis: verificati; il CRR non nomina il «TLAC»: il legame con l'art. 92-bis è una lettura. Le percentuali del CRR (18%, 6,75%) non sono nella risposta.
 - Righe «Da verificare» degli appunti su cui nessuna risposta si appoggia: 2026-11-20:99, 103, 109 (ESG); 131, 135, 141, 163, 175 (57-bis); 207, 213, 217 (collocamento); 2026-12-03:213 (cumulo); 2026-11-10:93, 103, 109-111 (Basilea); 2026-11-17:25; 2026-11-26:241; 2026-11-12:280; 2026-12-04:137, 337.
 - Commi abrogati dell'art. 19 l. 262/2005: nota 09:177 «commi 12 e 13», 09:181 «commi 12-14», appunti 2026-12-04:125 «10, 12, 13»; legge non in locale.
+
+### Correzioni del 23/12/2026
+
+- 04-D2 — l'undicesimo giorno lavorativo per i dati statistici mensili è riscontrato solo su una bozza della Circolare 272 ripubblicata da terzi.
+- 04-D5 — la risposta cita la Circolare 262, che negli appunti di lezione non compare.
+- 05-D5, 06-D4, 06-D6 — «legge bancaria del 1936», le soglie di attivo fra 5 e 30 miliardi, il presidente «neutrale» e fuori dal comitato esecutivo: non sono negli appunti di lezione.
+- 06-D4 — il volume segue la Circolare 285 («monitoraggio sugli esecutivi»); a lezione i non esecutivi non li controllano.
+- 09-D1 — manca il superamento del 25% a rapporto in corso, che a lezione è indicato come domanda frequente (appunti 2026-11-17:149-163).
+- 09-D4 — «rischio di raccolta» è definito diversamente da come lo dice il docente (appunti 2026-11-19).
+- 10-D4 — a lezione la centrale dei rischi privata è attribuita all'ABI; le fonti la danno istituita dal CICR nel 1999 e gestita dalla SIA.
+- 15-D3 — «progetto industriale opportuno ma non obbligatorio»: a lezione le norme secondarie chiedono un progetto credibile.
+- 15-D6, 15-D7 — la soglia del 10 per cento «fuori dal gruppo» e il mancato rinvio al codice civile per le cessioni non sono dimostrati sulle fonti lette.
+- 19-D4 — è stato tolto il comma 4 dell'art. 69-quater, non trattato; la domanda chiede di commentare l'articolo.
+- 21-D7 — il testo del d.m. del 27 settembre 1974 (decreto Sindona) non è stato trovato.
+- 22-D2 — l'elenco delle esclusioni dal bail-in non è completo (mancano, fra l'altro, i contributi ai sistemi di garanzia).
