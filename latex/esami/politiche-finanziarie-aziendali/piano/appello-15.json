@@ -1,0 +1,322 @@
+{
+  "appello": 15,
+  "punti_totali": 15,
+  "domande": [
+    {
+      "id": "T.1",
+      "unita": [
+        "U02"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "Le imposte societarie: scudo fiscale e proposizione I"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Valore attuale dello scudo perpetuo da D, R_D e T_C, con R_0 dato come informazione fuorviante.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Il ruolo della fiscalità"
+        },
+        {
+          "nota": "PFA 08",
+          "sezione": "Dividendi e capital gain"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Doppia tassazione del dividendo e preferenza di chi paga sui dividendi più che sulle plusvalenze.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U12"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Il valore dell'impresa non indebitata"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Valore attuale di un valore terminale con crescita costante: primo flusso successivo e anni di sconto corretti.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "La torta del valore dell'impresa"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Torta del valore: incognita la quota del fisco dopo più leva, a V dato e altre fette note.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U13"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Vantaggi e svantaggi per la start-up"
+        },
+        {
+          "nota": "PFA 06",
+          "sezione": "Le ragioni dell'investimento"
+        },
+        {
+          "nota": "PFA 06",
+          "sezione": "I business angel in Italia"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: start-up che valuta un business angel; individuare un vantaggio o uno svantaggio di questo capitale.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.6",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Convertibili e caratteristiche speciali"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: impresa in forte crescita con cassa oggi limitata; perché una convertibile realizza il matching.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.7",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "La proposizione II e il costo medio ponderato del capitale senza imposte"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Nuovo R_E dopo un cambio di leva che modifica anche R_D, con R_0 da ricavare dalla struttura iniziale, senza imposte.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.8",
+      "unita": [
+        "U18"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "La stabilizzazione dei dividendi e il modello di Lintner"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita la velocità di Lintner, dati dividendo vecchio e nuovo, payout obiettivo e utile per azione.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.9",
+      "unita": [
+        "U06"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 03",
+          "sezione": "La lettura economica per l'Italia"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Nel caso italiano, quale effetto aumenta e quale riduce il vantaggio (tassazione interessi, differimento, limite sul ROL).",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.10",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "L'IRS su un titolo a cedola fissa"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Rendimento annuo composto di un titolo alla pari con cedola semestrale, contro il doppio del semestrale.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.11",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Labello Spa: diritto di opzione e irrilevanza del prezzo di emissione"
+        },
+        {
+          "nota": "PFA 07",
+          "sezione": "Due esempi: aumento senza diritto di opzione e aumento in opzione"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Socio che esercita tutti i diritti: azioni finali, esborso e valore del pacchetto teorico.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.12",
+      "unita": [
+        "U07"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Espansione e crescita elevata"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: impresa con fatturato in forte aumento; perché il debito si commisura alla cassa e non ai ricavi.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.13",
+      "unita": [
+        "U05"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "La teoria dei segnali"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Perché i manager possono voler ingannare il mercato aumentando il debito e quando il segnale viene creduto.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.14",
+      "unita": [
+        "U14"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Valore dell'impresa, quota, nuove azioni e prezzo"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Valore all'uscita della quota dei vecchi soci, tolto il capitale che il fondo deve incassare al TIR.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.15",
+      "unita": [
+        "U09"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "La scadenza del debito"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Preferenze di banca e impresa sulla scadenza del debito e compromesso da trovare.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "appello": 19,
+  "punti_totali": 15,
+  "domande": [
+    {
+      "id": "T.1",
+      "unita": [
+        "U14"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Il TIR obiettivo"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita il multiplo di uscita minimo per il TIR richiesto, dati EBITDA, quota, investimento, orizzonte.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "L'andamento dell'IRS rispetto al tasso variabile"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Somma dei differenziali di due semestri con Euribor prima sopra e poi sotto il fisso.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U12"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Senior e mezzanino in un'acquisizione a debito"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Struttura di un'acquisizione a debito: tetto, costo e posizione di senior e mezzanino.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U18"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Dividendi in azioni e frazionamenti azionari"
+        },
+        {
+          "nota": "PFA 08",
+          "sezione": "Modalità di pagamento dei dividendi"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Dividendo in azioni su un pacchetto: nuovo numero di azioni, prezzo teorico e valore invariato.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Thun Ltd: assenza del diritto di opzione"
+        },
+        {
+          "nota": "PFA 07",
+          "sezione": "Due esempi: aumento senza diritto di opzione e aumento in opzione"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Aumento senza opzione: guadagno totale dei nuovi azionisti, uguale alla perdita dei vecchi, in valuta.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.6",
+      "unita": [
+        "U02"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "Le imposte societarie: scudo fiscale e proposizione I"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: due imprese con stesso EBIT, una indebitata; perché gli investitori ricevono di più e a spese di chi.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.7",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Gli indici di bilancio"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Copertura delle immobilizzazioni da bilancio pro forma, con la quota a breve spostata fra le passività correnti.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.8",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Un'impresa con risorse in eccesso"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: cassa in eccesso e aliquota societaria superiore a quella personale sugli interessi; che fare.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.9",
+      "unita": [
+        "U03"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Il valore dell'impresa con le imposte personali"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Variazione di valore, negativa, prodotta da un debito aggiuntivo quando le aliquote danno RTAD minore di uno.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.10",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "La scadenza e la duration"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Significato di un duration gap positivo per il rientro dell'investimento rispetto all'estinzione del debito.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.11",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "Leva finanziaria e valore dell'impresa: l'esempio di Autoveloce SpA"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita D/E che porta il ROE a un obiettivo, dati ROA e R_D, con ROE = ROA + (ROA − R_D)·D/E.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.12",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Leasing, anticipo crediti e factoring"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: impresa che vuole incassare subito i crediti e cedere il rischio di insolvenza; quale strumento.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.13",
+      "unita": [
+        "U05"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "La teoria dell'ordine di scelta"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: due imprese dello stesso settore; perché la più redditizia usa meno debito, contro il trade-off.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.14",
+      "unita": [
+        "U15"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Gli underwriter e il loro compenso"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incasso netto dell'emittente e spread in percentuale del prezzo al pubblico, con altre spese fisse.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.15",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Il controllo dei costi del debito: i covenant"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Riconoscere quale fra quattro clausole è un covenant positivo, cioè un obbligo di fare.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "appello": 1,
+  "punti_totali": 15,
+  "domande": [
+    {
+      "id": "T.1",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Il livello ottimale di debito"
+        },
+        {
+          "nota": "PFA 02",
+          "sezione": "Dissesto, fallimento e costi del dissesto"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: due imprese con uguale scudo ma costi del dissesto diversi; quale ha il debito ottimale più alto.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U18"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Il riacquisto di azioni proprie"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Riacquisto al prezzo di mercato con utile invariato: azioni residue e nuovo utile per azione.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U14"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Aumento di capitale sottoscritto da un fondo"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Quota del fondo dopo un aumento di capitale con pre-money data: trappola del rapporto sul pre-money.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U05"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "La teoria dell'ordine di scelta"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Implicazione dell'ordine di scelta sull'esistenza di un rapporto di leva obiettivo.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U09"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Rischio e costo: la mappa del debito"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Recupero dei creditori subordinati in liquidazione: dati attivo, crediti garantiti, chirografari e subordinati.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.6",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "Le ipotesi del mondo senza frizioni"
+        },
+        {
+          "nota": "PFA 01",
+          "sezione": "Il teorema di Modigliani-Miller senza imposte: la proposizione I"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Riconoscere, fra quattro condizioni, quella che è un'ipotesi del mondo senza frizioni (per esempio l'accesso simmetrico al credito).",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.7",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "Il rischio di tasso: le alternative ai derivati"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Tre modi di coprirsi dal rischio di tasso, limiti della surroga e onerosità del rifinanziamento.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.8",
+      "unita": [
+        "U03"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Il punto di equilibrio di Miller"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita l'aliquota personale sugli interessi di equilibrio, dati T_C e T_pe.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.9",
+      "unita": [
+        "U07"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Il circolante permanente e stagionale"
+        },
+        {
+          "nota": "PFA 04",
+          "sezione": "Che cosa genera il fabbisogno"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incremento del fabbisogno di circolante con la crescita: variazioni di scorte, crediti commerciali e debiti verso fornitori.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.10",
+      "unita": [
+        "U15"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "La procedura"
+        },
+        {
+          "nota": "PFA 07",
+          "sezione": "Il processo di quotazione"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Ordine dei passi della procedura statunitense: prospetto preliminare, roadshow, approvazione e prezzo.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.11",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "La scadenza e la duration"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Duration di un debito triennale a quote capitale costanti, attualizzato al proprio tasso.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.12",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Il calendario"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: acquisto nel primo giorno ex; chi incassa il dividendo e ordine delle quattro date.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.13",
+      "unita": [
+        "U06"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 03",
+          "sezione": "Perché il 24% è probabilmente una sovrastima"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita l'aliquota effettiva sul capitale proprio che dà un vantaggio prefissato, dati IRES e aliquota sugli interessi.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.14",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Le offerte in contanti generiche"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Shelf registration: che cosa consente all'emittente.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.15",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "L'Offerta C per Aurora: un esercizio di applicazione"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Terza offerta con soglia di covenant diversa: violazione o margine al closing e a regime.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "appello": 14,
+  "punti_totali": 15,
+  "domande": [
+    {
+      "id": "T.1",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "La scadenza e la duration"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Duration modificata da duration e rendimento, poi variazione di prezzo stimata per un rialzo di 50 punti base.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Risk shifting"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Perdita attesa dei creditori quando gli azionisti scelgono il progetto rischioso che riduce il valore atteso.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U19"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "Internalizzare o esternalizzare il rischio"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Trattenere il rischio con presidi interni o trasferirlo a strumenti finanziari: sequenza delle scelte.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U07"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Struttura finanziaria e mix di risorse"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Rapporto D/E con i soli debiti finanziari: dati prestiti, obbligazioni, debiti verso fornitori e capitale proprio.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U03"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Il vantaggio fiscale relativo del debito"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Lettura di RTAD maggiore, uguale o minore di uno in termini di convenienza fra debito e capitale proprio.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.6",
+      "unita": [
+        "U13"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Struttura e funzionamento dei fondi"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Commissioni di gestione complessive dei GP, dati capitale raccolto, aliquota annua e durata del fondo.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.7",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Il mix di risorse"
+        },
+        {
+          "nota": "PFA 04",
+          "sezione": "Il caso Aurora: dal fabbisogno al mix"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso Aurora: perché il picco stagionale si copre con una linea separata, fuori dai fondi stabili.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.8",
+      "unita": [
+        "U06"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 03",
+          "sezione": "Perché il 24% è probabilmente una sovrastima"
+        },
+        {
+          "nota": "PFA 03",
+          "sezione": "La lettura economica per l'Italia"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: un direttore finanziario stima lo scudo al 24% del debito; perché la stima è probabilmente eccessiva.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.9",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Gli aumenti di capitale in Italia"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Quasi-split effect: aumento del tasso di dividendo a dividendo per azione invariato, da prezzi e rapporto.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.10",
+      "unita": [
+        "U02"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "Le imposte societarie: scudo fiscale e proposizione I"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Perché lo scudo fiscale si attualizza al costo del debito e chi si appropria del valore creato.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.11",
+      "unita": [
+        "U14"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Il TIR obiettivo"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Che cosa è il TIR per un fondo e perché l'obiettivo si misura sul capitale complessivo raccolto.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.12",
+      "unita": [
+        "U12"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Il debito, lo scudo fiscale e il prezzo massimo"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Rapporto D/E al closing quando il debito è metà di V_U, con E = V_L − D.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.13",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "Leva finanziaria e valore dell'impresa: l'esempio di Autoveloce SpA"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita EBIT di pareggio dell'UPA fra struttura senza e con debito: dati azioni nei due casi, debito, R_D.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.14",
+      "unita": [
+        "U15"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Che cos'è un'IPO"
+        },
+        {
+          "nota": "PFA 07",
+          "sezione": "L'offerta pubblica iniziale"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Offerta primaria e secondaria (OPS e OPV): a chi va la cassa.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.15",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Redditività degli investimenti e quota da distribuire"
+        },
+        {
+          "nota": "PFA 08",
+          "sezione": "Le ipotesi di Modigliani e Miller"
+        },
+        {
+          "nota": "PFA 01",
+          "sezione": "La proposizione II e il WACC con imposte"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Dividendo residuo: WACC con imposte, scelta dei progetti con TIR superiore, cassa che resta da distribuire.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "appello": 5,
+  "punti_totali": 15,
+  "domande": [
+    {
+      "id": "T.1",
+      "unita": [
+        "U03"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Il punto di equilibrio di Miller"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita T_pe che rende indifferenti debito e capitale proprio, dati T_C e aliquota personale sugli interessi.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Fase 4: l'asimmetria informativa"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Calendario dei rimborsi: anno di picco e sua quota dopo aggiungere un bullet al debito esistente.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U13"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Il processo di investimento e di uscita"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Ordine dei cinque passi del processo di investimento e significato di way in e way out.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U06"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 03",
+          "sezione": "Il limite alla deducibilità degli interessi: l'articolo 96 del TUIR"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Perché il debito non genera un beneficio ai fini IRAP.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U19"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "Le opzioni sui tassi: cap, floor e collar"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Differenziale incassato da un floor in un periodo semestrale, dati strike, tasso e nozionale.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.6",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Dissesto, fallimento e costi del dissesto"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: fornitori che chiedono pagamento anticipato e clienti in fuga; classificare il costo sostenuto.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.7",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Il prezzo ex dividendo e l'arbitraggio"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Guadagno privo di rischio su un pacchetto quando il prezzo ex differisce da cum meno dividendo.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.8",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "Il problema del nozionale variabile"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Differenziale in un dato anno di uno swap ammortizzato, nozionale pari al debito residuo.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.9",
+      "unita": [
+        "U14"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Valore dell'impresa, quota, nuove azioni e prezzo"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Perché la quota del fondo si calcola sul valore post-money e non sul pre-money.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.10",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Tasso fisso o variabile"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita il parametro al quale il prestito variabile costa come quello fisso, con spread dato.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.11",
+      "unita": [
+        "U02"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "Le imposte societarie: scudo fiscale e proposizione I"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita V_L con debito perpetuo: V_U da EBIT, aliquota e R_0, poi sommare il valore dello scudo.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.12",
+      "unita": [
+        "U09"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Il debito mezzanino"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Mezzanino: posizione nella priorità di rimborso e remunerazione con interessi più partecipazione o warrant.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.13",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Con e senza diritto di opzione"
+        },
+        {
+          "nota": "PFA 07",
+          "sezione": "Gli aumenti di capitale e il diritto di opzione"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Perché l'annuncio di un'emissione azionaria tende a deprimere il prezzo e che cosa protegge l'opzione.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.14",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "Il principio di irrilevanza"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Capitale proprio dopo un aumento di leva senza imposte: da azioni, prezzo non indebitato e debito emesso per riacquisti.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.15",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Il contratto traduce il mix in obblighi"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Abbinare a una clausola del contratto di debito ciò che governa (rimborso, tasso, garanzie, covenant, flessibilità).",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    }
+  ]
+}

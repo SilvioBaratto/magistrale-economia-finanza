@@ -21,6 +21,7 @@ Nulla viene scritto dentro `../obsidian/`. Il materiale d'esame di ogni corso ha
 | `finanza-strategica` | l'appello completo del 23/12/2022 senza risposte e dieci appelli simulati con soluzioni; `verifica_simulati.py` ne controlla struttura e coerenza | [`esami/finanza-strategica/README.md`](esami/finanza-strategica/README.md) |
 | `economia-rischio-assicurazioni` | sei appelli simulati dello scritto con soluzioni e due volumi «Completo»; gli script in `calc/` danno i numeri citati nelle soluzioni | [`esami/economia-rischio-assicurazioni/README.md`](esami/economia-rischio-assicurazioni/README.md) |
 | `gestione-della-banca` | dieci appelli simulati dello scritto (due domande aperte e cinque a risposta multipla, 30 punti) con soluzioni e due volumi «Completo»; la struttura è dedotta dalle istruzioni d'esame, senza appelli veri | [`esami/gestione-della-banca/README.md`](esami/gestione-della-banca/README.md) |
+| `politiche-finanziarie-aziendali` | venti simulazioni dello scritto (15 domande a risposta multipla, 25 minuti, soglia 9/15) con soluzioni e due volumi «Completo», sul modello delle due simulazioni ufficiali 2026-27 | [`esami/politiche-finanziarie-aziendali/README.md`](esami/politiche-finanziarie-aziendali/README.md) |
 
 `verifica_orale.py` controlla formato e completezza delle tracce d'orale prima di compilarle.
 

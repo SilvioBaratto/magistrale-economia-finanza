@@ -1,0 +1,205 @@
+{
+  "corso": "Politiche Finanziarie Aziendali",
+  "sigla": "PFA",
+  "slug": "politiche-finanziarie-aziendali",
+  "modalita": [
+    "scritto"
+  ],
+  "scritto": {
+    "durata_min": 25,
+    "punti_totali": 15,
+    "soglia": 9,
+    "n_appelli": 20,
+    "sezioni": [
+      {
+        "id": "T",
+        "tipo": "multipla",
+        "punti": 15,
+        "descrizione": "15 domande a scelta multipla, 4 alternative, una corretta; +1 corretta, -0,25 errata, 0 non data; 8 di calcolo e 7 di teoria o caso, mescolate"
+      }
+    ]
+  },
+  "unita": [
+    {
+      "id": "U01",
+      "titolo": "Modigliani-Miller senza imposte: proposizioni I e II, leva e WACC",
+      "note": [
+        "PFA 01"
+      ],
+      "peso": 3,
+      "min_appelli": 16
+    },
+    {
+      "id": "U02",
+      "titolo": "Modigliani-Miller con imposte societarie",
+      "note": [
+        "PFA 01"
+      ],
+      "peso": 3,
+      "min_appelli": 16
+    },
+    {
+      "id": "U03",
+      "titolo": "Limiti del teorema e modello di Miller con imposte personali",
+      "note": [
+        "PFA 02"
+      ],
+      "peso": 2,
+      "min_appelli": 10
+    },
+    {
+      "id": "U04",
+      "titolo": "Trade-off: dissesto, conflitti con i creditori, covenant e debito ottimale",
+      "note": [
+        "PFA 02"
+      ],
+      "peso": 3,
+      "min_appelli": 16
+    },
+    {
+      "id": "U05",
+      "titolo": "Ordine di scelta e teoria dei segnali sul debito",
+      "note": [
+        "PFA 02"
+      ],
+      "peso": 2,
+      "min_appelli": 10
+    },
+    {
+      "id": "U06",
+      "titolo": "Vantaggio fiscale del debito in Italia",
+      "note": [
+        "PFA 03"
+      ],
+      "peso": 2,
+      "min_appelli": 10
+    },
+    {
+      "id": "U07",
+      "titolo": "Fabbisogno finanziario, ciclo di vita e scelta del mix",
+      "note": [
+        "PFA 04"
+      ],
+      "peso": 2,
+      "min_appelli": 10
+    },
+    {
+      "id": "U08",
+      "titolo": "Strumenti di finanziamento, contratto e caso Aurora",
+      "note": [
+        "PFA 04"
+      ],
+      "peso": 2,
+      "min_appelli": 10
+    },
+    {
+      "id": "U09",
+      "titolo": "Composizione del debito e principio del matching",
+      "note": [
+        "PFA 05"
+      ],
+      "peso": 2,
+      "min_appelli": 10
+    },
+    {
+      "id": "U10",
+      "titolo": "Matching, fase 1: allineare i flussi",
+      "note": [
+        "PFA 05"
+      ],
+      "peso": 3,
+      "min_appelli": 16
+    },
+    {
+      "id": "U11",
+      "titolo": "Matching, fasi 2-5, indici di bilancio e verdetto",
+      "note": [
+        "PFA 05"
+      ],
+      "peso": 2,
+      "min_appelli": 10
+    },
+    {
+      "id": "U12",
+      "titolo": "Senior e mezzanino in un'acquisizione a debito",
+      "note": [
+        "PFA 05"
+      ],
+      "peso": 2,
+      "min_appelli": 10
+    },
+    {
+      "id": "U13",
+      "titolo": "Start-up: fasi, investitori, fondi di venture capital e private equity",
+      "note": [
+        "PFA 06"
+      ],
+      "peso": 2,
+      "min_appelli": 10
+    },
+    {
+      "id": "U14",
+      "titolo": "Valutazione e rendimento dell'investimento del fondo",
+      "note": [
+        "PFA 06"
+      ],
+      "peso": 3,
+      "min_appelli": 16
+    },
+    {
+      "id": "U15",
+      "titolo": "Offerta pubblica iniziale e underpricing",
+      "note": [
+        "PFA 07"
+      ],
+      "peso": 2,
+      "min_appelli": 10
+    },
+    {
+      "id": "U16",
+      "titolo": "Offerte successive, aumenti di capitale e diritto di opzione",
+      "note": [
+        "PFA 07"
+      ],
+      "peso": 3,
+      "min_appelli": 16
+    },
+    {
+      "id": "U17",
+      "titolo": "Dividendi: pagamento, irrilevanza e imposte",
+      "note": [
+        "PFA 08"
+      ],
+      "peso": 3,
+      "min_appelli": 16
+    },
+    {
+      "id": "U18",
+      "titolo": "Modalità di distribuzione, stabilità e teorie dei dividendi",
+      "note": [
+        "PFA 08"
+      ],
+      "peso": 2,
+      "min_appelli": 10
+    },
+    {
+      "id": "U19",
+      "titolo": "Gestione dei rischi e strumenti derivati",
+      "note": [
+        "PFA 09"
+      ],
+      "peso": 2,
+      "min_appelli": 10
+    },
+    {
+      "id": "U20",
+      "titolo": "Derivati per il rischio di tasso: IRS, cap e collar",
+      "note": [
+        "PFA 09"
+      ],
+      "peso": 3,
+      "min_appelli": 16
+    }
+  ],
+  "orale": null
+}

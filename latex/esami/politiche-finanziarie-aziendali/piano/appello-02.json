@@ -1,0 +1,314 @@
+{
+  "appello": 2,
+  "punti_totali": 15,
+  "domande": [
+    {
+      "id": "T.1",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Thun Ltd: assenza del diritto di opzione"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Diluizione in punti percentuali di un socio dopo un'emissione senza opzione, da importo, prezzo, capitalizzazione.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Le due offerte per il prestito"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Interessi e commissione del primo anno di due offerte, variabile e fissa: quale costa meno e di quanto.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U19"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "La mappa dei rischi"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: classificare un rischio d'impresa (liquidità, concentrazione, operativo o strategico) da una descrizione.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Fase 3: rating, analisti e regolatori"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "EBITDA minimo per rispettare un covenant debito netto/EBITDA e headroom percentuale a regime.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U13"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Struttura e funzionamento dei fondi"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Richiamo progressivo del capitale e dry powder: che cosa sono e a che cosa servono.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.6",
+      "unita": [
+        "U06"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 03",
+          "sezione": "Il limite alla deducibilità degli interessi: l'articolo 96 del TUIR"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Il ROL cala a interessi invariati: scudo IRES dell'anno prima e dopo, con il limite del 30%.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.7",
+      "unita": [
+        "U18"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "La teoria dei segnali"
+        },
+        {
+          "nota": "PFA 08",
+          "sezione": "Le teorie sui dividendi"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Che cosa segnala al mercato un taglio del dividendo in presenza di asimmetria informativa.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.8",
+      "unita": [
+        "U14"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Il TIR obiettivo"
+        },
+        {
+          "nota": "PFA 06",
+          "sezione": "Il rendimento di un fondo: tre esempi"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "TIR del fondo da quota, multiplo EV/EBITDA ed EBITDA all'uscita, senza debito, con dati superflui.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.9",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "La scadenza e la duration"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Titolo senza cedole dopo un rialzo dei rendimenti: errore della stima lineare rispetto al ricalcolo esatto.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.10",
+      "unita": [
+        "U05"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "La teoria dell'ordine di scelta"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: investimento superiore alla cassa; ordinare le quattro fonti dall'autofinanziamento al nuovo capitale proprio.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.11",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Le ipotesi di Modigliani e Miller"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Le tre ipotesi di Modigliani e Miller per l'irrilevanza della politica dei dividendi.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.12",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Incentivo a sottoinvestire"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Guadagno atteso netto degli azionisti che finanziano un progetto in un'impresa molto indebitata: due stati e costo.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.13",
+      "unita": [
+        "U07"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "L'autofinanziamento"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Autofinanziamento: costo opportunità e differenza fra utili trattenuti e liquidità effettivamente disponibile.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.14",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "L'argomento di arbitraggio"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Logica dell'arbitraggio: perché due portafogli con gli stessi flussi hanno lo stesso prezzo e che cosa segue per V.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.15",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "L'IRS multifase"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Risparmio o aggravio di un IRS multifase rispetto al tradizionale, sulle tre fasi e sul nozionale.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    }
+  ]
+}

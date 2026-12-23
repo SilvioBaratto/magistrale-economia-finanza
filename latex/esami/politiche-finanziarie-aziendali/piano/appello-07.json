@@ -1,0 +1,318 @@
+{
+  "appello": 7,
+  "punti_totali": 15,
+  "domande": [
+    {
+      "id": "T.1",
+      "unita": [
+        "U14"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Flussi di cassa scontati e multipli"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Quali multipli stimano il valore dell'intera impresa e quali direttamente il capitale proprio.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "La proposizione II e il costo medio ponderato del capitale senza imposte"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita D/E che porta R_E a un valore dato senza imposte, da R_0 e R_D (proposizione II a ritroso).",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U19"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "Il risk management e la gestione integrata dei rischi"
+        },
+        {
+          "nota": "PFA 09",
+          "sezione": "La gestione dei rischi in azienda"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Risk management integrato (ERM, modello COSO) contro gestione a silos.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U12"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Il valore dell'impresa non indebitata"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "V_U di un'acquisizione: tre flussi espliciti più valore terminale al costo del capitale senza debito.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Dissesto, fallimento e costi del dissesto"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Costi diretti contro indiretti del dissesto: quali si sostengono anche se il fallimento viene evitato.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.6",
+      "unita": [
+        "U18"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Dividendi in azioni e frazionamenti azionari"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Prezzo teorico per azione dopo un dividendo in azioni seguito da un frazionamento.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.7",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Strumenti ibridi e obbligazioni convertibili"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Perché la cedola più bassa di un'obbligazione convertibile non dimostra un costo complessivo inferiore.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.8",
+      "unita": [
+        "U02"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "Le imposte societarie: scudo fiscale e proposizione I"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita l'aliquota societaria implicita, dati V_U, V_L e ammontare del debito perpetuo.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.9",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Spread di sottoscrizione e costi diretti"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Offerta successiva: proventi netti e costo diretto percentuale da spread dato e spese amministrative.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.10",
+      "unita": [
+        "U07"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Avviamento: finanziare l'incertezza"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: impresa appena avviata senza ricavi consolidati; mix coerente di capitale proprio e debito.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.11",
+      "unita": [
+        "U13"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Definizioni e natura del rischio"
+        },
+        {
+          "nota": "PFA 06",
+          "sezione": "I fondi di venture capital e di private equity"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Definizione di private equity e venture capital e natura del rischio dell'investimento.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.12",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "L'IRS plain vanilla: un esempio di passaggio dal tasso variabile al fisso"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Interessi totali su quattro anni di un mutuo bullet variabile con e senza IRS, dato l'Euribor.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.13",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "La scadenza e la duration"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Duration gap fra un impianto con flussi crescenti e un debito di duration data: valore e segno.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.14",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Il prezzo ex dividendo e l'arbitraggio"
+        },
+        {
+          "nota": "PFA 08",
+          "sezione": "L'irrilevanza della politica dei dividendi"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Arbitraggio: strategia che sfrutta un prezzo ex troppo alto e perché l'opportunità sparisce.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.15",
+      "unita": [
+        "U03"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "I tre limiti del teorema con imposte"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "EBIT/oneri ed EBITDA/oneri di un'impresa, da calcolare e leggere rispetto alle soglie di prassi.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    }
+  ]
+}

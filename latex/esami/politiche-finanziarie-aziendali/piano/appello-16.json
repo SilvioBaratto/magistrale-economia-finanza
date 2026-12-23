@@ -1,0 +1,310 @@
+{
+  "appello": 16,
+  "punti_totali": 15,
+  "domande": [
+    {
+      "id": "T.1",
+      "unita": [
+        "U05"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "La teoria dell'ordine di scelta"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Financial slack: che cos'è e perché un'impresa lo accumula secondo l'ordine di scelta.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U14"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Flussi di cassa scontati e multipli"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Capitale proprio da flussi scontati su tre anni più valore terminale, meno il debito.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U06"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 03",
+          "sezione": "L'investitore persona fisica"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Investitore marginale: chi è e perché le sue aliquote determinano il vantaggio del debito.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U09"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Il caso Aurora: due offerte per un prestito da 20 milioni"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "VAN di un impianto con flussi annui costanti scontati al WACC, con orizzonte e investimento nuovi.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U15"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Durata del processo"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Durata tipica del processo di quotazione e successione dei gruppi di fasi.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.6",
+      "unita": [
+        "U02"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "La proposizione II e il WACC con imposte"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Al crescere di D/E con sole imposte societarie: andamento di R_E e del WACC rispetto a R_0.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.7",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "Il collar"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Tasso effettivo di un collar in due scenari di Euribor, sopra il cap e sotto il floor.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.8",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Il livello ottimale di debito"
+        },
+        {
+          "nota": "PFA 02",
+          "sezione": "La teoria del trade-off"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "V_L con dissesto: da V_U, debito, T_C, probabilità di fallimento e costo in caso di fallimento.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.9",
+      "unita": [
+        "U07"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Maturità: cassa interna e capacità di debito"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: impresa matura con cassa in eccesso; impiego coerente e limite dell'argomento sulla capacità di debito.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.10",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Dividendi e capital gain"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Dividendo fatto in casa: azioni da vendere per la cassa di un dividendo non distribuito, azioni residue.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.11",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "La proposizione II e il costo medio ponderato del capitale senza imposte"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita R_0 senza imposte da R_E, R_D e D/(D+E) di mercato: il WACC si pesa sul totale, non su D/E.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.12",
+      "unita": [
+        "U18"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Le teorie alla prova dei manager"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Indagine sui manager: quanto sostegno riceve la teoria fiscale dei dividendi e perché.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.13",
+      "unita": [
+        "U11"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Fase 2: le implicazioni fiscali"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Incognita il ROL fiscale minimo che rende deducibili tutti gli oneri di debito vecchio e nuovo.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.14",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Le emissioni a livello internazionale"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Ragioni per emettere o quotarsi su mercati esteri.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.15",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Interpretare costo e flessibilità"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Oneri nominali totali di un prestito a quote capitale costanti, tasso parametro più spread, commissione iniziale.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    }
+  ]
+}

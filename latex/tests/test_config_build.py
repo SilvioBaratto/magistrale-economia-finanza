@@ -12,6 +12,7 @@ either rewrites them on purpose.
 """
 
 import contextlib
+import dataclasses
 import importlib.util
 import io
 import json
@@ -244,6 +245,32 @@ def set_toml_text(path: Path, key: str, value: str) -> bool:
     edited, count = re.subn(rf'^{key} = ".*"$', f'{key} = "{value}"', text, flags=re.M)
     path.write_text(edited, encoding="utf-8", newline="\n")
     return bool(count)
+
+
+class EditionStatisticsTest(unittest.TestCase):
+    """The title page of a single-file edition counts what its sources hold."""
+
+    def edition_stats(self, source: str) -> str:
+        """Return the statistics line of an edition built from one ``source``."""
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        folder = Path(scratch.name)
+        (folder / "PFA_Simulato_01.md").write_text(source, encoding="utf-8", newline="\n")
+        course = dataclasses.replace(
+            build_esami.COURSES["politiche-finanziarie-aziendali"], src=folder)
+        edition = dataclasses.replace(course.volumes[0], pattern="PFA_*.md")
+        _body, meta = build_esami.edition_markdown(course, edition)
+        return meta["stats"]
+
+    def test_question_headed_with_a_t_prefix_is_counted(self) -> None:
+        """Validates `build_esami.edition_markdown`: a block headed ``T.1`` counts as a question."""
+        source = '::::: {.callout kind="question" heading="T.1"}\nDomanda?\n:::::\n'
+        self.assertEqual(self.edition_stats(source), "1 appelli · 1 domande a risposta multipla")
+
+    def test_answer_with_a_t_prefix_and_the_letter_d_is_counted(self) -> None:
+        """Validates `build_esami.edition_markdown`: the answer line ``**T.1) D.**`` is counted."""
+        stats = self.edition_stats("**T.1) D.** Motivazione.\n")
+        self.assertEqual(stats, "1 appelli svolti · 1 risposte motivate")
 
 
 class ScratchStudioTestCase(unittest.TestCase):

@@ -1,0 +1,314 @@
+{
+  "appello": 6,
+  "punti_totali": 15,
+  "domande": [
+    {
+      "id": "T.1",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "L'IRS su un titolo a cedola fissa"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Flusso semestrale netto di un titolo a cedola fissa coperto, variabile pari a (BOT + spread)/2.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U02"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "La proposizione II e il WACC con imposte"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "WACC con imposte: R_E dalla proposizione II, pesi ricavati da D/E e costo del debito al netto.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U19"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "I future e i circuiti di negoziazione"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Future contro forward: standardizzazione, cassa di compensazione e rischio di controparte.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Labello Spa: diritto di opzione e irrilevanza del prezzo di emissione"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Socio che esercita metà dei diritti e vende il resto: cassa netta e quota finale.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U12"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Il valore dell'impresa non indebitata"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "FCFO di un anno da EBITDA, imposte teoriche sull'EBIT, investimenti e variazione del CCNO in quota ai ricavi.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.6",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Il controllo dei costi del debito: i covenant"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: i creditori temono che i beni migliori vengano venduti o dati in pegno; quale clausola risponde.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.7",
+      "unita": [
+        "U14"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Flussi di cassa scontati e multipli"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Capitale proprio da EV/EBITDA meno debito e da P/E, poi media ponderata dei due metodi.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.8",
+      "unita": [
+        "U03"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Il valore dell'impresa con le imposte personali"
+        },
+        {
+          "nota": "PFA 02",
+          "sezione": "Imposte personali e modello di Miller"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Perché, se gli interessi sono tassati più del capitale proprio, il guadagno dal debito è sotto T_C·D.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.9",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "La valuta"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: esportatore con incassi in valuta; quale debito fa da copertura naturale e che cosa resta esposto.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.10",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "L'argomento di arbitraggio"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Arbitraggio: costo e reddito annuo di chi compra il 2% di azioni e debito dell'impresa indebitata, da E, D, R_D, EBIT.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.11",
+      "unita": [
+        "U09"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "La composizione come seconda domanda"
+        },
+        {
+          "nota": "PFA 05",
+          "sezione": "Da quanto debito a quale debito"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Perché un debito giusto per ammontare può essere sbagliato per composizione e quali caratteristiche la definiscono.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.12",
+      "unita": [
+        "U13"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Seed"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Runway in mesi da cassa e consumo netto mensile, dati costi e ricavi mensili.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.13",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Capitale proprio e nuovi investitori"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Ingresso di nuovi soci: diritti patrimoniali e di voto e diluizione per i soci esistenti.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.14",
+      "unita": [
+        "U06"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 03",
+          "sezione": "L'investitore societario"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Investitore società: T_pe da quota imponibile del dividendo (ipotesi data) per IRES, poi incremento di valore.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.15",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Tipi di dividendo, calendario di pagamento e prezzo allo stacco"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Distinzione fra dividendo ordinario, straordinario e in azioni e perimetro della politica dei dividendi.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    }
+  ]
+}

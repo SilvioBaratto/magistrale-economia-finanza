@@ -1,0 +1,314 @@
+{
+  "appello": 18,
+  "punti_totali": 15,
+  "domande": [
+    {
+      "id": "T.1",
+      "unita": [
+        "U19"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "Che cos'è un derivato"
+        },
+        {
+          "nota": "PFA 09",
+          "sezione": "Gli strumenti derivati"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Caratteristiche di un derivato: sottostante, nessuno scambio di capitale, regolamento per consegna o contanti.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.2",
+      "unita": [
+        "U09"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Il caso Aurora: due offerte per un prestito da 20 milioni"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Debito netto, leva su EBITDA e copertura degli oneri dopo un nuovo prestito e uso di cassa.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.3",
+      "unita": [
+        "U05"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "La teoria dell'ordine di scelta"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Selezione avversa di Myers e Majluf: come il mercato interpreta un'emissione di nuove azioni e perché.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.4",
+      "unita": [
+        "U20"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 09",
+          "sezione": "La scelta fra IRS e cap"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: attesa di un rialzo dei tassi repentino oppure graduale; scelta fra IRS, cap e collar.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.5",
+      "unita": [
+        "U16"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Il prezzo teorico optato e il valore del diritto"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Prezzo teorico optato con rapporto in diritti per nuova azione: media ponderata, non semplice.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.6",
+      "unita": [
+        "U01"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "La proposizione II e il costo medio ponderato del capitale senza imposte"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Scomposizione di R_E in rischio operativo e finanziario: quale componente cambia quando cambia soltanto D/E.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.7",
+      "unita": [
+        "U17"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 08",
+          "sezione": "Le ipotesi di Modigliani e Miller"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Prezzo di un titolo con dividendo immediato non scontato, due dividendi e prezzo finale, dato il rendimento.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.8",
+      "unita": [
+        "U14"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 06",
+          "sezione": "Aumento di capitale sottoscritto da un fondo"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Pre-money con costo del capitale da CAPM, flussi scontati e terminale prezzo/fatturato su vendite stimate.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.9",
+      "unita": [
+        "U08"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Prestito a termine e linea revolving"
+        },
+        {
+          "nota": "PFA 04",
+          "sezione": "Gli strumenti di finanziamento e il contratto"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Prestito a termine contro linea revolving, e che cosa significa che una linea è committed.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.10",
+      "unita": [
+        "U03"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Due scenari a confronto"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Due scenari di aliquote personali con stessa aliquota societaria: calcolare i due RTAD e scegliere dove conviene il debito.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "A"
+      }
+    },
+    {
+      "id": "T.11",
+      "unita": [
+        "U15"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 07",
+          "sezione": "Ragioni per quotarsi"
+        }
+      ],
+      "natura": "caso",
+      "angolo": "Caso: impresa che vuole una moneta per acquisizioni e soci che vogliono diversificare; ragioni per quotarsi.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.12",
+      "unita": [
+        "U10"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 05",
+          "sezione": "Il profilo dei flussi e il DSCR"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Prestito bullet: margine accantonato senza interessi negli anni intermedi e quota da rifinanziare alla scadenza.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "D"
+      }
+    },
+    {
+      "id": "T.13",
+      "unita": [
+        "U04"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 02",
+          "sezione": "Il livello ottimale di debito"
+        }
+      ],
+      "natura": "teoria",
+      "angolo": "Andamento del costo medio del capitale al crescere del debito nel trade-off e posizione del minimo.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    },
+    {
+      "id": "T.14",
+      "unita": [
+        "U07"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 04",
+          "sezione": "Il circolante permanente e stagionale"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Componente permanente e stagionale del CCNO da scorte, crediti e fornitori in due momenti dell'anno.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "C"
+      }
+    },
+    {
+      "id": "T.15",
+      "unita": [
+        "U02"
+      ],
+      "tipo": "multipla",
+      "punti": 1,
+      "fonti": [
+        {
+          "nota": "PFA 01",
+          "sezione": "Le imposte societarie: scudo fiscale e proposizione I"
+        }
+      ],
+      "natura": "calcolo",
+      "angolo": "Flusso annuo totale ad azionisti e creditori con debito, utili distribuiti: dati EBIT, R_D, D e T_C.",
+      "chiave": {
+        "tipo": "lettera",
+        "valore": "B"
+      }
+    }
+  ]
+}
