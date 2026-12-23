@@ -12,7 +12,7 @@ generated: 2026-12-23
 
 ## Oggetto del capitolo
 
-Il capitolo tratta la composizione del debito: una volta deciso di indebitarsi, quale debito scegliere. Il [[PFA 01 Struttura Finanziaria e Modigliani-Miller|capitolo su Modigliani-Miller]] e il [[PFA 02 Limiti di Modigliani-Miller e Teorie della Struttura Finanziaria|capitolo sui limiti del teorema e sulla teoria del trade-off]] rispondono alla domanda su quanto debito convenga all'impresa. Resta da scegliere il tipo di debito: garantito o non garantito, a breve o a lungo termine, a tasso fisso o variabile, in quale valuta. Il capitolo viene dopo la [[PFA 04 Scelta del Mix di Risorse Finanziarie|costruzione del mix di risorse per un nuovo fabbisogno]], di cui riprende il caso dell'impresa Aurora e le due offerte di prestito.
+Il capitolo tratta la composizione del debito: una volta deciso di indebitarsi, quale debito scegliere. Il [[PFA 01 Struttura Finanziaria e Modigliani-Miller|capitolo su Modigliani-Miller]] e il [[PFA 02 Limiti di Modigliani-Miller e Teorie della Struttura Finanziaria|capitolo sui limiti del teorema e sulla teoria del trade-off]] rispondono alla domanda su quanto debito convenga all'impresa. Resta da scegliere il tipo di debito: garantito o non garantito, a breve o a lungo termine, a tasso fisso o variabile, in quale valuta. Il capitolo viene dopo la [[PFA 04 Scelta del Mix di Risorse Finanziarie|costruzione del mix di risorse per un nuovo fabbisogno]], di cui riprende il caso dell'impresa Aurora e le due offerte di prestito. Un esercizio di valutazione mostra inoltre il ruolo del debito senior e del mezzanino nel prezzo di un'impresa da acquisire.
 
 Il criterio guida è il principio del matching: il debito va allineato all'attivo che finanzia. Il principio si applica con cinque verifiche (flussi di cassa, fiscalità, rating e analisti, asimmetria informativa, costi di agenzia), ciascuna con uno strumento di misura, e si controlla poi con gli indici di bilancio. Tutti gli strumenti sono applicati ad Aurora e i risultati confluiscono in una checklist. Il capitolo successivo passa al [[PFA 06 Finanziamento delle Start-up Venture Capital e Private Equity|finanziamento delle start-up]].
 
@@ -30,7 +30,7 @@ Il fabbisogno stabile è 30, somma dei 24 dell'impianto e dei 6 di aumento perma
 | Covenant | Debito netto/EBITDA al massimo 3,0× | Debito netto/EBITDA al massimo 3,5× |
 | Garanzia | Sull'impianto | Nessuna |
 
-Nell'Offerta A il capitale è rimborsato per 5 all'anno (*amortizing*, rimborso graduale) e il tasso variabile è la somma di un parametro, l'indice di riferimento, e di uno spread, il margine della banca. Nell'Offerta B tutto il capitale torna alla scadenza (*bullet*) e il tasso è fisso. Il covenant è una clausola di protezione del contratto, come nel [[PFA 02 Limiti di Modigliani-Miller e Teorie della Struttura Finanziaria|capitolo sui limiti del teorema]]. Qui impone che il rapporto fra il debito netto e l'EBITDA, il margine operativo lordo, non superi una soglia: 3,0 volte per A e 3,5 per B. La domanda guida del capitolo è quale offerta sia più coerente con ciò che Aurora deve finanziare, e perché.
+Nell'Offerta A il capitale è rimborsato per 5 all'anno (*amortizing*, rimborso graduale) e il tasso variabile è la somma di un parametro, l'indice di riferimento, e di uno spread, il margine della banca. Nell'Offerta B tutto il capitale torna alla scadenza (*bullet*) e il tasso è fisso. Il covenant è una clausola di protezione del contratto, come nel [[PFA 02 Limiti di Modigliani-Miller e Teorie della Struttura Finanziaria|capitolo sui limiti del teorema]]. Qui impone che il rapporto fra il debito netto, cioè i debiti finanziari meno la cassa, e l'EBITDA, il margine operativo lordo, non superi una soglia: 3,0 volte per A e 3,5 per B. La domanda guida del capitolo è quale offerta sia più coerente con ciò che Aurora deve finanziare, e perché.
 
 Per rispondere si assumono le ipotesi di lavoro della tabella, introdotte per questo caso.
 
@@ -73,27 +73,41 @@ Le offerte di Aurora cadono in due righe della mappa. L'Offerta A è debito gara
 
 Il debito mezzanino è uno strumento intermedio fra il debito e il capitale proprio, con rischio e costo intermedi fra quelli del debito senior e quelli del capitale proprio. Giuridicamente è capitale di terzi, perché maturano interessi, ma è subordinato al debito senior e ha priorità sul capitale proprio. È uno strumento ibrido: prevede interessi e quote capitale come il debito bancario, a cui si aggiunge una partecipazione agli utili (*profit share*) o un warrant, la componente detta equity kicker.
 
-Si ricorre al mezzanino quando l'impresa ha molti debiti a breve e una struttura sbilanciata, e deve riequilibrare le fonti perché il fido bancario tradizionale le è precluso. Le situazioni virtuose sono il management buy-out e un'espansione da sostenere in modo massiccio. In cambio l'impresa accetta un onere finanziario più alto.
+Si ricorre al mezzanino quando l'impresa ha molti debiti a breve e una struttura sbilanciata, e deve riequilibrare le fonti perché il fido bancario tradizionale le è precluso. Le situazioni virtuose sono il management buy-out e un'espansione da sostenere in modo massiccio. In cambio l'impresa accetta un onere finanziario più alto. Il mezzanino è un finanziamento temporaneo, un ponte contratto in fasi particolari della vita dell'impresa, come il passaggio dai fondi di private equity o di venture capital alla quotazione oppure un cambiamento della compagine societaria. Di norma non resta in modo permanente nella struttura finanziaria, a differenza di un debito bancario a medio-lungo termine o di un prestito obbligazionario rinnovato alla scadenza. Valutarne lo scudo fiscale come una rendita perpetua, cioè con $T_C D$ (aliquota dell'imposta societaria per debito), è quindi poco realistico, perché la formula presuppone un debito mantenuto per sempre.
 
 Il mezzanino può essere letto come debito a costo elevato o come capitale a basso costo. Il suo rendimento non è certo. La sua valutazione guarda ai piani di sviluppo e ai flussi di cassa attesi, quasi come per un investimento in capitale proprio. In caso di default i creditori mezzanini sono fra gli ultimi, subito prima degli azionisti. Nella mappa del debito il mezzanino sta fra il chirografario e il capitale proprio.
 
 ### La scadenza del debito
 
-La scadenza è la seconda osservazione sul debito. Per il finanziatore, la banca, il debito a lungo termine porta un rischio maggiore e quello a breve un rischio minore. Concedendo denaro a lungo la banca incrementa i margini, cioè il tasso, e ha l'incentivo a offrire scadenze lunghe. Per l'impresa vale lo stesso principio: il debito a breve costa meno, e la tentazione è finanziarsi interamente a breve.
+La scadenza è la seconda osservazione sul debito. Per il finanziatore, la banca, il debito a lungo termine porta un rischio maggiore e quello a breve un rischio minore. Concedendo denaro a lungo la banca incrementa i margini, cioè il tasso; dal rischio maggiore si tutela valutando l'impresa e chiedendo garanzie e covenant, e ha quindi l'incentivo a offrire scadenze lunghe. Per l'impresa vale lo stesso principio: il debito a breve costa meno, e la tentazione è finanziarsi interamente a breve.
 
 Se il debito a breve costa meno, quali sono i rischi di finanziarsi solo a breve? I punti di vista divergono. Il paragrafo seguente mostra il rischio per l'impresa; la fase sull'asimmetria informativa propone invece una ragione a favore del breve.
 
 ### Debito breve e debito lungo
 
-Il confronto fra le due scadenze si imposta con due grandezze. $V$ è il valore dell'impresa, cioè il valore attuale dei flussi di cassa attesi dai suoi investimenti: dipende da fattori specifici dell'impresa, come il successo dei progetti, e da fattori macroeconomici. $E = V - D$ è il valore del capitale proprio, con $D$ valore del debito. Ci si chiede che cosa cambi con la scadenza di $D$.
+Il confronto fra le due scadenze si imposta con due grandezze. $V$ è il valore dell'impresa, cioè il valore attuale dei flussi di cassa attesi dai suoi investimenti: dipende da fattori specifici dell'impresa, come il successo dei progetti, e da fattori macroeconomici. $E = V - D$ è il valore del capitale proprio, con $D$ valore del debito. Ci si chiede che cosa cambi con la scadenza di $D$, considerando su $V$ il solo effetto dei fattori macroeconomici.
 
-Si consideri prima un'impresa che si finanzia solo con debito a breve. Il valore $V$ oscilla con il ciclo economico, mentre $D$ resta costante. Quando $V$ scende sotto $D$ l'impresa è insolvente, cioè in dissesto finanziario nel senso del [[PFA 02 Limiti di Modigliani-Miller e Teorie della Struttura Finanziaria|capitolo sui limiti del teorema]]: il valore dell'attivo non basta a ripagare il debito e il capitale proprio si azzera. Si consideri poi un debito a lungo termine allineato all'attivo: $D$ si muove con $V$, perché ha gli stessi flussi e la stessa sensibilità. Il capitale proprio resta positivo e, nel caso ideale, il rischio di insolvenza si annulla.
+Si consideri prima un'impresa che si finanzia solo con debito a breve. Il valore $V$ oscilla con il ciclo economico, mentre $D$ resta costante: il debito a breve è poco sensibile ai fattori macroeconomici, perché le condizioni pattuite valgono fino alla scadenza e possono cambiare soltanto al rinnovo, per esempio se l'impresa è diventata molto più rischiosa. Quando $V$ scende sotto $D$ l'impresa è insolvente, cioè in dissesto finanziario nel senso del [[PFA 02 Limiti di Modigliani-Miller e Teorie della Struttura Finanziaria|capitolo sui limiti del teorema]]: il valore dell'attivo non basta a ripagare il debito e il capitale proprio si azzera. Si consideri poi un debito a lungo termine allineato all'attivo: $D$ si muove con $V$, perché ha gli stessi flussi e la stessa sensibilità. Il capitale proprio resta positivo e, nel caso ideale, il rischio di insolvenza si annulla.
 
 ![](assets/pfa-05/fig01.png)
 
 **Figura 1** — Debito breve e debito lungo. A sinistra, solo debito a breve: il valore dell'impresa $V$ oscilla con il ciclo, il debito $D$ è costante e il capitale proprio $E = V - D$ si azzera quando $V$ scende sotto $D$. A destra, il debito a lungo allineato all'attivo segue $V$ e il capitale proprio resta positivo. Le curve sono illustrative e i valori sull'asse verticale sono indicativi.
 
 Con il debito lungo allineato all'attivo il rischio di insolvenza si riduce, e l'impresa può sfruttare al massimo il beneficio fiscale del debito.
+
+## Il debito non è una categoria omogenea
+
+A lungo la struttura finanziaria è stata studiata trattando il debito come un'unica categoria, senza entrare nelle caratteristiche degli strumenti che lo compongono. Rauh e Sufi (2010) e Colla et al. (2020) guardano invece a ciò che fanno le imprese e mostrano che il tipo, la priorità e la fonte del debito contano.
+
+Rauh e Sufi studiano le imprese quotate statunitensi fra il 1996 e il 2006, prima della crisi finanziaria del 2008, e trovano scelte molto eterogenee, legate fra l'altro alla redditività e al merito di credito; confrontano anche le imprese solide con quelle che nel periodo hanno subito un declassamento del rating (*downgrade*). Le imprese *investment grade*, le più sicure, con un rating da metà della scala in su, usano soprattutto capitale proprio e debito senior chirografario. Le imprese *speculative grade*, più rischiose, attingono a un ventaglio più ampio, con più debito garantito e debito subordinato, quest'ultimo più oneroso, e con più covenant, quindi con un controllo maggiore. La quantità di debito può restare la stessa mentre la sua composizione cambia.
+
+Nelle imprese più rischiose la banca che presta con garanzia ha l'interesse maggiore e assume un ruolo di controllo, che può tutelare anche gli altri creditori. Alcune clausole estendono la tutela a chi non ha garanzie. Con il *cross default*, il default incrociato, l'insolvenza su un debito fa scattare il default anche sugli altri debiti che contengono la clausola, e protegge così i creditori non garantiti dagli eventi avversi che colpiscono l'impresa.
+
+Nel confronto con le teorie, attingere a canali con rischiosità diverse amplifica i costi del dissesto delle imprese più rischiose; il creditore garantito che vigila serve a contenerli, perché frena le politiche egoistiche, a cui in queste imprese l'incentivo è più forte. Quanto alla teoria del trade-off, tutti i debiti danno un beneficio fiscale allo stesso modo, in proporzione al loro costo, e la fiscalità non basta a ordinarli; le imprese più rischiose, inoltre, usano più classi di creditori invece di ridurle, e l'evidenza sembra andare in parte contro la teoria.
+
+Per la [[PFA 02 Limiti di Modigliani-Miller e Teorie della Struttura Finanziaria|teoria dell'ordine di scelta]] un'impresa redditizia dovrebbe avere poca leva, perché usa prima le risorse interne, poi il debito e infine il capitale proprio. La relazione negativa fra profitti e leva si ritrova nei dati, ma è spiegata soprattutto dal debito convertibile e non dal debito bancario, la cui presenza non sembra legata negativamente ai profitti. Le imprese meno solide, poi, non seguono una sequenza: emettono insieme debito garantito, chirografario e subordinato. L'evidenza sembra quindi in parte in conflitto anche con questa teoria.
+
+Colla et al. (2020) affiancano a una rassegna della letteratura sulla composizione del debito un'analisi empirica su un periodo diverso, da cui emerge un altro quadro: la maggior parte delle imprese concentra il debito in un solo tipo di strumento. La concentrazione si collega ai costi di agenzia e all'asimmetria informativa, e avere un debito più o meno concentrato può servire a tenere sotto controllo i costi del dissesto. Creditori con caratteristiche diverse rendono più onerosi la rinegoziazione e il monitoraggio; con un solo tipo di debito basta controllare l'allineamento degli incentivi entro un'unica categoria, con minori costi di transazione. L'analisi della specializzazione guarda quindi ai costi più che ai benefici fiscali del debito. Anche la teoria dell'ordine di scelta sembra accordarsi poco con questo quadro: la gerarchia delle fonti può essere percorsa tutta, mentre queste imprese ne usano una o poche. I due contributi sembrano inoltre contraddirsi, e la differenza può dipendere dal campione e dal momento storico.
 
 ## Il principio del matching
 
@@ -152,6 +166,8 @@ Per un aumento dei tassi di un punto la stima è $-11{,}49\%$, circa $-11{,}5\%$
 
 A parità degli altri fattori la duration aumenta con la scadenza e si riduce con la cedola. Una cedola più alta porta più valore nei primi anni, e la media degli anni, pesata con il valore, si avvicina al presente.
 
+Nelle valutazioni si ragiona sui valori di mercato e non su quelli contabili, anche per il debito: iscritto in bilancio a un certo importo, sul mercato può valere di più o di meno secondo quanto è sensibile ai tassi.
+
 Per Aurora la duration dell'attivo e quella del debito si calcolano con lo stesso schema: i flussi, il loro valore attuale e l'anno moltiplicato per il valore attuale. I flussi dell'impianto si attualizzano al WACC dell'8%. Il debito si attualizza al tasso dell'offerta, 5% per A e 6% per B: a questi tassi il valore attuale del servizio del debito è 20, cioè il prestito.
 
 > [!example] Esempio
@@ -206,7 +222,7 @@ Con l'Offerta A il gap è $4{,}10 - 2{,}38 = +1{,}72$ anni. Un gap positivo dice
 
 ### Il profilo dei flussi e il DSCR
 
-Il servizio del debito è la somma di capitale e interessi pagata in un anno. Lo si confronta con i flussi che l'attivo produce nello stesso anno.
+Il servizio del debito è la somma di capitale e interessi pagata in un anno. Lo si confronta con i flussi che l'attivo produce nello stesso anno. Il confronto dà un indice di bancabilità, nato nel mondo delle banche e usato ormai anche nell'analisi finanziaria che le imprese fanno di sé e che gli analisti fanno delle imprese.
 
 > [!abstract] Definizione
 > Il **DSCR** (*debt service coverage ratio*), l'indice di copertura del servizio del debito, è il rapporto fra il flusso disponibile e il servizio del debito:
@@ -225,7 +241,7 @@ Con l'Offerta A il DSCR sull'impianto è $5/6 = 0{,}83$ nell'anno 1, poi 0,87, 0
 
 ### Tasso fisso o variabile
 
-La scelta del tasso dipende dalle caratteristiche dei progetti da finanziare. Il tasso variabile è indicato quando l'incertezza sull'orizzonte del fabbisogno rende prezioso poter rimborsare o ristrutturare il debito a costi contenuti, fermo restando che va valutato insieme al rischio di aumento degli interessi. È indicato anche quando i flussi delle attività sono molto sensibili all'inflazione. In assenza di queste condizioni il tasso fisso rende prevedibile il servizio del debito.
+La scelta del tasso dipende dalle caratteristiche dei progetti da finanziare. Il tasso variabile è indicato quando l'incertezza sull'orizzonte del fabbisogno rende prezioso poter rimborsare o ristrutturare il debito a costi contenuti, fermo restando che va valutato insieme al rischio di aumento degli interessi. Rinegoziare con la banca può essere più facile con un tasso variabile che con uno fisso, anche se l'esito dipende dal rapporto e dalla trattativa. Il tasso variabile è indicato anche quando i flussi delle attività sono molto sensibili all'inflazione. In assenza di queste condizioni il tasso fisso rende prevedibile il servizio del debito.
 
 Per Aurora si misura la sensibilità al parametro dell'Offerta A. La tabella riporta il tasso, gli interessi del primo anno e quelli complessivi nei 4 anni, con il parametro nel caso base (3%) e con aumenti di 100 e di 200 punti base, dove un punto base è un centesimo di punto percentuale. Per confronto si riporta l'Offerta B, a tasso fisso.
 
@@ -238,7 +254,7 @@ Per Aurora si misura la sensibilità al parametro dell'Offerta A. La tabella rip
 
 Gli interessi complessivi di A sono il tasso per la somma dei saldi di capitale all'inizio dei quattro anni, $20 + 15 + 10 + 5 = 50$: al 5% sono 2,50, al 6% sono 3,00 e al 7% sono 3,50. Ogni aumento del parametro di 100 punti base costa ad A 0,2 nel primo anno (l'1% di 20) e 0,5 sui quattro anni (l'1% di 50). Quando il parametro sale di 100 punti base le due offerte hanno lo stesso tasso, il 6%. Per B gli interessi sono 1,20 all'anno e 6,00 in cinque anni, qualunque sia l'andamento dei tassi.
 
-Il rischio del tasso variabile dipende dai flussi dell'attivo: aumenta quando questi non si muovono con i tassi. Se i ricavi dell'impianto seguono l'inflazione, il tasso variabile funziona da copertura naturale (*natural hedge*): gli interessi e i ricavi si muovono nella stessa direzione.
+Il rischio del tasso variabile dipende dai flussi dell'attivo: aumenta quando questi non si muovono con i tassi. Se i ricavi dell'impianto seguono l'inflazione, il tasso variabile funziona da copertura naturale (*natural hedge*): gli interessi e i ricavi si muovono nella stessa direzione. La copertura richiede però che crescano i flussi, non i soli ricavi: se insieme ai prezzi di vendita salgono di pari passo i costi di produzione e delle materie prime, i flussi operativi possono non crescere abbastanza da compensare gli interessi più alti.
 
 ### La valuta
 
@@ -271,7 +287,7 @@ Gli strumenti più evoluti servono ad allineare passività e flussi in valuta. I
 
 ### Convertibili e caratteristiche speciali
 
-La quarta variabile riguarda lo strumento. Le imprese che traggono valore dalla crescita futura, con flussi attuali bassi e un alto potenziale, sono più adatte alle obbligazioni convertibili, che richiedono interessi bassi e acquisiscono valore dalla percezione di elevate prospettive di crescita. Per le imprese che traggono valore da attività in essere sono più adatte le obbligazioni ordinarie. La convertibile serve anche a ridurre i conflitti fra azionisti e creditori, come mostra la fase sui costi di agenzia.
+La quarta variabile riguarda lo strumento. Le imprese che traggono valore dalla crescita futura, con flussi attuali bassi e un alto potenziale, sono più adatte alle obbligazioni convertibili, che richiedono interessi bassi, proporzionati a flussi ancora contenuti, e acquisiscono valore dalla percezione di elevate prospettive di crescita. La conversione è un'opzione dell'investitore, a condizioni fissate all'emissione: se l'impresa è cresciuta e le azioni valgono sul mercato più del prezzo di conversione, gli conviene scambiare il valore nominale con azioni di nuova emissione, che ottiene sotto il prezzo di mercato (lo sconto è parte del suo rendimento), e da creditore diventa socio. Per le imprese che traggono valore da attività in essere sono più adatte le obbligazioni ordinarie. La convertibile serve anche a ridurre i conflitti fra azionisti e creditori, come mostra la fase sui costi di agenzia.
 
 La quinta variabile riguarda i rischi specifici. Se l'impresa è esposta a rischi particolari, come gli eventi naturali o la concorrenza, si possono collegare al debito caratteristiche speciali. Un esempio sono i prestiti di imprese assicuratrici i cui pagamenti si riducono in caso di catastrofi naturali. Un altro sono i prestiti i cui pagamenti sono legati al prezzo delle materie prime.
 
@@ -302,7 +318,9 @@ Con un ROL più basso l'esito cambierebbe. Se il ROL fosse 10, la capacità di d
 
 La scelta del debito ha tre destinatari. Le agenzie di rating guardano ai creditori: valutano la bontà dell'operato dell'impresa, con l'indice di copertura degli oneri finanziari e l'indice di indebitamento. Gli analisti finanziari guardano agli azionisti: considerano l'impatto sull'utile per azione (UPA), il confronto con imprese simili, la redditività e la crescita del capitale proprio. Gli organismi di regolamentazione si occupano della classificazione dello strumento.
 
-I pubblici possono chiedere cose opposte. Più debito può far crescere l'UPA, ma può peggiorare il rating. Le imprese cercano allora titoli che soddisfino entrambi, sfruttando le discordanze informative. Nel lungo periodo il mercato se ne accorge e sanziona: il rating scende (*downgrade*), il costo del debito sale e il prezzo delle azioni cala. Se la comunicazione non è coerente con la realtà finanziaria, la credibilità si perde.
+I pubblici possono chiedere cose opposte. Più debito può far crescere l'UPA per l'effetto leva, ma può peggiorare il rating, perché gli interessi da pagare aumentano e il debito può diventare troppo rischioso per l'impresa. Le imprese cercano allora titoli che soddisfino entrambi, sfruttando le discordanze informative. È il caso delle obbligazioni convertibili e degli altri titoli ibridi: le cedole contenute sono più facili da pagare, e il rating può restare buono, mentre il debito aumenta la leva e l'UPA potenziale. La scelta può essere rischiosa se serve soltanto a tenere a bada azionisti o creditori e non a realizzare il matching. Nel lungo periodo il mercato se ne accorge e sanziona: il rating scende (*downgrade*), il costo del debito sale e il prezzo delle azioni cala. Se la comunicazione non è coerente con la realtà finanziaria, la credibilità si perde, perché gli investitori, oltre al rating, guardano ai progetti industriali, cioè all'effettiva capacità di fare investimenti che generano valore.
+
+Il criterio resta quindi il fabbisogno: si scelgono gli strumenti coerenti con le sue caratteristiche, anche se questo può voler dire privilegiare temporaneamente gli interessi degli azionisti o quelli dei creditori. Azionisti e creditori hanno un interesse comune, che l'impresa investa in progetti a VAN positivo e riesca, periodo per periodo, a mantenere le promesse di remunerazione fatte a entrambi.
 
 Gli strumenti della fase sono i covenant e l'headroom.
 
@@ -331,7 +349,7 @@ Il punto debole è l'avvio. All'avvio dell'operazione (*closing*) l'impianto non
 
 La quarta fase riguarda ciò che la struttura delle scadenze comunica ai mercati, e si articola in quattro punti.
 
-Il primo è l'asimmetria stessa: le imprese sanno molto più dei mercati sulle proprie prospettive. L'asimmetria crea attriti e le spinge a disegnare titoli che riducano l'incertezza sui flussi, il che rende più difficile il matching. Il secondo è il sottoinvestimento: l'asimmetria induce a investire meno (Myers, 1977), e per alleviare il problema si dovrebbe prediligere il finanziamento a breve. Il terzo è che il lungo amplifica il problema: i finanziamenti a lungo termine implicano più incertezza e acuiscono l'asimmetria (Flannery, 1986; Kale e Noe, 1990), mentre il debito a breve permette al mercato di aggiornare le informazioni a ogni rinnovo. Il quarto è il segnale, nel senso della teoria dei segnali del [[PFA 02 Limiti di Modigliani-Miller e Teorie della Struttura Finanziaria|capitolo sui limiti del teorema]]: le imprese migliori si finanziano a breve e quelle peggiori a lungo, e la struttura delle scadenze comunica indirettamente la qualità dell'impresa.
+Il primo è l'asimmetria stessa: le imprese sanno molto più dei mercati sulle proprie prospettive. L'asimmetria crea attriti e le spinge a disegnare titoli che riducano l'incertezza sui flussi, il che rende più difficile il matching. La struttura delle scadenze può però anche assottigliare l'asimmetria fra banca e impresa, se la banca riesce a vedere che ciò che l'impresa produrrà si allinea con ciò che le deve. Il secondo è il sottoinvestimento: l'asimmetria induce a investire meno (Myers, 1977), e per alleviare il problema si dovrebbe prediligere il finanziamento a breve. Il terzo è che il lungo amplifica il problema: i finanziamenti a lungo termine implicano più incertezza e acuiscono l'asimmetria (Flannery, 1986; Kale e Noe, 1990), mentre il debito a breve permette al mercato di aggiornare le informazioni a ogni rinnovo. Il quarto è il segnale, nel senso della teoria dei segnali del [[PFA 02 Limiti di Modigliani-Miller e Teorie della Struttura Finanziaria|capitolo sui limiti del teorema]]: le imprese migliori si finanziano a breve e quelle peggiori a lungo, e la struttura delle scadenze comunica indirettamente la qualità dell'impresa. Un'impresa solida può finanziarsi a breve perché a ogni scadenza è in grado di rinegoziare a buone condizioni, mentre un'impresa meno solida fa più fatica a farlo e preferisce il debito a lungo.
 
 L'asimmetria informativa suggerisce quindi il debito a breve, mentre il matching suggerisce quello a lungo. La scelta è un compromesso.
 
@@ -341,7 +359,7 @@ Lo strumento della fase è il calendario dei rimborsi di capitale, che somma il 
 
 **Figura 3** — Calendario dei rimborsi di capitale con le due offerte, in milioni di euro: debito esistente e nuovo prestito. Con A il picco è 21 nell'anno 1, il 35% del totale di 60; con B è 26 nell'anno 5, il 43%.
 
-Il picco di A, il 35% del totale, cade nell'anno 1 e viene dalle linee a breve già esistenti. Il picco di B, il 43%, cade nell'anno 5: il nuovo prestito scade in un'unica soluzione e si somma all'ultima quota del debito esistente. Va guardata la concentrazione delle scadenze, oltre alla scadenza media. Il debito bullet fa matching ma crea un muro di scadenze, il cui superamento dipende dal rollover, cioè dal rinnovo del debito in scadenza.
+Il picco di A, il 35% del totale, cade nell'anno 1 e viene dalle linee a breve già esistenti. Il picco di B, il 43%, cade nell'anno 5: il nuovo prestito scade in un'unica soluzione e si somma all'ultima quota del debito esistente. Va guardata la concentrazione delle scadenze, oltre alla scadenza media. Il debito bullet fa matching ma crea un muro di scadenze, il cui superamento dipende dal rollover, cioè dal rinnovo del debito in scadenza. Il rinnovo non è assicurato: prima della scadenza le condizioni possono cambiare, rifinanziarsi può diventare molto costoso o impossibile, e un'impresa che nel frattempo si indebolisce può non riuscirci.
 
 ## Fase 5: i costi di agenzia
 
@@ -351,10 +369,10 @@ I costi di agenzia del debito nascono dai conflitti fra azionisti e creditori e 
 |---|---|---|
 | Risk shifting: gli azionisti aumentano il rischio dell'attività | Obbligazioni convertibili, con cui i creditori partecipano al successo; covenant sugli investimenti | Non previsti nelle offerte |
 | Nuovo debito che indebolisce i creditori esistenti | Limiti all'indebitamento aggiuntivo; covenant di leva | Covenant debito netto/EBITDA al massimo 3,0× (A) e 3,5× (B) |
-| Distribuzioni eccessive agli azionisti (*milking the property*) | Limiti ai dividendi; obbligazioni legate al rating, il cui costo sale se il rating peggiora | Non indicati, da negoziare |
-| Cambio di attività o di rischio | Opzioni di conversione incorporate; garanzie | Garanzia sull'impianto (A), nessuna garanzia (B) |
+| Distribuzioni eccessive agli azionisti (*milking the property*) | Limiti ai dividendi; obbligazioni legate al rating, il cui costo sale se il rating peggiora, come può accadere quando si distribuisce liquidità senza investire | Non indicati, da negoziare |
+| Cambio di attività o di rischio | Opzioni di conversione incorporate; garanzie, perché un bene dato in garanzia non si può dismettere liberamente | Garanzia sull'impianto (A), nessuna garanzia (B) |
 
-L'Offerta A tutela di più il creditore, con la garanzia e il covenant a 3,0 volte, e parte da un tasso più basso. L'Offerta B lascia più discrezionalità all'impresa e costa di più.
+L'Offerta A tutela di più il creditore, con la garanzia e il covenant a 3,0 volte, e parte da un tasso più basso. L'Offerta B lascia più discrezionalità all'impresa e costa di più. Per l'impresa la garanzia è anche un vincolo: i beni impegnati non sono più liberi per garantire altri finanziamenti.
 
 ## Gli indici di bilancio
 
@@ -364,7 +382,7 @@ L'indice di liquidità è il rapporto fra le attività a breve e le passività a
 
 La copertura delle immobilizzazioni è il rapporto fra il capitale permanente e le immobilizzazioni, dove il capitale permanente è la somma del capitale proprio e dei debiti a medio-lungo termine. Segnala se le fonti stabili coprono gli impieghi stabili: un valore uguale o superiore a 1 indica un corretto utilizzo delle fonti.
 
-L'acid test è un affinamento dell'indice di liquidità, che esclude le rimanenze dalle attività a breve. Dà una visione più prudenziale, e un valore uguale o superiore a 1 è un segnale positivo.
+L'acid test è un affinamento dell'indice di liquidità, che esclude le rimanenze dalle attività a breve, perché il magazzino, soprattutto se poco movimentato, può somigliare più a un investimento a medio-lungo termine che a un'attività corrente. Dà una visione più prudenziale, e un valore uguale o superiore a 1 è un segnale positivo.
 
 $$\text{indice di liquidità} = \frac{\text{attività a breve}}{\text{passività a breve}} \qquad \text{acid test} = \frac{\text{attività a breve} - \text{rimanenze}}{\text{passività a breve}}$$
 
@@ -414,7 +432,7 @@ La tabella riunisce i risultati dei cinque criteri e degli indici di bilancio.
 | Costi di agenzia | Garanzia più covenant a 3,0× | Nessuna garanzia, covenant a 3,5× | A tutela di più |
 | Indici di bilancio: liquidità e acid test | 1,19 e 0,72 | 1,33 e 0,81 | B più solida |
 
-Nessuna offerta domina l'altra. B prevale sulla duration, sui covenant e sugli indici di bilancio. A elimina il rischio dell'ultimo anno e tutela di più il creditore, con un tasso iniziale più basso. Sulla fiscalità le due offerte sono pari: lo scudo è pieno con entrambe, con un utilizzo di circa metà della capacità di deduzione. Il punto debole dei covenant è l'avvio del progetto, e B concentra il 43% delle scadenze nell'anno 5. Non esiste il piano giusto in assoluto: esiste quello coerente con l'attivo che finanzia. La struttura finanziaria ottimale dipende dalle caratteristiche dei flussi dell'attivo.
+Nessuna offerta domina l'altra. B prevale sulla duration, sui covenant e sugli indici di bilancio. A elimina il rischio dell'ultimo anno e tutela di più il creditore, con un tasso iniziale più basso. Sulla fiscalità le due offerte sono pari: lo scudo è pieno con entrambe, con un utilizzo di circa metà della capacità di deduzione. Il punto debole dei covenant è l'avvio del progetto, e B concentra il 43% delle scadenze nell'anno 5. La scelta spetta al direttore finanziario e ai manager, secondo gli scenari che ritengono più sostenibili: B è preferibile se l'impresa ha una ragionevole sicurezza di poter affrontare il rollover alla scadenza; se le condizioni di mercato, le attese sui tassi e i termini a cui potrà rinegoziare fanno apparire quel rischio troppo grande, l'impresa può preferire A. Non esiste il piano giusto in assoluto: esiste quello coerente con l'attivo che finanzia. La struttura finanziaria ottimale dipende dalle caratteristiche dei flussi dell'attivo.
 
 La checklist trasforma le cinque fasi e gli indici in domande a cui rispondere con numeri per ogni piano di finanziamento proposto.
 
@@ -426,6 +444,75 @@ La checklist trasforma le cinque fasi e gli indici in domande a cui rispondere c
 | 4. Asimmetria informativa | Che cosa segnala la scadenza? Quanto sono concentrate le scadenze? | Calendario dei rimborsi, rischio di rollover | Scadenzario del debito complessivo |
 | 5. Costi di agenzia | I conflitti con i creditori sono gestiti dal contratto? | Garanzie, covenant, limiti ai dividendi, put e conversioni | Term sheet e contratto |
 | Indici di bilancio | Il matching statico regge? | Liquidità, copertura delle immobilizzazioni, acid test | Bilancio riclassificato pro forma |
+
+## Senior e mezzanino in un'acquisizione a debito
+
+Il debito senior e il mezzanino entrano insieme nella valutazione di un'acquisizione. Si vuole rilevare, con chiusura dell'operazione (*closing*) a dicembre 2007, un'impresa al momento non indebitata, finanziando l'acquisto con capitale proprio e debito: è lo schema del [[PFA 06 Finanziamento delle Start-up Venture Capital e Private Equity|leveraged buyout]]. Gli importi sono in miliardi di euro. Nel 2007 i ricavi sono 21, l'EBITDA 4,2, gli ammortamenti 2, gli investimenti 2,5 e il CCNO è pari al 10% dei ricavi. Le stime per i tre anni di piano sono le seguenti.
+
+| Ipotesi | 2008 | 2009 | 2010 |
+|---|---:|---:|---:|
+| Crescita dei ricavi | 20% | 20% | 10% |
+| EBITDA/ricavi | 20% | 20% | 25% |
+| Crescita di ammortamenti e investimenti | 5% | 3% | 2% |
+| CCNO/ricavi | 10% | 5% | 0% |
+
+L'aliquota d'imposta è del 50%, il costo del capitale dell'impresa non indebitata (il costo del capitale operativo) è $R_0 = 15\%$ e dopo il 2010 i flussi di cassa operativi crescono in perpetuo del 4% all'anno. Il capitale proprio è diviso in un miliardo di azioni. Si può emettere debito senior al 3% fino a 1,5 volte l'EBITDA del 2007 e coprire l'ammontare residuo con un mezzanino al 5%, ma il rapporto $D/E$ non può superare 0,5 nel lungo periodo; gli interessi si trattano come rendite perpetue non crescenti. Si chiedono il prezzo massimo per azione, se sia accettabile un premio del 20% sul valore dell'impresa non indebitata e quali ipotesi siano poco coerenti.
+
+### Il valore dell'impresa non indebitata
+
+I [[PFA 01 Struttura Finanziaria e Modigliani-Miller|flussi di cassa operativi]] (FCFO) si ricostruiscono anno per anno. Il rapporto EBITDA/ricavi dà l'EBITDA, e per differenza con i ricavi si hanno i costi operativi monetari. Tolti gli ammortamenti si ha l'EBIT, che al netto delle imposte teoriche calcolate su di esso è il reddito operativo netto d'imposta (NOPAT, *net operating profit after taxes*). Risommando gli ammortamenti e sottraendo gli investimenti e la variazione del CCNO si ottiene
+
+$$\mathrm{FCFO} = \mathrm{NOPAT} + \text{ammortamenti} - \text{investimenti} - \Delta\,\mathrm{CCNO}$$
+
+che equivale all'EBITDA meno le imposte teoriche, gli investimenti e la variazione del CCNO. Il dato sugli investimenti, in assenza di indicazioni diverse, misura la spesa per nuovi investimenti e non un disinvestimento. La valutazione è alla fine del 2007, quindi entrano i flussi dal 2008 in poi.
+
+| Voce | 2008 | 2009 | 2010 |
+|---|---:|---:|---:|
+| Ricavi | 25,20 | 30,24 | 33,26 |
+| EBITDA | 5,04 | 6,05 | 8,32 |
+| Ammortamenti | 2,10 | 2,16 | 2,21 |
+| EBIT | 2,94 | 3,89 | 6,11 |
+| Imposte teoriche | 1,47 | 1,94 | 3,05 |
+| NOPAT | 1,47 | 1,94 | 3,05 |
+| Investimenti | 2,63 | 2,70 | 2,76 |
+| CCNO | 2,52 | 1,51 | 0,00 |
+| Variazione del CCNO | +0,42 | −1,01 | −1,51 |
+| FCFO | 0,53 | 2,41 | 4,02 |
+| Valore attuale al 15% | 0,46 | 1,82 | 2,64 |
+
+I calcoli usano i valori non arrotondati. Il CCNO, 2,1 nel 2007, assorbe cassa nel 2008 e la restituisce nei due anni successivi, fino ad azzerarsi.
+
+Dopo il 2010 non si proiettano i flussi uno per uno: si assume una crescita costante $g = 4\%$, e il valore dei flussi successivi è quello di una rendita perpetua crescente (modello di Gordon), che al numeratore vuole il primo flusso dopo la data di valutazione. Indicato con $t$ l'anno di piano, per cui il 2008 è $t = 1$, il **valore terminale** alla fine del 2010, cioè il valore a quella data dei flussi dal 2011 in poi, è
+
+$$V_3 = \frac{\mathrm{FCFO}_4}{R_0 - g} = 37{,}96$$
+
+dove $\mathrm{FCFO}_4 = 4{,}02 \cdot 1{,}04 = 4{,}18$ è il flusso del 2011. Scontato di tre anni, il valore terminale vale a fine 2007 $37{,}96/1{,}15^3 = 24{,}96$. Il valore dell'impresa non indebitata è la somma dei valori attuali dei flussi del piano e del valore terminale:
+
+$$V_U = \sum_{t=1}^{3} \frac{\mathrm{FCFO}_t}{(1+R_0)^t} + \frac{V_3}{(1+R_0)^3} = 4{,}92 + 24{,}96 = 29{,}88$$
+
+Il valore terminale attualizzato è l'83,5% di $V_U$: supera di molto i flussi del piano perché comprende tutti gli anni dal quarto all'infinito.
+
+La crescita perpetua al 4% è un'ipotesi semplice, che va calata sull'impresa e sul settore: crescere all'infinito a un certo tasso può essere poco plausibile. Se dopo il piano l'impresa si stabilizza senza crescere, il valore terminale è una rendita perpetua, flusso diviso $R_0$. Si possono anche prevedere due stadi, con una crescita positiva ma contenuta per alcuni anni e poi la stabilizzazione. Spesso, per prudenza, si assume che l'impresa cresca al tasso di inflazione atteso, trasferendolo in prezzi e costi, senza investimenti di espansione: un 4% può rappresentare tanto l'inflazione attesa quanto una crescita sostenuta da investimenti continui.
+
+### Il debito, lo scudo fiscale e il prezzo massimo
+
+Con debito perpetuo lo [[PFA 01 Struttura Finanziaria e Modigliani-Miller|scudo fiscale]] di ciascuna fonte, scontato al proprio costo, si riduce a $T_C$ per il suo ammontare. Il valore dell'impresa indebitata è quindi $V_L = V_U + T_C D$: il debito vi compare soltanto attraverso lo scudo e non si somma a $V_U$, perché serve a pagare il prezzo. Il prezzo massimo per l'intera impresa è $V_L$: una parte la paga il debito, il resto l'acquirente, che a quel prezzo versa esattamente il capitale proprio $E = V_L - D$. Diviso per il miliardo di azioni, $V_L$ dà il prezzo massimo per azione.
+
+Il debito senior arriva al massimo a $1{,}5 \cdot 4{,}2 = 6{,}30$ e il mezzanino copre il resto di $D$. Per l'ammontare di $D$ le impostazioni sono due. La prima fissa il debito alla metà del valore prima dell'operazione (*pre-money*), $D = 0{,}5\,V_U = 14{,}94$: è una scelta di finanziamento, che non discende dal limite su $D/E$. Al closing il capitale proprio vale $37{,}35 - 14{,}94 = 22{,}41$ e $D/E = 0{,}67$, sopra il limite, che viene rispettato solo più avanti, perché il debito resta fermo mentre il valore cresce: nel 2010 $D/E$ è 0,49. La scelta è compatibile con un limite richiesto solo dal 2010 in poi, ma non è il debito massimo che quel limite consentirebbe: 37,35 è il prezzo massimo soltanto per quel debito. La seconda impone il limite già al closing, sui valori dopo l'operazione (*post-money*). Da $D/E = 0{,}5$ segue $E = 2D$, quindi $V_L = D + E = 3D$, e da $3D = V_U + T_C D$ si ricava $D = V_U/(3 - T_C) = 29{,}88/2{,}5 = 11{,}95$.
+
+| Grandezza | $D = 0{,}5\,V_U$ | $D/E = 0{,}5$ al closing |
+|---|---:|---:|
+| Debito senior | 6,30 | 6,30 |
+| Debito mezzanino | 8,64 | 5,65 |
+| Debito totale $D$ | 14,94 | 11,95 |
+| Scudo del senior | 3,15 | 3,15 |
+| Scudo del mezzanino | 4,32 | 2,83 |
+| $V_L = V_U + T_C D$ | 37,35 | 35,86 |
+| Capitale proprio $E = V_L - D$ | 22,41 | 23,90 |
+| $D/E$ al closing | 0,67 | 0,50 |
+| Prezzo massimo per azione (euro) | 37,35 | 35,86 |
+
+Il premio del 20% porta l'offerta a $1{,}2 \cdot 29{,}88 = 35{,}86$, cioè a 35,86 euro per azione. Con la prima impostazione l'offerta è sotto il prezzo massimo di 37,35: il premio si può pagare, e all'acquirente resta un VAN di 1,49 miliardi. Con la seconda l'offerta coincide con il prezzo massimo, il VAN dell'acquirente è nullo e pagare quel premio è indifferente. Fra le ipotesi, la meno coerente è il mezzanino perpetuo, contro la sua natura temporanea; anche il costo del 5% è basso per un debito che nella gerarchia precede soltanto il capitale proprio.
 
 ## L'Offerta C per Aurora: un esercizio di applicazione
 

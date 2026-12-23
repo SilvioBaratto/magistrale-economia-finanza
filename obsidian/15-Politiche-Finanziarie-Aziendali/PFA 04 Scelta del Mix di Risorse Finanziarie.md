@@ -32,7 +32,7 @@ La **struttura finanziaria** descrive come l'impresa finanzia le proprie attivit
 
 Le fonti si distinguono in interne ed esterne. L'autofinanziamento utilizza la cassa generata e trattenuta nell'impresa. Le fonti esterne apportano nuove risorse da soci o da creditori, con diritti e obblighi differenti: ai soci spetta una partecipazione ai risultati, ai creditori il pagamento stabilito dal contratto.
 
-Il perimetro del debito va dichiarato. Nell'analisi della leva i debiti finanziari si distinguono dai debiti operativi. Questi ultimi, come i debiti verso fornitori, contribuiscono comunque a finanziare il ciclo operativo: per questo i debiti verso fornitori si sottraggono nel calcolo del capitale circolante netto operativo, definito più avanti. Scegliere il mix significa decidere chi finanzia l'impresa, con quali diritti e quali pagamenti.
+Il perimetro del debito va dichiarato. Nell'analisi della leva i debiti finanziari si distinguono dai debiti operativi, e il rapporto di indebitamento $D/E$ al numeratore conta soltanto i primi. I debiti operativi, come quelli verso fornitori, contribuiscono comunque a finanziare il ciclo operativo: per questo i debiti verso fornitori si sottraggono nel calcolo del capitale circolante netto operativo, definito più avanti. Scegliere il mix significa decidere chi finanzia l'impresa, con quali diritti e quali pagamenti.
 
 ## Il fabbisogno finanziario
 
@@ -40,7 +40,7 @@ Il perimetro del debito va dichiarato. Nell'analisi della leva i debiti finanzia
 
 Il **fabbisogno finanziario** nasce quando le uscite di cassa precedono o superano le entrate disponibili nel periodo considerato. Contano quindi il momento in cui il denaro esce e il momento in cui rientra, oltre al loro importo. Tre cause lo generano.
 
-La prima nasce dagli investimenti e dalla gestione corrente. Un impianto richiede un esborso iniziale e produce rientri successivi: nell'intervallo l'impresa ha speso e non ha ancora incassato. Anche vendere di più può richiedere risorse, perché scorte e crediti commerciali crescono prima degli incassi.
+La prima nasce dagli investimenti e dalla gestione corrente. Un impianto richiede un esborso iniziale e produce rientri successivi: nell'intervallo l'impresa ha speso e non ha ancora incassato. Anche vendere di più può richiedere risorse, perché scorte e crediti commerciali crescono prima degli incassi. Contano inoltre le dilazioni negoziate con clienti e fornitori: quando i fornitori vanno pagati prima che i clienti paghino, il ciclo apre uno sfasamento da coprire con altra liquidità.
 
 La seconda riguarda le scadenze e la riserva di liquidità. I rimborsi del debito e le altre uscite già assunte devono trovare copertura. Una riserva operativa serve ad assorbire ritardi negli incassi e altri scostamenti dal piano, e la cassa che la costituisce non è disponibile per nuovi progetti.
 
@@ -60,7 +60,7 @@ Prima di scegliere uno strumento occorre una diagnosi. Cinque dimensioni descriv
 
 L'importo va guardato anche al picco, perché la copertura deve valere nel momento di massimo assorbimento, e dall'importo dipende quali fonti sono accessibili. La durata separa il fabbisogno che si riassorbe da quello che permane: al primo si adattano risorse temporanee, al secondo risorse stabili. I rientri, cioè quando e quanto l'impresa incasserà, determinano il calendario dei pagamenti che essa può sostenere.
 
-Le ultime due dimensioni riguardano il rischio e il finanziatore. L'incertezza, cioè quanto i rientri possono variare, indica quanto capitale capace di assorbire perdite occorre. Garanzie e informazioni dicono che cosa il finanziatore può verificare, e da questo dipendono accesso, prezzo e vincoli del debito.
+Le ultime due dimensioni riguardano il rischio e il finanziatore. L'incertezza, cioè quanto i rientri possono variare, indica quanto capitale capace di assorbire perdite occorre. Garanzie e informazioni dicono che cosa il finanziatore può verificare, e da questo dipendono accesso, prezzo e vincoli del debito. Incertezza e garanzie sono collegate: con flussi molto incerti e rischiosi, chi presta tende a chiedere maggiori garanzie a tutela del proprio credito.
 
 Durata e prevedibilità dei rientri vanno considerate insieme.
 
@@ -84,12 +84,14 @@ La componente stagionale è l'assorbimento aggiuntivo e temporaneo dovuto, per e
 
 Ne segue che un'attività contabilmente corrente può generare un fabbisogno finanziario permanente: se l'attività cresce, l'aumento del livello permanente del CCNO richiede risorse che restano nell'impresa.
 
+Le variazioni del CCNO passano per la cassa: un aumento rispetto all'anno precedente, cioè crediti e scorte che crescono più dei debiti verso fornitori, è liquidità che a fine anno manca e si sottrae nel [[PFA 01 Struttura Finanziaria e Modigliani-Miller|flusso della gestione corrente]].
+
 ### L'autofinanziamento
 
 > [!abstract] Definizione
 > L'**autofinanziamento** è l'impiego di risorse generate internamente e non distribuite per sostenere l'attività e gli investimenti.
 
-L'autofinanziamento disponibile non coincide con gli utili trattenuti, che non sono un saldo di cassa. Per stabilire quante risorse siano utilizzabili bisogna considerare gli investimenti, le variazioni del circolante, i pagamenti già dovuti e la riserva operativa.
+L'autofinanziamento disponibile non coincide con gli utili trattenuti, che non sono un saldo di cassa. Per stabilire quante risorse siano utilizzabili bisogna considerare gli investimenti, le variazioni del circolante, i pagamenti già dovuti e la riserva operativa. La liquidità generata nell'anno si ricava dal rendiconto finanziario.
 
 Le risorse interne hanno vantaggi e limiti. Possono evitare i costi di raccolta e la diluizione dei diritti dei soci. Possono però essere insufficienti nelle fasi di crescita, o ridursi proprio quando le condizioni operative peggiorano.
 
@@ -129,7 +131,7 @@ Nell'avviamento l'impresa investe prima di dimostrare pienamente la sostenibilit
 
 Le risorse coerenti con questa fase sono quelle che non impongono rimborsi immediati. Il capitale dei fondatori e quello di nuovi soci possono sostenere le perdite iniziali. Business angel e venture capital, investitori in capitale proprio trattati nel [[PFA 06 Finanziamento delle Start-up Venture Capital e Private Equity|capitolo sul finanziamento delle start-up]], sono opzioni per alcuni progetti, non per ogni nuova impresa.
 
-Il debito può avere un ruolo, ma limitato. Lo scarso storico informativo ne limita l'accesso. Contratti commerciali credibili, attività finanziabili o garanzie possono consentire prestiti, ma trasferiscono o attenuano soltanto alcune componenti del rischio. Il mix deve finanziare il tempo necessario a validare il progetto e sostenere eventuali perdite.
+Il debito può avere un ruolo, ma limitato. Lo scarso storico informativo, l'incertezza elevata e la difficoltà di offrire garanzie ne limitano l'accesso, soprattutto per il debito a medio e lungo termine, che di norma diventa accessibile solo più avanti. Più raggiungibile è il debito a breve, di natura corrente: richiede meno garanzie, ha la flessibilità che serve all'attività, e la banca può rinegoziarne le condizioni di anno in anno, controllando l'andamento dell'impresa. Più in generale, contratti commerciali credibili, attività finanziabili o garanzie possono consentire prestiti, ma trasferiscono o attenuano soltanto alcune componenti del rischio. Il mix deve finanziare il tempo necessario a validare il progetto e sostenere eventuali perdite.
 
 ### Espansione e crescita elevata
 
@@ -137,13 +139,13 @@ Quando l'attività accelera, il successo commerciale può far crescere il fabbis
 
 Nell'espansione iniziale aumentano la capacità produttiva, la rete commerciale e il personale. Le risorse interne possono non bastare, e l'impresa deve ancora dimostrare la stabilità dei margini e degli incassi.
 
-Nella crescita elevata lo storico si amplia e l'accesso a nuove fonti può migliorare. Restano rilevanti gli investimenti e il circolante, e un fatturato maggiore non implica automaticamente una maggiore liquidità disponibile: con le vendite crescono anche scorte e crediti commerciali.
+Nella crescita elevata lo storico si amplia e l'accesso a nuove fonti può migliorare: accanto al debito a breve e a quello a medio-lungo termine possono comparire emissioni obbligazionarie, anche nella forma dei mini bond. Restano rilevanti gli investimenti e il circolante, e un fatturato maggiore non implica automaticamente una maggiore liquidità disponibile: con le vendite crescono anche scorte e crediti commerciali.
 
 Il mix coerente divide il fabbisogno secondo la sua incertezza. Nuovo capitale proprio può sostenere la parte più incerta dell'espansione. Prestiti a termine e linee operative possono finanziare attività e fabbisogni con rientri identificabili, senza saturare la capacità futura dell'impresa di ottenere debito. La crescita assorbe risorse, e il debito va commisurato alla cassa, non al solo aumento dei ricavi.
 
 ### Maturità: cassa interna e capacità di debito
 
-Nella maturità il modello di business è consolidato e la crescita può rallentare. Restano la manutenzione, il rinnovo degli impianti e il circolante. Quando la cassa generata supera gli investimenti convenienti, l'impresa può ridurre il debito o distribuire risorse ai soci.
+Nella maturità il modello di business è consolidato e la crescita può rallentare. Restano la manutenzione, il rinnovo degli impianti e il circolante. Sugli impianti gli investimenti tipici sono di sostituzione, che mantengono quanto è in essere, e non di espansione, con cui si punta a produrre di più e a guadagnare quota di mercato. Quando la cassa generata supera gli investimenti convenienti, l'impresa può ridurre il debito o distribuire risorse ai soci.
 
 Flussi relativamente prevedibili e uno storico informativo possono sostenere un debito più strutturato. Le imprese con scala e requisiti adeguati possono diversificare fra banche e mercati.
 
@@ -153,9 +155,9 @@ La generalizzazione ha un limite. Un'impresa matura può essere ciclica, fragile
 
 Nel declino si riducono le prospettive delle attività esistenti, e la risposta dipende dalla sostenibilità del business e dalle alternative.
 
-Minori investimenti e riduzione del circolante possono liberare cassa. Ciò non implica necessariamente buoni risultati, perché possono esistere costi di chiusura, perdite operative e svalutazioni. Se i flussi diminuiscono, può essere opportuno ridurre il debito e proteggere la liquidità. Le distribuzioni ai soci si valutano dopo gli obblighi, gli investimenti necessari e i costi di ristrutturazione.
+Producendo e vendendo meno, l'impresa riduce scorte e crediti e può dismettere impianti diventati eccedenti. Insieme ai minori investimenti, queste riduzioni possono liberare cassa e rendere l'impresa temporaneamente molto liquida. Ciò non implica necessariamente buoni risultati, perché possono esistere costi di chiusura, perdite operative e svalutazioni. Se i flussi diminuiscono, può essere opportuno ridurre il debito e proteggere la liquidità. Le distribuzioni ai soci si valutano dopo gli obblighi, gli investimenti necessari e i costi di ristrutturazione.
 
-Un eventuale rilancio è un nuovo progetto che può riaprire una fase di investimento e richiedere capitale proprio. Altro debito aiuta solo se il piano offre rientri credibili e una struttura sostenibile. Nel declino la cassa va valutata insieme ai costi di uscita e alla credibilità del rilancio.
+Un eventuale rilancio è un nuovo progetto che può riaprire una fase di investimento e richiedere capitale proprio. Può passare anche da fusioni e acquisizioni o dalla rinegoziazione del debito. Altro debito aiuta solo se il piano offre rientri credibili e una struttura sostenibile. Nel declino la cassa va valutata insieme ai costi di uscita e alla credibilità del rilancio.
 
 ### Il mix lungo le fasi
 
@@ -181,13 +183,13 @@ Il prestito a termine prevede erogazione e rimborso secondo un piano. Può finan
 
 La linea revolving permette utilizzi, rimborsi e nuovi utilizzi entro un plafond, cioè l'importo massimo della linea. Si adatta a fabbisogni variabili, come la componente stagionale del circolante. Una linea committed impegna la banca nei limiti e alle condizioni previste dal contratto.
 
-Il costo si compone di più voci. Gli interessi remunerano le somme utilizzate, e possono aggiungersi commissioni sulla disponibilità e costi iniziali. La liquidità effettiva dipende da scadenza, covenant e condizioni di utilizzo. Il prestito dà struttura al finanziamento, la revolving dà flessibilità entro limiti contrattuali.
+Il costo si compone di più voci. Gli interessi remunerano le somme utilizzate, e possono aggiungersi commissioni sulla disponibilità e costi iniziali. La liquidità effettiva dipende da scadenza, covenant e condizioni di utilizzo. Anche l'ampiezza del plafond è una scelta: un plafond ampio dà un margine di sicurezza contro problemi negli incassi, fasi recessive e altri eventi negativi, ma uno molto superiore all'utilizzo abituale fa pagare una disponibilità che resta ferma. Il prestito dà struttura al finanziamento, la revolving dà flessibilità entro limiti contrattuali.
 
 ### Obbligazioni e private debt
 
 Le obbligazioni e il private debt sono canali di raccolta di debito diversi dal tradizionale prestito bancario, con accessibilità e contratti da valutare.
 
-Le obbligazioni sono titoli di debito con diritti definiti dalle condizioni di emissione. Possono essere garantite o non garantite, a tasso fisso o variabile. L'emissione non richiede in generale la quotazione azionaria.
+Le obbligazioni sono titoli di debito con diritti definiti dalle condizioni di emissione. Possono essere garantite o non garantite, a tasso fisso o variabile, con cedole o senza, e spesso rimborsano il capitale in un'unica soluzione alla scadenza (*bullet*). Il prezzo, e quindi l'importo che l'impresa raccoglie, dipende dalle cedole promesse e dal rischio che il mercato attribuisce all'emissione, riassunto dal rating: un rating più basso segnala un titolo più rischioso, che sul mercato vale meno. L'emissione non richiede in generale la quotazione azionaria.
 
 Il private debt è un finanziamento negoziato con investitori istituzionali specializzati, spesso tramite prestiti o titoli collocati privatamente. La personalizzazione comporta un confronto attento di prezzo e vincoli.
 
@@ -207,9 +209,14 @@ L'effetto finanziario nasce dall'assenza di un servizio del debito prefissato, c
 
 Alcuni strumenti finanziano una specifica attività o una fase del ciclo operativo e vanno inseriti nel mix complessivo.
 
-Il leasing attribuisce il diritto di utilizzare un bene contro pagamenti contrattuali. Il locatario è chi utilizza il bene e paga i canoni. Per il locatario che applica i principi contabili internazionali (IFRS), l'IFRS 16, il principio sui leasing, prevede in generale l'iscrizione di un diritto d'uso e di una passività, salvo le esenzioni per i leasing di breve durata (non oltre 12 mesi, senza opzione d'acquisto) e per i beni di basso valore. Il trattamento non va esteso automaticamente ai principi contabili nazionali.
+Il leasing attribuisce il diritto di utilizzare un bene contro pagamenti contrattuali. Il locatario è chi utilizza il bene e paga i canoni, il locatore chi lo concede in uso. Per l'impresa il leasing può sostituire il debito bancario che servirebbe per acquistare il bene e averne la proprietà.
 
-L'anticipo crediti e il factoring consentono di anticipare la liquidità legata ai crediti commerciali. Occorre verificare il costo, l'eventuale rivalsa, il rischio di insolvenza trasferito e le conseguenze sul perimetro del debito, il tema già visto nella distinzione fra debiti finanziari e debiti operativi.
+Si distinguono due forme. Il **leasing operativo** riguarda tipicamente beni più piccoli: la manutenzione resta a carico del locatore, alla scadenza di norma non c'è riscatto e l'impresa decide se stipulare un nuovo contratto. Il **leasing finanziario** riguarda in genere beni più grandi e con vita utile più lunga: l'impegno dura a lungo, manutenzione e rischio di obsolescenza ricadono su chi utilizza il bene, e alla scadenza il locatario può riscattare il bene, ormai di valore residuo ridotto; di norma lo fa. Per questo il leasing finanziario è più vicino a un debito.
+
+Per il locatario che applica i principi contabili internazionali (IFRS), l'IFRS 16, il principio sui leasing, prevede in generale l'iscrizione di un diritto d'uso e di una passività, salvo le esenzioni per i leasing di breve durata (non oltre 12 mesi, senza opzione d'acquisto) e per i beni di basso valore.
+Nei principi contabili nazionali, invece, il canone è trattato come un costo operativo. Con l'IFRS 16 la distinzione fra leasing finanziario e operativo viene meno nella contabilità del locatario: il diritto d'uso si ammortizza, la passività è un debito su cui maturano interessi, e anche contratti che prima non transitavano dallo stato patrimoniale vi compaiono. Gli indicatori ne risentono: con il canone fra i costi operativi il margine operativo lordo è più basso e il debito non compare; con l'IFRS 16 ammortamento e interessi restano fuori dal margine operativo lordo e la passività entra nel debito netto. La stessa impresa può quindi apparire più o meno solida secondo il principio applicato.
+
+L'anticipo crediti e il factoring consentono di anticipare la liquidità legata ai crediti commerciali. Nell'anticipo una banca mette subito a disposizione la liquidità di un credito verso un cliente, per esempio a fronte di ricevute bancarie. Nel factoring l'impresa cede i crediti a una società specializzata, il *factor*, che le fornisce la liquidità; se la cessione è *pro soluto*, il factor assume anche il rischio che il credito non venga riscosso. Occorre verificare il costo, l'eventuale rivalsa, il rischio di insolvenza trasferito e le conseguenze sul perimetro del debito, il tema già visto nella distinzione fra debiti finanziari e debiti operativi.
 
 Entrambi possono sostenere investimenti identificabili o fabbisogni del circolante. Non risolvono da soli perdite persistenti o un modello di business incapace di generare rientri sufficienti. Collegare il finanziamento a un'attività aiuta a strutturarlo, ma non elimina il rischio dell'impresa.
 
@@ -245,7 +252,7 @@ Officine Aurora è un'impresa industriale fittizia, con attività esistenti e un
 
 ### Il fabbisogno e le risorse disponibili
 
-Un nuovo impianto richiede 24. L'aumento permanente del CCNO richiede 6. Il fabbisogno stabile è dunque 30:
+Un nuovo impianto richiede 24. L'aumento permanente del CCNO richiede 6, ed è l'impianto stesso a provocarlo: per produrre e vendere di più servono più scorte di materie prime e si accumulano più crediti commerciali, solo in parte compensati dai maggiori debiti verso fornitori. Il fabbisogno stabile è dunque 30:
 
 $$24 + 6 = 30$$
 
@@ -261,7 +268,7 @@ $$30 - 6 - 4 = 20$$
 
 Il fabbisogno di Aurora risponde così alle prime due domande della tabella delle dimensioni. Sull'importo: 30 stabili e 5 al picco. Sulla durata: i 30 permangono, i 5 si riassorbono con gli incassi. Rientri e incertezza non hanno una cifra nel caso e restano da verificare con il piano di cassa.
 
-Quanto alla fase, Aurora combina un business consolidato con nuovi investimenti di crescita. Deve coprire 20 di fabbisogno stabile residuo e il picco stagionale, verificando quanto rischio può sostenere. Il ciclo di vita orienta la scelta, ma sono gli importi, i rientri e il rischio del progetto a definirla.
+Quanto alla fase, Aurora ha un business consolidato, con una quota di mercato e una presenza stabile, ma continua a investire per crescere: non è ancora un'impresa matura. Deve coprire 20 di fabbisogno stabile residuo e il picco stagionale, verificando quanto rischio può sostenere. Il ciclo di vita orienta la scelta, ma sono gli importi, i rientri e il rischio del progetto a definirla.
 
 ### Il mix di risorse
 
@@ -275,7 +282,7 @@ La proposta distingue la base stabile dalla componente stagionale e preserva la 
 | Prestito a termine proposto | 20 | Copre il residuo, se i flussi lo sostengono |
 | Revolving stagionale separata | 5 | Copre il picco e si rimborsa con il rientro |
 
-Le tre fonti del fabbisogno stabile coprono i 30: $6 + 4 + 20 = 30$. Il plafond stagionale di 5 resta fuori dai 30 e non va contato due volte. L'ordine delle fonti segue la diagnosi. Prima ciò che è già disponibile in azienda, 6, e il capitale che condivide il rischio senza imporre rimborsi, 4. Poi il debito per il solo residuo, 20, che regge se i flussi lo sostengono.
+Le tre fonti del fabbisogno stabile coprono i 30: $6 + 4 + 20 = 30$. Il plafond stagionale di 5 resta fuori dai 30 e non va contato due volte. L'ordine delle fonti segue la diagnosi. Prima ciò che è già disponibile in azienda, 6, e il capitale che condivide il rischio senza imporre rimborsi, 4. Poi il debito per il solo residuo, 20, che regge se i flussi lo sostengono. Affiancare al prestito il capitale dei soci serve anche a tenere sotto controllo il costo del debito.
 
 ### Le due offerte per il prestito
 
@@ -293,7 +300,7 @@ L'offerta A è un prestito *amortizing*: in 4 anni si rimborsano $4 \cdot 5 = 20
 
 Il rapporto fra debito netto ed EBITDA è un covenant. L'EBITDA è il margine operativo lordo. Il contratto fissa un massimo del rapporto, 3,0 volte per A e 3,5 volte per B: un massimo più alto è un vincolo meno stretto per l'impresa. Quanto alle garanzie, A è garantita sull'impianto, B non è garantita.
 
-A riduce il capitale prima. B rinvia i rimborsi ma concentra il fabbisogno finale.
+A riduce il capitale prima. B rinvia i rimborsi ma concentra il fabbisogno finale. Per rimborsare i 20 di B l'impresa deve accantonare liquidità in vista della scadenza, oppure rifinanziare, cioè accendere un nuovo prestito con cui estinguere il vecchio.
 
 ### Interpretare costo e flessibilità
 

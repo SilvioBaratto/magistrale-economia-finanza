@@ -20,12 +20,12 @@ Il rischio di tasso è il tema applicativo del capitolo. Il [[PFA 05 Composizion
 
 ### Il risk management e la gestione integrata dei rischi
 
-Il *risk management* (gestione dei rischi) nasce in ambito bancario e si afferma nel tempo anche nelle imprese non finanziarie. Ha l'obiettivo di scongiurare le potenziali perdite economiche legate a eventi sfavorevoli.
+Il *risk management* (gestione dei rischi) nasce in ambito bancario e si afferma nel tempo anche nelle imprese non finanziarie. Ha l'obiettivo di scongiurare le potenziali perdite economiche legate a eventi sfavorevoli. Il rischio ha però anche una coda positiva, cioè può produrre effetti favorevoli. Gestirlo può quindi voler dire, oltre che limitare la coda negativa, assumere decisioni operative, strategiche o di investimento in strumenti finanziari che facciano crescere l'impresa.
 
 > [!abstract] Definizione
 > Il **risk management** è un processo continuo di identificazione, misurazione, controllo e mitigazione delle fonti di rischio, finalizzato a una gestione ottimale e allo scopo di massimizzare il valore economico dell'azienda.
 
-Si è passati da sistemi tradizionali, fondati sull'uso dei derivati a fini di copertura, a sistemi di gestione integrata dei rischi d'impresa. Questi ultimi compaiono con le sigle ERM (*enterprise risk management*), EWRM e IRM. La definizione di riferimento è quella del COSO (2004).
+Si è passati da sistemi tradizionali, fondati sull'uso dei derivati a fini di copertura, a sistemi di gestione integrata dei rischi d'impresa. Nei primi la gestione è divisa per compartimenti (*silos*): ogni responsabile presidia la propria parte di rischio, e il direttore finanziario (*chief financial officer*, CFO), per esempio, copre il rischio del tasso variabile sui finanziamenti che ha negoziato. I secondi considerano tutti i rischi insieme e cercano la combinazione ottimale di strumenti, strategie, procedure e processi: il lavoro comune dei responsabili di tutte le aree permette di individuare l'insieme dei rischi e di contenere i costi, monetari e organizzativi, di strumenti e presidi. La gestione integrata compare con le sigle ERM (*enterprise risk management*), EWRM e IRM. La definizione di riferimento è quella del COSO (2004).
 
 > [!abstract] Definizione
 > La **gestione integrata dei rischi** (*enterprise risk management*, ERM) è un processo posto in essere dal consiglio di amministrazione, dal management e da altri operatori della struttura aziendale, utilizzato per la formulazione delle strategie in tutta l'organizzazione; progettato per individuare eventi potenziali che possono influire sull'attività aziendale, per gestire il rischio entro i limiti della propensione al rischio e per fornire una ragionevole sicurezza sul conseguimento degli obiettivi aziendali.
@@ -52,9 +52,11 @@ Lo schema del processo ERM parte dalla missione dell'impresa e porta a un valore
 
 Sotto il nastro lo schema riporta cinque voci: governance e cultura; strategia e definizione degli obiettivi; performance; revisione; informazione, comunicazione e reporting.
 
+La maggiore attenzione ai rischi ha cambiato la governance delle grandi imprese. Accanto alle due figure apicali tradizionali, l'amministratore delegato e il direttore finanziario, sono nati il *chief risk officer*, che presidia i rischi, e il *chief sustainability officer*, responsabile della sostenibilità, che guida l'impresa sui rischi e sulle decisioni che il tema impone, nella comunicazione come nelle scelte operative e strategiche. Si sono costituiti anche i comitati rischi, che spesso si riuniscono più volte l'anno per coordinare ciò che l'impresa fa e dovrà fare in risposta ai rischi principali.
+
 ### La mappa dei rischi
 
-I rischi si distinguono in quantificabili e non quantificabili. I rischi quantificabili sono misurabili con metodologie di calcolo. Quelli difficilmente quantificabili o non quantificabili, come il rischio strategico, il rischio reputazionale e il rischio di compliance, si valutano con un giudizio qualitativo. Per questi ultimi non si determina un assorbimento patrimoniale, perché non si sono ancora affermate metodologie solide e condivise per determinare il capitale interno. Per il rischio reputazionale la letteratura propone misure quantitative della reputazione, ma nessuna impresa le usa per il capitale interno.
+I rischi si distinguono in quantificabili e non quantificabili. I rischi quantificabili, come il rischio di tasso e il rischio di cambio, sono misurabili con metodologie di calcolo: la misura non è certa, ma l'impresa può stimare l'effetto, positivo o negativo, che la variazione di una variabile ha sui risultati. Quelli difficilmente quantificabili o non quantificabili, come il rischio strategico, il rischio reputazionale e il rischio di compliance, si valutano con un giudizio qualitativo. Per questi ultimi non si determina un assorbimento patrimoniale, perché non si sono ancora affermate metodologie solide e condivise per determinare il capitale interno. Per il rischio reputazionale la letteratura propone misure quantitative della reputazione, ma nessuna impresa le usa per il capitale interno.
 
 Dove il calcolo manca, la gestione poggia su presidi di controllo e di mitigazione. Richiede presidi organizzativi e una valutazione qualitativa, tipicamente con *scorecard* (schede di valutazione) compilate dai referenti dei processi in cui il rischio può nascere. Le schede servono a individuare il livello potenziale di rischio e i relativi presidi di controllo.
 
@@ -71,11 +73,13 @@ La mappa dell'impresa comprende otto rischi.
 | Liquidità | possibilità di non riuscire a far fronte agli impegni di pagamento, per incapacità di reperire nuovi fondi (*funding liquidity risk*) o di vendere attività sul mercato (*asset liquidity risk*), oppure per costi molto alti necessari a onorare gli impegni |
 | Concentrazione | esposizione verso controparti, gruppi connessi, settori, aree geografiche; sensibilità di un portafoglio all'insolvenza di un singolo cliente o gruppo connesso |
 
+La concentrazione riguarda i fornitori come i clienti: un'impresa che dipende da pochi fornitori, se uno di essi viene meno, può faticare a procurarsi la materia prima necessaria per continuare l'attività.
+
 ### Internalizzare o esternalizzare il rischio
 
 La corretta quantificazione è il primo passo per gestire i rischi finanziari: serve ad acquisire cognizione del problema, ma non lo risolve. Alla quantificazione deve seguire una valutazione delle alternative di gestione, finanziarie e non.
 
-In base al tipo di rischio la scelta è fra due vie. La prima è internalizzare il rischio, trattenendolo in azienda con presidi operativi e organizzativi. La seconda è esternalizzarlo con strumenti finanziari. Fra gli strumenti finanziari rientrano i derivati, oggetto delle due parti successive.
+In base al tipo di rischio la scelta è fra due vie. La prima è internalizzare il rischio, trattenendolo in azienda con presidi operativi e organizzativi: per esempio, gestendo meglio le concentrazioni o, per il rischio strategico, affidando la strategia a un gruppo più numeroso e strutturato. La seconda è esternalizzarlo con strumenti finanziari. Fra gli strumenti finanziari rientrano i derivati, che servono soprattutto per i rischi di natura finanziaria, più facilmente quantificabili, e sono oggetto delle due parti successive.
 
 ## Gli strumenti derivati
 
@@ -91,6 +95,8 @@ Le caratteristiche tipiche sono quattro:
 3. non c'è scambio di capitale: il capitale è solo un riferimento per calcolare i pagamenti alla scadenza o al verificarsi di un evento contrattuale (*trigger event*);
 4. il *fair value*, cioè il valore del contratto, è nullo alla data di stipula.
 
+A fronte di chi acquista un derivato c'è una controparte che lo vende, con un'aspettativa opposta sull'andamento del sottostante: alla scadenza il guadagno di una parte è la perdita dell'altra.
+
 Il Testo unico della finanza (TUF, art. 1, commi 2 e 3) elenca gli strumenti finanziari derivati:
 
 - i *future* su strumenti finanziari, tassi di interesse, valute, merci e relativi indici;
@@ -99,7 +105,7 @@ Il Testo unico della finanza (TUF, art. 1, commi 2 e 3) elenca gli strumenti fin
 - le opzioni per acquistare o vendere gli strumenti precedenti e i relativi indici, nonché le opzioni su valute, tassi, merci e indici;
 - le combinazioni di questi contratti o titoli.
 
-Le tre famiglie di cui si occupano le sezioni seguenti, opzioni, *future* e *swap*, sono quindi tutte comprese nella definizione di legge.
+Le tre famiglie di cui si occupano le sezioni seguenti, opzioni, *future* e *swap*, sono quindi tutte comprese nella definizione di legge. I derivati sono contratti complessi, con clausole a volte oscure per chi se li vede proporre: prima di usarli occorre conoscerli bene.
 
 ### Le opzioni
 
@@ -189,9 +195,9 @@ Il **collar** è un'opzione composta da un floor e da un cap.
 
 ### I future e i circuiti di negoziazione
 
-I *future* sono contratti a termine regolamentati e standardizzati. I principali sono i *future* su merci, come petrolio, pancetta, grano e succo d'arancia, e i *future* su strumenti finanziari: titoli, indici, valute. A differenza dei *forward*, i *future* sono regolamentati grazie alla cassa di compensazione (*clearing house*), che opera come garante della transazione.
+I *future* sono contratti a termine regolamentati e standardizzati. I principali sono i *future* su merci, come petrolio, pancetta, grano e succo d'arancia, e i *future* su strumenti finanziari: titoli, indici, valute. I *future* su merci nascono per coprire dal rischio di prezzo le imprese che comprano o vendono grandi partite di materie prime. I *forward* sono contratti a termine sugli stessi tipi di sottostante, ma non standardizzati e negoziati fuori borsa. A differenza dei *forward*, i *future* sono regolamentati grazie alla cassa di compensazione (*clearing house*), che opera come garante della transazione. *Future* e *forward* si distinguono dalle opzioni perché impongono un obbligo invece di dare una facoltà: alla scadenza la posizione va liquidata al prezzo fissato, anche quando il mercato è sfavorevole.
 
-I derivati si negoziano in due circuiti: i mercati regolamentati e il mercato fuori borsa (*over the counter*, OTC). I mercati regolamentati citati per i derivati sono il CME Group (sedi come il Chicago Mercantile Exchange, il Chicago Board of Trade, il New York Mercantile Exchange e il Commodity Exchange), l'Intercontinental Exchange (ICE), l'Eurex, lo Shanghai Futures Exchange e la China Financial Futures Exchange, il National Stock Exchange of India e il Multi Commodity Exchange of India (MCX). L'uso di derivati standard su questi mercati è prerogativa di grandi imprese o di operatori specializzati, in grado di gestire in modo consapevole il cosiddetto rischio base che deriva da tale operatività. Nel mercato OTC i contratti sono più flessibili, ma meno liquidi se si vuole modificare l'esposizione dopo la stipula.
+I derivati si negoziano in due circuiti: i mercati regolamentati e il mercato fuori borsa (*over the counter*, OTC). I mercati regolamentati citati per i derivati sono il CME Group (sedi come il Chicago Mercantile Exchange, il Chicago Board of Trade, il New York Mercantile Exchange e il Commodity Exchange), l'Intercontinental Exchange (ICE), l'Eurex, lo Shanghai Futures Exchange e la China Financial Futures Exchange, il National Stock Exchange of India e il Multi Commodity Exchange of India (MCX). Il CBOE è specializzato nelle opzioni. L'uso di derivati standard su questi mercati è prerogativa di grandi imprese o di operatori specializzati, in grado di gestire in modo consapevole il cosiddetto rischio base che deriva da tale operatività. Nel mercato OTC i contratti sono più flessibili, ma meno liquidi se si vuole modificare l'esposizione dopo la stipula.
 
 | Caratteristica | OTC | Mercati regolamentati |
 |---|---|---|
@@ -202,9 +208,11 @@ I derivati si negoziano in due circuiti: i mercati regolamentati e il mercato fu
 | Regolamento di utili e perdite | a scadenza | su base giornaliera |
 | Depositi | nessuno | iniziali e di variazione |
 
+Il rischio di controparte è il rischio che alla scadenza l'altra parte sia insolvente e non consegni il bene o non paghi, ed è la ragione per cui esistono mercati regolamentati. Chi sottoscrive un *future* versa un deposito nella cassa di compensazione, che ogni giorno liquida guadagni e perdite fra le parti e trattiene il denaro a garanzia: in questo modo alla scadenza nessuna delle due è esposta all'insolvenza dell'altra.
+
 ### Gli swap
 
-Uno *swap* è un accordo privato in cui due contraenti si scambiano flussi finanziari, calcolati con un criterio prestabilito, a date fissate. Può essere visto come un portafoglio di *forward* o di *future*. I flussi possono essere espressi nella stessa valuta o in valute diverse. Il loro calcolo richiede una variabile sottostante, scelta in un campo molto ampio: non esistono limiti al numero di tipi di *swap*.
+Uno *swap* è un accordo privato in cui due contraenti si scambiano flussi finanziari, calcolati con un criterio prestabilito, a date fissate. Può essere visto come un portafoglio di *forward* o di *future*. I flussi possono essere espressi nella stessa valuta o in valute diverse. Il loro calcolo richiede una variabile sottostante, scelta in un campo molto ampio: non esistono limiti al numero di tipi di *swap*. I primi contratti risalgono agli anni Ottanta.
 
 Tre tipologie sono nominate:
 
@@ -212,7 +220,7 @@ Tre tipologie sono nominate:
 - il *currency swap* (CS), in cui si scambiano pagamenti in una valuta contro pagamenti in un'altra;
 - il *credit default swap* (CDS), i cui flussi sono legati a un evento di deterioramento del merito di credito.
 
-Nell'IRS il sottostante è un tasso di interesse: le parti si scambiano interessi calcolati su un importo prefissato, il **nozionale**, che non viene scambiato. Lo *swap* più diffuso e tradizionale è quello a tasso fisso contro tasso variabile, detto *plain vanilla*: una parte cede interessi a tasso fisso in cambio di interessi a tasso variabile. Si negozia OTC.
+Nell'IRS il sottostante è un tasso di interesse: le parti si scambiano interessi calcolati su un importo prefissato, il **nozionale**, che non viene scambiato. Lo *swap* più diffuso e tradizionale è quello a tasso fisso contro tasso variabile, detto *plain vanilla*: una parte cede interessi a tasso fisso in cambio di interessi a tasso variabile. Si negozia OTC, con la banca o su piattaforme online specializzate, ed è usato anche dalle piccole e medie imprese (PMI).
 
 ## L'uso dei derivati per il rischio di tasso
 
@@ -228,9 +236,9 @@ I rischi di mercato delle imprese sono tre: il rischio di tasso di interesse, il
 
 ### Il rischio di tasso: le alternative ai derivati
 
-L'impresa può coprirsi dal rischio di tasso in tre modi: con un rifinanziamento a tasso fisso, con la surroga se la passività è un mutuo (nel caso delle micro imprese) e con i derivati, cioè *swap* e opzioni.
+L'impresa può coprirsi dal rischio di tasso in tre modi: con un rifinanziamento a tasso fisso; con la surroga, cioè il passaggio del mutuo a un altro istituto che offra condizioni migliori, se la passività è un mutuo (nel caso delle micro imprese); con i derivati, cioè *swap* e opzioni. Né il rifinanziamento né la surroga portano sempre a condizioni più convenienti, e in quel caso restano i derivati.
 
-Il rifinanziamento è solitamente la soluzione più onerosa. Rimborsare la vecchia passività e contrarne una nuova ha dei costi: le spese iniziali (*up-front*, istruttoria) nel caso del mutuo, le spese di emissione nel caso di altre passività, come le obbligazioni.
+Il rifinanziamento è solitamente la soluzione più onerosa. Rimborsare la vecchia passività e contrarne una nuova ha dei costi: le spese iniziali (*up-front*, istruttoria, spese notarili) nel caso del mutuo, le spese di emissione nel caso di altre passività, come le obbligazioni.
 
 I derivati per la copertura del rischio di tasso sono tre: l'*interest rate swap* (IRS), il *cap* e il *cap* combinato con un *floor*, cioè il *collar*.
 
@@ -256,6 +264,8 @@ Il segno del flusso (D) dice chi guadagna dallo *swap*. È negativo quando l'inc
 ### L'IRS plain vanilla: posizioni e caratteristiche del contratto
 
 Per convenzione si chiama acquirente dello *swap* chi paga il tasso fisso e riceve il variabile: ha una posizione lunga (*long swap position*), come l'impresa dell'esempio. Il venditore riceve il tasso fisso e paga il variabile: ha una posizione corta (*short swap position*), come la banca.
+
+La posizione da prendere dipende dal rischio da coprire. Chi ha un debito a tasso variabile teme il rialzo dei tassi e compra lo *swap*. Chi ha emesso obbligazioni a cedola fissa teme invece il calo, perché pagherebbe cedole superiori ai tassi di mercato, e si copre nel verso opposto, come venditore: riceve il fisso e paga il variabile.
 
 Un IRS *plain vanilla* ha tre caratteristiche essenziali:
 
@@ -304,7 +314,30 @@ Nello *swap* ammortizzato il nozionale all'epoca $t$ è il debito residuo del mu
 
 ### Vantaggi e svantaggi dell'IRS
 
-Il primo vantaggio dell'IRS è eliminare completamente il rischio di tasso per la durata dello *swap*, trasformando un tasso variabile, per esempio l'Euribor 6M, in un tasso fisso. Il secondo è la flessibilità rispetto a un mutuo a tasso fisso: la durata dello *swap* può essere diversa da quella del mutuo. Lo svantaggio è che nel periodo contrattuale l'impresa non beneficia di eventuali riduzioni del tasso variabile della passività sottostante. L'esempio numerico lo mostra: i 110 si pagano anche quando gli interessi variabili sono 100.
+Il primo vantaggio dell'IRS è eliminare completamente il rischio di tasso per la durata dello *swap*, trasformando un tasso variabile, per esempio l'Euribor 6M, in un tasso fisso. Il secondo è la flessibilità rispetto a un mutuo a tasso fisso: la durata dello *swap* può essere diversa da quella del mutuo. La copertura può così limitarsi alla finestra in cui l'impresa si ritiene più esposta: chi ha un mutuo ventennale e si attende un rialzo nei prossimi tre anni stipula un IRS triennale, e alla scadenza decide se continuare a coprirsi. Lo svantaggio è che nel periodo contrattuale l'impresa non beneficia di eventuali riduzioni del tasso variabile della passività sottostante. L'esempio numerico lo mostra: i 110 si pagano anche quando gli interessi variabili sono 100.
+
+### L'IRS su un titolo a cedola fissa
+
+Uno *swap* serve anche a chi detiene un'attività a tasso fisso. Se i tassi di mercato salgono, la cedola di un titolo a tasso fisso resta la stessa, mentre un impiego a tasso variabile renderebbe di più: chi si attende il rialzo compra lo *swap*, paga il fisso e riceve il variabile. La convenienza si giudica a posteriori confrontando il tasso interno di rendimento (TIR) dell'operazione con e senza *swap*.
+
+> [!example] Esempio
+> Un'impresa ha acquistato alla pari, a 100, un BTP (buono del Tesoro poliennale) che paga una cedola semestrale di 5,5 (11% annuo) per sei semestri e con l'ultima cedola rimborsa il nominale. Stipula un IRS con nozionale 100 e pagamenti semestrali, in cui paga 5,5 a tasso fisso e riceve il tasso variabile, pari al tasso BOT più 0,5 punti. Il tasso BOT rilevato a ciascuna data di pagamento è, nei sei semestri, 9,5%, 9,5%, 9,75%, 10,25%, 10,75% e 11%, e la cedola variabile di un semestre è la metà del tasso annuo.
+>
+> | Semestre | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+> |---|---:|---:|---:|---:|---:|---:|---:|
+> | Flussi del BTP (A) | $-100$ | 5,5 | 5,5 | 5,5 | 5,5 | 5,5 | 105,5 |
+> | Pagamento a tasso fisso (B) | 0 | $-5{,}5$ | $-5{,}5$ | $-5{,}5$ | $-5{,}5$ | $-5{,}5$ | $-5{,}5$ |
+> | Incasso a tasso variabile (C) | 0 | 5 | 5 | 5,125 | 5,375 | 5,625 | 5,75 |
+> | Flusso del derivato (D) = (B) + (C) | 0 | $-0{,}5$ | $-0{,}5$ | $-0{,}375$ | $-0{,}125$ | 0,125 | 0,25 |
+> | Flusso complessivo (A) + (D) | $-100$ | 5 | 5 | 5,125 | 5,375 | 5,625 | 105,75 |
+>
+> Il TIR semestrale $r$ è il tasso che annulla il valore attuale dei flussi. Senza lo *swap* l'equazione è
+>
+> $$-100 + \sum_{t=1}^{6} \frac{5{,}5}{(1+r)^t} + \frac{100}{(1+r)^6} = 0$$
+>
+> e dà $r = 5{,}50\%$. Il rendimento annuo in capitalizzazione composta, che suppone le cedole reinvestite allo stesso tasso, è $(1+r)^2 - 1 = 11{,}30\%$. Con lo *swap* i flussi sono quelli dell'ultima riga della tabella, il TIR semestrale scende al 5,29% e quello annuo al 10,85%.
+
+Senza lo *swap* il rendimento sarebbe stato più alto: la copertura non è stata efficace, perché il tasso variabile è rimasto sotto il fisso per quattro semestri e lo ha superato solo dal quinto. Chi stipula uno *swap* prende posizione sul rischio in base a un'aspettativa, senza certezza, e resta vincolato agli scambi fino alla scadenza del contratto.
 
 ### Il cap
 
@@ -335,7 +368,7 @@ Il premio ha un costo. Gli interessi complessivi sono 556 senza *cap* e 557 con 
 
 ### Vantaggi e svantaggi del cap
 
-A fronte di un premio, il *cap* protegge dal rialzo dei tassi oltre lo *strike* e consente di beneficiare illimitatamente dei ribassi. Il costo è il premio, che è più alto quanto più basso è lo *strike* del *cap*. Se lo *strike* è troppo alto, il *cap* può perdere di efficacia: scatta solo per rialzi molto grandi.
+A fronte di un premio, il *cap* protegge dal rialzo dei tassi oltre lo *strike* e consente di beneficiare illimitatamente dei ribassi. Il costo è il premio, che è più alto quanto più basso è lo *strike* del *cap*, perché il *cap* diventa *in the money* prima: con tassi già al 3%, un *cap* con *strike* al 3,5% può diventarlo in breve tempo. Se lo *strike* è troppo alto, il *cap* può perdere di efficacia: scatta solo per rialzi molto grandi. La scelta dello *strike* dipende dalla tolleranza dell'impresa: si simula fino a quale livello dei tassi il pagamento degli interessi resta sostenibile e oltre quale livello si vuole essere coperti.
 
 Si considera l'Euribor 6M nel periodo 2006-2011. Con uno *strike* del 4%, il tasso effettivo, senza considerare il premio, è
 
@@ -349,7 +382,7 @@ Il tasso effettivo resta fermo al 4% finché l'Euribor lo supera, dal 2007 alla 
 
 ### Il collar
 
-Il premio del *cap* si può ridurre o annullare stabilendo che il tasso non scenda oltre un riferimento minimo, lo *strike* del *floor*. Si limitano così gli effetti benefici di un calo consistente dei tassi, e il vantaggio di quel calo va alla banca. Il contratto che fissa un massimo e un minimo si chiama *collar*: per l'impresa è composto da un *cap* e da un *floor*, e il premio incassato per il *floor* compensa quello pagato per il *cap*.
+Il premio del *cap* si può ridurre o annullare stabilendo che il tasso non scenda oltre un riferimento minimo, lo *strike* del *floor*. Si limitano così gli effetti benefici di un calo consistente dei tassi, e il vantaggio di quel calo va alla banca. Il contratto che fissa un massimo e un minimo si chiama *collar*: per l'impresa è composto da un *cap* acquistato e da un *floor* venduto. Il premio incassato per il *floor* compensa quello pagato per il *cap*, ma se il tasso scende sotto lo *strike* del *floor* è l'impresa a pagare il differenziale. La strategia si addice a chi prevede un rialzo dei tassi e si attende che il *floor* venduto non diventi *in the money*.
 
 Con uno *strike* del *cap* al 4% e uno *strike* del *floor* al 2% il tasso effettivo, senza considerare i premi, è
 
@@ -365,7 +398,7 @@ I vantaggi del *collar* sono tre. Su richiesta del cliente, la compensazione fra
 
 ### La scelta fra IRS e cap
 
-La scelta dello strumento dipende dalle attese sull'andamento dei tassi. L'IRS è adatto se ci si attende un aumento repentino dei tassi, con una curva che sale in fretta e poi si appiattisce. Il *cap*, con il *collar* come sua variante, è adatto se ci si attende un aumento graduale, con una curva che sale lentamente.
+In linea di massima la scelta dello strumento dipende dalle attese sull'andamento dei tassi. L'IRS è adatto se ci si attende un aumento repentino dei tassi, con una curva che sale in fretta e poi si appiattisce. Il *cap*, con il *collar* come sua variante, è adatto se ci si attende un aumento graduale, con una curva che sale lentamente, perché l'impresa accetta la variabilità del tasso finché resta sotto lo *strike*.
 
 ![](assets/pfa-09/fig07.png)
 

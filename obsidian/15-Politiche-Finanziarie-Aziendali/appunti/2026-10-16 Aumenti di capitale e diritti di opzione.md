@@ -5,6 +5,7 @@ fonte: Audio/politiche_finanziarie_aziendali/politiche_finanziarie_aziendali_202
 tipo: appunti-lezione
 tags: [appunti, politiche-finanziarie-aziendali]
 revisione: trascrizione gpt-transcribe ripulita, fedele al parlato
+integrato: 2026-12-23
 ---
 
 # Aumenti di capitale e diritti di opzione

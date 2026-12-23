@@ -20,17 +20,17 @@ Seguono altre due teorie sulla struttura finanziaria: la teoria dell'ordine di s
 
 Con le imposte societarie il valore dell'impresa indebitata supera quello dell'impresa non indebitata di $T_C D$, lo scudo fiscale del debito, e cresce in modo lineare con $D$. Il modello indica perciò un debito ottimale del 100%, che sfrutta al massimo lo scudo fiscale. Tre limiti impediscono di applicarlo alla realtà.
 
-Il primo è la capienza fiscale. Lo scudo nasce perché gli interessi riducono l'imponibile, e per sfruttarlo l'impresa deve avere un reddito imponibile sufficiente. Come soglie di copertura si indicano EBIT/OF > 3 ed EBITDA/OF > 3 o 4. L'EBITDA è il margine operativo lordo ([[PFA 04 Scelta del Mix di Risorse Finanziarie|definito nel capitolo sulla scelta del mix di risorse finanziarie]]); OF è la sigla riportata per il denominatore dei due rapporti e non viene sciolta.
+Il primo è la capienza fiscale. Lo scudo nasce perché gli interessi riducono l'imponibile, e per sfruttarlo l'impresa deve avere un reddito imponibile sufficiente. Gli oneri finanziari vanno poi pagati, e l'impresa può sostenerne solo quanti ne consentono i suoi margini e redditi operativi: con un reddito operativo di 100 e oneri di 120 va in perdita. La sostenibilità del debito si misura con due rapporti di copertura degli oneri finanziari (OF), con soglie EBIT/OF > 3 ed EBITDA/OF > 3 o 4; l'EBITDA è il margine operativo lordo ([[PFA 04 Scelta del Mix di Risorse Finanziarie|definito nel capitolo sulla scelta del mix di risorse finanziarie]]). Nella prassi un rapporto vicino a 1 è da evitare, fra 1 e 2 la situazione va tenuta sotto controllo. Il vincolo frena anche chi presta: fatti i propri calcoli, la banca non concede nuovo debito a un'impresa già in difficoltà, salvo che il prestito sia ampiamente garantito.
 
 Il secondo limite sono le imposte personali: interessi e dividendi sono tassati in capo a chi li percepisce, e l'effetto di questa tassazione va considerato insieme all'imposta societaria. Il terzo sono i costi del dissesto e del fallimento.
 
-Alla base del terzo limite sta una differenza fra le due fonti di finanziamento. Il debito crea pressione: il pagamento degli interessi e il rimborso del capitale sono impegni inderogabili, e il mancato rispetto può portare al fallimento. Il capitale proprio no: gli azionisti non hanno legalmente il diritto di ricevere i dividendi, e il capitale proprio non impone lo stesso vincolo.
+Alla base del terzo limite sta una differenza fra le due fonti di finanziamento. Il debito crea pressione: il pagamento degli interessi e il rimborso del capitale sono impegni inderogabili, e il mancato rispetto può portare al fallimento. Il capitale proprio no: gli azionisti non hanno legalmente il diritto di ricevere i dividendi, e il capitale proprio non impone lo stesso vincolo. Quando gli oneri del debito diventano troppo alti, l'impresa può rinegoziarlo con la banca, allungando le scadenze o riducendone il carico, ma non decidere da sola di non pagarli.
 
 ## Imposte personali e modello di Miller
 
 ### Il vantaggio fiscale relativo del debito
 
-Il vantaggio fiscale del debito per l'impresa può essere eroso dalla tassazione personale. Gli interessi percepiti dai creditori sono tassati con l'aliquota personale $T_p$, i dividendi e le plusvalenze del capitale proprio con l'aliquota personale effettiva $T_{pe}$, e le due aliquote sono spesso diverse. Se $T_p > T_{pe}$, parte del vantaggio fiscale ottenuto a livello di impresa, con l'aliquota $T_C$, si perde a livello personale. Miller (1977) misura l'effetto con un indice.
+Il vantaggio fiscale del debito per l'impresa può essere eroso dalla tassazione personale. Gli interessi percepiti dai creditori sono tassati con l'aliquota personale $T_p$, i dividendi e le plusvalenze del capitale proprio con l'aliquota personale effettiva $T_{pe}$, e le due aliquote sono spesso diverse. Se $T_p > T_{pe}$, parte del vantaggio fiscale ottenuto a livello di impresa, con l'aliquota $T_C$, si perde a livello personale. L'impresa non può ignorare questa tassazione nello scegliere come finanziarsi: il valore in gioco è di mercato e dipende da quanto gli investitori sono disposti a pagare per i suoi titoli. Se il regime fiscale rende per loro poco conveniente il debito rispetto al capitale proprio, l'impresa che vuole emetterlo può non trovare chi lo sottoscriva. Miller (1977) misura con un indice quanto vantaggio resta al debito.
 
 > [!abstract] Definizione
 > Il **vantaggio fiscale relativo del debito** (*relative tax advantage of debt*, RTAD) è il rapporto
@@ -111,13 +111,13 @@ Il terzo limite del teorema, i costi del dissesto, porta alla teoria del trade-o
 > [!abstract] Definizione
 > Un'impresa è in **dissesto finanziario** quando il valore dell'attivo, $A$, è inferiore al valore del debito, $D$: $A < D$. Il **fallimento** (*bankruptcy*) è lo status legale di incapacità di pagare i debiti, nel quadro della responsabilità limitata.
 
-Nell'una come nell'altra definizione è rilevante la scadenza del debito.
+Nell'una come nell'altra definizione è rilevante la scadenza del debito. In concreto il dissesto si manifesta come tensione finanziaria: i flussi non bastano a pagare fornitori, dipendenti e debito. È una fase temporanea e potenzialmente risolvibile, che precede l'eventuale fallimento. Nell'ordinamento italiano il fallimento si chiama oggi liquidazione giudiziale.
 
-I costi del dissesto sono di due tipi. I costi diretti sono legali e amministrativi: consulenze, spese di gestione e altri pagamenti. Non sono la componente principale dei costi del dissesto. I costi indiretti sono presenti anche quando il fallimento viene evitato, perché derivano dall'incertezza operativa creata dal dissesto. Pregiudicano la capacità di proseguire l'attività, per i rapporti con clienti e fornitori, e comprendono i costi di agenzia: il conflitto di interessi fra creditori e azionisti porta a decisioni inefficienti.
+I costi del dissesto sono di due tipi. I costi diretti sono legali e amministrativi: consulenze, spese di gestione e altri pagamenti. Non sono la componente principale dei costi del dissesto. I costi indiretti sono presenti anche quando il fallimento viene evitato, perché derivano dall'incertezza operativa creata dal dissesto. Pregiudicano la capacità di proseguire l'attività, per i rapporti con clienti e fornitori: se l'impresa fatica a pagare, i fornitori possono non consegnare più le materie prime, la voce può diffondersi nel mercato e altri fornitori e clienti possono allontanarsi; il rischio è che i flussi calino mentre gli oneri restano e che il dissesto si aggravi. I costi indiretti comprendono anche i costi di agenzia: il conflitto di interessi fra creditori e azionisti porta a decisioni inefficienti.
 
 Secondo le stime presentate nel corso, i costi del dissesto sono circa il 3% del valore contabile dell'attivo e il 20% del valore di mercato del capitale proprio nell'anno che precede il fallimento. Fra gli esempi citati figurano United Airlines, con 350 milioni di dollari, ed Enron, con 1 miliardo di dollari.
 
-Il conflitto fra creditori e azionisti prende tre forme: il *risk shifting*, l'incentivo a sottoinvestire e il *milking the property*.
+Il conflitto fra creditori e azionisti prende tre forme: il *risk shifting*, l'incentivo a sottoinvestire e il *milking the property*. Sono dette anche politiche egoistiche, perché la decisione spetta agli azionisti e non ai creditori, e può essere presa a vantaggio dei primi e a spese dei secondi.
 
 ### Risk shifting
 
@@ -150,18 +150,37 @@ Il valore atteso del capitale proprio sale da 50 a 70 e quello del debito scende
 
 Gli azionisti di un'impresa con elevata probabilità di fallire spesso ritengono che un nuovo investimento li danneggi a favore dei creditori. Il meccanismo è che una parte del rendimento del nuovo investimento va ai creditori e non agli azionisti. Gli azionisti hanno quindi l'incentivo a rinunciare a investimenti, cioè a sottoinvestire.
 
+> [!example] Esempio
+> Un'impresa ha un debito di 4.000 e può realizzare un progetto che costa 1.000 oggi e aggiunge 1.700 ai flussi di cassa in entrambi gli stati di mercato. Recessione ed espansione hanno probabilità 0,5 ciascuna. Senza il progetto:
+>
+> | Stato | Probabilità | Flussi di cassa | Azioni | Obbligazioni |
+> |---|---:|---:|---:|---:|
+> | Recessione | 0,5 | 2.400 | 0 | 2.400 |
+> | Espansione | 0,5 | 5.000 | 1.000 | 4.000 |
+> | Valore atteso | | 3.700 | 500 | 3.200 |
+>
+> Con il progetto:
+>
+> | Stato | Probabilità | Flussi di cassa | Azioni | Obbligazioni |
+> |---|---:|---:|---:|---:|
+> | Recessione | 0,5 | 4.100 | 100 | 4.000 |
+> | Espansione | 0,5 | 6.700 | 2.700 | 4.000 |
+> | Valore atteso | | 5.400 | 1.400 | 4.000 |
+>
+> Con il progetto il debito è pagato per intero in entrambi gli stati. Dei 1.700 aggiunti, in valore atteso 800 vanno ai creditori e 900 agli azionisti. Poiché il progetto costa loro 1.000, gli azionisti hanno l'incentivo a non realizzarlo, sebbene renda più di quanto costa.
+
 ### Milking the property
 
-Si chiama *milking the property* la distribuzione agli azionisti di dividendi extra, o di altri pagamenti, nei periodi di dissesto finanziario, che sottrae fondi ai creditori. In questo caso il capitale è prosciugato distribuendo dividendi.
+Si chiama *milking the property* la distribuzione agli azionisti di dividendi extra, o di altri pagamenti, nei periodi di dissesto finanziario, che sottrae fondi ai creditori. In questo caso il capitale è prosciugato distribuendo dividendi. La via più semplice è liquidare attività, come il magazzino o macchinari in parte obsoleti, e distribuire il ricavato invece di pagare creditori e fornitori: si tolgono risorse al rilancio e il dissesto accelera verso il fallimento.
 
-I creditori razionali sanno che, con un dissesto imminente, non possono aspettarsi nulla dagli azionisti. Se possibile, si proteggono aumentando il tasso di interesse sul debito.
+I creditori razionali sanno che, con un dissesto imminente, non possono aspettarsi nulla dagli azionisti. Se possibile, si proteggono aumentando il tasso di interesse sul debito. Il maggior tasso pesa così sull'impresa stessa, a cominciare dal debito a breve, le cui condizioni vengono rinegoziate, e innesca una spirale.
 
 ### Il controllo dei costi del debito: i covenant
 
 I costi del debito si controllano con le clausole di protezione (*covenant*), a cui l'impresa si impegna verso i creditori. I covenant positivi individuano le operazioni che l'impresa si impegna a effettuare o le situazioni che si impegna a mantenere:
 
 - mantenere il proprio capitale circolante netto operativo (CCNO, [[PFA 04 Scelta del Mix di Risorse Finanziarie|definito nel capitolo sulla scelta del mix di risorse finanziarie]]) a un livello minimo;
-- fornire ai creditori un rendiconto finanziario periodico.
+- fornire ai creditori un rendiconto finanziario periodico, che li informa su come è gestita la liquidità.
 
 I covenant negativi limitano o vietano operazioni che la società può compiere:
 
@@ -171,7 +190,7 @@ I covenant negativi limitano o vietano operazioni che la società può compiere:
 - non vendere né affittare le proprie attività senza l'approvazione dei creditori;
 - impedire l'emissione di ulteriore debito a lunga scadenza.
 
-Il limite ai dividendi distribuibili risponde al *milking the property*. Nella scelta delle clausole va considerato il rapporto fra il costo dei contratti e la loro completezza.
+Il limite ai dividendi distribuibili risponde al *milking the property*. Il limite a nuovo debito protegge chi ha già prestato da un aumento degli oneri e della probabilità di insolvenza, ed è un altro freno all'indebitamento. Nella scelta delle clausole va considerato il rapporto fra il costo dei contratti e la loro completezza.
 
 ### Il livello ottimale di debito
 
@@ -179,13 +198,17 @@ Con l'aumento del rapporto di indebitamento i benefici fiscali crescono, e con e
 
 $$V_L = V_U + \mathrm{VA}(\text{benefici fiscali}) - \mathrm{VA}(\text{costi del dissesto})$$
 
-dove $\mathrm{VA}$ indica il valore attuale. Con flussi perpetui e debito perpetuo, come nel capitolo precedente, il valore attuale dei benefici fiscali, cioè dello scudo fiscale, è $T_C D$. Esiste quindi una struttura finanziaria ottimale: è il livello di debito $D^*$ che rende massimo $V_L$.
+dove $\mathrm{VA}$ indica il valore attuale. Con flussi perpetui e debito perpetuo, come nel capitolo precedente, il valore attuale dei benefici fiscali, cioè dello scudo fiscale, è $T_C D$. Esiste quindi una struttura finanziaria ottimale: è il livello di debito $D^*$, o il corrispondente rapporto di indebitamento $(D/E)^*$, che rende massimo $V_L$.
 
 Il livello $D^*$ è però difficile da stimare. Per $D < D^*$, aumentando il debito il beneficio fiscale cresce più del valore attuale dei costi del dissesto, e $V_L$ aumenta. Per $D > D^*$ cresce di più il valore attuale dei costi del dissesto, e $V_L$ decresce. Il massimo è in $D^*$, dove i due effetti si compensano. La figura riporta il valore dell'impresa in funzione del debito e, in modo qualitativo, gli andamenti del costo medio ponderato del capitale, $R_{WACC}$, e del costo del debito al netto delle imposte, $R_D(1 - T_C)$.
 
 ![](assets/pfa-02/fig01.png)
 
 **Figura 1** — Valore dell'impresa $V$ in funzione del debito $D$. La retta $V_L = V_U + T_C D$ parte dal livello $V_U$ (linea orizzontale) e la sua distanza da $V_U$ è il valore attuale dello scudo fiscale. La curva sotto la retta è il valore dell'impresa al netto dei costi del dissesto: la distanza fra retta e curva è il loro valore attuale, che cresce con $D$, e il valore dell'impresa è massimo in $D^*$ (tratteggio). In basso, $R_{WACC}$ decresce fino a $D^*$ e poi cresce; $R_D(1 - T_C)$ è costante e poi cresce. Solo la retta deriva da una formula: la curva del valore e quelle di $R_{WACC}$ e di $R_D(1 - T_C)$ sono schemi qualitativi, senza scala numerica.
+
+Oltre l'ottimo le due curve di costo salgono perché il debito rende l'impresa più rischiosa sia per gli azionisti sia per i creditori, che chiedono una remunerazione maggiore, e il beneficio fiscale non basta più a compensarla.
+
+L'ottimo può non essere fissato una volta per tutte. L'impresa cambia, cresce e ha sempre bisogno di nuove risorse, e il livello di debito che le conviene può muoversi nel tempo. Può anche essere un target da raggiungere per gradi, passando per strutture finanziarie intermedie in cui i manager ricorrono al debito o al capitale proprio secondo la convenienza del momento.
 
 ### La torta del valore dell'impresa
 
@@ -208,14 +231,16 @@ La teoria dell'ordine di scelta stabilisce una gerarchia fra le fonti di finanzi
 
 ### La teoria dell'ordine di scelta
 
-La teoria dell'ordine di scelta (*pecking order theory*, Myers, 1984) si basa su due regole:
+La teoria dell'ordine di scelta (*pecking order theory*, Myers, 1984) muove dall'osservazione di come si finanziavano le imprese statunitensi: quelle di settori affini non mostravano livelli di debito simili, e la maggior parte degli investimenti, circa il 60%, era coperta con risorse generate internamente. La teoria si basa su due regole:
 
 1. usare il finanziamento interno: non occorre preoccuparsi dello scetticismo dei finanziatori esterni quando non è necessario rivolgersi a loro;
 2. emettere prima i titoli più sicuri: in caso di necessità è meglio emettere debito prima del capitale proprio.
 
 Lo scetticismo dei finanziatori esterni deriva dall'asimmetria informativa: gli investitori esterni dispongono di meno informazioni dell'impresa sul suo valore.
 
-Dalle due regole discendono tre implicazioni. Non esiste un ammontare target di leva finanziaria: la leva dipende dall'ordine con cui l'impresa copre i propri fabbisogni, non da un obiettivo. Le imprese redditizie usano meno debito, perché dispongono di più finanziamento interno, che la prima regola fa usare per primo. Le imprese preferiscono una capacità finanziaria in eccesso (*financial slack*).
+Il caso tipico di questo scetticismo è l'emissione di azioni. Ai manager conviene emetterle quando il titolo è scambiato sopra il suo valore equo, perché raccolgono più risorse. Un investitore razionale anticipa questo comportamento e legge l'annuncio come segnale di sopravvalutazione: è la selezione avversa studiata da Myers e Majluf (1984). Il prezzo può scendere, chi già possiede il titolo può venderlo e le nuove azioni possono non trovare sottoscrittori. Neppure per le società quotate i bilanci periodici e le comunicazioni agli investitori eliminano il divario informativo. Per questo il capitale proprio è l'ultima fonte: il valore delle azioni è molto sensibile a ciò che i manager sanno e gli investitori no, quello del debito sicuro lo è poco.
+
+Dalle due regole discendono tre implicazioni. Non esiste un ammontare target di leva finanziaria: la leva dipende dall'ordine con cui l'impresa copre i propri fabbisogni, non da un obiettivo. Le imprese redditizie usano meno debito, perché dispongono di più finanziamento interno, che la prima regola fa usare per primo. Le imprese preferiscono una capacità finanziaria in eccesso (*financial slack*). Si tratta della liquidità di cui l'impresa dispone, cui si può aggiungere il debito privo di rischio, che però nella pratica quasi non esiste. È preziosa perché non risente dell'asimmetria informativa: con la liquidità un progetto a valore attuale netto (VAN) positivo viene sempre accettato. Se invece occorre emettere azioni a un prezzo troppo basso e il valore ceduto ai nuovi soci supera il VAN, i manager, a tutela dei vecchi azionisti, possono abbandonare il progetto, e l'impresa sottoinveste.
 
 > [!example] Esempio
 > Un'impresa deve finanziare un nuovo investimento. Attinge alle fonti in quest'ordine:
@@ -226,6 +251,8 @@ Dalle due regole discendono tre implicazioni. Non esiste un ammontare target di 
 > 4. capitale proprio: l'aumento di capitale, ultima risorsa.
 >
 > L'impresa ricorre al capitale proprio solo quando le fonti precedenti sono esaurite. Anche all'interno del debito l'ordine segue il rischio: prima il debito sicuro, poi quello rischioso e gli ibridi, in applicazione della seconda regola.
+
+Nella teoria del trade-off il debito serve a bilanciare scudo fiscale e rischio di fallimento, e le azioni sono lo strumento ordinario di bilanciamento; nell'ordine di scelta, che non ha un target, il debito assorbe il deficit fra risorse interne e nuovi investimenti. Le due teorie fanno anche previsioni opposte sulle imprese redditizie: per il trade-off, avendo più capienza, dovrebbero indebitarsi di più, e la realtà mostra il contrario. Possono comunque coesistere: l'ordine di scelta descrive come le imprese scelgono le fonti, mentre i costi del dissesto restano un limite al debito che l'impresa può assumere una volta esaurite le risorse interne.
 
 ### La teoria dei segnali
 
