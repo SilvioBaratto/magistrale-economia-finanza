@@ -66,13 +66,15 @@ LIBRARY_DIR = REPO_DIR / "plugin" / "studio" / "lib"
 FROZEN_VAULT = "14-Economia-Rischio-Assicurazioni"
 UNCONFIGURED_VAULT = "99-Senza-Configurazione"
 # Vault folders that do not exist: the README must name none of them.
-REMOVED_VAULT_PREFIXES = ("05-", "07-", "08-", "09-", "10-")
+REMOVED_VAULT_PREFIXES = ("05-", "08-", "09-", "10-")
 EXPECTED_EXPORT_COURSES = {
     "01-Econometria": ("Econometria", "EM0004"),
     "03-Legislazione-Bancaria-1": ("Legislazione Bancaria — modulo 1", "EM2101"),
     "04-Legislazione-Bancaria-2": ("Legislazione Bancaria — modulo 2", "EM2101"),
+    "07-Gestione-della-Banca": ("Gestione della Banca", "EM2102"),
     "11-Finanza-Strategica": ("Finanza Strategica", "EM5005"),
     FROZEN_VAULT: ("Economia del Rischio e delle Assicurazioni", "EM2080"),
+    "15-Politiche-Finanziarie-Aziendali": ("Politiche Finanziarie Aziendali", "EM0010"),
 }
 QUIZ_EXAM = """# Test completo — ESAME
 

@@ -21,7 +21,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, 
 
 from . import lettura
 from .cancelli import (CANCELLO_G2, CANCELLO_G3, TIPO_PATCH, TIPO_RISCRITTURA, Scrittura)
-from .corsi import Corso
+from .corsi import FONTE_APPUNTI, Corso
 from .costi import Stima, stima
 from .esiti import ERRORE
 from .identificatori import e_codice, e_id_passo, genera_codice
@@ -51,6 +51,7 @@ SCRIPT_AMMESSI = frozenset({SCRIPT_INGEST, SCRIPT_BUILD, SCRIPT_BUILD_ESAMI, SCR
 ARGOMENTO_AMMESSO = re.compile(r"[\w ./=:@+,-]+")
 SOTTOCOMANDO_INGEST = "run"
 OPZIONE_SOGGETTO_BUILD = "--subject"
+OPZIONE_SENZA_FONTI_BUILD = "--no-sources"
 OPZIONE_CORSO_BUILD_ESAMI = "--corso"
 OPZIONE_TUTTO_BUILD_ESAMI = "--all"
 # A step names its skill by its logical name, the one the main session invokes it by (``studio:<name>``). Only the
@@ -405,8 +406,10 @@ def _passi_del_corso(costruttore: _Costruttore, corso: Corso, voci: Sequence[Voc
     passi = [_passo_decisione(costruttore, corso, voce) for voce in da_fare
              if voce.fase == FASE_INGEST and voce.chiave in in_disaccordo]
     misuratore = Misuratore(costruttore.root, corso, costruttore.regole)
+    da_appunti = corso.dispensa_fonte == FONTE_APPUNTI
     if corso.registrazioni_stato != costruttore.regole.stato_archivio:
-        lezioni = [voce for voce in da_fare if voce.fase in FASI_LEZIONE and voce.chiave not in in_disaccordo]
+        fasi = tuple(fase for fase in FASI_LEZIONE if not (da_appunti and fase == FASE_INTEGRA))
+        lezioni = [voce for voce in da_fare if voce.fase in fasi and voce.chiave not in in_disaccordo]
         passi.extend(_passi_delle_lezioni(costruttore, corso, misuratore, lezioni))
     passi.extend(_passi_del_corso_intero(costruttore, corso, misuratore, da_fare))
     return passi
@@ -487,7 +490,7 @@ def _passi_del_corso_intero(costruttore: _Costruttore, corso: Corso, misuratore:
     passi: List[Passo] = []
     if chiavi[FASE_DISPENSA]:
         passi.append(_passo_dispensa(costruttore, corso, misuratore, da_fare))
-    if chiavi[FASE_FIGURE]:
+    if chiavi[FASE_FIGURE] and corso.dispensa_fonte != FONTE_APPUNTI:
         passi.append(_passo_della_skill(costruttore, corso, FASE_FIGURE, SKILL_DISPENSA, "figure da disegnare"))
     if chiavi[FASE_ESAMI]:
         passi.append(_passo_della_skill(costruttore, corso, FASE_ESAMI, SKILL_ESAMI,
@@ -521,6 +524,9 @@ def _passi_di_build(costruttore: _Costruttore, corso: Corso, chiavi: Sequence[st
     passi: List[Passo] = []
     if CHIAVE_DISPENSA in chiavi and corso.obsidian:
         comando = (INTERPRETE, SCRIPT_BUILD, OPZIONE_SOGGETTO_BUILD, corso.obsidian)
+        if corso.dispensa_fonte == FONTE_APPUNTI:
+            # Without it the build prints the ``appunti:<id>`` of every chapter as a source file under it.
+            comando = (*comando, OPZIONE_SENZA_FONTI_BUILD)
         passi.append(costruttore.passo(_id_del_passo(FASE_BUILD, corso.id, CHIAVE_DISPENSA), corso.id, FASE_BUILD,
                                        "compilazione del PDF della dispensa", comando=comando))
     prodotti = [chiave for chiave in chiavi if chiave != CHIAVE_DISPENSA]
