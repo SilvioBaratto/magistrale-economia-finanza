@@ -257,7 +257,7 @@ Il **patteggiamento** (applicazione della pena su richiesta delle parti) riduce 
 ### Le fasi del processo penale e i relativi effetti sull'esponente
 
 - **Notizia di reato**: si aprono le indagini preliminari, d'ufficio o su querela; **non** si perde l'onorabilità.
-- **Misure restrittive** (custodia in carcere, arresti domiciliari): l'interessato ne dà notizia alla banca, perché non può esercitare le funzioni; l'organo competente dichiara senza indugio la sospensione (il docente parla di autosospensione).
+- **Misure restrittive** (custodia in carcere, arresti domiciliari): l'interessato ne dà notizia alla banca, perché non può esercitare le funzioni; l'organo competente dichiara senza indugio la sospensione (la cosiddetta autosospensione).
 - **Indagato**: riceve l'avviso di garanzia e ne dà notizia alla banca; la sola indagine non comporta la sospensione.
 - **Archiviazione**: il PM, che è un magistrato e non sostiene necessariamente l'accusa, la chiede al GIP, per esempio se si convince dell'innocenza; se il procedimento è archiviato, l'interessato ne informa la banca.
 - **Rinvio a giudizio**: il PM lo chiede al GUP e l'indagato diventa **imputato**, che può auto-sospendersi o essere sospeso.
