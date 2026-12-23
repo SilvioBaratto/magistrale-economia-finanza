@@ -12,9 +12,9 @@ generated: 2026-08-30
 
 ## Inquadramento
 
-Questo capitolo presenta i metodi **DCF** (Discounted Cash Flow) come passaggio dal valore dei singoli investimenti al valore dell'intera impresa. Al centro stanno i **modelli sintetici**, in entrambe le ottiche di valutazione, asset side ed equity side. Il testo di riferimento è il capitolo 8 del testo BBS, fino al paragrafo 8.4.
+Il capitolo presenta i metodi **DCF** (Discounted Cash Flow), che portano dal valore dei singoli investimenti al valore dell'intera impresa. Al centro stanno i **modelli sintetici**, in ottica asset side ed equity side. Il riferimento è il capitolo 8 del testo BBS, fino al paragrafo 8.4.
 
-I tassi di sconto usati in questi modelli, il WACC per l'ottica assets e il costo dell'equity per l'ottica equity, derivano dalle decisioni di investimento dell'impresa indebitata ([[FSTR 02-full Costo del Capitale|il costo del capitale]]). Dopo i metodi DCF la sequenza degli argomenti passa ai multipli di borsa ([[FSTR 06 Multipli di Borsa lez01|i multipli di borsa]]), alla crescita esterna con la valutazione delle operazioni di integrazione e alla due diligence. I modelli DCF analitici e il terminal value sono sviluppati in [[FSTR 04-full Modelli Valutazione Finanziaria Parte2|i metodi DCF analitici e il VAM]].
+I tassi di sconto, WACC per l'ottica assets e costo dell'equity per l'ottica equity, derivano dalle decisioni di investimento dell'impresa indebitata ([[FSTR 02-full Costo del Capitale|il costo del capitale]]). Dopo i DCF si trattano [[FSTR 06 Multipli di Borsa lez01|i multipli di borsa]], le operazioni di integrazione (crescita esterna) e la due diligence. Modelli analitici e terminal value sono in [[FSTR 04-full Modelli Valutazione Finanziaria Parte2|i metodi DCF analitici e il VAM]].
 
 ## Le grandezze di riferimento per la valutazione dell'impresa
 
@@ -29,23 +29,23 @@ I tassi di sconto usati in questi modelli, il WACC per l'ottica assets e il cost
 > | Finanziario | FCFF (indicato anche come FCFO) | FCFE |
 > | Costo del capitale | WACC | Costo dell'equity |
 
-I dati contabili non bastano a determinare il valore effettivo dell'impresa, che spesso dipende da aspetti prospettici non riflessi nei bilanci, i quali guardano al passato. In un'operazione di M&A la valutazione è invece prospettica e richiede di scegliere grandezze e tassi coerenti con l'ottica adottata. In entrambe le ottiche la grandezza reddituale è normalizzata, cioè aggiustata con il lavoro svolto nella due diligence; il reddito di bilancio dell'ottica equity è l'ultima riga del conto economico.
+I dati contabili non bastano a determinare il valore effettivo dell'impresa, che spesso dipende da aspetti prospettici non riflessi nei bilanci, rivolti al passato. Nell'M&A la valutazione è invece prospettica e richiede grandezze e tassi coerenti con l'ottica scelta. In entrambe le ottiche la grandezza reddituale è normalizzata, cioè aggiustata in due diligence; il reddito di bilancio dell'ottica equity è l'ultima riga del conto economico.
 
-In ottica asset l'azienda è osservata nella sua interezza e nel suo valore complessivo, in ottica equity dal punto di vista degli azionisti e dei soci, e quindi non anche dei creditori. L'**enterprise value** è il valore del capitale investito nell'attività operativa, cioè il valore complessivo dell'azienda. Si scompone in due parti, che corrispondono a interessi contrapposti: il valore del capitale di rischio, di competenza degli azionisti, cioè l'**equity value** o capitalizzazione di mercato (MK CAP), e il valore del debito netto, di competenza dei creditori, la **posizione finanziaria netta** (PFN, in inglese net financial position, NFP), che è il debito finanziario al netto della cassa:
+In ottica asset l'azienda è osservata nella sua interezza, in ottica equity dal punto di vista di azionisti e soci, quindi non dei creditori. L'**enterprise value** è il valore del capitale investito nell'attività operativa, cioè il valore complessivo dell'azienda. Si scompone in due parti, di interessi contrapposti: il valore del capitale di rischio, degli azionisti (**equity value** o capitalizzazione di mercato, MK CAP), e il valore del debito netto, dei creditori. Quest'ultimo è la **posizione finanziaria netta** (PFN, in inglese net financial position, NFP), cioè il debito finanziario al netto della cassa:
 
 $$EV = MK\,CAP + PFN$$
 
 Ne segue che $MK\,CAP = EV - PFN$.
 
-L'enterprise value risponde alla domanda su quanto valga il business a prescindere da come è finanziato: l'azienda è valutata nel suo complesso, senza guardare se contenga debiti o liquidità. L'equity value risponde a un'altra domanda, di cassa e di regolamento: quanto si deve pagare agli attuali soci per acquistare il 100% delle quote ed entrare in possesso dell'equity. Questo prezzo non coincide con il valore dell'azienda. Se si afferma che Riello vale 20 milioni, senza considerare debiti ed equity, la cifra è il suo enterprise value; per acquisire il 100% delle quote si ragiona invece in logica di equity value. Nella PFN sono rappresentati i creditori: oltre ai soci, altri stakeholder determinano l'ammontare della PFN, anche quando questa è una disponibilità presso una banca.
+L'enterprise value dice quanto vale il business a prescindere da come è finanziato, senza guardare a debiti o liquidità. L'equity value risponde a una domanda di cassa e di regolamento: quanto si paga agli attuali soci per acquistare il 100% delle quote ed entrare in possesso dell'equity. Questo prezzo non coincide con il valore dell'azienda. Se si afferma che Riello vale 20 milioni, senza considerare debiti ed equity, la cifra è il suo enterprise value, mentre per acquisire il 100% delle quote si ragiona in logica di equity value. Nella PFN sono rappresentati i creditori: oltre ai soci, altri stakeholder ne determinano l'ammontare, anche quando è una disponibilità presso una banca.
 
-La scomposizione dell'EV in equity value e PFN non va confusa con uno stato patrimoniale contabile, perché lo stato patrimoniale è a valori di costo, quindi contabili, e non a valori di transazione. L'art. 2423 del Codice civile disciplina la redazione del bilancio; l'iscrizione delle immobilizzazioni al costo di acquisto o di produzione è prevista dall'art. 2426, n. 1, sui criteri di valutazione. In un'ottica di fonti e impieghi il concetto è però assimilabile, perché l'azienda ha un valore nel suo complesso e gli impieghi sono sostenuti da fonti messe dai soci o dai creditori. In una compravendita siedono di solito al tavolo compratori e venditori, che ragionano sulla parte equity; accanto a loro stanno i creditori, come la banca e gli altri soggetti che hanno pretese di remunerazione.
+La scomposizione dell'EV non va confusa con uno stato patrimoniale contabile, perché questo è a valori di costo, quindi contabili, e non di transazione. L'iscrizione delle immobilizzazioni al costo di acquisto o di produzione è prevista dall'art. 2426, n. 1, del Codice civile. In un'ottica di fonti e impieghi il concetto è però assimilabile: l'azienda ha un valore complessivo e gli impieghi sono sostenuti da fonti messe dai soci o dai creditori. In una compravendita siedono di solito al tavolo compratori e venditori, che ragionano sulla parte equity; accanto stanno i creditori, come la banca e altri soggetti con pretese di remunerazione.
 
 ## Relazione tra enterprise value ed equity value: esempi numerici
 
-Gli esempi seguenti applicano la relazione $EV = MK\,CAP + PFN$ ai tre casi possibili per il segno della PFN. I valori sono in milioni di euro. Il caso di PFN nulla è raro: di norma l'impresa ha una PFN positiva o negativa.
+Gli esempi applicano $EV = MK\,CAP + PFN$ ai tre segni possibili della PFN, con valori in milioni di euro. La PFN nulla è rara: di norma è positiva o negativa.
 
-Nelle transazioni la PFN è spesso oggetto di negoziazione: viene inclusa nel perimetro dell'operazione, e quindi nel prezzo, oppure esclusa. Per la stessa azienda il valore concordato per la transazione, cioè l'enterprise value, non cambia al variare della PFN, come il valore di un immobile non dipende dal fatto che sia gravato da un mutuo o da ipoteche né che contenga beni di valore. Ciò che avviene in termini di PFN è un meccanismo di aggiustamento del prezzo, che non riguarda il valore dell'azienda.
+La separazione tra equity value ed enterprise value è il tema ricorrente delle negoziazioni. Nelle transazioni la PFN è spesso negoziata: viene inclusa nel perimetro dell'operazione, e quindi nel prezzo, oppure esclusa. Per la stessa azienda l'enterprise value, cioè il valore concordato, non cambia al variare della PFN, come il valore di un immobile non dipende da mutui o ipoteche né dai beni di valore che contiene. La PFN opera come meccanismo di aggiustamento del prezzo, senza toccare il valore dell'azienda.
 
 ### Impresa indebitata (PFN > 0)
 
@@ -55,11 +55,11 @@ Nelle transazioni la PFN è spesso oggetto di negoziazione: viene inclusa nel pe
 > | Alfa | 60 | 15 | 45 |
 > | Beta | 70 | 15 | 55 |
 >
-> Verifica: per Alfa 15 + 45 = 60, per Beta 15 + 55 = 70. Le due imprese hanno lo stesso equity value. Beta ha una PFN superiore di 10 e un EV superiore di 10: a parità di equity value, l'EV varia in misura pari alla PFN.
+> Verifica: Alfa 15 + 45 = 60, Beta 15 + 55 = 70. A parità di equity value, l'EV varia in misura pari alla PFN (Beta ha PFN ed EV superiori di 10).
 
-Con una PFN positiva l'acquirente si porta dietro un debito, che dal giorno dopo l'acquisto deve rimborsare: per Alfa il capitale residuo è 45. Quando si acquista un'azienda con PFN positiva, stimata e calcolata dalla due diligence, il debito si scala dal prezzo. In un esempio distinto da quello della tabella, se l'azienda è valorizzata 100 e contiene 45 milioni di debiti, il prezzo pagato è quindi 55.
+Con PFN positiva l'acquirente si porta dietro un debito, da rimborsare dal giorno dopo l'acquisto: per Alfa il capitale residuo è 45. Il debito di una PFN positiva, stimata dalla due diligence, si scala dal prezzo. In un esempio distinto, un'azienda valorizzata 100 con 45 milioni di debiti si paga 55.
 
-In questo secondo esempio il totale attivo del bilancio civilistico è 60 e comprende anche cespiti come un robot ammortizzato al 100% e quindi iscritto a zero: rispetto a esso l'azienda ha un plusvalore. Si parte dal bilancio e si porta il valore a 100 con i metodi di valutazione, DCF e multipli. Il valore di 100 non coincide però con l'importo versato dall'acquirente, perché l'aggiustamento si basa sempre sulla PFN.
+In quest'ultimo esempio il totale attivo civilistico è 60 e comprende anche cespiti come un robot ammortizzato al 100%, iscritto a zero: rispetto all'attivo contabile l'azienda ha un plusvalore. Dal bilancio si porta il valore a 100 con i metodi di valutazione, DCF e multipli. L'importo versato dall'acquirente non coincide però con 100, perché l'aggiustamento si basa sempre sulla PFN.
 
 ### Impresa non indebitata (PFN = 0)
 
@@ -71,11 +71,11 @@ In questo secondo esempio il totale attivo del bilancio civilistico è 60 e comp
 >
 > Senza debito, enterprise value ed equity value coincidono.
 
-Nell'esempio distinto dalla tabella del caso precedente, con un attivo contabile di 60 e un'azienda valorizzata 100, senza debiti né liquidità, il prezzo per il 100% delle quote è 100: quando la PFN non c'è, il prezzo pagato corrisponde all'enterprise value, come per Gamma (95) e Delta (74).
+Nell'esempio dell'azienda valorizzata 100 (attivo contabile 60), senza debiti né liquidità il 100% delle quote si paga 100. Senza PFN il prezzo pagato corrisponde all'enterprise value, come per Gamma (95) e Delta (74).
 
 ### Impresa non indebitata con liquidità netta (PFN < 0)
 
-Le imprese Gamma e Delta hanno la stessa attività operativa del caso precedente (immobilizzazioni per 95 e 74) e in più una cassa di 10. La PFN è quindi pari a $-10$.
+Gamma e Delta hanno la stessa attività operativa del caso precedente (immobilizzazioni 95 e 74) e in più una cassa di 10. La PFN è quindi $-10$.
 
 > [!example] Esempio
 > | Impresa | Immobilizzazioni (attivo operativo) | Cassa | PFN | Equity value (MK CAP) | EV = MK CAP + PFN |
@@ -85,17 +85,17 @@ Le imprese Gamma e Delta hanno la stessa attività operativa del caso precedente
 >
 > Per Gamma 105 - 10 = 95, per Delta 84 - 10 = 74.
 
-La cassa aumenta di 10 il valore per gli azionisti e lascia invariato l'EV, perché non fa parte del capitale investito nell'attività operativa. Con liquidità netta il passaggio dal valore dell'attivo operativo al valore per gli azionisti somma la cassa anziché sottrarre il debito. Se si chiamasse enterprise value l'intero attivo, cassa compresa (105 per Gamma, 84 per Delta), l'EV coinciderebbe con l'equity value e non rispetterebbe più la relazione $EV = MK\,CAP + PFN$.
+La cassa aumenta di 10 il valore per gli azionisti e lascia invariato l'EV, perché non fa parte del capitale investito nell'attività operativa. Con liquidità netta, nel passare dal valore dell'attivo operativo a quello per gli azionisti si somma la cassa anziché sottrarre il debito. Chiamare enterprise value l'intero attivo, cassa compresa (105 e 84), farebbe coincidere EV ed equity value e violerebbe $EV = MK\,CAP + PFN$.
 
-Chi acquista una catena di supermercati della grande distribuzione, come Aliper, PAM o Esselunga, trova liquidità, cioè una PFN negativa, perché queste imprese hanno il ciclo inverso del circolante e quindi un circolante negativo. Il cliente paga subito alla cassa, mentre Esselunga paga il fornitore, per esempio Danone, a 60 giorni: non ha crediti verso i clienti e tiene in cassa la liquidità incassata fino al pagamento. L'acquirente si trova così un'azienda piena di cassa per effetto del business stesso, con conti correnti in attivo per esempio per 10 milioni.
+Chi acquista una catena della grande distribuzione (Aliper, PAM, Esselunga) trova liquidità, cioè PFN negativa, perché il ciclo del circolante è inverso e il circolante negativo. Il cliente paga subito alla cassa, mentre Esselunga paga il fornitore (per esempio Danone) a 60 giorni: non ha crediti verso i clienti e tiene in cassa l'incasso fino al pagamento. L'acquirente si trova così un'azienda piena di cassa per effetto del business stesso, per esempio con 10 milioni sui conti correnti.
 
-Nell'esempio dell'azienda valorizzata 100, con una liquidità di 10 il valore dell'azienda resta 100, ma il venditore può chiedere che l'acquirente paghi, oltre ai 100 per l'azienda, anche la liquidità contenuta, oppure che questa sia scorporata. La separazione tra equity value ed enterprise value e il loro reciproco aggiustamento sono il tema ricorrente delle negoziazioni. Se l'azienda vale 100 e contiene liquidità per 10, il prezzo per il 100% delle quote è 110, perché il denaro che resta nell'azienda va pagato: acquistando il 100% delle quote l'acquirente diventa socio e dispone di quella liquidità.
+Nell'azienda valorizzata 100, con liquidità di 10 il valore resta 100, ma il venditore può chiedere che la liquidità sia pagata oltre ai 100 oppure scorporata. Se resta dentro, il 100% delle quote costa 110, perché il denaro che resta va pagato: l'acquirente diventa socio e ne dispone.
 
-Quando la PFN è negoziata ed esclusa dall'operazione, alla vigilia dell'atto notarile si lascia di solito solo una piccola provvista, il minimo necessario per riprendere l'attività il giorno dopo la cessione. Se la liquidità è elevata, perché l'azienda oltre al ciclo inverso del circolante genera cassa da vent'anni e ha in bilancio molte disponibilità liquide con, come contropartita contabile, riserve di capitale e di patrimonio, i soci prima della vendita distribuiscono un dividendo straordinario che svuota la cassa e riduce le riserve, posta contabile e non disponibilità reale. Il grosso della PFN è così portato fuori dall'azienda e ci si avvicina molto al caso di PFN nulla.
+Quando la PFN è esclusa dall'operazione, alla vigilia dell'atto notarile si lascia di solito solo una piccola provvista, il minimo per riprendere l'attività il giorno dopo. Se la liquidità è elevata (ciclo inverso, cassa generata da vent'anni, con riserve di capitale e di patrimonio come contropartita contabile), prima della vendita i soci distribuiscono un dividendo straordinario. Esso svuota la cassa e riduce le riserve, posta contabile e non disponibilità reale. Il grosso della PFN esce così dall'azienda e ci si avvicina molto al caso di PFN nulla.
 
 ![](assets/fstr-03/fig01.png)
 
-**Figura 1** — Scomposizione dell'enterprise value in equity value (MK CAP) e posizione finanziaria netta (PFN), con blocchi di altezza proporzionale ai valori in milioni di euro. Con PFN positiva l'EV supera l'equity value della PFN, con PFN nulla i due valori coincidono, con PFN negativa l'EV corrisponde alle sole immobilizzazioni (95 e 74) e l'equity value (105 e 84) lo supera della liquidità netta (10).
+**Figura 1** — Scomposizione dell'enterprise value in equity value (MK CAP) e posizione finanziaria netta (PFN), con blocchi proporzionali ai valori in milioni di euro. Con PFN positiva l'EV supera l'equity value della PFN, con PFN nulla coincidono. Con PFN negativa l'EV è pari alle sole immobilizzazioni (95 e 74) e l'equity value (105 e 84) lo supera della liquidità netta (10).
 
 ## Richiami: EBIT, EBITDA e NOPAT
 
@@ -178,9 +178,9 @@ Lo stato patrimoniale riclassificato in ottica finanziaria contrappone al capita
 > Il **capitale investito netto operativo** (CIN) è la somma del capitale circolante netto (CCN) e delle immobilizzazioni caratteristiche nette:
 > $$CIN = CCN + \text{Immobilizzazioni caratteristiche nette}$$
 
-Del capitale circolante esistono due versioni: il capitale circolante commerciale (CCC), che comprende crediti verso clienti, debiti verso fornitori e rimanenze, e il capitale circolante netto (CCN). Nello stato patrimoniale restano altre poste, cioè il TFR, i ratei e risconti, i crediti e debiti tributari, i debiti previdenziali, gli altri crediti e gli acconti. Non sono immobilizzazioni, non sono equity e non sono PFN: vanno quindi per differenza nel capitale circolante, che a quel punto è il CCN, netto anche di tutte queste voci. Il CCN comprende quindi le rimanenze e la generalità dei crediti e dei debiti operativi.
+Il circolante ha due versioni: il capitale circolante commerciale (CCC), con crediti verso clienti, debiti verso fornitori e rimanenze, e il capitale circolante netto (CCN). Nello stato patrimoniale restano ratei e risconti, crediti e debiti tributari, debiti previdenziali, altri crediti e acconti. Non sono immobilizzazioni, equity né PFN e vanno quindi per differenza nel CCN, netto anche di queste voci. Il TFR, invece, è una forma di finanziamento e va in PFN, come i debiti scaduti da molto tempo ([[FSTR 08 Financial Due Diligence|la due diligence]]). Il CCN comprende così le rimanenze e la generalità dei crediti e dei debiti operativi.
 
-Le due colonne dello stato patrimoniale riclassificato hanno per costruzione lo stesso totale, quindi $CIN = \text{Patrimonio netto} + PFN$. Nelle formule successive il capitale investito netto operativo è indicato con CINO, il capitale circolante netto operativo con CCNO e il patrimonio netto (capitale proprio) con C.P.
+Le due colonne dello stato patrimoniale riclassificato hanno per costruzione lo stesso totale: $CIN = \text{Patrimonio netto} + PFN$. Nelle formule successive CINO è il capitale investito netto operativo, CCNO il capitale circolante netto operativo e C.P. il patrimonio netto (capitale proprio).
 
 ## La valutazione assoluta (DCF)
 
@@ -188,7 +188,7 @@ La **valutazione assoluta** si concentra sull'impresa. Poggia sull'analisi delle
 
 Il risultato è un insieme di **valori finanziari**, detti anche valori fondamentali o **valori intrinseci**. Hanno significato economico perché fondati sul principio di convenienza economica dell'investimento in capitale di rischio aziendale.
 
-Per rischio operativo si intende il rischio di perdite derivanti da fallimenti o inadeguatezza dei processi interni, delle risorse umane e dei sistemi tecnologici, oppure da eventi esterni. Il rischio finanziario incide sulla liquidità aziendale ed è legato all'equilibrio tra flussi monetari in entrata e in uscita.
+Per rischio operativo si intende il rischio di perdite derivanti da fallimenti o inadeguatezza dei processi interni, delle risorse umane e dei sistemi tecnologici, oppure da eventi esterni. Il rischio finanziario incide sulla liquidità aziendale ed è legato all'equilibrio tra flussi monetari in entrata e in uscita. Nel beta, invece, il rischio operativo è la leva operativa, cioè il rapporto tra costi fissi e variabili, e il rischio finanziario è l'indebitamento ([[FSTR 02-full Costo del Capitale|il costo del capitale]]).
 
 Nei DCF il valore dell'azienda dipende dalla sua capacità di generare flussi di cassa futuri, attualizzati a un certo tasso. Il principio è quello del VAN: come il VAN valuta un investimento, il DCF valuta l'azienda trattandola come se fosse il progetto. I punti di forza del metodo sono due: consente di ragionare sulla capacità prospettica dell'impresa di generare risorse e di stimare sia i flussi di cassa attesi sia il rischio associato.
 
@@ -249,24 +249,24 @@ Il flusso monetario complessivo è la somma dei flussi dell'attività operativa,
 >
 > I multipli di mercato sono rapporti tra il prezzo di mercato (quotazione) di uno strumento azionario e una data grandezza di bilancio.
 
-La valutazione è detta relativa perché mette in relazione l'impresa da valutare con altre aziende, di cui si applicano i multipli. Per valutare Brembo con i multipli, per esempio, non si usa il rendiconto finanziario di Brembo S.p.A., come nei DCF, ma il confronto con i comparables.
+La valutazione è detta relativa perché mette in relazione l'impresa con altre aziende, di cui si applicano i multipli. Per valutare Brembo con i multipli, per esempio, non si usa il suo rendiconto finanziario, come nei DCF, ma il confronto con i comparables.
 
 ### Esempio: individuazione dei comparables nel settore automotive
 
-Il primo passo è scegliere le imprese confrontabili. Le imprese di confronto sono spesso quotate, perché per esse è disponibile molto più materiale. Partendo da Brembo, si considerano quattro imprese del settore automotive e se ne confrontano sede, dimensione e valutazione.
+Il primo passo è scegliere le imprese confrontabili, spesso quotate perché per esse è disponibile molto più materiale. Per Brembo si considerano quattro imprese automotive, confrontate per sede, dimensione e valutazione.
 
 > [!example] Esempio
 > | Azienda | Attività | Sede principale | Dipendenti | Valutazione (USD) |
 > |---|---|---|---|---|
-> | Brembo | Tecnologie di freni a disco per veicoli | Stezzano (IT) | 10.868 (+3%) | 3,5 miliardi |
-> | Kongsberg Automotive | Sviluppo, produzione e vendita di prodotti per l'industria automotive | Zurigo (CH) | 11.234 (+3%) | 265,9 milioni |
-> | Ford Otosan | Produzione, assemblaggio, importazione, esportazione e vendita di veicoli a motore e ricambi in Turchia | Istanbul (TR) | 14.145 | n.d. |
-> | Subaru | Gruppo con attività automotive e aerospaziali (già Fuji Heavy Industries) | Tokyo (JP) | 36.910 | 13,2 miliardi |
-> | BorgWarner | Soluzioni tecnologiche per veicoli a combustione, ibridi ed elettrici | Auburn Hills (US) | 49.300 (-1%) | 9,2 miliardi |
+> | Brembo | Freni a disco | Stezzano (IT) | 10.868 (+3%) | 3,5 miliardi |
+> | Kongsberg Automotive | Prodotti per l'automotive | Zurigo (CH) | 11.234 (+3%) | 265,9 milioni |
+> | Ford Otosan | Veicoli e ricambi in Turchia | Istanbul (TR) | 14.145 | n.d. |
+> | Subaru | Automotive e aerospazio (già Fuji Heavy Industries) | Tokyo (JP) | 36.910 | 13,2 miliardi |
+> | BorgWarner | Tecnologie per veicoli a combustione, ibridi ed elettrici | Auburn Hills (US) | 49.300 (-1%) | 9,2 miliardi |
 
 ### Esempio: P/E e P/BV di Brembo, Sogefi e Valeo
 
-Si considerano poi come comparables di Brembo due società della componentistica automotive, Sogefi e Valeo, e si confrontano due multipli: il P/E (prezzo su utili) e il P/BV (prezzo su valore contabile del patrimonio netto).
+Come comparables di Brembo si confrontano poi Sogefi e Valeo, della componentistica automotive, su due multipli: il P/E (prezzo su utili) e il P/BV (prezzo su valore contabile del patrimonio netto).
 
 > [!example] Esempio
 > | Azienda | P/E | P/BV |
@@ -275,12 +275,12 @@ Si considerano poi come comparables di Brembo due società della componentistica
 > | Sogefi | 51,53 | 0,54 |
 > | Valeo | 22,99 | 1,09 |
 
-Brembo ha il P/E più basso del gruppo (16,48 contro 51,53 e 22,99) e il P/BV più alto (2,02 contro 0,54 e 1,09). I multipli di imprese dello stesso settore possono quindi differire molto, e in senso opposto a seconda del multiplo considerato.
+Brembo ha il P/E più basso (16,48 contro 51,53 e 22,99) e il P/BV più alto (2,02 contro 0,54 e 1,09). Nello stesso settore i multipli possono quindi differire molto, e in senso opposto a seconda del multiplo considerato.
 
 ### Esempio: multiplo dell'EBITDA nel settore alimentare
 
 > [!example] Esempio
-> Il multiplo dell'EBITDA è il rapporto tra capitalizzazione ed EBITDA. Importi in migliaia di euro.
+> In questa tabella il multiplo dell'EBITDA è calcolato come capitalizzazione su EBITDA; il multiplo EV/EBITDA è invece un multiplo di ottica assets. Importi in migliaia di euro.
 >
 > | Azienda | Capitalizzazione | EBITDA | Multiplo EBITDA |
 > |---|---|---|---|
@@ -294,31 +294,33 @@ Brembo ha il P/E più basso del gruppo (16,48 contro 51,53 e 22,99) e il P/BV pi
 
 ![](assets/fstr-03/fig02.png)
 
-**Figura 2** — Multiplo EBITDA nel settore alimentare: i valori vanno da 7,88 (Tyson Foods) a 12,49 (Conagra Foods), con media semplice 10,96. Kellogg e Tyson Foods si collocano sotto la media, le altre tre società sopra.
+**Figura 2** — Multiplo EBITDA nel settore alimentare: da 7,88 (Tyson Foods) a 12,49 (Conagra Foods), media semplice 10,96. Sotto la media si collocano Kellogg e Tyson Foods.
 
-Moltiplicando il multiplo (per esempio la media del gruppo) per l'EBITDA dell'impresa da valutare si ottiene una stima del suo valore per analogia con i comparables. In senso stretto, il numeratore dei multipli della tabella è la capitalizzazione di mercato, mentre l'EBITDA è un margine calcolato prima degli oneri finanziari: un rapporto coerente con l'EBITDA avrebbe al numeratore l'enterprise value (multiplo EV/EBITDA). Il tema è ripreso in [[FSTR 06 Multipli di Borsa lez01|l'ottica assets e l'ottica equity nei multipli]].
+Moltiplicando il multiplo (per esempio la media del gruppo) per l'EBITDA dell'impresa da valutare se ne stima il valore per analogia con i comparables. In senso stretto il numeratore dei multipli della tabella è la capitalizzazione di mercato, mentre l'EBITDA è calcolato prima degli oneri finanziari. Un rapporto coerente con l'EBITDA avrebbe al numeratore l'enterprise value (multiplo EV/EBITDA). Il tema è ripreso in [[FSTR 06 Multipli di Borsa lez01|l'ottica assets e l'ottica equity nei multipli]].
 
-L'applicazione del multiplo è un'operazione aritmetica elementare, come moltiplicare un EBITDA per 3,2. La difficoltà sta a monte: occorrono un multiplo rappresentativo e un EBITDA altrettanto rappresentativo. L'EBITDA, primo fattore del prodotto, viene quindi lavorato con la due diligence fino a normalizzarlo; il secondo fattore, il multiplo, deve essere il più appropriato.
+L'applicazione del multiplo è un'operazione aritmetica elementare, come moltiplicare un EBITDA per 3,2: la difficoltà sta a monte, perché occorrono un multiplo e un EBITDA rappresentativi. L'EBITDA viene quindi normalizzato con la due diligence e il multiplo deve essere il più appropriato.
 
-Il multiplo da adottare non è univoco. Nel gruppo dei cinque operatori del food occorre decidere se prendere, per esempio, quello di Kellogg o quello di General Mills, e ampliando la ricerca si trovano molti altri comparables, tutti diversi. Le imprese del gruppo sono in larga parte statunitensi. Si consideri un'impresa padovana che produce cereali: tra le imprese americane del gruppo producono cereali General Mills e Kellogg, comparabili per prodotto, ma occorre valutare come li producono. Negli Stati Uniti il costo del personale può essere molto diverso e il mercato finale è diverso, perché prevale il consumo interno statunitense, mentre un grande operatore veneto dei derivati dei cereali come Cereal Docks vende soprattutto in Italia (il 78,4% del fatturato nel 2024) e ha performance in termini di EBITDA influenzate dal sistema Italia. Applicare all'impresa padovana il multiplo di Kellogg equivale a proiettare su di essa le stesse prospettive di crescita di imprese americane, ipotesi non scontata.
+Il multiplo non è univoco: tra i cinque operatori del food occorre scegliere, per esempio, tra Kellogg e General Mills, e ampliando la ricerca si trovano molti altri comparables, tutti diversi. Le imprese del gruppo sono in larga parte statunitensi. Si consideri un'impresa padovana di cereali. Tra le americane del gruppo, General Mills e Kellogg producono cereali e sono comparabili per prodotto, ma occorre valutare come li producono. Negli Stati Uniti il costo del personale può essere molto diverso e il mercato finale è diverso, perché prevale il consumo interno. Cereal Docks, grande operatore veneto dei derivati dei cereali, ha invece un EBITDA influenzato dal sistema Italia. Applicare all'impresa padovana il multiplo di Kellogg proietta su di essa le prospettive di crescita di imprese americane, ipotesi non scontata.
 
-Il multiplo dell'EBITDA è il più diffuso, ma è molto approssimativo e non viene mai usato da solo. Se si chiede a un advisor quanto vale un'azienda con un EBITDA di un milione di euro, la risposta può essere che nel fashion il multiplo è 8, quindi 8 milioni; ma il contratto di compravendita non si fonda sul prodotto dell'EBITDA per 8. Nelle valutazioni effettive si approfondiscono sia l'EBITDA sia il multiplo, e il metodo è sempre accompagnato da altri: nessuna trattativa si conclude sul solo multiplo dell'EBITDA, rappresentativo ma troppo approssimativo e poco dettagliato.
+Il multiplo dell'EBITDA è il più diffuso, ma molto approssimativo. A chi chiede quanto vale un'azienda con un EBITDA di un milione, un advisor può rispondere che nel fashion il multiplo è 8, quindi 8 milioni, ma il contratto di compravendita non si fonda su quel prodotto. Si approfondiscono sia l'EBITDA sia il multiplo, e nessuna trattativa si conclude sul solo multiplo dell'EBITDA, che va sempre accompagnato da altri metodi.
 
-Il multiplo fornisce comunque un'indicazione in chiave prospettica, perché sintetizza le prospettive di sviluppo che il mercato attribuisce ai comparables. Se un'impresa dei sistemi frenanti ha un EBITDA di 10 milioni e le imprese comparabili, che operano nello stesso mercato, sono valutate 4,5 volte l'EBITDA, l'impresa, allineata ai suoi comparables, ha un valore stimato di $4{,}5 \times 10 = 45$ milioni.
+Il multiplo dà comunque un'indicazione prospettica, perché sintetizza le prospettive di sviluppo che il mercato attribuisce ai comparables. Se un'impresa dei sistemi frenanti ha un EBITDA di 10 milioni e le comparabili dello stesso mercato sono valutate 4,5 volte l'EBITDA, l'impresa, allineata a esse, ha un valore stimato di $4{,}5 \times 10 = 45$ milioni.
 
-Il multiplo dell'EBITDA è uno tra molti, e con i comparables se ne considerano sempre diversi. Per le aziende con costi fissi elevati può non essere il più appropriato, perché non tiene conto degli ammortamenti. Per un'azienda come Ilva, che vive di altoforni, un multiplo privo di ammortamenti non rappresenta il capitale investito e ne trascura una parte rilevante; il multiplo dell'EBITDA è invece utilizzabile per un'azienda che non si basa interamente su un altoforno o sullo sfruttamento di una miniera. Per un'azienda come Zara, che realizza fatturato sui volumi di vendita, conta di più la capacità potenziale di sviluppare vendite che la redditività netta dell'EBITDA, e servono quindi multipli ancorati alle sales e non agli ammortamenti. Con la rete di negozi in affitto pesano personale, magazzino, utenze e pubblicità; con l'IFRS 16 anche i negozi in locazione sono però iscritti come diritti d'uso e ammortizzati, e gli ammortamenti non sono trascurabili: nell'esercizio chiuso al 31 gennaio 2025 il gruppo Inditex, a cui appartiene Zara, ha registrato ammortamenti per 2.997 milioni di euro, di cui 1.536 sui diritti d'uso, su vendite di 38.632 milioni.
+Il multiplo dell'EBITDA è uno tra molti, e con i comparables se ne considerano sempre diversi. Con costi fissi elevati può non essere il più appropriato, perché non tiene conto degli ammortamenti. Per un'azienda come Ilva, che vive di altoforni, un multiplo senza ammortamenti non rappresenta il capitale investito e ne trascura una parte rilevante. Il multiplo dell'EBITDA è invece utilizzabile per un'azienda che non si basa interamente su un altoforno o sullo sfruttamento di una miniera.
+
+Per un'azienda come Zara, che realizza fatturato sui volumi di vendita, conta più la capacità potenziale di sviluppare vendite che la redditività netta dell'EBITDA: servono multipli ancorati alle sales e non agli ammortamenti. Con la rete di negozi in affitto pesano personale, magazzino, utenze e pubblicità. Con l'IFRS 16, però, anche i negozi in locazione sono iscritti come diritti d'uso e ammortizzati, e gli ammortamenti non sono trascurabili.
 
 ## Valutazione assoluta e valutazione relativa: un approccio complementare
 
-Sul piano professionale si ritiene oggi più corretto associare le valutazioni assolute e relative, perché i due metodi differiscono per il sistema di osservazione: con i multipli si guarda all'esterno, ai multipli osservati sul mercato, mentre con il DCF si resta all'interno dell'impresa e si osserva quanta cassa genera o genererà. Il ricorso ai multipli in senso **complementare** serve a individuare le **leve del valore** e le **leve di prezzo** (variabili di contesto) che guidano i prezzi del mercato finanziario, e a coprire meglio lo spettro delle informazioni rilevanti per la valutazione.
+Nella professione si ritiene oggi più corretto associare le valutazioni assolute e relative, che differiscono per il sistema di osservazione. Con i multipli si guarda all'esterno, ai multipli osservati sul mercato; con il DCF si resta dentro l'impresa e si osserva quanta cassa genera o genererà. L'uso **complementare** dei multipli serve a individuare le **leve del valore** e le **leve di prezzo** (variabili di contesto) che guidano i prezzi del mercato finanziario e a coprire meglio le informazioni rilevanti per la valutazione.
 
-Nella prassi, accanto ai DCF e ai multipli dell'EBITDA, si usa talvolta, anche come confronto, un terzo metodo: il **patrimonio netto rettificato**. Consiste nella ricognizione degli asset aziendali e nella stima, tramite perizie giurate, del loro valore commerciale, soprattutto per gli immobili.
+Nella prassi, accanto ai DCF e ai multipli dell'EBITDA, si usa talvolta, anche come confronto, un terzo metodo, il **patrimonio netto rettificato**. Consiste nella ricognizione degli asset aziendali e nella stima, con perizie giurate, del loro valore commerciale, soprattutto per gli immobili.
 
-I multipli dell'EBITDA e i DCF si basano sulle prospettive di guadagno e di reddito dell'azienda, ricavate da dati esterni (i multipli) o dai flussi di cassa generati dall'azienda (i DCF). In entrambi i casi non si considera il patrimonio, e non emerge il valore di mercato di alcuni asset importanti. Si consideri un'azienda che taglia la lamiera di acciaio con un robot laser di ultima generazione, pagato un milione di euro e dotato di intelligenza artificiale integrata, capace di tagliare cento sagome al minuto, invece che con una taglierina azionata da un operaio: né i DCF né i multipli rilevano la differenza. Il bilancio dice ancora meno: il braccio robotizzato viene probabilmente ammortizzato secondo le tabelle fiscali con aliquota del 25%, per cui in quattro anni il robot da un milione di euro arriva a zero, mentre può tagliare per altri dieci anni. Un valore contabile nullo non esprime il valore di un bene ancora in uso.
+I multipli dell'EBITDA e i DCF si basano sulle prospettive di guadagno, ricavate da dati esterni o dai flussi di cassa dell'azienda: in entrambi i casi non si considera il patrimonio né emerge il valore di mercato di asset importanti. Si consideri un'azienda che taglia la lamiera con un robot laser da un milione di euro invece che con una taglierina azionata da un operaio: né i DCF né i multipli rilevano la differenza. Il bilancio dice ancora meno: il robot è probabilmente ammortizzato secondo le tabelle fiscali al 25%, quindi in quattro anni arriva a zero, ma può tagliare per altri dieci.
 
-Emerge così il disallineamento tra il valore netto contabile, calcolato con i principi contabili, e un valore di mercato, di recupero o di realizzo. Per questo la valutazione d'azienda comprende la rettifica del patrimonio, cioè la sua riconduzione a valori di mercato, soprattutto per le immobilizzazioni. Un fabbricato iscritto a bilancio al costo storico, cioè al costo di acquisto, vale poco in bilancio ma può essersi apprezzato nel tempo. Lo stesso vale per le location dei negozi, per le aree rivalutate col tempo, per le città turistiche e per le zone interessate da una riqualificazione residenziale o da una nuova linea metropolitana.
+Emerge così il disallineamento tra il valore netto contabile, calcolato con i principi contabili, e un valore di mercato, di recupero o di realizzo. Per questo la valutazione d'azienda comprende la rettifica del patrimonio, cioè la sua riconduzione a valori di mercato, soprattutto per le immobilizzazioni. Un fabbricato iscritto al costo storico (di acquisto) vale poco a bilancio ma può essersi apprezzato nel tempo. Lo stesso vale per le location dei negozi, le aree rivalutate, le città turistiche e le zone riqualificate o raggiunte da una nuova metropolitana.
 
-Un esempio è la zona di Milano intorno a Porta Garibaldi e a piazza Gae Aulenti, dove si trovano la Torre Unicredit e il Bosco Verticale. Accanto ci sono le case ringhiera, casette milanesi di mattoni con cortile interno e ballatoio con ringhiera, che prima della costruzione di quei palazzi, in una zona malfamata, non valevano niente. Oggi un appartamento in affitto al Bosco Verticale costa circa 15.000 euro al mese, e le case ringhiera adiacenti possono essersi apprezzate. Si supponga che la sede legale e gli uffici di un'azienda siano in una casa ringhiera di Milano, acquistata vent'anni prima a 300.000 euro e che ora vale 3 milioni. A bilancio il valore dell'edificio diminuisce con l'ammortamento: al 3% annuo, in dieci anni si riduce del 30%. Nessuno venderebbe un edificio del genere al costo d'acquisto di 300.000 euro, né tanto meno al valore di libro, mentre i multipli dell'EBITDA e i DCF non considerano quanto vale una sede in quella posizione.
+Si supponga che la sede di un'azienda sia una casa ringhiera di Milano, vicino al Bosco Verticale, comprata vent'anni prima a 300.000 euro e che ora vale 3 milioni. A bilancio il valore cala con l'ammortamento (al 3% annuo, del 30% in dieci anni). Nessuno la venderebbe al costo d'acquisto né al valore di libro, ma i multipli dell'EBITDA e i DCF non considerano quanto vale una sede in quella posizione.
 
 ## I metodi DCF: formule generali
 
@@ -339,19 +341,19 @@ Un esempio è la zona di Milano intorno a Porta Garibaldi e a piazza Gae Aulenti
 >
 > dove $D$ è il valore del debito finanziario netto (PFN).
 
-Per poter usare tassi di sconto stabili, WACC e $r_E$ costanti nel tempo, i metodi assumono la costanza nel tempo del rischio operativo e del rischio finanziario.
+Per usare tassi di sconto stabili, WACC e $r_E$ costanti nel tempo, i metodi assumono costanti nel tempo il rischio operativo e il rischio finanziario. Nelle formule va inserito un tasso di sconto, WACC oppure $r_E$, dato dal costo del capitale. Per il valore complessivo si considerano i flussi di cassa che residuano immediatamente prima di remunerare creditori e soci.
 
-Nelle formule dei DCF va inserito un tasso di sconto, il WACC oppure $r_E$, dato dal costo del capitale. Per trovare il valore complessivo dell'azienda si considerano i flussi di cassa che residuano immediatamente prima di remunerare creditori e soci. Nel rendiconto finanziario è l'FCFF: il flusso che resta dopo tutte le voci della gestione, compresi gli investimenti e l'area tributaria, quando manca solo l'area finanziaria (rimborso e accensione di finanziamenti, interessi e dividendi), che remunera creditori e soci. È il flusso adatto perché idealmente è quello che interessa a creditori e azionisti: un potenziale creditore e un potenziale azionista guarderebbero entrambi al flusso che l'azienda è in grado di destinare a loro.
+Nel rendiconto finanziario tale flusso è l'FCFF, che resta dopo tutte le voci della gestione, compresi investimenti e area tributaria. Manca solo l'area finanziaria (rimborso e accensione di finanziamenti, interessi, dividendi), che remunera creditori e soci. L'FCFF è il flusso adatto perché idealmente è quello che interessa a creditori e azionisti insieme.
 
-Il tasso appropriato per attualizzare un flusso di pertinenza sia dei creditori sia degli azionisti, cioè sia del debito sia dell'equity, è il WACC, che rappresenta le aspettative di entrambi. La formula è compatta: ha la forma di una rendita perpetua, con somma da uno all'infinito, non richiede di sviluppare i flussi e si applica molto rapidamente. Attualizzato al WACC e proiettato nel tempo, l'FCFF dà l'enterprise value, cioè il valore dell'azienda a beneficio di tutti, in base a quanto è in grado di dare ai creditori e agli azionisti nel loro complesso.
+Un flusso di pertinenza sia dei creditori sia degli azionisti, cioè di debito ed equity, si attualizza al WACC, che rappresenta le aspettative di entrambi. La formula è compatta, con la forma di una rendita perpetua (somma da uno all'infinito): non richiede di sviluppare i flussi e si applica molto rapidamente. Attualizzato al WACC e proiettato nel tempo, l'FCFF dà l'enterprise value, il valore dell'azienda a beneficio di tutti, creditori e azionisti.
 
-Per gli azionisti il flusso rilevante è quello che arriva a loro nel rendiconto finanziario, l'FCFE. I creditori sono pagati prima, nell'area finanziaria, e l'FCFE è l'ultima riga del rendiconto, il flusso che residua per gli azionisti, la cui aspettativa è il tasso $r_E$. Il valore dell'equity per i soci si ottiene applicando una rendita perpetua che proietta all'infinito il loro flusso.
+Agli azionisti interessa l'FCFE. I creditori sono pagati prima, nell'area finanziaria, e l'FCFE è l'ultima riga del rendiconto, il flusso che residua per gli azionisti. La loro aspettativa è il tasso $r_E$, e il valore dell'equity si ottiene con una rendita perpetua che proietta all'infinito il loro flusso.
 
-Il limite di questo approccio è l'ipotesi di un flusso costante per un orizzonte illimitato: prendere l'FCFE del 2025 dal bilancio depositato e il tasso $r_E$ per affermare che l'azienda vale tanto non ha fondamento, perché nulla indica che il flusso resti uguale. L'uso dei flussi di cassa non rende quindi di per sé attendibile il metodo. Con il solo bilancio, quando dell'azienda non si sa altro, il tasso di crescita $g$ può essere ricavato dalla crescita prevista del settore, secondo le ricerche di mercato e gli studi annuali delle associazioni di categoria; poiché è costante e si applica a una rendita perpetua, va assunto con molta cautela e resta soggetto al limite della crescita nominale di lungo periodo dell'economia.
+Il limite è l'ipotesi di un flusso costante per un orizzonte illimitato: affermare che l'azienda vale tanto in base all'FCFE 2025 del bilancio depositato e a $r_E$ non ha fondamento, perché nulla indica che il flusso resti uguale. L'uso dei flussi di cassa non rende quindi di per sé attendibile il metodo. Con il solo bilancio, il tasso di crescita $g$ può essere ricavato dalla crescita prevista del settore (ricerche di mercato, studi annuali delle associazioni di categoria). Essendo costante e applicato a una rendita perpetua, va assunto con molta cautela ed è soggetto al limite della crescita nominale di lungo periodo dell'economia.
 
 ## I flussi finanziari di riferimento: dal MOL a FCFF e FCFE
 
-Il flusso di cassa rilevante per le valutazioni aziendali si costruisce a cascata a partire dal MOL e attraversa cinque aree: gestione corrente, investimenti, straordinaria, capitale di terzi e capitale proprio.
+Il flusso rilevante per le valutazioni si costruisce a cascata dal MOL attraverso cinque aree: gestione corrente, investimenti, straordinaria, capitale di terzi e capitale proprio.
 
 > [!abstract] Definizione
 > | Area | Voce | Flusso intermedio |
@@ -369,13 +371,13 @@ Il flusso di cassa rilevante per le valutazioni aziendali si costruisce a cascat
 > | | +/- Aumento/riduzione dei debiti finanziari | |
 > | Capitale proprio | | **Free cash flow to equity (FCFE)** |
 
-L'FCFF è il flusso disponibile per tutti i finanziatori, equity e debito. L'FCFE è il flusso residuo che spetta ai soli azionisti: si ottiene dopo la gestione straordinaria, gli oneri finanziari al netto dello scudo fiscale e la variazione dei debiti finanziari.
+L'FCFF è il flusso disponibile per tutti i finanziatori, equity e debito. L'FCFE è il flusso residuo dei soli azionisti.
 
-Nei rendiconti finanziari delle società quotate i flussi hanno denominazioni diverse, tra cui flusso di cassa delle attività operative, flusso di cassa della gestione caratteristica (FCGC) e free cash flow operativo. L'OIC sul rendiconto finanziario dà indicazioni di massima sullo schema ma non sui nomi, a differenza dello stato patrimoniale civilistico, con lettere maiuscole e numeri romani.
+Nei rendiconti delle quotate i nomi variano (flusso di cassa delle attività operative, della gestione caratteristica o FCGC, free cash flow operativo). L'OIC dà indicazioni di massima sullo schema del rendiconto ma non sui nomi, a differenza dello stato patrimoniale civilistico.
 
-Qualunque sia la denominazione (FCF, FCFO, FCGC), in un rendiconto scaricato da AIDA o di una società quotata si prende il flusso che residua prima di remunerare il capitale di terzi e il capitale proprio e si individua che cosa manchi da togliere: l'area del capitale di terzi e l'area dei soci, cioè i dividendi. Le componenti straordinarie, che qui si trascurano, sono diventate residuali con i nuovi principi contabili.
+Qualunque sia il nome (FCF, FCFO, FCGC), nel rendiconto di AIDA o di una quotata interessa il flusso che residua prima di remunerare il capitale di terzi e il capitale proprio. Restano da togliere l'area del capitale di terzi e quella dei soci, cioè i dividendi. Le componenti straordinarie, qui trascurate, sono diventate residuali con i nuovi principi contabili.
 
-L'area dei finanziamenti comprende la variazione dei debiti finanziari e gli interessi pagati: trattandosi di flussi, possono essere entrate (nuovo indebitamento) o uscite (rimborsi di finanziamenti, che riducono i debiti finanziari, e interessi). Nelle formule compare inoltre, con segno positivo, lo scudo fiscale, che non figura nei rendiconti finanziari perché non è una voce da valorizzare ma conta in ottica M&A: è un risparmio di denaro ed è legato all'area dell'indebitamento.
+L'area dei finanziamenti comprende la variazione dei debiti finanziari e gli interessi pagati. Essendo flussi, possono essere entrate (nuovo indebitamento) o uscite (rimborsi, che riducono i debiti finanziari, e interessi). Nelle formule compare inoltre, con segno positivo, lo scudo fiscale, che non figura nei rendiconti perché non è una voce da valorizzare. Conta però in ottica M&A: è un risparmio di denaro legato all'indebitamento.
 
 ## I metodi DCF: modelli sintetici e modelli analitici
 
@@ -384,21 +386,21 @@ L'area dei finanziamenti comprende la variazione dei debiti finanziari e gli int
 > |---|---|
 > | Il valore degli assets o dell'equity si ottiene con **formule compatte**, che prevedono per esempio flussi costanti oppure flussi che crescono a un tasso costante. | Il valore degli assets o dell'equity si ottiene come somma di un **valore frutto di un piano esplicito** (3-5 anni) e di un **terminal value** attualizzato, calcolato con un metodo sintetico. |
 
-Di norma si utilizza il metodo analitico. Il suo vantaggio rispetto ai metodi sintetici emerge nei periodi di discontinuità, per esempio grandi investimenti pluriennali o abbattimento del debito: in queste fasi i flussi non sono né costanti né crescenti a tasso costante, e solo un piano esplicito può rappresentarli. Il terminal value del metodo analitico è a sua volta ottenuto con un modello sintetico, come quelli illustrati di seguito. Il metodo analitico è trattato in [[FSTR 04-full Modelli Valutazione Finanziaria Parte2|i metodi DCF analitici]] e il terminal value in [[FSTR 05 Annotazioni sul Terminal Value|le annotazioni sul terminal value]].
+Di norma si usa il metodo analitico, il cui vantaggio sui sintetici emerge nei periodi di discontinuità (per esempio grandi investimenti pluriennali o abbattimento del debito). In queste fasi i flussi non sono né costanti né crescenti a tasso costante e solo un piano esplicito può rappresentarli. Il terminal value è a sua volta ottenuto con un modello sintetico. Il metodo analitico è trattato in [[FSTR 04-full Modelli Valutazione Finanziaria Parte2|i metodi DCF analitici]] e il terminal value in [[FSTR 05 Annotazioni sul Terminal Value|le annotazioni sul terminal value]].
 
-Le formule del modello sintetico sono approssimate perché hanno la forma della rendita perpetua, che proietta all'infinito un flusso costante o crescente a tasso costante. Il margine di manovra sulla crescita è limitato: la formula è una sola e il tasso di crescita si applica sempre in avanti.
+Le formule sintetiche sono approssimate perché hanno la forma della rendita perpetua, che proietta all'infinito un flusso costante o crescente a tasso costante. Il margine sulla crescita è limitato: la formula è una sola e il tasso si applica sempre in avanti.
 
-Nel modello analitico il piano esplicito evita di forzare le formule, perché la crescita del business si costruisce con un business plan anziché con un tasso costante. Il business plan copre almeno tre o quattro anni. Dove possibile lo si ottiene con una simulazione informatica o chiedendo a tutte le aree aziendali di proiettare ricavi, costi e le altre voci, in modo da prevedere il business con ragionevole certezza. Un piano a sette anni ha poca attendibilità, perché con l'incertezza geopolitica una previsione così lunga è molto azzardata.
+Il piano esplicito evita di forzare le formule, perché la crescita si costruisce con un business plan invece che con un tasso costante. Copre almeno tre o quattro anni. Dove possibile nasce da una simulazione informatica o dalle proiezioni di ricavi, costi e altre voci chieste a tutte le aree aziendali, così da prevedere il business con ragionevole certezza. Un piano a sette anni è poco attendibile, perché con l'incertezza geopolitica una previsione così lunga è molto azzardata.
 
-La durata del piano va scelta in modo da rappresentare la realtà dell'impresa valutata: per un'impresa che avvia un'attività il piano copre i primi anni, con flussi molto particolari e obiettivi di crescita. Le ipotesi su cui poggia il piano sono fissate da chi lo redige e comprendono le analisi di scenario, di norma tre: scenario normale, ottimistico e pessimistico. Poiché dalle ipotesi dipende il valore, devono essere coerenti con il mercato in cui opera l'impresa: ipotizzare una crescita dei ricavi del 5% in un settore che non cresce è un errore, e la crescita dei costi va fissata tenendo conto dell'andamento dell'inflazione. Nelle ipotesi sui ricavi va stabilito se la crescita viene dai volumi o dai prezzi, che possono salire ogni anno anche a parità di volumi; in quelle sui costi, quali voci pesano di più, come trasporti ed energia.
+La durata del piano deve rappresentare la realtà dell'impresa: per un'impresa che avvia un'attività il piano copre i primi anni, con flussi molto particolari e obiettivi di crescita. Le ipotesi sono fissate da chi redige il piano e comprendono le analisi di scenario, di norma tre (normale, ottimistico, pessimistico). Poiché determinano il valore, devono essere coerenti con il mercato: una crescita dei ricavi del 5% in un settore che non cresce è un errore. La crescita dei costi va fissata tenendo conto dell'inflazione. Per i ricavi va stabilito se la crescita viene dai volumi o dai prezzi, che possono salire anche a parità di volumi; per i costi, quali voci pesano di più, come trasporti ed energia.
 
-Dal business plan si ricava il rendiconto finanziario previsionale. Se si disponesse del piano di Brembo e l'ultimo rendiconto fosse quello del 2025, il rendiconto previsionale avrebbe le colonne 2026, 2027, 2028 e 2029 o 2030, cioè quattro o cinque FCFF da utilizzare, come nella valutazione dei progetti di investimento, in cui si dispone di quattro o cinque anni di flusso. Questi flussi sono ragionevolmente certi, perché stimati nel dettaglio dagli analisti o dall'azienda.
+Dal business plan si ricava il rendiconto finanziario previsionale. Se si disponesse del piano di Brembo e l'ultimo rendiconto fosse del 2025, il previsionale avrebbe le colonne 2026-2029 o 2030, cioè quattro o cinque FCFF, come nei progetti di investimento. Sono flussi ragionevolmente certi, perché stimati nel dettaglio dagli analisti o dall'azienda.
 
-Al quinto o sesto anno il piano finisce e non si hanno più dati: ci si affida a stime ricavate dai bilanci, con le incertezze che comportano, e si ipotizza una proiezione dei flussi fino alla fine della vita dell'impresa. Questa proiezione è il terminal value, che prosegue dalla fine del piano verso il futuro. I flussi del piano e il terminal value si riportano entrambi al tempo zero.
+Al quinto o sesto anno il piano finisce e non si hanno più dati: ci si affida a stime ricavate dai bilanci, con le relative incertezze, e si proiettano i flussi fino alla fine della vita dell'impresa. Questa proiezione è il terminal value. Flussi del piano e terminal value si riportano entrambi al tempo zero.
 
 ## FCFF e FCFE in steady state e in steady growth
 
-Le formule generali del flusso di cassa si semplificano sotto due ipotesi limite: i flussi costanti nel tempo (steady state) e i flussi che crescono a un tasso costante $g$ (steady growth).
+Le formule del flusso di cassa si semplificano in due ipotesi limite: flussi costanti (steady state) e flussi che crescono a tasso costante $g$ (steady growth).
 
 ### Steady state
 
@@ -418,7 +420,7 @@ Le formule generali del flusso di cassa si semplificano sotto due ipotesi limite
 > | +/- Aumento/riduzione dei debiti finanziari | 0 (nessuna variazione) |
 > | Free cash flow to equity (FCFE) | → **Reddito di bilancio** |
 
-In steady state il capitale circolante non varia, gli investimenti in capitale fisso si limitano a reintegrare gli ammortamenti e il debito finanziario resta costante. Il MOL al netto delle imposte operative e degli ammortamenti è il NOPAT, quindi il **FCFF coincide con il NOPAT**. Aggiungendo oneri finanziari, scudo fiscale e componenti straordinarie si arriva al reddito di bilancio, quindi il **FCFE coincide con il reddito di bilancio**. Il nome steady state deriva dall'ipotesi che l'impresa replichi se stessa per sempre, ipotesi abbastanza improbabile.
+In steady state il capitale circolante non varia, gli investimenti in capitale fisso reintegrano soltanto gli ammortamenti e il debito finanziario resta costante. Il MOL al netto di imposte operative e ammortamenti è il NOPAT, quindi il **FCFF coincide con il NOPAT**. Aggiungendo oneri finanziari, scudo fiscale e componenti straordinarie si arriva al reddito di bilancio, quindi il **FCFE coincide con il reddito di bilancio**. Il nome steady state deriva dall'ipotesi, abbastanza improbabile, che l'impresa replichi se stessa per sempre.
 
 ### Steady growth
 
@@ -438,19 +440,19 @@ In steady state il capitale circolante non varia, gli investimenti in capitale f
 > | +/- Aumento/riduzione dei debiti finanziari | + g × Debiti finanziari |
 > | Free cash flow to equity (FCFE) | → **Reddito di bilancio × (1+g) - g × C.P.** |
 
-Se l'impresa cresce per esempio dell'1% all'anno, questo 1% è il tasso di crescita $g$: ogni anno l'impresa ha la dimensione dell'anno precedente moltiplicata per $1 + g$. L'ipotesi è più vicina alla realtà dello steady state, ma con un effetto rilevante: la crescita si applica ogni anno a un valore già cresciuto, e quando la formula è proiettata all'infinito il valore cambia molto. Scegliere $g$ pari a 1% oppure a 1,8% produce risultati molto diversi.
+Se l'impresa cresce per esempio dell'1% all'anno, questo 1% è il tasso di crescita $g$: ogni anno la dimensione è quella dell'anno precedente moltiplicata per $1 + g$. L'ipotesi è più vicina alla realtà dello steady state, ma la crescita si applica a un valore già cresciuto e, nella proiezione all'infinito, il valore cambia molto. Scegliere $g$ all'1% o all'1,8% dà risultati molto diversi.
 
-Le grandezze economiche (MOL, imposte operative, ammortamenti, oneri finanziari, scudo fiscale) e quelle patrimoniali (CCNO, capitale fisso C.F., debiti finanziari) sono riferite all'ultimo esercizio e crescono al tasso $g$. Il modello contiene quindi alcune semplificazioni. Se l'impresa cresce dell'1%, anche il MOL cresce dell'1% ogni anno, ma per crescere servono più magazzino, più crediti e più denaro immobilizzato: si assume che a una performance di $1 + g$ corrispondano rimanenze e crediti di $1 + g$, e la liquidità che si blocca erode una parte del MOL cresciuto. Il termine $g \times CCNO$ esprime questa quota di circolante assorbita. Si assume inoltre che non si possa crescere senza ingrandirsi e senza investire in nuovi impianti: gli ammortamenti e gli investimenti in capitale fisso salgono anch'essi del tasso $g$, e il modello amplifica così anche la parte patrimoniale, facendo dipendere ogni voce da $g$. Un'impresa che cresce dell'1% può però non avere bisogno di nuovi investimenti in impianti per due o tre anni: in tal caso le ipotesi forzano il ragionamento.
+Le grandezze economiche (MOL, imposte operative, ammortamenti, oneri finanziari, scudo fiscale) e patrimoniali (CCNO, capitale fisso C.F., debiti finanziari) sono quelle dell'ultimo esercizio e crescono a $g$, con alcune semplificazioni. Se l'impresa cresce dell'1%, anche il MOL cresce dell'1% ogni anno, ma per crescere servono più magazzino, crediti e denaro immobilizzato. Si assume che a una performance di $1 + g$ corrispondano rimanenze e crediti di $1 + g$. La liquidità bloccata erode una parte del MOL cresciuto, e $g \times CCNO$ esprime questa quota di circolante assorbita. Si assume anche che non si cresca senza investire in nuovi impianti, per cui ammortamenti e investimenti in capitale fisso salgono di $g$, amplificando anche la parte patrimoniale: ogni voce dipende da $g$. Un'impresa che cresce dell'1% può però non aver bisogno di nuovi impianti per due o tre anni: in tal caso le ipotesi forzano il ragionamento.
 
-Gli ammortamenti moltiplicati per $(1+g)$ si sottraggono al MOL netto $\times (1+g)$ e lasciano il $NOPAT \times (1+g)$. Restano da sottrarre l'aumento del CCNO ($g \times CCNO$) e la crescita del capitale fisso ($g \times C.F.$), che insieme valgono $g \times CINO$, perché $CINO = CCNO + C.F.$ Ne risulta $FCFF = NOPAT \times (1+g) - g \times CINO$.
+Al MOL netto $\times (1+g)$ si sottraggono gli ammortamenti $\times (1+g)$ e resta il $NOPAT \times (1+g)$. Vanno poi sottratti $g \times CCNO$ e $g \times C.F.$, che insieme valgono $g \times CINO$, perché $CINO = CCNO + C.F.$ Ne risulta $FCFF = NOPAT \times (1+g) - g \times CINO$.
 
-Per il FCFE si aggiunge che il debito finanziario cresce anch'esso al tasso $g$ e produce una nuova raccolta di $g \times D$. Poiché $CINO - D = C.P.$, il FCFE diventa:
+Per il FCFE, il debito finanziario cresce anch'esso a $g$ e produce nuova raccolta $g \times D$. Poiché $CINO - D = C.P.$, il FCFE diventa:
 
 $$FCFE = \text{Reddito di bilancio} \times (1+g) - g \times CINO + g \times D = \text{Reddito di bilancio} \times (1+g) - g \times C.P.$$
 
 ## Le formule dei modelli sintetici
 
-Le formule compatte si ottengono sostituendo i flussi appena descritti nelle formule generali e sommando la serie. Per un flusso costante $F$ scontato al tasso $i$, la somma dei valori attuali è $F/i$. Per un flusso che cresce ogni anno al tasso $g$, con primo flusso $F_1$, è $F_1/(i-g)$, purché $g < i$.
+Le formule compatte si ottengono sostituendo questi flussi nelle formule generali e sommando la serie: un flusso costante $F$ scontato al tasso $i$ vale $F/i$. Un flusso che cresce ogni anno al tasso $g$, con primo flusso $F_1$, vale $F_1/(i-g)$, purché $g < i$.
 
 > [!abstract] Definizione
 > **Steady state**
@@ -463,12 +465,12 @@ Le formule compatte si ottengono sostituendo i flussi appena descritti nelle for
 >
 > Nelle formule $V$ è il valore in ottica assets (enterprise value), $E$ il valore in ottica equity (equity value), $g$ il tasso di crescita costante, $CINO$ il capitale investito netto operativo, $C.P.$ il capitale proprio, $WACC$ il costo medio ponderato del capitale e $r_E$ il costo dell'equity, cioè il rendimento atteso dagli azionisti.
 
-Queste formule servono quando non si dispone dei flussi di cassa del rendiconto finanziario e si parte dal conto economico. In steady state si attualizzano quindi il NOPAT e il reddito di bilancio, che sostituiscono FCFF e FCFE, con una formula del tipo rendita perpetua. In steady growth entrambi crescono del fattore $(1+g)$, ma la crescita degli asset erode margine e riduce il flusso: in ottica assets il NOPAT è ridotto dal capitale investito ($CINO \cdot g$), in ottica equity il reddito di bilancio è ridotto dall'effetto della crescita sul capitale proprio ($C.P. \cdot g$).
+Le formule servono quando mancano i flussi di cassa del rendiconto finanziario e si parte dal conto economico. In steady state si attualizzano NOPAT e reddito di bilancio, al posto di FCFF e FCFE, come una rendita perpetua. In steady growth entrambi crescono del fattore $(1+g)$, ma la crescita degli asset erode margine: in ottica assets il NOPAT è ridotto di $CINO \cdot g$, in ottica equity il reddito di bilancio di $C.P. \cdot g$.
 
 ## Esempio steady state: valutazione dell'impresa Alfa
 
 > [!example] Esempio
-> **Dati.** Si riprendono i risultati dell'esercizio sull'azienda Alfa: NOPAT 59.843 e reddito netto 43.981. Il WACC stimato è il 5,8% e il rendimento atteso per gli azionisti ($r_E$) è il 7,5%. Si vuole il valore dell'impresa in ottica assets e in ottica equity.
+> **Dati.** Dall'esercizio sull'azienda Alfa: NOPAT 59.843 e reddito netto 43.981; WACC stimato 5,8% e rendimento atteso dagli azionisti ($r_E$) 7,5%. Si chiede il valore in ottica assets e in ottica equity.
 >
 > **Ottica assets.**
 >
@@ -488,12 +490,12 @@ Queste formule servono quando non si dispone dei flussi di cassa del rendiconto 
 > | Equity value (ottica equity) | 586.413 |
 > | PFN implicita | 445.363 |
 
-In steady state il FCFE coincide con il reddito netto. Il passaggio dal NOPAT al reddito netto si verifica con i dati dell'esercizio: $59.843 - 22.000 + 6.138 = 43.981$, cioè NOPAT, meno oneri finanziari, più scudo fiscale ($22.000 \times 27{,}9\%$).
+In steady state il FCFE coincide con il reddito netto: NOPAT meno oneri finanziari più scudo fiscale ($59.843 - 22.000 + 6.138 = 43.981$).
 
 ## Esempio steady growth: valutazione dell'impresa Alfa
 
 > [!example] Esempio
-> **Dati.** Stessi NOPAT (59.843), reddito netto (43.981), WACC (5,8%) e $r_E$ (7,5%) dell'esempio precedente. L'azienda ha un capitale investito netto operativo di € 760.000, un capitale proprio di € 302.000 e prevede di crescere a un tasso costante $g$ del 2,0%.
+> **Dati.** Stessi NOPAT (59.843), reddito netto (43.981), WACC (5,8%) e $r_E$ (7,5%). CINO € 760.000, capitale proprio € 302.000, crescita costante prevista $g$ = 2,0%.
 >
 > **Ottica assets.**
 >
@@ -515,7 +517,7 @@ In steady state il FCFE coincide con il reddito netto. Il passaggio dal NOPAT al
 >
 > $$E = \frac{38.820{,}62}{5{,}5\%} = 705.829$$
 >
-> **Posizione finanziaria netta implicita.**
+> **PFN implicita.**
 >
 > $$PFN = EV - E = 1.206.312 - 705.829 = 500.483$$
 >

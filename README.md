@@ -21,7 +21,7 @@ Un PDF per insegnamento, generato dalle note Obsidian.
 | Legislazione Bancaria — modulo 1 | EM2101 | [PDF](dispense/03-legislazione-bancaria-1.pdf) | 197 | [note](obsidian/03-Legislazione-Bancaria-1/) |
 | Legislazione Bancaria — modulo 2 | EM2101 | [PDF](dispense/04-legislazione-bancaria-2.pdf) | 134 | [note](obsidian/04-Legislazione-Bancaria-2/) |
 | Gestione della Banca | EM2102 | [PDF](dispense/07-gestione-della-banca.pdf) | 122 | [note](obsidian/07-Gestione-della-Banca/) |
-| Finanza Strategica | EM5005 | [PDF](dispense/11-finanza-strategica.pdf) | 185 | [note](obsidian/11-Finanza-Strategica/) |
+| Finanza Strategica | EM5005 | [PDF](dispense/11-finanza-strategica.pdf) | 170 | [note](obsidian/11-Finanza-Strategica/) |
 | Economia del Rischio e delle Assicurazioni | EM2080 | [PDF](dispense/14-economia-rischio-assicurazioni.pdf) | 114 | [note](obsidian/14-Economia-Rischio-Assicurazioni/) |
 
 ## Appunti delle lezioni

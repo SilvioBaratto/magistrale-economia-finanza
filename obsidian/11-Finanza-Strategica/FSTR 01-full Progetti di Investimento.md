@@ -12,35 +12,33 @@ generated: 2026-08-30
 
 ## Oggetto del capitolo
 
-Il capitolo riguarda la valutazione di convenienza dei progetti di investimento dell'impresa. Si parte da alcuni casi di cronaca, si stabiliscono i due principi su cui si fonda la valutazione (il valore del tempo e il prezzo del rischio), si individuano i flussi di cassa rilevanti e si confrontano i criteri di decisione: valore attuale netto, valore attuale modificato, indice di redditività, tasso interno di rendimento, tempo di recupero. L'ultima parte estende l'analisi alle opzioni reali di espansione, attesa e abbandono. Il riferimento bibliografico è il testo indicato con la sigla BBS, paragrafi 5.1, 5.2, 5.3, 5.4 e 5.6.
+Il capitolo valuta la convenienza dei progetti di investimento dell'impresa. Dopo alcuni casi di cronaca fissa i due principi della valutazione (valore del tempo e prezzo del rischio) e individua i flussi di cassa rilevanti. Confronta poi i criteri di decisione (valore attuale netto, valore attuale modificato, indice di redditività, tasso interno di rendimento, tempo di recupero). Estende infine l'analisi alle opzioni reali di espansione, attesa e abbandono. Il riferimento è il testo BBS, paragrafi 5.1, 5.2, 5.3, 5.4 e 5.6.
 
-Il capitolo è la prima parte del primo argomento del corso, le decisioni di investimento dell'impresa indebitata, che prosegue con il [[FSTR 02-full Costo del Capitale|calcolo del costo del capitale]]. Seguono i [[FSTR 03 Modelli Valutazione Finanziaria Parte1|metodi DCF]], i [[FSTR 06 Multipli di Borsa lez01|multipli di borsa]], la crescita esterna con la [[FSTR 12 Valutazione Operazioni di Integrazione|valutazione delle operazioni di integrazione]] e il *deal* con la [[FSTR 08 Financial Due Diligence|due diligence]]. Il quadro del programma è nell'[[FSTR 00 Intro Corso|introduzione al corso]].
+Il capitolo apre il primo argomento del corso, le decisioni di investimento dell'impresa indebitata, che prosegue con il [[FSTR 02-full Costo del Capitale|calcolo del costo del capitale]]. Seguono i [[FSTR 03 Modelli Valutazione Finanziaria Parte1|metodi DCF]] e i [[FSTR 06 Multipli di Borsa lez01|multipli di borsa]]. Vengono poi la crescita esterna con la [[FSTR 12 Valutazione Operazioni di Integrazione|valutazione delle operazioni di integrazione]] e il *deal* con la [[FSTR 08 Financial Due Diligence|due diligence]]. Il quadro del programma è nell'[[FSTR 00 Intro Corso|introduzione al corso]].
 
 ## Decisioni di investimento nella cronaca: aperture ed espansioni
 
-I casi di cronaca recente che seguono riguardano la **crescita organica**, cioè interna e non per acquisizioni: l'ampliamento della rete di vendita e della capacità produttiva. Sono investimenti di espansione, la prima categoria di investimenti analizzata, e per ciascuno si pone la domanda di quanto costi e quanto renda.
+I casi di cronaca recente che seguono riguardano la **crescita organica**, cioè interna e non per acquisizioni: l'ampliamento della rete di vendita e della capacità produttiva. Sono investimenti di espansione, la prima categoria di investimenti analizzata, e per ciascuno ci si chiede quanto costi e quanto renda.
 
 > [!example] Esempio
-> **Eurospin.** Nel secondo semestre del 2025 il Gruppo prosegue il piano di sviluppo con nuove aperture e con ristrutturazioni di punti vendita in diverse regioni, e offre 136 posti di lavoro negli store, in buona parte collegati al piano di crescita. Le inaugurazioni in calendario sono San Giorgio a Cremano (Napoli) e Modica (Ragusa) il 2 ottobre, Alife e Piedimonte Matese (Caserta) il 3 ottobre, San Gavino Monreale (Sardegna) e Vallefoglia (Pesaro e Urbino) il 16 ottobre. Altre aperture seguiranno nei mesi successivi e si aggiungeranno ai discount inaugurati di recente in Lazio (Ardea, Nettuno, Spinaceto, con la riapertura di Guidonia), in Lombardia (Castelmarte, Parabiago), in Piemonte (Gravellona Toce) e in Umbria (Terni). Il Gruppo opera in 1.300 sedi tra Italia, Slovenia, Croazia e Malta. Secondo informazioni non ufficiali, Eurospin EKO, la società che gestisce le filiali in Slovenia e Croazia, ha individuato le prime sedi in Serbia: sono state pubblicate molte offerte di lavoro per la sede centrale serba, con programmi di formazione di diversi mesi in Croazia e in Italia, ma l'azienda non ha rilasciato dichiarazioni ufficiali sull'espansione in quel mercato.
+> **Eurospin.** Nel secondo semestre del 2025 il Gruppo prosegue il piano di sviluppo con nuove aperture e ristrutturazioni di punti vendita in diverse regioni, e offre 136 posti di lavoro negli store, in buona parte collegati al piano di crescita. Tra le inaugurazioni in calendario ci sono San Giorgio a Cremano (Napoli) e Modica (Ragusa) il 2 ottobre, e altre seguiranno nei mesi successivi. Il Gruppo opera in 1.300 sedi tra Italia, Slovenia, Croazia e Malta. Secondo informazioni non ufficiali, Eurospin EKO, che gestisce le filiali in Slovenia e Croazia, ha individuato le prime sedi in Serbia. L'azienda non ha però rilasciato dichiarazioni ufficiali sull'espansione in quel mercato.
 >
 > **KFC.** L'espansione in Italia continua: a marzo 2025 sono stati inaugurati 3 ristoranti, per un totale di 120, con 45 nuovi posti di lavoro.
 >
-> **Jysk.** La catena danese di articoli per la casa e il giardino raggiunge i 100 negozi in Italia. L'11 aprile 2025 apre in contemporanea tre punti vendita, Olbia (il negozio numero 100), L'Aquila e Nocera Superiore (Salerno), e porta il numero degli store a 102 in un solo giorno. La scelta di Olbia dipende dalla crescita del mercato sardo, dove Jysk ha già aperto altri quattro negozi (Sassari, Sestu, Oristano, Carbonia). L'apertura rientra in un piano di espansione che prevede nuovi store su tutto il territorio italiano entro la primavera 2025.
+> **Jysk.** La catena danese di articoli per la casa e il giardino raggiunge i 100 negozi in Italia. L'11 aprile 2025 apre in contemporanea tre punti vendita (Olbia, che è il negozio numero 100, L'Aquila e Nocera Superiore) e arriva a 102 store in un solo giorno. La scelta di Olbia dipende dalla crescita del mercato sardo, dove la catena ha già aperto altri quattro negozi. L'apertura rientra in un piano di nuovi store su tutto il territorio italiano entro la primavera 2025.
 >
 > **Stabilimento di Foggia.** Un investimento da 100 milioni di euro, tra il 2028 e il 2030, per un mulino di nuova generazione in uno stabilimento produttivo già esistente.
 >
-> **Ferrero.** Il gruppo produce i Nutella Biscuits in Italia e da poco anche in Canada e in Nord America: espande lo stabilimento in Ontario e potenzia la capacità produttiva dello stabilimento in Francia, il più grande sito di produzione di Nutella al mondo.
+> **Ferrero.** Il gruppo produce i Nutella Biscuits in Italia e da poco anche in Canada e in Nord America: espande lo stabilimento in Ontario e potenzia la capacità produttiva in Francia, nel più grande sito di produzione di Nutella al mondo.
 >
-> **Enel.** Il piano strategico 2026-2028, illustrato nella relazione sulla gestione del bilancio, prevede 53 miliardi di euro di investimenti lordi, con gli obiettivi di accelerare la crescita, massimizzare la produttività del capitale e garantire un profilo rischio-rendimento bilanciato.
+> **Enel.** Il piano strategico 2026-2028, illustrato nella relazione sulla gestione del bilancio, prevede 53 miliardi di euro di investimenti lordi. Gli obiettivi sono accelerare la crescita, massimizzare la produttività del capitale e garantire un profilo rischio-rendimento bilanciato.
 >
 > **Conad.** L'apertura di un nuovo punto vendita, con pannelli sul tetto e area parcheggi, è un progetto di investimento a sé stante rispetto al gruppo.
 
 ## Caso Famila (SELEX): costo e rendimento di una nuova apertura
 
 > [!example] Esempio
-> **Contesto.** Nel 2023 le Imprese Socie SELEX sostengono la crescita dell'insegna Famila con 19 nuove aperture e la ristrutturazione di 21 punti vendita, per un investimento complessivo di 100 milioni di euro. Maniele Tasca dichiara che gli investimenti per le nuove aperture e per il rinnovamento della rete sono «fondamentali per competere con successo e rendere l'insegna Famila sempre più distintiva ed apprezzata dal mercato». Prosegue inoltre la campagna "Spesa Difesa", dedicata ai prodotti a marchio SELEX, con l'obiettivo di sostenere il potere d'acquisto delle famiglie a fronte dei rincari registrati sul mercato.
->
-> **Dati del piano.** Il piano comprende 19 nuove aperture e 21 ristrutturazioni, per 40 progetti in totale. Il costo stimato è di 500.000-800.000 euro per ristrutturazione e di 3.000.000-5.000.000 euro per nuova apertura (solo allestimento, senza acquisto dell'immobile). Si stima quanto rende aprire un nuovo punto vendita e in quanti anni si recupera l'investimento.
+> **Contesto e dati del piano.** Nel 2023 le Imprese Socie SELEX sostengono la crescita dell'insegna Famila con un investimento complessivo di 100 milioni di euro: 19 nuove aperture e 21 ristrutturazioni, per 40 progetti in totale. Il costo stimato è di 500.000-800.000 euro per ristrutturazione e di 3.000.000-5.000.000 euro per nuova apertura (solo allestimento, senza acquisto dell'immobile). Si stima quanto rende aprire un nuovo punto vendita e in quanti anni si recupera l'investimento.
 >
 > **Costo di una nuova apertura.** Si assume un costo medio di 700.000 euro per ristrutturazione. Il costo delle ristrutturazioni è quindi 700.000 × 21 = 14.700.000 euro e quello delle nuove aperture è la parte restante dell'investimento complessivo, da dividere per il numero di aperture:
 >
@@ -54,54 +52,52 @@ I casi di cronaca recente che seguono riguardano la **crescita organica**, cioè
 >
 > $$\text{fatturato di 30 milioni}: \quad \frac{4.489.474}{1.710.000} \approx 2{,}63 \text{ anni}$$
 >
-> Il tempo di recupero indica in quanti anni si ricostruisce la spesa sostenuta, ma non esprime un tasso di rendimento. Per misurare il rendimento in termini di tasso serve il tasso interno di rendimento (TIR), introdotto più avanti.
+> Il tempo di recupero indica in quanti anni si ricostruisce la spesa sostenuta, ma non esprime un tasso di rendimento. Per misurare il rendimento in termini di tasso serve il tasso interno di rendimento (TIR), introdotto più avanti. È inoltre una stima semplificata: il tempo di recupero si calcola sui flussi di cassa cumulati, non sull'EBITDA.
 
-Un investimento non coincide sempre con l'avvio di un'attività da zero: spesso è incrementale, come l'ampliamento di un punto vendita esistente. Si consideri, in una situazione ispirata a un caso reale, un'insegna come Conad che amplia i metri quadri e l'organico per circa 10 milioni di euro; la direzione finanziaria chiede in quanto tempo l'investimento rientra. Maggiore superficie e maggiori dipendenti comportano maggiori costi e maggiori ricavi, per cui occorre individuare KPI specifici: nella GDO il KPI abituale dei punti vendita è il fatturato per metro quadro. Si stima il fatturato del nuovo negozio e quello aggiuntivo rispetto al vecchio, poi si ragiona in termini di redditività e di recupero dell'investimento.
+Un investimento non coincide sempre con l'avvio di un'attività da zero: spesso è incrementale, come l'ampliamento di un punto vendita esistente. In una situazione ispirata a un caso reale, si consideri un'insegna come Conad che amplia i metri quadri e l'organico per circa 10 milioni di euro. La direzione finanziaria chiede in quanto tempo l'investimento rientra. Maggiore superficie e maggiori dipendenti comportano maggiori costi e ricavi, per cui occorre individuare KPI specifici: nella GDO il KPI abituale dei punti vendita è il fatturato per metro quadro. Si stima il fatturato del nuovo negozio e quello aggiuntivo rispetto al vecchio, poi si ragiona in termini di redditività e di recupero dell'investimento.
 
 ## Decisioni di investimento nella cronaca: abbandono e rinvio
 
-Nei casi di espansione il business va bene e l'alternativa è incrementare. In altri casi il progetto parte, o non parte, e nei primi periodi viene abbandonato per motivi strategici o economici, o perché la scelta si ritiene sbagliata; in altri ancora viene rinviato. I sei casi seguenti riguardano progetti abbandonati o rinviati.
+Nei casi di espansione il business va bene e l'alternativa è incrementare. In altri casi il progetto parte, o non parte, e nei primi periodi viene abbandonato per motivi strategici o economici, o perché la scelta si ritiene sbagliata; in altri ancora viene rinviato. Seguono sei casi di abbandono o rinvio.
 
 > [!example] Esempio
-> **Google Stadia (abbandono).** Google chiude la piattaforma di cloud gaming Stadia il 18 gennaio 2023, con stop immediato allo Stadia Store (e-commerce e transazioni in-game). La notizia ha suscitato critiche: c'è chi ha dato per finito l'intero business dei videogiochi online e chi ha incolpato Phil Harrison, vicepresidente e general manager di Stadia, che aveva chiamato in causa la crisi dell'energia e l'inflazione. Una spiegazione più semplice chiama in causa una serie di errori strategici di Google nell'approccio al gaming. Il contesto è quello del taglio dei costi: la chiusura è l'ultima mossa del CEO di Alphabet, Sundar Pichai, dopo l'annuncio di voler rendere l'azienda più efficiente del 20%. Nel 2022 il prezzo delle azioni Alphabet è sceso del 34% e a luglio di quell'anno la società ha registrato entrate e profitti deludenti. Pichai ha dichiarato che il taglio dei costi potrebbe includere anche prodotti e personale.
+> **Google Stadia (abbandono).** Google chiude la piattaforma di cloud gaming Stadia il 18 gennaio 2023, con stop immediato allo Stadia Store (e-commerce e transazioni in-game). Per la chiusura alcuni hanno incolpato Phil Harrison, vicepresidente e general manager di Stadia, che aveva chiamato in causa la crisi dell'energia e l'inflazione. Una spiegazione più semplice chiama in causa una serie di errori strategici di Google nel gaming. La chiusura è l'ultima mossa del CEO di Alphabet, Sundar Pichai, in un contesto di taglio dei costi che, secondo lo stesso Pichai, potrebbe includere anche prodotti e personale. Arriva dopo un 2022 in cui le azioni Alphabet sono scese e i risultati sono stati deludenti.
 >
-> **Amazon Astro for Business (abbandono).** A meno di un anno dal lancio, Amazon interrompe nel luglio 2024 la produzione della versione aziendale del robot Astro, presentata a novembre 2023 come possibile strumento di sorveglianza aziendale. Il robot ha un design simile a quello del personaggio Wall-E della Disney, pesa circa 9 kg e offre, tra le altre funzioni, navigazione autonoma, rilevamento di intrusioni e videochiamate. La versione domestica, lanciata a fine 2021, continua a essere venduta, sempre su invito, al prezzo di 1.599 dollari.
+> **Amazon Astro for Business (abbandono).** A meno di un anno dal lancio, Amazon interrompe nel luglio 2024 la produzione della versione aziendale del robot Astro, presentata a novembre 2023 come possibile strumento di sorveglianza aziendale. La versione domestica, lanciata a fine 2021, continua a essere venduta, sempre su invito, al prezzo di 1.599 dollari.
 >
 > **Maserati MC20 Folgore (abbandono).** La versione totalmente elettrica della MC20 non è mai uscita.
 >
 > **Amazon Fire Phone (abbandono).** Lo smartphone è stato commercializzato negli Stati Uniti, in esclusiva con AT&T, dal luglio 2014 e ritirato nel 2015. Nel 2014 Amazon ha contabilizzato una svalutazione di 170 milioni di dollari per scorte invendute e impegni verso i fornitori.
 >
-> **Volkswagen (rinvio).** Nel 2021 il Gruppo Volkswagen aveva presentato un progetto di elettrificazione che prevedeva 6 fabbriche di batterie (gigafactory) entro la fine del 2030. Al momento ha scelto tre siti: Salzgitter (Germania), Valencia (Spagna) e St. Thomas (Ontario, Canada). Il terzo stabilimento doveva restare in Europa, ma l'azienda ha voluto sfruttare gli incentivi americani dell'Inflation Reduction Act (IRA). Secondo il CEO Blume i tre impianti hanno una capacità produttiva fino a 200 GWh all'anno. La quarta gigafactory è rinviata per il calo della domanda di auto elettriche.
+> **Volkswagen (rinvio).** Nel 2021 il Gruppo aveva presentato un progetto di elettrificazione che prevedeva 6 fabbriche di batterie (gigafactory) entro la fine del 2030. Al momento ha scelto tre siti: Salzgitter (Germania), Valencia (Spagna) e St. Thomas (Ontario, Canada). La quarta gigafactory è rinviata per il calo della domanda di auto elettriche.
 >
-> **Grand Theft Auto (rinvio).** La serie ha una storia di rinvii. L'uscita di GTA V per PlayStation 3 e Xbox 360, prevista inizialmente per la primavera del 2013, è stata posticipata al 17 settembre 2013 per consentire ulteriori rifiniture. Le versioni successive sono uscite in date diverse: PlayStation 4 e Xbox One il 18 novembre 2014, PC il 14 aprile 2015, PlayStation 5 e Xbox Series X/S il 15 marzo 2022. La tradizione prosegue con GTA 6: annunciato a dicembre 2023 con uscita prevista nel 2025, è stato rinviato a fine maggio 2026 e poi, con un ennesimo rinvio, al 19 novembre 2026.
+> **Grand Theft Auto (rinvio).** La serie ha una storia di rinvii: GTA V, previsto inizialmente per la primavera del 2013, è stato posticipato al 17 settembre 2013 per consentire ulteriori rifiniture, e le versioni successive sono uscite in date diverse. GTA 6, annunciato a dicembre 2023 con uscita prevista nel 2025, è stato rinviato a fine maggio 2026 e poi, con un ennesimo rinvio, al 19 novembre 2026.
 
 Nell'abbandono il progetto ha già una storia e ci si chiede se convenga proseguire. Occorre valutare l'impatto in termini di valore dello stop al progetto, della dismissione delle attrezzature, dei costi di setup già sostenuti e del laboratorio di progettazione.
 
 Il rinvio introduce le opzioni reali. Se l'investimento è avviato e poi posticipato (in inglese *postponed*), c'è un periodo di attesa: il progetto è pronto a partire e i costi sono già stati sostenuti, ma produce ricavi solo in un periodo successivo. Non è indifferente disporre del denaro nel periodo zero, nel primo o nel secondo, e ciò cambia la valutazione.
 
 > [!example] Esempio
-> **Nice.** Il verbale di assemblea di Nice, azienda che produce automazioni per cancelli, riporta la decisione di rinviare il lancio di nuovi prodotti della linea Screen per completare la brevettazione di ulteriori componenti tecnologici prima della commercializzazione (l'anno, 2006, è indicato a titolo illustrativo). L'azienda sceglie di partire con una linea di componenti tutti brevettati. I costi sono già stati sostenuti e si ritiene che lanciare prodotti e servizi tra un anno anziché oggi darà più ricavi: l'alternativa è lanciare subito, con ricavi certi perché si è pronti, oppure attendere un anno per flussi di cassa prospettici probabilmente più alti.
+> **Nice.** Il verbale di assemblea di Nice, che produce automazioni per cancelli, riporta la decisione di rinviare il lancio di nuovi prodotti della linea Screen (l'anno, 2006, è indicato a titolo illustrativo). Lo scopo è completare la brevettazione di ulteriori componenti tecnologici prima della commercializzazione e partire con una linea di componenti tutti brevettati. I costi sono già stati sostenuti e si ritiene che lanciare tra un anno anziché oggi darà più ricavi. L'alternativa è lanciare subito, con ricavi certi perché si è pronti, oppure attendere un anno per flussi di cassa prospettici probabilmente più alti.
 >
-> **Digital Bros.** La casa di sviluppo di videogiochi ha posticipato il lancio di un videogioco, evento frequente nel settore: un progetto di investimento può essere un prodotto all'interno di una linea aziendale che genera già flussi di cassa. Dalla relazione sulla gestione del bilancio risulta che il lancio della versione PC di Assetto Corsa 2 è posticipato all'estate successiva per consentire il lancio, in primavera, della nuova stagione di Assetto Corsa Competizione: lanciare il nuovo titolo avrebbe cannibalizzato il precedente, trattandosi di prodotti simili. Il progetto non è in discussione: il videogioco è pronto e gli scenari sono due. Lanciarlo oggi insieme all'altro, con determinati flussi di cassa, oppure tra un anno, quando l'altro videogioco è già acquisito e Assetto Corsa 2 ha un effetto novità. Che i flussi siano maggiori attendendo non è certo e, nella valutazione delle opzioni, va ponderato con probabilità.
+> **Digital Bros.** La casa di sviluppo di videogiochi ha posticipato il lancio di un videogioco, evento frequente nel settore: un progetto di investimento può essere un prodotto all'interno di una linea aziendale che genera già flussi di cassa. Dalla relazione sulla gestione del bilancio risulta che il lancio della versione PC di Assetto Corsa 2 è posticipato all'estate successiva per consentire il lancio, in primavera, della nuova stagione di Assetto Corsa Competizione. Lanciare il nuovo titolo avrebbe cannibalizzato il precedente, trattandosi di prodotti simili. Il progetto non è in discussione: il videogioco è pronto e gli scenari sono due. Lanciarlo oggi insieme all'altro, con determinati flussi di cassa, oppure tra un anno, quando l'altro è già acquisito e Assetto Corsa 2 ha un effetto novità. Che i flussi siano maggiori attendendo non è certo e, nella valutazione delle opzioni, va ponderato con probabilità.
 
-Le opzioni reali, che misurano il valore della flessibilità, sono trattate più avanti: un progetto può andare bene, andare male, essere abbandonato o posticipato, e la valutazione di un singolo progetto dato non coglie queste alternative.
+Le opzioni reali, trattate più avanti, misurano il valore della flessibilità. Un progetto può andare bene, andare male, essere abbandonato o posticipato, e la valutazione di un singolo progetto dato non coglie queste alternative.
 
 ## La fattibilità dell'investimento
 
-I casi esaminati sono decisioni su un progetto di investimento e coprono le alternative possibili: effettuare o espandere il progetto (Eurospin, KFC, Jysk, Famila, Ferrero, Enel, Conad), rinviarlo (Volkswagen, Grand Theft Auto, Nice, Digital Bros) o abbandonarlo (Stadia, Astro, Maserati MC20 Folgore, Fire Phone). La valutazione serve a stabilire quale di queste alternative sia conveniente.
+I casi esaminati coprono le alternative possibili su un progetto: effettuarlo o espanderlo (Eurospin, KFC, Jysk, Famila, Ferrero, Enel, Conad), rinviarlo (Volkswagen, Grand Theft Auto, Nice, Digital Bros) o abbandonarlo (Stadia, Astro, Maserati MC20 Folgore, Fire Phone). La valutazione stabilisce quale convenga.
 
 > [!abstract] Definizione
 > L'analisi di **fattibilità** di un investimento stabilisce se il progetto è conveniente. Si può effettuarlo oppure posticiparlo, abbandonarlo o espanderlo. Le variabili da considerare sono due: il tempo e il rischio.
 
-Nella ragioneria, a parità di ricavi, interessa relativamente in quale esercizio si verifichino: il confronto tra il conto economico di un anno e quello di tre anni dopo non valuta né la rischiosità dei risultati né la variabile temporale. Nella finanza tempo e rischio sono invece centrali.
+Nella ragioneria, a parità di ricavi, interessa relativamente in quale esercizio si verifichino: confrontare il conto economico di un anno con quello di tre anni dopo non valuta né la rischiosità dei risultati né la variabile temporale. Nella finanza tempo e rischio sono invece centrali.
 
 ## Flussi reddituali e flussi di cassa
 
-Il principio base della finanza d'azienda contrappone i **flussi reddituali** ai **flussi di cassa**. Dalla distinzione si passa a due piani di analisi. Il primo è la fattibilità, che riguarda le soluzioni tecniche alternative con cui realizzare il progetto, per esempio due diverse configurazioni di un magazzino. Il secondo è la valutazione finanziaria, riassunta dal principio «*Cash is King*»: ai fini della valutazione contano i flussi di cassa. La valutazione finanziaria analizza il cash flow, cioè il differenziale tra la situazione di liquidità prima e dopo le decisioni valutate, e ogni problema di valutazione si riconduce a un flusso di cassa, grande o piccolo, anticipato o posticipato.
+Il principio base della finanza d'azienda contrappone i **flussi reddituali** ai **flussi di cassa**, e dalla distinzione si passa a due piani di analisi. La fattibilità riguarda le soluzioni tecniche alternative con cui realizzare il progetto, per esempio due diverse configurazioni di un magazzino. La valutazione finanziaria è riassunta dal principio «*Cash is King*»: ai fini della valutazione contano i flussi di cassa. Essa analizza il cash flow, cioè il differenziale di liquidità tra prima e dopo le decisioni valutate, e ogni problema di valutazione si riconduce a un flusso di cassa, grande o piccolo, anticipato o posticipato.
 
 ## Il valore del tempo
-
-La valutazione di convenienza di un progetto si fonda su due principi: il tempo ha un valore e il rischio ha un prezzo. Il primo è trattato in questa sezione.
 
 ### Equivalenze finanziarie e tasso privo di rischio
 
@@ -114,61 +110,61 @@ La valutazione di convenienza di un progetto si fonda su due principi: il tempo 
 >
 > Un investimento che rende meno di $r$ **distrugge ricchezza**.
 
-Poiché nessuno è obbligato a realizzare un investimento, l'alternativa a un progetto è impiegare il denaro senza rischio, per esempio in BTP, titoli di Stato poliennali emessi dallo Stato italiano, e ogni progetto si confronta con il tasso privo di rischio. Il passaggio da 100 euro di oggi a $100\,(1+r)$ tra un anno è la **capitalizzazione**, che porta i flussi avanti nel tempo e li rende maggiori; l'operazione inversa è l'**attualizzazione**, e 100 euro tra un anno valgono meno di 100 euro oggi.
+Poiché nessuno è obbligato a investire, l'alternativa a un progetto è impiegare il denaro senza rischio, per esempio in BTP, titoli di Stato poliennali italiani, e ogni progetto si confronta con il tasso privo di rischio. Il passaggio da 100 euro di oggi a $100\,(1+r)$ tra un anno è la **capitalizzazione**, che porta i flussi avanti nel tempo e li rende maggiori. L'operazione inversa è l'**attualizzazione**: 100 euro tra un anno valgono meno di 100 euro oggi.
 
 > [!example] Esempio
-> Un titolo di Stato con rendimento $r = 3{,}5\%$ trasforma 100 euro di oggi in 103,50 euro tra un anno. Un progetto di investimento da 100 euro che rende soltanto il 2% dà invece 102 euro tra un anno. Attualizzando al tasso di mercato $r = 3{,}5\%$:
+> Un titolo di Stato con $r = 3{,}5\%$ trasforma 100 euro di oggi in 103,50 euro tra un anno. Un progetto da 100 euro che rende soltanto il 2% ne dà 102. Attualizzando al tasso di mercato $r$:
 >
 > $$\frac{102}{1{,}035} \approx 98{,}55 \text{ euro oggi}$$
 >
-> Il progetto genera un utile nominale, ma 102 euro tra un anno valgono oggi meno dei 100 euro investiti: rispetto all'alternativa priva di rischio distrugge ricchezza.
+> Il progetto genera un utile nominale, ma 102 euro tra un anno valgono oggi meno dei 100 investiti: rispetto all'alternativa priva di rischio distrugge ricchezza.
 
 > [!example] Esempio
-> Con il tasso dei titoli di Stato al 3,5%, si vuole stabilire se conviene investire 1.400 euro oggi in un progetto che restituisce 1.456 euro tra un anno esatto.
+> Con i titoli di Stato al 3,5%, si vuole stabilire se conviene investire 1.400 euro oggi in un progetto che restituisce 1.456 euro tra un anno esatto.
 >
-> L'aumento di 56 euro in un anno corrisponde a un rendimento del 4%, superiore al 3,5%: l'investimento nel progetto è conveniente. A parità di capitale iniziale, i titoli di Stato danno 1.449 euro tra un anno (1.400 × 1,035) e il progetto 1.456 euro. Attualizzando 1.456 euro al tasso di mercato si ottiene un valore odierno di:
+> L'aumento di 56 euro è un rendimento del 4%, superiore al 3,5%: il progetto è conveniente. I titoli di Stato danno 1.449 euro (1.400 × 1,035), il progetto 1.456. Attualizzando i 1.456 euro al tasso di mercato si ottiene:
 >
 > $$\frac{1.456}{1{,}035} \approx 1.406{,}76 \text{ euro}$$
 >
-> La ricchezza creata è quindi $1.406{,}76 - 1.400 = 6{,}76$ euro.
+> La ricchezza creata è $1.406{,}76 - 1.400 = 6{,}76$ euro.
 
 ### Principi fondamentali
 
 Dal valore del tempo discendono due principi.
 
-1. Per creare ricchezza non basta realizzare un utile, cioè un aumento del capitale iniziale: occorre conseguire un rendimento superiore al tasso di mercato $r$. Si passa così da una misura assoluta di performance a una misura relativa.
-2. La valutazione di un progetto di investimento è la misurazione relativa della sua bontà rispetto a quanto paga il mercato. L'analisi riguarda quindi la capacità di impiegare nel modo migliore il capitale investito e, di conseguenza, di remunerare il capitale raccolto sul mercato (si tratta di rendimenti alternativi rispetto a quello già offerto dal mercato).
+1. Per creare ricchezza non basta un utile, cioè un aumento del capitale iniziale: occorre un rendimento superiore al tasso di mercato $r$. Si passa così da una misura assoluta di performance a una relativa.
+2. Valutare un progetto è misurarne in termini relativi la bontà rispetto a quanto paga il mercato. L'analisi riguarda quindi la capacità di impiegare al meglio il capitale investito e, di conseguenza, di remunerare il capitale raccolto sul mercato, con rendimenti alternativi a quello già offerto dal mercato.
 
 ## Il prezzo del rischio
 
 > [!abstract] Definizione
-> Il secondo principio della valutazione di convenienza è che **il rischio ha un prezzo**. Le opportunità di investimento presenti sul mercato sono spesso rischiose, nel senso che il rendimento promesso potrebbe non verificarsi. Per correre il rischio e finanziare simili iniziative, gli individui chiedono promesse di rendimenti più elevati di quelli non rischiosi, e le imprese devono impegnarsi a raggiungere tali rendimenti per non distruggere valore.
+> Accanto al valore del tempo, il secondo principio della valutazione di convenienza è che **il rischio ha un prezzo**. Le opportunità di investimento presenti sul mercato sono spesso rischiose: il rendimento promesso potrebbe non verificarsi. Per correre il rischio e finanziare simili iniziative, gli individui chiedono promesse di rendimenti più elevati di quelli non rischiosi, e le imprese devono impegnarsi a raggiungerli per non distruggere valore.
 
-I dati storici mostrano quanto rendimento il mercato abbia riconosciuto al rischio. Un dollaro investito alla fine del 1925 e mantenuto fino alla fine del 1998 vale 5.116,65 USD se investito in azioni di piccole imprese (*small-company stocks*), 2.350,89 USD in azioni di grandi imprese (*large-company stocks*), 44,18 USD in obbligazioni di Stato a lungo termine (*long-term government bonds*) e 14,94 USD in buoni del Tesoro (*Treasury bills*). Nello stesso periodo l'inflazione, cioè la perdita di potere d'acquisto del denaro, porta l'indice dei prezzi a 9,14 volte il valore iniziale. Tutte le serie partono da 1 USD e l'asse verticale ha scala logaritmica, per cui a distanze uguali corrispondono variazioni percentuali uguali.
+I dati storici mostrano quanto rendimento il mercato abbia riconosciuto al rischio. La Figura 1 li riporta, insieme all'inflazione (la perdita di potere d'acquisto del denaro), in scala logaritmica, per cui a distanze uguali corrispondono variazioni percentuali uguali.
 
 ![](assets/fstr-01/fig01.png)
 
-**Figura 1** — Crescita di 1 USD investito a fine 1925 in azioni di piccole e grandi imprese, obbligazioni di Stato a lungo termine, buoni del Tesoro e inflazione fino a fine 1998 (scala logaritmica): le azioni, soprattutto quelle di piccole imprese, chiudono molto al di sopra delle altre serie, ma con oscillazioni più ampie, come il calo dei primi anni Trenta.
+**Figura 1** — Crescita di 1 USD investito a fine 1925 in azioni di piccole e grandi imprese, obbligazioni di Stato a lungo termine, buoni del Tesoro e inflazione fino a fine 1998 (scala logaritmica). Le azioni, soprattutto quelle di piccole imprese, chiudono molto al di sopra delle altre serie, ma con oscillazioni più ampie, come il calo dei primi anni Trenta.
 
-Il grafico dà la percezione del prezzo del rischio: chi non rischia, con buoni del Tesoro e obbligazioni di Stato, ottiene nel tempo il rendimento più basso, mentre le azioni di grandi imprese e, ancora più in alto, quelle di piccole imprese statunitensi, comunque di dimensioni molto superiori a quelle italiane, hanno i rendimenti più alti, con perdite profonde lungo il percorso. I valori sono però medie. L'ente che emette i titoli di Stato è sempre lo stesso, mentre le imprese che oggi compongono il paniere azionario in larga parte non sono quelle dell'inizio della serie, perché molte hanno chiuso o sono fallite. Per la singola impresa il dollaro investito in azioni può quindi essere azzerato per sempre dalla chiusura dell'azienda: progetti di investimento e aziende portano con sé un'elevata rischiosità.
+Il grafico dà la percezione del prezzo del rischio: chi non rischia, con buoni del Tesoro e obbligazioni di Stato, ottiene nel tempo il rendimento più basso. Le azioni di grandi imprese e, ancora più in alto, quelle di piccole imprese statunitensi, comunque molto più grandi di quelle italiane, hanno i rendimenti più alti, con perdite profonde lungo il percorso. I valori sono però medie. L'ente che emette i titoli di Stato è sempre lo stesso, mentre le imprese oggi nel paniere azionario in larga parte non sono quelle dell'inizio della serie, perché molte hanno chiuso o sono fallite. Per la singola impresa il dollaro investito in azioni può quindi essere azzerato per sempre dalla chiusura dell'azienda: progetti di investimento e aziende portano con sé un'elevata rischiosità.
 
-Anche tra i titoli di debito il rendimento richiesto cresce con il rischio, che le società di rating esprimono con un giudizio, il rating. I grafici dei rendimenti storici (*yield*) a 5 e a 20 anni di scadenza confrontano i titoli del Tesoro statunitense, assunti come riferimento a rischio minimo, con obbligazioni societarie di rating AAA, AA, A, BBB e BB+, da gennaio 2004 a marzo 2021 (dati S&P Global Ratings Research al 31 marzo 2021). A parità di scadenza lo yield è tanto più alto quanto peggiore è il rating: il Treasury è mediamente la linea più bassa e le obbligazioni societarie AAA, AA e A gli stanno immediatamente sopra. Gli spread tra i rating si allargano nelle fasi di crisi: tra la fine del 2008 e l'inizio del 2009 lo yield a 5 anni dei titoli BB+ sale a circa il 13%, mentre quello del Treasury scende a circa l'1,5%; a marzo 2020 si ripete un picco più contenuto.
+Anche tra i titoli di debito il rendimento richiesto cresce con il rischio, che le società di rating esprimono con un giudizio, il rating. I grafici dei rendimenti storici (*yield*) a 5 e a 20 anni confrontano il Tesoro statunitense, riferimento a rischio minimo, con obbligazioni societarie di rating AAA, AA, A, BBB e BB+. A parità di scadenza lo yield è tanto più alto quanto peggiore è il rating: il Treasury è mediamente la linea più bassa, con AAA, AA e A subito sopra.
 
 ![](assets/fstr-01/fig02.png)
 
-**Figura 2** — Rendimento del debito di imprese con rating diverso (scadenze a 5 e a 20 anni, 2004-2021): lo yield aumenta al peggiorare del rating e gli spread rispetto al Treasury si allargano nelle crisi del 2008-2009 e del 2020.
+**Figura 2** — Rendimento del debito di imprese con rating diverso (S&P Global Ratings; scadenze a 5 e a 20 anni, 2004-2021). Lo yield aumenta al peggiorare del rating e gli spread rispetto al Treasury si allargano nelle crisi del 2008-2009 e del 2020.
 
 Come caso estremo si consideri un'azienda che commercializza frutta secca in Congo durante una guerra civile, con rating degradato a BB+: il rendimento richiesto è molto più alto, in proporzione al rischio.
 
-Un confronto più recente riguarda il valore di un portafoglio investito in azioni e di uno investito in obbligazioni, entrambi con un valore iniziale di circa 10.000 euro a metà degli anni Ottanta. Nel 2025 il portafoglio azionario vale circa 240.000 euro (con un massimo di circa 245.000), quello obbligazionario circa 50.000 euro, dopo un massimo di circa 61.000 intorno al 2020. La traiettoria delle azioni è molto più irregolare: scende sotto quella delle obbligazioni nel 2002-2003 e nel 2008-2009 e subisce flessioni marcate anche nel 2020 e nel 2022.
+Un confronto più recente riguarda un portafoglio azionario e uno obbligazionario, di circa 10.000 euro iniziali a metà degli anni Ottanta. La traiettoria delle azioni è molto più irregolare: scende sotto quella delle obbligazioni nel 2002-2003 e nel 2008-2009, con flessioni marcate anche nel 2020 e nel 2022.
 
 ![](assets/fstr-01/fig03.png)
 
-**Figura 3** — Valore di un portafoglio azionario e di uno obbligazionario dalla metà degli anni Ottanta al 2025: le azioni crescono di circa 24 volte, le obbligazioni di circa 5, con fasi in cui il portafoglio azionario scende sotto quello obbligazionario.
+**Figura 3** — Valore di un portafoglio azionario e di uno obbligazionario dalla metà degli anni Ottanta al 2025. Le azioni crescono di circa 24 volte, le obbligazioni di circa 5, con fasi in cui il portafoglio azionario scende sotto quello obbligazionario.
 
-Il rapporto tra rischio e rendimento vale anche tra obbligazioni e azioni. L'obbligazione è un prestito e comporta un impegno forte alla restituzione da parte dell'azienda, con un valore giuridico forte. Se l'azienda fallisce, le azioni perdono ogni valore e i 100 euro investiti sono persi. L'obbligazionista è invece un creditore fin dall'emissione: nella liquidazione giudiziale, in cui il tribunale nomina un curatore, o nel concordato preventivo partecipa alla ripartizione dell'attivo, e la restituzione del capitale non è certa, ma esiste una probabilità che avvenga.
+Il rapporto tra rischio e rendimento vale anche tra obbligazioni e azioni. L'obbligazione è un prestito e comporta un impegno forte, anche sul piano giuridico, alla restituzione da parte dell'azienda. Se l'azienda fallisce, le azioni perdono ogni valore e i 100 euro investiti sono persi. L'obbligazionista è invece un creditore fin dall'emissione: nella liquidazione giudiziale, in cui il tribunale nomina un curatore, o nel concordato preventivo partecipa alla ripartizione dell'attivo. La restituzione del capitale non è certa, ma esiste una probabilità che avvenga.
 
-Data l'elevata rischiosità di progetti e imprese, il tasso di attualizzazione dei flussi di cassa di un'azienda, calcolato con le formule illustrate più avanti, è del 10, 11 o 12%, contro il 3% dei BTP. Tassi così alti non indicano rendimenti anomali: attualizzano il rischio. La correlazione tra rischio e rendimento è il riferimento in ogni decisione finanziaria: davanti al tasso che risulta dai calcoli ci si chiede quanto sia rischioso il mercato in cui opera l'azienda e come quel rendimento si confronti con quello dei titoli del governo americano.
+Data l'elevata rischiosità di progetti e imprese, il tasso di attualizzazione dei flussi di cassa di un'azienda, calcolato con le formule illustrate più avanti, è del 10, 11 o 12%, contro il 3% dei BTP. Tassi così alti non indicano rendimenti anomali: attualizzano il rischio. La correlazione tra rischio e rendimento è il riferimento in ogni decisione finanziaria. Davanti al tasso che risulta dai calcoli ci si chiede quanto sia rischioso il mercato in cui opera l'azienda e come quel rendimento si confronti con quello dei titoli del governo americano.
 
 ## Il Corporate Finance Circuit
 
@@ -181,13 +177,13 @@ Data l'elevata rischiosità di progetti e imprese, il tasso di attualizzazione d
 
 **Figura 4** — Corporate Finance Circuit: le risorse (frecce rosse, investimenti) vanno dal mercato dei capitali a creditori e azionisti e da questi al C.I.N.; i flussi di cassa generati (freccia blu) tornano al mercato come remunerazione.
 
-Nello stato patrimoniale l'attivo sta a sinistra e il passivo a destra. Il passivo comprende i debiti verso le banche, che finanziano l'attivo, verso i fornitori e verso i dipendenti; l'altro grande blocco è il patrimonio netto, che appartiene ai soci. A finanziare l'attivo sono dunque, in sostanza, i creditori terzi e i soci. Nello schema del circuito il C.I.N. è lo stato patrimoniale riclassificato, a sinistra, mentre a destra si trovano creditori e azionisti, che lo finanziano e ricevono i flussi generati dall'azienda.
+Il passivo dello stato patrimoniale comprende i debiti verso banche, fornitori e dipendenti, oltre al patrimonio netto, che appartiene ai soci. A finanziare l'attivo sono dunque, in sostanza, i creditori terzi e i soci. Nello schema del circuito il C.I.N. è lo stato patrimoniale riclassificato, a sinistra, mentre a destra si trovano creditori e azionisti, che lo finanziano e ricevono i flussi generati dall'azienda.
 
-Gli stakeholder sono i soggetti con interessi nell'azienda, ma i flussi di cassa remunerano le aspettative di due soli soggetti, i creditori e i soci. Se un'azienda come Diadora produce flussi di cassa per milioni di euro, a chi non è né creditore né azionista non interessa, perché non ne è toccato. Valutare un'azienda richiede perciò di calcolare l'ammontare dei flussi di cassa generati e di stabilire quali vanno a una categoria e quali all'altra. Le aziende si valutano per conto di chi le vuole comprare o di chi le vuole finanziare. In entrambi i casi questi soggetti si aspettano di avere indietro del denaro: con un finanziamento una certa remunerazione, da azionista un'altra, e per acquistare le azioni un certo prezzo.
+Gli stakeholder sono i soggetti con interessi nell'azienda, ma i flussi di cassa remunerano le aspettative di due soli soggetti, i creditori e i soci. Se un'azienda come Diadora produce flussi di cassa per milioni di euro, chi non è né creditore né azionista non ne è toccato. Valutare un'azienda richiede perciò di calcolare i flussi di cassa generati e stabilire quali vanno a una categoria e quali all'altra. Le aziende si valutano per conto di chi le vuole comprare o finanziare. In entrambi i casi questi si aspettano di avere indietro del denaro: con un finanziamento una certa remunerazione, da azionista un'altra, e per acquistare le azioni un certo prezzo.
 
 ## I flussi finanziari di riferimento: FCFO, FCFF e FCFE
 
-Le valutazioni aziendali usano tre flussi di cassa, che si ricavano uno dall'altro con uno schema a cascata organizzato per aree: gestione corrente, investimenti, gestione straordinaria, capitale di terzi e capitale proprio. Il rendiconto finanziario è lo schema più utile per seguire la circolazione di questi flussi, perché quantifica quelli che creditori e azionisti si aspettano di ricevere. Il conto economico e lo stato patrimoniale non servono a questo scopo. Nel metodo indiretto esistono più configurazioni del flusso di cassa, ma le aree fondamentali restano le stesse.
+Le valutazioni aziendali usano tre flussi di cassa, che si ricavano uno dall'altro con uno schema a cascata per aree. Il rendiconto finanziario è lo schema più utile per seguirne la circolazione, perché quantifica i flussi che creditori e azionisti si aspettano di ricevere. Conto economico e stato patrimoniale non servono a questo scopo. Nel metodo indiretto le configurazioni del flusso di cassa sono più d'una, ma le aree fondamentali restano le stesse.
 
 > [!abstract] Definizione
 > Schema a cascata del calcolo dei flussi, per area:
@@ -207,34 +203,34 @@ Le valutazioni aziendali usano tre flussi di cassa, che si ricavano uno dall'alt
 > | | $+/-$ aumento/riduzione dei debiti finanziari |
 > | Capitale proprio | $=$ free cash flow to equity (**FCFE**) |
 
-La prima area è la gestione corrente, o area operativa: l'azienda fa girare il capitale investito netto e genera un MOL, cioè un EBITDA. Per un calcolo rapido si prende la differenza tra valore e costi della produzione (A meno B) e si sommano di nuovo gli ammortamenti, ottenendo in modo approssimato l'EBITDA da bilancio, che poi va normalizzato e aggiustato. Il FCFO è il flusso di questa area al netto delle imposte.
+La prima area è la gestione corrente, o operativa: l'azienda fa girare il capitale investito netto e genera un MOL, cioè un EBITDA. Per un calcolo rapido si prende la differenza tra valore e costi della produzione (A meno B) e si sommano di nuovo gli ammortamenti: si ha un EBITDA da bilancio approssimato, da normalizzare e aggiustare. Il FCFO è il flusso di questa area al netto delle imposte.
 
-L'EBITDA non può essere assunto come flusso di cassa, perché non diventa interamente denaro sul conto corrente. Se produrre un banco costa 100 euro e lo si vende a 300 a una scuola, il margine di 200 euro dà un EBITDA positivo; se però la fattura è emessa a una pubblica amministrazione che non paga, l'EBITDA va rettificato con la variazione del capitale circolante. Esistono aziende che falliscono con un EBITDA positivo: quando i ricavi non diventano cassa e si devono pagare stipendi e materiali, l'attività è costretta a chiudere. Succede spesso a chi lavora con la pubblica amministrazione, per esempio a chi fornisce a un ospedale consumabili e servizi che l'ospedale non paga. Lo stesso vale per un'impresa edile che costruisce City Life e non incassa gli appartamenti dall'agenzia che ne gestisce la vendita: ha anticipato cemento, operai, progettazione e autorizzazioni, e il conto economico mostra ricavi enormi, ma i soldi anticipati non sono rientrati. Una situazione simile emerge solo dal rendiconto finanziario.
+L'EBITDA non può essere assunto come flusso di cassa, perché non diventa interamente denaro sul conto corrente. Se un banco costa 100 euro di produzione ed è venduto a 300 a una scuola, il margine di 200 euro dà un EBITDA positivo. Se però la fattura è emessa a una pubblica amministrazione che non paga, l'EBITDA va rettificato con la variazione del capitale circolante. Esistono aziende che falliscono con un EBITDA positivo: quando i ricavi non diventano cassa e si devono pagare stipendi e materiali, l'attività è costretta a chiudere. Succede spesso a chi lavora con la pubblica amministrazione, come chi rifornisce un ospedale che non paga. Lo stesso vale per un'impresa edile che costruisce City Life e non incassa gli appartamenti dall'agenzia di vendita: ha anticipato le spese, il conto economico mostra ricavi enormi, ma i soldi non sono rientrati. Una situazione simile emerge solo dal rendiconto finanziario.
 
-Il rendiconto mostra se un'azienda consuma le proprie risorse. Il segnale più evidente è un cash flow gestionale quasi nullo o negativo: l'azienda produce un EBITDA e lo assorbe interamente nel capitale circolante, cioè il reddito diventa tutto crediti, e gli stipendi non si pagano con i crediti. L'area operativa deve quindi produrre cassa e liquidità.
+Il rendiconto mostra se un'azienda consuma le proprie risorse. Il segnale più evidente è un cash flow gestionale quasi nullo o negativo: l'EBITDA è assorbito tutto dal capitale circolante, il reddito diventa crediti e con i crediti non si pagano gli stipendi. L'area operativa deve quindi produrre cassa.
 
-Nel passaggio dal MOL al FCFO, fornitori e personale entrano con la variazione del capitale circolante ($\Delta$CCNO). Le imposte si sottraggono: il loro effetto ricorre in tutti gli esercizi ed è mitigato dallo scudo fiscale sugli interessi sul debito. La seconda area è quella degli investimenti: l'azienda non può vivere in eterno con i macchinari, le attrezzature e gli impianti che ha, e una parte del flusso viene sottratta per gli investimenti. Sottraendo al FCFO gli investimenti, o sommando i disinvestimenti, in capitale fisso si ottiene il FCFF.
+Nel passaggio dal MOL al FCFO, fornitori e personale entrano con la variazione del capitale circolante ($\Delta$CCNO). Le imposte si sottraggono: il loro effetto ricorre in tutti gli esercizi ed è mitigato dallo scudo fiscale sugli interessi sul debito. La seconda area è quella degli investimenti: l'azienda non può vivere in eterno con macchinari, attrezzature e impianti che ha, e una parte del flusso va agli investimenti. Sottraendo al FCFO gli investimenti in capitale fisso, o sommando i disinvestimenti, si ottiene il FCFF. Negli esercizi d'esame la sigla FCFO indica anche il flusso già al netto degli investimenti, cioè questo FCFF.
 
-Restano da remunerare i soggetti del passivo, creditori e soci. Dal FCFF si ottiene il FCFE considerando i proventi e gli oneri straordinari e i flussi dell'area del capitale di terzi (oneri finanziari netti, scudo fiscale e variazione dei debiti finanziari). Nel rendiconto l'area finanziaria precede quella degli azionisti, benché in entrambi i casi si tratti di sottrazioni: gli azionisti sono remunerati per ultimi, ricevono qualcosa solo se avanza e altrimenti nulla, mentre i creditori hanno un debito da restituire. L'area finanziaria è quindi un'area di impegni obbligatori. Comprende gli oneri finanziari e i rimborsi in uscita, ma anche le accensioni di nuovi finanziamenti in entrata: un finanziamento di un milione concesso nell'anno e incassato va collocato in questa sezione.
+Restano da remunerare i soggetti del passivo, creditori e soci. Dal FCFF si ottiene il FCFE considerando proventi e oneri straordinari e i flussi del capitale di terzi (oneri finanziari netti, scudo fiscale, variazione dei debiti finanziari). Nel rendiconto l'area finanziaria precede quella degli azionisti, benché siano entrambe sottrazioni. Gli azionisti sono remunerati per ultimi e solo se avanza qualcosa, mentre verso i creditori c'è un debito da restituire: l'area finanziaria è quindi un'area di impegni obbligatori. Comprende oneri finanziari e rimborsi in uscita, ma anche le accensioni di nuovi finanziamenti in entrata: un milione concesso e incassato nell'anno va collocato qui.
 
-Il FCFE è il flusso che spetta al capitale proprio: residua dopo aver pagato tutti ed è espresso in dividendi o in variazioni delle voci del capitale proprio. Questa posizione spiega perché chi investe per ottenere dividendi pretende un rendimento alto: viene dopo tutti gli altri e, a differenza di creditori e dipendenti, non ha un rimborso garantito per legge. La distribuzione dei dividendi è deliberata dall'assemblea e non è obbligatoria; molte aziende non ne distribuiscono per anni perché capitalizzano gli utili e li mettono a riserva. Se Enel decide di investire nel fotovoltaico senza distribuire dividendi, il socio di minoranza ottiene dall'investimento un rendimento nullo in dividendi e non ha altro da fare. Per una quotata la scelta influisce anche sul prezzo del titolo, e se una società così grande non distribuisce dividendi può nascere una reazione di protesta tra gli azionisti. In genere i flussi sono gestiti in modo da dedicarne una parte agli investimenti e una a chi ha creduto nella società. Ciò non vale per le aziende non quotate.
+Il FCFE è il flusso che spetta al capitale proprio: residua dopo aver pagato tutti ed è espresso in dividendi o in variazioni delle voci del capitale proprio. Questa posizione spiega perché chi investe per avere dividendi pretende un rendimento alto: viene dopo tutti e, a differenza di creditori e dipendenti, non ha un rimborso garantito per legge. La distribuzione dei dividendi è deliberata dall'assemblea e non è obbligatoria; molte aziende non ne distribuiscono per anni perché capitalizzano gli utili e li mettono a riserva. Se Enel decide di investire nel fotovoltaico senza distribuire dividendi, il socio di minoranza ottiene dall'investimento un rendimento nullo in dividendi e non ha altro da fare. Per una quotata la scelta influisce anche sul prezzo del titolo, e se una società così grande non distribuisce dividendi può nascere una protesta tra gli azionisti. In genere i flussi sono gestiti in modo da dedicarne una parte agli investimenti e una a chi ha creduto nella società. Ciò non vale per le aziende non quotate.
 
-Le aziende non quotate sono la quasi totalità delle imprese italiane: le quotate sono poche centinaia, a fronte di circa 4,75 milioni di imprese attive, di cui circa 1,1 milioni di SRL (ISTAT, 2024), e la quota delle non quotate supera di gran lunga il 95%. Le PMI italiane sono molto indebitate, quindi l'area finanziaria pesa molto: confrontando i bilanci di aziende americane e italiane dello stesso business, si nota che in Italia si tende a fare debito in banca. Una PMI italiana non penserebbe di quotarsi per avere denaro, mentre negli Stati Uniti la quotazione è molto più frequente, perché in borsa ci sono molte più aziende e quotarsi e restare quotati costa meno.
+Le aziende non quotate sono la quasi totalità delle imprese italiane, ben oltre il 95%: le quotate sono poche centinaia. Le PMI italiane sono molto indebitate, quindi l'area finanziaria pesa molto: confrontando i bilanci di aziende americane e italiane dello stesso business, in Italia si tende a fare debito in banca. Una PMI italiana non penserebbe di quotarsi per avere denaro. Negli Stati Uniti la quotazione è molto più frequente, perché in borsa ci sono molte più aziende e quotarsi e restare quotati costa meno.
 
-Si consideri una SRL, una fonderia di Vicenza, che ha bisogno di mezzo milione di euro. L'imprenditore non si rivolge a Borsa Italiana: chiama il direttore della banca, promette un business plan con la proiezione dei flussi di cassa entro un mese, spiega che deve ampliare la linea produttiva e chiede una linea di credito da mezzo milione, cioè capitale di terzi. Si fa così soprattutto nei business maturi. Nel mondo delle start-up e dei percorsi innovativi si cercano invece business angels, persone disposte a perdere il capitale messo come capitale di rischio, cioè equity.
+Si consideri una SRL, una fonderia di Vicenza, che per ampliare la linea produttiva ha bisogno di mezzo milione di euro. L'imprenditore non va in Borsa Italiana: chiede al direttore della banca una linea di credito, cioè capitale di terzi, promettendo entro un mese un business plan con i flussi di cassa previsti. Si fa così soprattutto nei business maturi. Nelle start-up e nei percorsi innovativi si cercano invece business angels, disposti a perdere il capitale che mettono come capitale di rischio (equity).
 
-Nei bilanci reali i rendiconti non seguono uno schema riga per riga: sono costruiti in modo molto vario, con più o meno righe e dettaglio. Lo schema del FCFO ha poche righe, mentre nel bilancio se ne trovano una cinquantina, e la realtà va ricondotta allo schema, che ne è una semplificazione. Nel rendiconto di Enel, in milioni di euro, nomi e gerarchia sono quelli del metodo indiretto, che parte dal reddito generato. Il rendiconto parte dal risultato netto d'esercizio, ultima riga del conto economico, lo corregge degli ammortamenti e arriva a grandi linee al MOL; toglie poi la variazione del circolante e arriva al flusso di cassa della gestione operativa.
+Nei bilanci reali i rendiconti non seguono tutti lo stesso schema riga per riga. Lo schema del FCFO ha poche righe, il bilancio una cinquantina, e la realtà va ricondotta allo schema, che ne è una semplificazione. Il rendiconto di Enel, in milioni di euro, segue il metodo indiretto, che parte dal reddito generato. Si parte dal risultato netto d'esercizio, ultima riga del conto economico, lo si corregge di imposte, oneri finanziari e ammortamenti e si arriva a grandi linee al MOL. Tolte poi la variazione del circolante e le imposte, si ha il flusso di cassa della gestione operativa.
 
-Segue il cash flow da attività di investimento, dove Enel inserisce tutto, anche le partecipazioni (per esempio l'acquisto del 70% di una società che fa capo a un parco fotovoltaico) e il rifacimento del camino di una centrale. Le voci sono investimenti in attività materiali non correnti e in imprese o rami di impresa; sono possibili anche disinvestimenti, per cui se Enel vende la partecipazione in un parco eolico entra denaro, con segno più. Seguono poi creditori e azionisti, a volte in blocchi non separati. Tra le voci dei creditori ci sono il rimborso di debiti finanziari (le rate di mutuo o finanziamento), le altre variazioni di indebitamento finanziario e l'emissione e il rimborso di obbligazioni: emettendole entra denaro e si contrae un debito, quindi si creano nuovi creditori da remunerare. Per gli azionisti ci sono i dividendi e i coupon pagati su obbligazioni ibride, che possono avere diritti particolari.
+Segue il cash flow da attività di investimento, dove Enel inserisce anche le partecipazioni, come quella in un parco fotovoltaico, e il rifacimento del camino di una centrale. Le voci sono investimenti in attività materiali non correnti e in imprese o rami di impresa. Sono possibili anche disinvestimenti: se Enel vende la partecipazione in un parco eolico, entra denaro con segno più. Seguono creditori e azionisti, a volte in blocchi non separati. Tra le voci dei creditori ci sono il rimborso di debiti finanziari (rate di mutuo o finanziamento), le altre variazioni di indebitamento finanziario e l'emissione e il rimborso di obbligazioni. Emettendole entra denaro, si contrae un debito e nascono nuovi creditori da remunerare. Per gli azionisti ci sono i dividendi e i coupon su obbligazioni ibride, che possono avere diritti particolari.
 
-Le ultime righe del rendiconto sono le voci di quadratura: tutto quanto sta sopra deve corrispondere esattamente alla variazione delle disponibilità liquide. L'ultimo importo del cash flow, quello che residua dopo aver pagato tutti i soggetti, è la variazione delle disponibilità liquide da un anno all'altro, cioè la variazione del conto in banca dell'azienda, che si ritrova nello stato patrimoniale. Nella costruzione del rendiconto la quadratura raramente torna al primo tentativo, perché qualche voce non coincide; solo una quadratura perfetta indica che il rendiconto è corretto.
+Le ultime righe del rendiconto sono le voci di quadratura. L'ultimo importo del cash flow, che residua dopo aver pagato tutti, è la variazione delle disponibilità liquide da un anno all'altro, cioè del conto in banca. La prova del nove è che coincida esattamente con la variazione che risulta dallo stato patrimoniale. La quadratura raramente torna al primo tentativo, perché qualche voce non coincide, e solo una quadratura perfetta indica che il rendiconto è corretto.
 
-Le voci provengono sia dal conto economico sia dallo stato patrimoniale. Dal conto economico si prendono il risultato d'esercizio, gli ammortamenti da rimontare e gli oneri finanziari. La variazione del capitale circolante è nello stato patrimoniale, in crediti e debiti; gli investimenti sono la variazione delle immobilizzazioni dello stato patrimoniale, ripulite dagli ammortamenti. Il rendiconto incrocia quindi i due schemi: si calcolano le variazioni e se ne ricava un flusso di cassa, con la prova del nove che il denaro in azienda sia variato esattamente di quell'importo.
+Le voci vengono sia dal conto economico sia dallo stato patrimoniale. Dal primo si prendono il risultato d'esercizio, gli ammortamenti da rimontare e gli oneri finanziari. Dal secondo vengono la variazione del capitale circolante (crediti e debiti) e gli investimenti, cioè la variazione delle immobilizzazioni ripulite dagli ammortamenti. Il rendiconto incrocia così i due schemi in un flusso di cassa.
 
 ## Esempio Ferrari: dal FCFO al FCFE
 
 > [!example] Esempio
-> Lo schema FCFO, FCFF, FCFE si applica al rendiconto finanziario di Ferrari N.V., la società capogruppo, per gli esercizi 2024 e 2023 (importi in migliaia di euro).
+> Lo schema FCFO, FCFF, FCFE si applica a Ferrari N.V., la capogruppo, 2024 e 2023 (migliaia di euro).
 >
 > | Voce | 2024 | 2023 |
 > |---|---|---|
@@ -267,24 +263,24 @@ Le voci provengono sia dal conto economico sia dallo stato patrimoniale. Dal con
 > | Total change in cash and cash equivalents | 82.462 | (13.270) |
 > | Cash and cash equivalents at the end of the year | 179.894 | 97.432 |
 >
-> Nella colonna 2024 il **FCFO** coincide con il totale dei flussi da attività operative, 871.316, e il **CAPEX** con il totale dei flussi da attività di investimento, (15.109). Il **FCFF** è la loro somma:
+> Nel 2024 il **FCFO** è il totale dei flussi da attività operative (871.316), il **CAPEX** quello dei flussi da attività di investimento, (15.109), e il **FCFF** la loro somma:
 >
 > $$FCFF = 871.316 - 15.109 = 856.207$$
 >
-> Il **FCFE** si ottiene sommando al FCFF i flussi netti dei creditori, cioè le voci di finanziamento che precedono i flussi degli azionisti (debiti verso parti correlate, prestiti obbligazionari, finanziamenti bancari, debiti per leasing, variazione dei conti di tesoreria di gruppo):
+> Il **FCFE** aggiunge al FCFF i flussi netti dei creditori, cioè le voci di finanziamento prima di quelle degli azionisti (parti correlate, obbligazioni, banche, leasing, tesoreria di gruppo):
 >
 > $$2.900.000 - 3.300.000 + 496.145 + 225.000 - 78.333 - 509 + 4.954 = 247.257$$
 >
 > $$FCFE = 856.207 + 247.257 = 1.103.464$$
 >
-> Le due voci successive, dividendi pagati (439.918) e riacquisto di azioni proprie (581.084), per un totale di 1.021.002, remunerano gli azionisti. Il FCFE al netto di questa remunerazione coincide con la variazione delle disponibilità liquide dell'esercizio: $1.103.464 - 1.021.002 = 82.462$.
+> Dividendi (439.918) e riacquisto di azioni proprie (581.084), in tutto 1.021.002, remunerano gli azionisti. Il FCFE al netto di questa remunerazione è la variazione di cassa: $1.103.464 - 1.021.002 = 82.462$.
 >
-> Nel prospetto gli oneri finanziari pagati (139.623) rientrano nell'attività operativa, quindi il totale di 871.316 è già al netto degli interessi, mentre nello schema teorico gli oneri finanziari appartengono all'area del capitale di terzi. L'identificazione di FCFO e FCFF con i totali del prospetto è perciò un'approssimazione, che non altera il FCFE.
+> Gli oneri finanziari pagati (139.623) sono tra le attività operative: 871.316 è già al netto degli interessi, che lo schema teorico assegna al capitale di terzi. Far coincidere FCFO e FCFF con quei totali è approssimato, ma il FCFE non cambia.
 
 ## Esempio DeLonghi: determinare FCFO, CAPEX, FCFF e FCFE
 
 > [!example] Esempio
-> Lo stesso schema si applica al rendiconto finanziario di DeLonghi (importi in euro). Si chiede di individuare FCFO, CAPEX, FCFF e FCFE.
+> Lo stesso schema si applica a DeLonghi (importi in euro): si chiede di individuare FCFO, CAPEX, FCFF e FCFE.
 >
 > | Voce | Nota | 2024 | 2023 |
 > |---|---|---|---|
@@ -315,19 +311,19 @@ Le voci provengono sia dal conto economico sia dallo stato patrimoniale. Dal con
 > | Disponibilità liquide e mezzi equivalenti all'inizio del periodo | 18 | 1.631.063 | 2.470.208 |
 > | Disponibilità liquide e mezzi equivalenti alla fine del periodo | 18 | 4.118.319 | 1.631.063 |
 >
-> **Soluzione (colonna 2024).** Il **FCFO** è il totale dei flussi della gestione corrente e dei movimenti di capitale circolante (A+B): (16.771.389). Il **CAPEX** è il totale dei flussi da attività di investimento (C): (56.328.925). Il **FCFF** è il flusso netto operativo (A+B+C):
+> **Soluzione (colonna 2024).** Il **FCFO** è il totale dei flussi della gestione corrente e del capitale circolante (A+B): (16.771.389). Il **CAPEX** è il totale dei flussi di investimento (C): (56.328.925). Il **FCFF** è il flusso netto operativo (A+B+C):
 >
 > $$FCFF = -16.771.389 - 56.328.925 = -73.100.314$$
 >
-> Nella sezione D i flussi dei creditori sono il pagamento di interessi (23.690.861) e il rimborso e le altre variazioni nette delle fonti di finanziamento, positive per 187.582.382, per un saldo netto di 163.891.521. Il **FCFE** è la somma del FCFF e di questo saldo:
+> Nella sezione D i flussi dei creditori sono gli interessi pagati (23.690.861) e il rimborso e le altre variazioni nette delle fonti di finanziamento (+187.582.382), con saldo netto 163.891.521. Il **FCFE** è il FCFF più questo saldo:
 >
 > $$FCFE = -73.100.314 + 163.891.521 = 90.791.207$$
 >
-> Gli altri due flussi della sezione D riguardano i soci: l'incasso per l'esercizio di stock option (12.713.591) e la distribuzione di dividendi (101.017.542). Come i dividendi e i riacquisti di azioni nel caso Ferrari, sono collocati sotto il FCFE. La quadratura con la cassa conferma il calcolo: $90.791.207 + 12.713.591 - 101.017.542 = 2.487.256$, pari alla variazione delle disponibilità liquide.
+> Gli altri due flussi di D, stock option (12.713.591) e dividendi (101.017.542), riguardano i soci e stanno sotto il FCFE. La quadratura conferma il calcolo: $90.791.207 + 12.713.591 - 101.017.542 = 2.487.256$, pari alla variazione delle disponibilità liquide.
 >
-> Il totale della sezione D (75.587.570) sommato ai dividendi (101.017.542) dà 176.605.112: è l'insieme dei flussi di finanziamento al lordo dei dividendi e non il FCFE, perché non comprende il FCFF.
+> La sezione D (75.587.570) più i dividendi (101.017.542) dà 176.605.112: sono i flussi di finanziamento al lordo dei dividendi, non il FCFE, perché manca il FCFF.
 
-Anche nel rendiconto di DeLonghi la struttura è la stessa di quello di Enel: dal risultato netto e dalle imposte si ottiene una sorta di risultato operativo, poi le variazioni di crediti commerciali, debiti commerciali e altre voci del circolante, cioè nuovamente la $\Delta$CCN, e si arriva a quello che si può chiamare free cash flow from operations, il flusso prima della gestione degli investimenti. Seguono il CAPEX, cioè gli investimenti in immobilizzazioni materiali e gli investimenti netti in partecipazioni. Questi sono i flussi da cui vanno presi quelli per la valutazione con il metodo dei flussi di cassa. Anche gli altri metodi di valutazione d'azienda, i multipli dell'EBITDA e il DCF, richiedono di sapere quali flussi considerare.
+Anche nel rendiconto di DeLonghi, come in quello di Enel, da risultato netto e imposte si ottiene una sorta di risultato operativo e, con la $\Delta$CCN, quello che si può chiamare free cash flow from operations, prima degli investimenti. Segue il CAPEX, cioè immobilizzazioni materiali e investimenti netti in partecipazioni. Questi sono i flussi da cui vanno presi quelli per la valutazione con il metodo dei flussi di cassa; anche i multipli dell'EBITDA e il DCF richiedono di sapere quali considerare.
 
 ## I cinque metodi per valutare un investimento
 
@@ -354,12 +350,12 @@ Con 10 milioni di euro a disposizione l'imprenditore ha due strade: acquistare n
 >
 > Il criterio decisionale è $VAN > 0$.
 
-Il VAN considera sia il fattore tempo sia il rischio, tiene conto dei flussi di medio-lungo periodo e della dimensione del progetto in valore assoluto, perché confronta euro con euro (un milione contro mezzo milione), e ha la proprietà additiva: il VAN di più progetti con lo stesso rischio si somma. Non considera invece il razionamento di capitale né le opportunità future, cioè che cosa accade nei periodi successivi. Trova applicazione nei progetti di grande dimensione, con cash flow poco volatili e stime affidabili del WACC: si attualizza infatti un flusso che si suppone uguale in ogni anno, e nulla garantisce che lo sia.
+Il VAN considera fattore tempo e rischio, flussi di medio-lungo periodo e dimensione del progetto in valore assoluto, perché confronta euro con euro (un milione contro mezzo milione). Ha la proprietà additiva: i VAN di più progetti con lo stesso rischio si sommano. Non considera il razionamento di capitale né le opportunità future, cioè che cosa accade nei periodi successivi. Si applica a progetti di grande dimensione, con cash flow poco volatili e stime affidabili del WACC, perché attualizza un flusso supposto uguale ogni anno, e nulla garantisce che lo sia.
 
 ### Esempio 1: progetto conveniente
 
 > [!example] Esempio
-> Un progetto richiede un investimento iniziale (capex) di 10.000 euro, dura 5 anni e genera flussi di cassa operativi (FCFO) costanti di 3.000 euro all'anno. Il WACC, che è il tasso di attualizzazione, è il 9,0%.
+> Un progetto richiede un investimento iniziale (capex) di 10.000 euro, dura 5 anni e genera flussi di cassa operativi (FCFO) costanti di 3.000 euro l'anno. Il WACC, tasso di attualizzazione, è il 9,0%.
 >
 > $$VAN = -10.000 + \frac{3.000}{(1+0{,}09)^1} + \frac{3.000}{(1+0{,}09)^2} + \frac{3.000}{(1+0{,}09)^3} + \frac{3.000}{(1+0{,}09)^4} + \frac{3.000}{(1+0{,}09)^5}$$
 >
@@ -367,12 +363,12 @@ Il VAN considera sia il fattore tempo sia il rischio, tiene conto dei flussi di 
 >
 > $$VAN = -10.000 + 11.668{,}95 = 1.668{,}95$$
 >
-> Il valore attuale dei flussi è 11.668,95 euro e il valore attuale netto del progetto è 1.668,95 euro. Il VAN è positivo, quindi il progetto è conveniente.
+> Il valore attuale dei flussi è 11.668,95 euro; il valore attuale netto, 1.668,95 euro, è positivo, quindi il progetto è conveniente.
 
 ### Esempio 2: progetto non conveniente
 
 > [!example] Esempio
-> Un progetto richiede un investimento iniziale (capex) di 12.000 euro, dura 4 anni e genera FCFO costanti di 3.000 euro all'anno. Il WACC è l'8,0%: significa che l'azienda si aspetta almeno l'8% di rendimento annuo per compensare il rischio del progetto, il costo del capitale preso a prestito e il rendimento atteso dagli azionisti.
+> Un progetto richiede un investimento iniziale (capex) di 12.000 euro, dura 4 anni e genera FCFO costanti di 3.000 euro l'anno. Il WACC è l'8,0%: l'azienda si aspetta almeno l'8% di rendimento annuo per compensare il rischio del progetto, il costo del capitale preso a prestito e il rendimento atteso dagli azionisti.
 >
 > $$VAN = -12.000 + \frac{3.000}{(1+0{,}08)^1} + \frac{3.000}{(1+0{,}08)^2} + \frac{3.000}{(1+0{,}08)^3} + \frac{3.000}{(1+0{,}08)^4}$$
 >
@@ -380,9 +376,9 @@ Il VAN considera sia il fattore tempo sia il rischio, tiene conto dei flussi di 
 >
 > $$VAN = -12.000 + 9.936{,}38 = -2.063{,}62$$
 >
-> L'investimento di 12.000 euro che genera 3.000 euro l'anno per 4 anni non è sufficiente a coprire il costo del capitale dell'8%. Il progetto non è conveniente, perché il capitale investito non viene remunerato al tasso richiesto da azionisti e finanziatori.
+> Il progetto non è conveniente: il capitale investito non è remunerato al tasso richiesto da azionisti e finanziatori.
 
-L'esempio usa l'8% e non il tasso privo di rischio del 3,5%, perché i progetti d'investimento, come l'apertura di un bar o il lancio di un'applicazione, comportano rischio, a differenza di un BTP. Il capitale necessario può provenire da finanziatori che credono nel progetto e lo sostengono con capitale di rischio, e in parte da una banca a titolo di credito. Tutti vanno remunerati, e il WACC è mediamente il rendimento atteso da azionisti e creditori (il calcolo è trattato nel [[FSTR 02-full Costo del Capitale|capitolo sul costo del capitale]]).
+L'esempio usa l'8% e non il tasso privo di rischio del 3,5% perché i progetti d'investimento, come un bar o un'applicazione, a differenza di un BTP comportano rischio. Il capitale può venire da finanziatori con capitale di rischio e, in parte, da una banca a titolo di credito. Tutti vanno remunerati: il WACC è mediamente il rendimento atteso da azionisti e creditori (calcolo nel [[FSTR 02-full Costo del Capitale|capitolo sul costo del capitale]]).
 
 ## Il valore attuale modificato (VAM)
 
@@ -391,17 +387,17 @@ L'esempio usa l'8% e non il tasso privo di rischio del 3,5%, perché i progetti 
 >
 > $$VAM = -I_0 + VA = -I_0 + \sum_{t=1}^{N} \frac{FCFO_t}{(1+r_0)^t}$$
 >
-> Il tasso $r_0$ è il tasso di attualizzazione riferito al solo investimento, indipendente dalla struttura finanziaria adottata (il costo del capitale *unlevered*, trattato nel [[FSTR 02-full Costo del Capitale|capitolo sul costo del capitale]]). Il criterio decisionale è $VAM > 0$.
+> Il tasso $r_0$ è il tasso di attualizzazione riferito al solo investimento, indipendente dalla struttura finanziaria (il costo del capitale *unlevered*, trattato nel [[FSTR 02-full Costo del Capitale|capitolo sul costo del capitale]]). Il criterio decisionale è $VAM > 0$.
 
-La convenienza di un investimento non dovrebbe dipendere da come lo si finanzia: un progetto rende o non rende, indipendentemente dal fatto che il capitale sia messo da azionisti o da creditori. Il VAM applica questo ragionamento. Si immagina di realizzare l'investimento interamente con mezzi propri, e $r_0$ è il tasso di un progetto (nella valutazione d'impresa, di un'azienda) non indebitato.
+La convenienza di un investimento non dovrebbe dipendere da come lo si finanzia: un progetto rende o non rende, che il capitale venga da azionisti o da creditori. Il VAM applica questo ragionamento: si immagina di finanziare tutto con mezzi propri, e $r_0$ è il tasso di un progetto (nella valutazione d'impresa, di un'azienda) non indebitato.
 
-I punti di forza sono quelli del VAN, con in più la separazione tra il valore dell'investimento e quello del finanziamento: il VAM prescinde dal modo in cui il progetto è finanziato. Il finanziamento non è trascurato, ma concettualmente separato, e porta con sé il vantaggio fiscale, o scudo fiscale. Con un investimento finanziato interamente con capitale di rischio le imposte si pagano in base al conto economico; con un mutuo si pagano interessi, che sono costi deducibili dal bilancio e riducono quindi le imposte. Con mezzi interamente propri questo vantaggio non c'è. Lo scudo fiscale ricorre in tutte le formule in cui è presente capitale di terzi, perché gli interessi sono deducibili: oltre all'aspettativa di rendimento dei finanziatori, è l'effetto principale dell'uso di capitale altrui e incide in modo significativo sui flussi.
+Il VAM ha i punti di forza del VAN e in più separa il valore dell'investimento da quello del finanziamento. Il finanziamento non è trascurato, ma concettualmente separato, e porta con sé il vantaggio fiscale, o scudo fiscale. Con solo capitale di rischio le imposte si pagano in base al conto economico e questo vantaggio non c'è; con un mutuo si pagano interessi, costi deducibili che riducono le imposte. Lo scudo fiscale ricorre in tutte le formule con capitale di terzi: oltre al rendimento atteso dai finanziatori, è l'effetto principale dell'uso di capitale altrui e incide in modo significativo sui flussi.
 
-Punti di debolezza e applicazione pratica coincidono con quelli del VAN. Il modello è ripreso per la valutazione d'impresa nel capitolo sul [[FSTR 04-full Modelli Valutazione Finanziaria Parte2|modello VAM]].
+Punti di debolezza e applicazione pratica sono quelli del VAN. Il modello è ripreso per la valutazione d'impresa nel capitolo sul [[FSTR 04-full Modelli Valutazione Finanziaria Parte2|modello VAM]].
 
 ## L'effetto del razionamento di capitale
 
-Il razionamento di capitale è il limite alle risorse che l'impresa può investire. Il VAN indica se un progetto è percorribile, non se il capitale necessario è disponibile. Si consideri un bar da aprire in uno spazio libero del campus, con un investimento di mezzo milione di euro che ne restituisce 700.000 in tre anni: con VAN positivo il progetto sarebbe intrapreso, ma non lo è se l'impresa non dispone di mezzo milione. I criteri di valutazione servono a confrontare più progetti, e il vincolo di capitale incide sul confronto. Se l'alternativa al bar è un'applicazione per gli studenti realizzabile con 2.000 euro, a parità di VAN i 2.000 euro sono reperibili e il mezzo milione no; anche con un VAN più alto per il bar, la mancanza del capitale lo esclude. Occorre perciò valutare sempre gli investimenti alternativi. L'esempio seguente mostra con i numeri perché il solo VAN non basta a scegliere tra due progetti.
+Il razionamento di capitale è il limite alle risorse che l'impresa può investire: il VAN indica se un progetto è percorribile, non se il capitale necessario è disponibile. Si consideri un bar in uno spazio libero del campus, con mezzo milione di euro di investimento e 700.000 di ritorno in tre anni: con VAN positivo lo si intraprenderebbe, ma non se l'impresa non dispone di mezzo milione. I criteri servono a confrontare più progetti, e il vincolo di capitale incide sul confronto. Se l'alternativa è un'applicazione per studenti da 2.000 euro, a parità di VAN i 2.000 euro si reperiscono e il mezzo milione no; anche con VAN più alto, il bar è escluso se manca il capitale. Occorre perciò valutare sempre gli investimenti alternativi.
 
 > [!example] Esempio
 > Si considerano due progetti di investimento, entrambi con WACC del 7%.
@@ -413,7 +409,7 @@ Il razionamento di capitale è il limite alle risorse che l'impresa può investi
 > | Flusso anno 2 | 70.000 | 900.000 |
 > | VAN | 76.561 | 127.216 |
 >
-> Il progetto B ha il VAN più alto in valore assoluto, ma richiede un esborso iniziale trenta volte superiore a quello di A. In presenza di razionamento di capitale l'impresa potrebbe non essere in grado di intraprenderlo. La selezione deve quindi considerare insieme il VAN e il razionamento di capitale.
+> Il progetto B ha il VAN più alto in valore assoluto, ma richiede un esborso iniziale trenta volte superiore a quello di A: con razionamento di capitale l'impresa potrebbe non poterlo intraprendere. La selezione deve quindi considerare insieme VAN e razionamento.
 
 ## L'indice di redditività (IR)
 
@@ -424,33 +420,33 @@ Il razionamento di capitale è il limite alle risorse che l'impresa può investi
 >
 > Il criterio decisionale è $IR > 1$.
 
-L'IR considera il fattore tempo e il rischio e i flussi di medio-lungo termine, ha la proprietà additiva ed è utile nel caso di razionamento di capitale. Come il VAN, non considera le opportunità future. Si applica ai progetti di grande dimensione, con cash flow poco volatili e stime affidabili del WACC.
+L'IR considera fattore tempo, rischio e flussi di medio-lungo termine, ha la proprietà additiva ed è utile col razionamento di capitale; come il VAN, non considera le opportunità future. Si applica a progetti di grande dimensione, con cash flow poco volatili e stime affidabili del WACC.
 
-Nell'esempio sul razionamento di capitale l'IR vale $126.561/50.000 \approx 2{,}53$ per il progetto A e $1.627.216/1.500.000 \approx 1{,}08$ per il progetto B: per ogni euro investito il progetto A genera più valore attuale, anche se il suo VAN è inferiore.
+Nell'esempio sul razionamento l'IR è $126.561/50.000 \approx 2{,}53$ per il progetto A e $1.627.216/1.500.000 \approx 1{,}08$ per il progetto B: A genera più valore attuale per euro investito, pur con VAN inferiore.
 
 ### Esempio: indice di redditività
 
 > [!example] Esempio
-> Un progetto richiede un esborso iniziale di 200.000 euro e genera un flusso costante di 66.000 euro per i 4 periodi successivi. Il WACC stimato è il 10%. Si vuole stabilire se all'azienda conviene intraprendere l'investimento.
+> Un progetto richiede un esborso iniziale di 200.000 euro e genera un flusso costante di 66.000 euro per 4 periodi; il WACC stimato è il 10%. Si vuole stabilire se conviene intraprenderlo.
 >
 > $$VA = \frac{66.000}{1{,}10^1} + \frac{66.000}{1{,}10^2} + \frac{66.000}{1{,}10^3} + \frac{66.000}{1{,}10^4} \approx 209.211$$
 >
 > $$IR = \frac{VA}{I_0} = \frac{209.211}{200.000} \approx 1{,}046$$
 >
-> Poiché $IR > 1$, il progetto è conveniente dal punto di vista finanziario. Il VAN corrispondente è $209.211 - 200.000 = 9.211$.
+> Poiché $IR > 1$, il progetto è finanziariamente conveniente. Il VAN è $209.211 - 200.000 = 9.211$.
 
 ## Il tasso interno di rendimento (TIR)
 
 > [!abstract] Definizione
-> Il **tasso interno di rendimento** è lo specifico tasso di attualizzazione per cui il VAN di un progetto è pari a zero ed esprime il tasso di rendimento reale del progetto:
+> Il **tasso interno di rendimento** è il tasso di attualizzazione per cui il VAN del progetto è zero ed esprime il tasso di rendimento reale del progetto:
 >
 > $$TIR = r \;\Rightarrow\; VAN = -I_0 + \sum_{t=1}^{N} \frac{FCFO_t}{(1+r)^t} = 0$$
 >
-> Il criterio decisionale è $TIR > WACC$: il rendimento del progetto deve superare il costo-opportunità del capitale, cioè il ritorno offerto da progetti alternativi con lo stesso profilo di rischio.
+> Il criterio decisionale è $TIR > WACC$: il rendimento del progetto deve superare il costo-opportunità del capitale, cioè il ritorno di progetti alternativi con lo stesso profilo di rischio.
 
-Il TIR (in inglese IRR) non va confuso con il WACC. Il WACC è il tasso al quale si attualizzano i flussi di cassa operativi per ottenere il VAN del progetto: è uno «standard di redditività» (le aspettative di chi conferisce capitale) e non una misura di redditività, e con esso si confronta il rendimento del progetto, cioè il TIR, per stabilire se l'investimento conviene.
+Il TIR (in inglese IRR) non va confuso con il WACC, il tasso al quale si attualizzano i flussi di cassa operativi per ottenere il VAN. Il WACC è uno «standard di redditività» (le aspettative di chi conferisce capitale), non una misura di redditività: è il termine di confronto del TIR.
 
-Il TIR considera il fattore tempo e il rischio, tiene conto dei flussi di lungo periodo ed è una misura sintetica. Non considera la dimensione del progetto né la posizione dei flussi nel tempo e non funziona per i progetti con flussi alternati, cioè con flussi che cambiano segno più volte. Si applica alla comparazione di progetti simili e ai progetti di finanziamento, che hanno flussi costanti.
+Il TIR è una misura sintetica che considera fattore tempo, rischio e flussi di lungo periodo. Non considera la dimensione del progetto né la posizione dei flussi nel tempo e non funziona con flussi alternati, che cambiano segno più volte. Si applica al confronto di progetti simili e ai progetti di finanziamento, che hanno flussi costanti.
 
 ## Il tempo di recupero (TR)
 
@@ -459,9 +455,9 @@ Il TIR considera il fattore tempo e il rischio, tiene conto dei flussi di lungo 
 >
 > $$t \rightarrow \min\left(\sum_{i=1}^{t} FCFO_i \geq I_0\right)$$
 >
-> Il criterio decisionale è $t \leq CUT\text{-}OFF$, dove il cut-off è il tempo limite.
+> Il criterio decisionale è $t \leq CUT\text{-}OFF$ (il cut-off è il tempo limite).
 
-L'unico punto di forza del TR è la semplicità. Non considera il fattore tempo e il rischio né i flussi di medio-lungo termine, e il cut-off è arbitrario. Si applica quando le misure dei flussi e del WACC non sono affidabili, ai progetti poco importanti o a basso rischio e ai progetti con cash flow di lungo termine bassi.
+L'unico punto di forza del TR è la semplicità. Non considera fattore tempo, rischio e flussi di medio-lungo termine, e il cut-off è arbitrario. Si applica quando le misure dei flussi e del WACC non sono affidabili, ai progetti poco importanti o a basso rischio e a quelli con cash flow di lungo termine bassi.
 
 ## Il tempo di recupero attualizzato (TRA)
 
@@ -472,12 +468,12 @@ L'unico punto di forza del TR è la semplicità. Non considera il fattore tempo 
 >
 > Il criterio decisionale è $t \leq CUT\text{-}OFF$.
 
-Il TRA considera il fattore tempo e il rischio e sta a metà strada tra il rigore teorico e la semplicità di applicazione. Non considera i flussi di medio-lungo termine e il cut-off è arbitrario. Si applica quando i cash flow di lungo termine sono incerti o poco significativi.
+Il TRA considera fattore tempo e rischio, a metà strada tra rigore teorico e semplicità di applicazione. Non considera i flussi di medio-lungo termine e ha un cut-off arbitrario. Si applica quando i cash flow di lungo termine sono incerti o poco significativi.
 
 ### Esempio: tempo di recupero attualizzato
 
 > [!example] Esempio
-> Un progetto richiede un esborso iniziale di 152.000 euro e genera un flusso costante di 65.000 euro per i 4 periodi successivi. Il WACC stimato è il 9%. Si vuole stabilire in quanti anni l'azienda recupera l'investimento. I flussi attualizzati sono:
+> Un progetto richiede un esborso iniziale di 152.000 euro e genera un flusso costante di 65.000 euro per 4 periodi; il WACC stimato è il 9%. Per stabilire in quanti anni si recupera l'investimento, si attualizzano i flussi:
 >
 > $$t=1: \quad \frac{65.000}{(1+0{,}09)^1} = \frac{65.000}{1{,}09} \approx 59.633$$
 >
@@ -495,11 +491,11 @@ Il TRA considera il fattore tempo e il rischio e sta a metà strada tra il rigor
 >
 > $$\text{dopo 3 anni} = 114.342 + 50.192 = 164.534$$
 >
-> Dopo due anni il valore attuale cumulato (114.342) è inferiore all'investimento iniziale di 152.000, dopo tre anni (164.534) lo supera. L'investimento viene quindi recuperato in tre anni: **TRA = 3 anni**. La decisione finale sull'avvio del progetto resta arbitraria, perché dipende dal cut-off scelto.
+> Dopo due anni il cumulato (114.342) è inferiore ai 152.000 investiti, dopo tre (164.534) li supera: **TRA = 3 anni**. La decisione sull'avvio resta arbitraria, perché dipende dal cut-off scelto.
 
 ## Esempio riepilogativo: apertura di un supermercato
 
-Il caso riguarda l'apertura di un nuovo supermercato e contiene i dati che servono al valutatore per giudicare un investimento: l'ammontare dell'investimento iniziale, i flussi di cassa che il progetto dovrebbe generare e le aspettative di tasso degli investitori. A parità di metratura i costi possono differire, perché un punto vendita può trovarsi in un'area residenziale oppure in un'area semi industriale, fuori dalle abitazioni: a fronte dello stesso investimento da 10 milioni, i flussi di cassa possono essere diversi e il confronto tra le due ubicazioni dipende da essi.
+Il caso, l'apertura di un nuovo supermercato, contiene i dati che servono al valutatore per giudicare un investimento: investimento iniziale, flussi di cassa attesi e aspettative di tasso degli investitori. A parità di metratura i costi possono differire, perché un punto vendita può trovarsi in un'area residenziale oppure in una semi industriale, fuori dalle abitazioni. A fronte dello stesso investimento da 10 milioni, i flussi possono essere diversi, e il confronto tra le due ubicazioni dipende da essi.
 
 > [!example] Esempio
 > L'investimento iniziale è di 10 milioni di euro, il WACC (le aspettative di rendimento degli investitori) è l'8%, la durata è di 10 anni e l'FCFO annuo è di 1,5 milioni di euro.
@@ -508,15 +504,17 @@ Il caso riguarda l'apertura di un nuovo supermercato e contiene i dati che servo
 >
 > $$VAN = -10.000.000 + 10.065.122 \approx 65.000$$
 
-Supporre un FCFO costante è una semplificazione della realtà, perché non esiste un anno uguale all'altro. La semplificazione si adotta sempre, a meno che il valutatore non disponga di una proiezione puntuale dei flussi molto attendibile, all'euro (per esempio 1.422.000 euro nell'anno 1 e 1.526.700 euro nell'anno 2); altrimenti la previsione è indicativa (quel punto vendita genererà all'incirca 1,5 milioni all'anno).
+Un FCFO costante è una semplificazione, perché non esiste un anno uguale all'altro. La si adotta sempre, salvo disporre di una proiezione puntuale molto attendibile, all'euro (per esempio 1.422.000 euro nell'anno 1 e 1.526.700 euro nell'anno 2); altrimenti la previsione è indicativa (circa 1,5 milioni all'anno).
 
-Il VAN è positivo, quindi in base al criterio il progetto va accettato. Se questi fossero gli unici elementi, tra due progetti con VAN positivo sarebbe preferibile quello con VAN più alto: un VAN di 65.000 euro è preferibile a uno di 10 mila euro e a maggior ragione a un VAN negativo. La lettura economica è però diversa: si prevede di spendere 10 milioni per avere un ritorno di 10 milioni e 65 mila euro in 10 anni, e se le impalcature restano a noleggio dieci mesi in più il VAN è già consumato. Il progetto ha quindi un VAN positivo, ma è molto rischioso. Le formule non mostrano la significatività di ciò che si valuta: i 10 milioni sono una previsione e non un dato di consuntivo, perché il punto vendita non esiste ancora, e i preventivi si discostano dalla realtà di una certa percentuale, sempre in senso peggiorativo. Nel formulare un parere, oltre al principio e alla formula, occorre segnalare questo aspetto.
+Il VAN è positivo, quindi in base al criterio il progetto va accettato. Se questi fossero gli unici elementi, tra due progetti con VAN positivo sarebbe preferibile quello con VAN più alto: un VAN di 65.000 euro è preferibile a uno di 10 mila e, a maggior ragione, a uno negativo. La lettura economica è però diversa: si prevede di spendere 10 milioni per un ritorno di 10 milioni e 65 mila euro in 10 anni. Basterebbero dieci mesi in più di impalcature a noleggio per consumare il VAN. Il progetto ha VAN positivo, ma è molto rischioso.
 
-Il TIR è una formula di equivalenza: nella formula del VAN si pone il VAN uguale a zero e si sostituiscono gli altri elementi, cioè la durata di 10 anni, il flusso operativo di 1,5 milioni e l'investimento iniziale di 10 milioni. L'unico elemento mancante è il tasso, che risulta pari all'8,14%. Il rendimento è appena più soddisfacente delle attese degli investitori, che si aspettano l'8%, e si ottiene se tutto va bene, cioè se l'investimento iniziale da 10 milioni è confermato. L'investimento iniziale è collocato al momento zero, che coincide con la partenza del progetto: al momento zero si sborsano i 10 milioni e dopo si iniziano a produrre flussi.
+Le formule non mostrano la significatività di ciò che si valuta. I 10 milioni sono una previsione, non un consuntivo, perché il punto vendita non esiste ancora, e i preventivi si discostano dalla realtà di una certa percentuale, sempre in peggio. Nel parere, oltre a principio e formula, va segnalato questo aspetto.
 
-Il tempo di recupero indica dopo quanti anni l'imprenditore rientra dei 10 milioni investiti. Con un flusso di 1,5 milioni all'anno i flussi cumulati sono 1,5 milioni dopo il primo anno, 3 dopo due, 4,5 dopo tre e così via; alla fine del sesto anno il cumulato è di 9 milioni a fronte dei 10 spesi, alla fine del settimo di 10,5 milioni. I flussi cumulati raggiungono quindi i 10 milioni tra il sesto e il settimo anno, ossia in circa sette anni.
+Il TIR è una formula di equivalenza: posto il VAN uguale a zero e sostituiti gli altri elementi (10 anni, 1,5 milioni di flusso operativo, 10 milioni di investimento iniziale), l'unica incognita è il tasso, pari all'8,14%. Il rendimento è appena superiore all'8% atteso dagli investitori, e si ottiene se tutto va bene, cioè se i 10 milioni iniziali sono confermati.
 
-Questo calcolo è una semplificazione, perché 1,5 milioni ricevuti tra sette anni non valgono la stessa cifra di oggi: il tempo ha un valore. Il tempo di recupero attualizzato conserva lo stesso schema, ma attualizza i flussi in entrata: alla fine dell'anno uno, riferito al momento zero, il flusso vale circa 1.388.000 euro e non 1.500.000. Il valore attuale cumulato arriva a 10.065.000 euro e supera la soglia dei 10 milioni a ridosso del decimo anno: il TRA è di 9,9 anni. La differenza rispetto ai sette anni del calcolo grossolano (10 milioni divisi per 1,5 milioni all'anno) dipende dall'attualizzazione: nel confronto grafico tra la curva dei flussi cumulati e quella dei flussi cumulati attualizzati, rispetto alla linea dell'investimento iniziale, il punto di pareggio (*break even*) si sposta molto più a destra.
+Il tempo di recupero indica dopo quanti anni l'imprenditore rientra dei 10 milioni. Con 1,5 milioni l'anno il cumulato è 1,5, 3, 4,5 milioni e così via: 9 milioni alla fine del sesto anno e 10,5 alla fine del settimo. I 10 milioni si raggiungono quindi tra il sesto e il settimo anno, in circa sette anni.
+
+Il calcolo è una semplificazione, perché il tempo ha un valore: 1,5 milioni ricevuti tra sette anni non valgono la stessa cifra di oggi. Il TRA conserva lo schema ma attualizza i flussi in entrata: quello dell'anno uno, riferito al momento zero, vale circa 1.388.000 euro, non 1.500.000. Il valore attuale cumulato arriva a 10.065.000 euro e supera i 10 milioni a ridosso del decimo anno: il TRA è di 9,9 anni. Lo scarto dai sette anni del calcolo grossolano (10 milioni divisi per 1,5 milioni all'anno) dipende dall'attualizzazione. Nel confronto grafico tra flussi cumulati semplici e attualizzati, rispetto alla linea dell'investimento iniziale, con l'attualizzazione il punto di pareggio (*break even*) si sposta molto più a destra.
 
 ## Scelta del modello
 
@@ -529,45 +527,45 @@ La scelta del metodo dipende dall'affidabilità delle misure disponibili, cioè 
 | Non affidabile | Affidabili | TIR o tempo di recupero |
 | Non affidabile | Non affidabili | Tempo di recupero |
 
-Le misure contabili non sono stime del valore creato. Se è possibile ricorrere al TIRM (tasso interno di rendimento modificato, variante del TIR), è comunque il VAN la misura da usare.
+Le misure contabili non sono stime del valore creato. Anche quando si può ricorrere al TIRM (tasso interno di rendimento modificato, variante del TIR), la misura da usare è il VAN.
 
-A volte non si dispone di tutte le informazioni: i dati possono essere talmente grossolani da non permettere di calcolare il WACC e quindi di attualizzare i flussi. Un tasso di attualizzazione si trova comunque, ma è una prima stima. Nella prassi i metodi più usati sono il VAN, il TIR e, in parte, il tempo di recupero attualizzato. Il VAN e il TIR esprimono lo stesso concetto, il primo in euro e il secondo come tasso, e le due formule usano gli stessi elementi.
+A volte i dati sono così grossolani da non permettere di calcolare il WACC e quindi di attualizzare i flussi; un tasso si trova comunque, ma è una prima stima. Nella prassi si usano soprattutto VAN, TIR e, in parte, tempo di recupero attualizzato. VAN e TIR esprimono lo stesso concetto, il primo in euro e il secondo come tasso, con formule che usano gli stessi elementi.
 
-Il tempo di recupero, a differenza del VAN che dà una risposta netta, è un criterio soggettivo: indica soltanto in quanti anni l'investimento si recupera, e un recupero attualizzato in dieci anni può non convenire per un investimento di 10 milioni di euro. Un progetto con VAN negativo va invece respinto senza margine di discussione: distrugge ricchezza, e chi dispone di 10 milioni di euro ha convenienza a investirli in un BTP o in un conto deposito, perché altrimenti si ritroverebbe con meno denaro di quello di partenza. Una volta attualizzati i flussi, questo vale qualunque sia l'orizzonte considerato.
+A differenza del VAN, che dà una risposta netta, il tempo di recupero è un criterio soggettivo: dice soltanto in quanti anni l'investimento si recupera, e un recupero attualizzato in dieci anni può non convenire per 10 milioni di euro. Un progetto con VAN negativo va invece respinto senza discussione, perché distrugge ricchezza. Chi dispone di 10 milioni di euro ha convenienza a investirli in un BTP o in un conto deposito, perché altrimenti si ritroverebbe con meno denaro di quello di partenza. Una volta attualizzati i flussi, questo vale qualunque sia l'orizzonte.
 
-L'unico caso in cui si affronta un progetto con VAN negativo è un motivo strategico. Si considerino i negozi di Nike, Adidas, Mango e Bassetti lungo il percorso dalla stazione di Venezia al ponte di Calatrava, spesso quasi senza clienti: il loro VAN è negativo, ma chi arriva a Venezia deve trovarvi lo store di Adidas. Sono i *flagship store* (negozi bandiera o rappresentativi), un concetto più di marketing che di finanza: servono a presidiare un luogo in cui il marchio deve essere presente. Lo stesso vale per i negozi della Galleria Vittorio Emanuele a Milano o di via Monte Napoleone, nel quadrilatero della moda, dove alcuni punti vendita restano quasi vuoti mentre lo stesso negozio in altre zone della città, a Roma o in un centro commerciale di alta gamma, è pieno. Il motivo per affrontare un investimento con VAN negativo è quindi strategico e non finanziario.
+L'unico motivo per affrontare un VAN negativo è strategico, non finanziario. I negozi di Nike, Adidas, Mango e Bassetti lungo il percorso dalla stazione di Venezia al ponte di Calatrava, spesso quasi senza clienti, hanno VAN negativo, ma chi arriva a Venezia deve trovarvi lo store di Adidas. Sono *flagship store* (negozi bandiera o rappresentativi), concetto più di marketing che di finanza: presidiano un luogo in cui il marchio deve essere presente. Lo stesso vale nella Galleria Vittorio Emanuele a Milano o in via Monte Napoleone, nel quadrilatero della moda. Lì certi punti vendita restano quasi vuoti, mentre lo stesso negozio altrove (altre zone della città, Roma, un centro commerciale di alta gamma) è pieno.
 
-Lo stesso vale per le acquisizioni, dove l'aspetto strategico (le sinergie) può essere il meno visibile. Si consideri l'acquisizione di Tecnica Dolomite: l'acquirente non punta agli utili, ma al laboratorio di ricerca sullo sviluppo di nuovi materiali e al responsabile dello sviluppo prodotto, risorse chiave che non riuscirebbe a ottenere in altro modo. L'azienda può andare male, con il bilancio in rosso, EBITDA negativo e flussi di cassa negativi da sostenere, ma l'acquirente inserisce quelle persone nel proprio laboratorio e le impiega su un altro prodotto, per esempio scarpe da running invece degli scarponi da sci su cui lavoravano. È un altro motivo per derogare alla regola del VAN. Fuori dalle ragioni strategiche, di marketing o di sviluppo prodotto, di norma è il VAN a guidare le decisioni.
+È possibile derogare alla regola del VAN anche per le acquisizioni, dove l'aspetto strategico (le sinergie) può essere il meno visibile. Si consideri l'acquisizione di Tecnica Dolomite: l'acquirente non punta agli utili, ma al laboratorio di ricerca sullo sviluppo di nuovi materiali e al responsabile dello sviluppo prodotto, risorse chiave non ottenibili in altro modo. L'azienda può avere bilancio in rosso, EBITDA e flussi di cassa negativi da sostenere. L'acquirente porta però quelle persone nel proprio laboratorio e le impiega su un altro prodotto, per esempio scarpe da running invece degli scarponi da sci su cui lavoravano. Fuori dalle ragioni strategiche, di marketing o di sviluppo prodotto, di norma è il VAN a guidare le decisioni.
 
-Il lancio di un nuovo prodotto o di un nuovo packaging richiede spesso una linea produttiva dedicata. L'azienda di acqua minerale Dolomia, per proporre ai ristoranti di fascia alta una bottiglia di vetro più tondeggiante e bombata, invece di quella solita con il tappo lungo, ha dovuto valutare l'investimento in una nuova linea, perché i macchinari per tappatura, imbottigliamento ed etichettatura erano diversi da quelli delle bottiglie lunghe. La scelta era tra il posizionamento come acqua di nicchia venduta a 5 euro a bottiglia, con un design curato, e la permanenza nei supermercati o tra i clienti a domicilio. Il caso seguente applica i diversi metodi a una decisione di questo tipo.
+Un nuovo prodotto o un nuovo packaging richiede spesso una linea produttiva dedicata. La Dolomia, azienda di acqua minerale, voleva proporre ai ristoranti di fascia alta una bottiglia di vetro più bombata di quella solita a tappo lungo. Ha dovuto valutare una nuova linea, perché i macchinari per tappatura, imbottigliamento ed etichettatura erano diversi da quelli delle bottiglie lunghe. La scelta era tra il posizionamento come acqua di nicchia dal design curato, a 5 euro a bottiglia, e la permanenza nei supermercati o tra i clienti a domicilio. Il caso seguente applica i metodi a una decisione di questo tipo.
 
 > [!example] Esempio
-> Un'azienda alimentare valuta il lancio di una nuova gamma di snack o merendine con una nuova linea produttiva: occorre acquistare macchinari e attrezzature e avviare la produzione. L'investimento iniziale è di 4 milioni di euro, la durata è di cinque anni (la vita, anche di marketing, di uno snack) e il WACC è del 10%. Il flusso di cassa non è costante: come accade al lancio di un prodotto, è crescente. Nel primo anno entrano 650.000 euro, perché il prodotto comincia a essere collocato; tra il secondo e il terzo anno si va a regime, tra il quarto e il quinto si sviluppa, e alla fine del quinto anno il flusso è quasi il doppio di quello del lancio. I flussi complessivi sono di 4.650.000 euro, superiori ai 4 milioni investiti.
+> Un'azienda alimentare valuta il lancio di una nuova gamma di snack o merendine con una nuova linea produttiva (macchinari, attrezzature, avvio della produzione). L'investimento iniziale è di 4 milioni di euro, la durata di cinque anni (la vita, anche di marketing, di uno snack), il WACC del 10%. Il flusso di cassa non è costante ma crescente, come al lancio di un prodotto. Nel primo anno entrano 650.000 euro, perché il prodotto comincia a essere collocato; tra il secondo e il terzo si va a regime, tra il quarto e il quinto si sviluppa, e alla fine del quinto il flusso è quasi il doppio di quello del lancio. I flussi complessivi, 4.650.000 euro, superano i 4 milioni investiti.
 >
-> Poiché i flussi sono diversi, ciascuno si porta indietro al tempo zero: il flusso del primo anno, 650.000 euro, di un periodo; gli 800.000 euro del secondo anno di due periodi; e così via. Il valore attualizzato dei flussi dei cinque anni è di 3.418.000 euro, inferiore al CAPEX di 4 milioni. Il flusso di 1.300.000 euro del quinto anno, attualizzato a quel tasso rischioso, vale oggi circa 800.000 euro, quasi la metà. Il VAN è quindi negativo, di circa 581.000 euro: chi dispone di 4 milioni non deve impiegarli in questo investimento.
+> Ogni flusso si porta indietro al tempo zero: i 650.000 euro del primo anno di un periodo, gli 800.000 del secondo di due, e così via. Il valore attuale dei flussi dei cinque anni è di 3.418.000 euro, inferiore al CAPEX di 4 milioni. I 1.300.000 euro del quinto anno, a quel tasso rischioso, valgono oggi circa 800.000 euro, quasi la metà. Il VAN è quindi negativo, di circa 581.000 euro: chi dispone di 4 milioni non deve impiegarli qui.
 >
-> La ragione sta nel tempo e nel rischio. I flussi sono quelli di una linea di snack e non le cedole di un BTP: se la proiezione è quella di Ferrero e alla fine del primo anno Mulino Bianco copia lo snack, i flussi dal secondo al quinto anno probabilmente non ci saranno, oppure saranno più che dimezzati. Rispetto a un investimento di 4 milioni in BTP il rischio è incorporato nel WACC: i flussi sono portati indietro al 10% perché l'investimento è molto rischioso. Flussi privi di rischio, come le cedole di un BTP, si attualizzerebbero con il tasso dei BTP, l'Euribor o altri tassi bassi.
+> La ragione sta nel tempo e nel rischio. I flussi sono quelli di una linea di snack, non le cedole di un BTP: se la proiezione è quella di Ferrero e alla fine del primo anno Mulino Bianco copia lo snack, i flussi dal secondo al quinto anno probabilmente non ci saranno, o saranno più che dimezzati. Il rischio è incorporato nel WACC: si sconta al 10% perché l'investimento è molto rischioso. Flussi privi di rischio, come le cedole di un BTP, si attualizzerebbero invece con il tasso dei BTP, l'Euribor o altri tassi bassi.
 >
-> Il TIR si ottiene dalla stessa formula del VAN ponendola uguale a zero, con i 4 milioni iniziali e l'attualizzazione dei flussi dei cinque anni, e risulta del 4,70%. Il progetto rende il 4,70%, ma le aspettative degli investitori sono del 10%. Gli investitori sono sia creditori sia azionisti e il WACC del 10% è ponderato tra debito ed equity: un progetto che rende il 4,70% non interessa a chi si aspetta il 10%. Anche l'indice di redditività è minore di uno, per cui il progetto non è adottabile.
+> Il TIR, ricavato dalla formula del VAN posta uguale a zero, è del 4,70%, contro il 10% atteso dagli investitori, sia creditori sia azionisti (il WACC è ponderato tra debito ed equity): il progetto non interessa. Anche l'indice di redditività è minore di uno, per cui il progetto non è adottabile.
 >
-> Il tempo di recupero semplice, calcolato in modo grossolano e senza WACC, è di cinque anni, ma non corrisponde alla realtà. Con il tempo di recupero attualizzato l'investimento non si recupera entro la durata del progetto: alla fine del quinto anno sono entrati 3.418.000 euro attualizzati, a fronte di 4 milioni investiti, e si è ancora sotto. Il tempo di recupero attualizzato supera quindi l'orizzonte temporale del progetto.
+> Il tempo di recupero semplice, grossolano e senza WACC, è di cinque anni, ma non corrisponde alla realtà. Il tempo di recupero attualizzato supera l'orizzonte temporale del progetto: alla fine del quinto anno sono entrati 3.418.000 euro attualizzati, contro i 4 milioni investiti, e si è ancora sotto.
 
 ## Le opzioni reali: superare i limiti del VAN
 
 > [!abstract] Definizione
-> Quando si valuta un progetto con il VAN si assume implicitamente che l'impresa lo detenga in modo «passivo». Si ignorano così le **opzioni reali** collegate al progetto, da cui manager più «sofisticati» potrebbero trarre vantaggio, e il VAN non riflette il **valore del management**.
+> Valutando un progetto con il VAN si assume implicitamente che l'impresa lo detenga in modo «passivo»: si ignorano le **opzioni reali** collegate, da cui manager più «sofisticati» potrebbero trarre vantaggio, e il VAN non riflette il **valore del management**.
 >
-> I manager che detengono opzioni reali non devono essere passivi: possono prendere decisioni per trarre vantaggio dagli esiti favorevoli e ridurre le perdite. L'opportunità di prendere decisioni di questo tipo aggiunge valore tutte le volte in cui gli esiti di un progetto sono incerti.
+> Chi detiene opzioni reali non deve essere passivo: può decidere per sfruttare gli esiti favorevoli e ridurre le perdite. Questa possibilità aggiunge valore ogni volta che gli esiti di un progetto sono incerti.
 
-L'opzione è intesa come facoltà di scegliere, cioè come possibilità di decidere se fare qualcosa o non farla a fronte di un investimento. Le opzioni reali non sono le opzioni finanziarie (put e call) e non sono titoli, cedole o coupon, benché il nome sia lo stesso. Il limite del VAN semplice è che il management non ha alcun potere decisionale e i flussi di cassa sono fissi, come nell'esempio della linea di snack: una situazione che nella realtà non si presenta.
+L'opzione è la facoltà di scegliere se fare o non fare qualcosa a fronte di un investimento. Malgrado il nome, le opzioni reali non sono opzioni finanziarie (put e call) né titoli, cedole o coupon. Il limite del VAN semplice è che il management non ha potere decisionale e i flussi di cassa sono fissi, come nella linea di snack, cosa che nella realtà non accade.
 
-Le opzioni reali più note sono tre: effettuare investimenti addizionali in futuro (**espansione**), aspettare di investire in seguito (**attesa**, o rinvio) e **abbandonare** il progetto. Il valore di un'opzione reale è la differenza tra il VAN con l'opzione e il VAN senza opzione, cioè tra il poter scegliere e il non poter fare nulla:
+Le opzioni reali più note sono tre: effettuare investimenti addizionali in futuro (**espansione**), aspettare di investire in seguito (**attesa**, o rinvio) e **abbandonare** il progetto. Il valore di un'opzione reale è la differenza tra il VAN con l'opzione e quello senza, cioè tra il poter scegliere e il non poter fare nulla:
 
 $$\text{valore dell'opzione} = VAN_{\text{con opzione}} - VAN_{\text{senza opzione}}$$
 
-Per l'abbandono si riprenda il caso del Fire Phone di Amazon, un progetto che va male mentre i concorrenti lo superano. Nella valutazione del VAN al momento zero si possono considerare due scenari: nello scenario A il telefono è lanciato e l'investimento ha pieno successo; nello scenario B, dopo un anno, le vendite risultano insoddisfacenti e alla fine dell'anno uno si smantellano i laboratori e le linee produttive e si incassa quanto è realizzabile.
+Per l'abbandono si riprenda il Fire Phone di Amazon, un progetto che va male mentre i concorrenti lo superano. Al momento zero si possono considerare due scenari. Nello scenario A il telefono è lanciato e ha pieno successo; nello scenario B, dopo un anno le vendite sono insoddisfacenti e alla fine dell'anno uno si smantellano laboratori e linee produttive, incassando quanto è realizzabile.
 
-L'opzione opposta all'abbandono è l'espansione: se il telefono ha tanto successo, con gli incassi del primo anno si può aprire, a venti chilometri di distanza, un altro impianto per produrre altri telefoni e raddoppiare i volumi. La terza opzione, intermedia, è l'attesa, già vista nel rinvio di Assetto Corsa 2 da parte di Digital Bros: invece di lanciare subito un videogioco, con flussi in parte cannibalizzati dai titoli già in circolazione, si attende un anno per ottenere un effetto sorpresa o per sfruttare l'anno dei mondiali di calcio, quando un videogioco di calcio ha una spinta che quest'anno non avrebbe. Nella valutazione si aprono così, dentro il VAN, due scenari paralleli: il lancio immediato e il lancio dopo un anno con flussi di cassa più elevati.
+L'opzione opposta all'abbandono è l'espansione: se il telefono ha tanto successo, con gli incassi del primo anno si può aprire, a venti chilometri di distanza, un altro impianto e raddoppiare i volumi. La terza, intermedia, è l'attesa, già vista nel rinvio di Assetto Corsa 2 da parte di Digital Bros. Invece di lanciare subito un videogioco, con flussi in parte cannibalizzati dai titoli in circolazione, si attende un anno. Lo scopo è ottenere un effetto sorpresa o sfruttare l'anno dei mondiali di calcio, quando un videogioco di calcio ha una spinta che quest'anno non avrebbe. Dentro il VAN si aprono così due scenari paralleli: il lancio immediato e il lancio dopo un anno con flussi di cassa più elevati.
 
 ## L'opzione di espansione
 
@@ -673,17 +671,17 @@ Nel caso senza opzione il management non decide nulla: si stima soltanto come an
 
 ## L'opzione di attesa
 
-L'opzione di attesa consiste nel rinviare il lancio di un progetto già sviluppato per ottenere un maggiore riscontro di pubblico. Diversamente dall'espansione, dove l'uscita è al momento uno, il progetto è sviluppato e tenuto pronto al momento zero: l'investimento è tutto in $I_0$ e ciò che si attende è il lancio, cioè il momento in cui iniziano ad arrivare i ricavi. Con l'opzione si spende quindi l'intero importo al momento zero; a quel punto si può lanciare subito, con esiti favorevoli o meno, oppure attendere.
+L'opzione di attesa consiste nel rinviare il lancio di un progetto già sviluppato per ottenere un maggiore riscontro di pubblico. Diversamente dall'espansione, dove l'uscita è al momento uno, il progetto è sviluppato e tenuto pronto al momento zero: l'investimento è tutto in $I_0$ e si attende solo il lancio, cioè l'inizio dei ricavi. Speso l'intero importo, si può lanciare subito, con esiti favorevoli o meno, oppure attendere. Se invece il testo rinvia anche l'esborso a T1, il VAN di ogni scenario si calcola in T1 e si riporta a oggi dividendo per $(1+WACC)$.
 
 > [!example] Esempio
-> Un'azienda informatica valuta di sviluppare un nuovo videogioco e di lanciarlo sul mercato. L'investimento iniziale è di 8.000k euro, il WACC stimato è il 9% e il periodo di incassi è di 4 anni. Gli importi delle tabelle sono espressi in migliaia di euro. I flussi previsti nei due scenari, ciascuno con probabilità del 50%, sono:
+> Un'azienda informatica valuta di sviluppare e lanciare un nuovo videogioco: investimento iniziale di 8.000k euro, WACC stimato del 9%, incassi per 4 anni. Le tabelle sono in migliaia di euro e i due scenari, ciascuno con probabilità del 50%, sono:
 >
 > | Scenario | T1 | T2 | T3 | T4 |
 > |---|---|---|---|---|
 > | Ottimistico | 2.800 | 2.800 | 2.800 | 2.800 |
 > | Pessimistico | 1.600 | 2.400 | 2.400 | 2.400 |
 >
-> Una volta sviluppato il videogioco, l'azienda può attendere un anno prima di lanciarlo, per ottenere maggiore riscontro di pubblico. I flussi di incasso previsti in questo caso sono 2.880 in ciascuno degli anni T2, T3, T4 e T5.
+> Sviluppato il videogioco, l'azienda può attendere un anno prima di lanciarlo, con flussi di incasso di 2.880 in ciascuno degli anni da T2 a T5.
 >
 > **Progetto senza opzione.**
 >
@@ -694,7 +692,7 @@ L'opzione di attesa consiste nel rinviare il lancio di un progetto già sviluppa
 >
 > Il VAN del progetto senza opzione è $536 - 479 \approx 56$.
 >
-> **Progetto con opzione di attesa.** Lo scenario ottimistico resta quello del progetto senza opzione. Nello scenario pessimistico il lancio è rinviato di un anno, per evitare la cannibalizzazione o uno scenario avverso: l'investimento iniziale di 8.000 resta in T0, in T1 si è speso ma non ci sono incassi e i flussi di 2.880 arrivano in T2, T3, T4 e T5. Sono alti perché si è atteso, e superiori anche a quelli dello scenario ottimistico del lancio immediato.
+> **Progetto con opzione di attesa.** Lo scenario ottimistico non cambia. In quello pessimistico il lancio è rinviato di un anno, per evitare la cannibalizzazione o uno scenario avverso: gli 8.000 restano in T0 e in T1 non ci sono incassi. I 2.880 sono alti perché si è atteso, superiori anche a quelli dell'ottimistico a lancio immediato.
 >
 > | Scenario | WACC | T0 | T1 | T2 | T3 | T4 | T5 | VAN | Probabilità | VAN atteso |
 > |---|---|---|---|---|---|---|---|---|---|---|
@@ -709,21 +707,21 @@ L'opzione di attesa consiste nel rinviare il lancio di un progetto già sviluppa
 >
 > $$VAN_{\text{opzione}} = VAN_{\text{con opzione}} - VAN_{\text{senza opzione}} \approx 759$$
 >
-> Il valore è calcolato sui valori non arrotondati (815,60 − 56,30 = 759,30); sottraendo i valori arrotondati si otterrebbe 760.
+> Il valore è calcolato sui valori non arrotondati (815,60 − 56,30 = 759,30); con quelli arrotondati si otterrebbe 760.
 
 ## L'opzione di abbandono
 
 L'opzione di abbandono consiste nell'interrompere il progetto, smantellando e vendendo l'impianto.
 
 > [!example] Esempio
-> Un'azienda di gelati valuta di sviluppare un nuovo gelato-soft con una linea produttiva dedicata. L'investimento iniziale è di 200.000 euro, il WACC stimato è il 10% e il periodo di incassi è di 4 anni. I flussi previsti nei due scenari, ciascuno con probabilità del 50%, sono:
+> Un'azienda di gelati valuta un nuovo gelato-soft con una linea produttiva dedicata: investimento iniziale di 200.000 euro, WACC stimato del 10%, incassi per 4 anni. I due scenari, ciascuno con probabilità del 50%, sono:
 >
 > | Scenario | T1 | T2 | T3 | T4 |
 > |---|---|---|---|---|
 > | Ottimistico | 70.000 | 70.000 | 70.000 | 70.000 |
 > | Pessimistico | 20.000 | 2.000 | 2.000 | 2.000 |
 >
-> Nello scenario pessimistico il flusso del primo anno è di 20.000 euro anziché 70.000 e quelli successivi sono di soli 2.000 euro all'anno: mantenere aperta la linea non è conveniente, e l'azienda può interrompere la produzione nel corso del primo anno, smantellare e vendere l'impianto, ricavandone 170.000 euro. Si vuole stabilire quanto vale questa opzione.
+> Nello scenario pessimistico entrano 20.000 euro nel primo anno anziché 70.000 e poi soli 2.000 l'anno: tenere aperta la linea non conviene. L'azienda può interrompere la produzione nel corso del primo anno, smantellare e vendere l'impianto, ricavandone 170.000 euro. Quanto vale questa opzione?
 >
 > **Progetto senza opzione.**
 >
@@ -734,7 +732,7 @@ L'opzione di abbandono consiste nell'interrompere il progetto, smantellando e ve
 >
 > Il VAN del progetto senza opzione è $10.945 - 88.648 = -77.703$.
 >
-> **Progetto con opzione di abbandono.** Lo scenario ottimistico non cambia. Nello scenario pessimistico la produzione si interrompe nel corso del primo anno: in T1 si considera il solo ricavo della cessione dell'impianto, 170.000, e non ci sono flussi in T2, T3 e T4.
+> **Progetto con opzione di abbandono.** Lo scenario ottimistico non cambia; in quello pessimistico la produzione si interrompe nel corso del primo anno: in T1 si considera il solo ricavo della cessione dell'impianto, 170.000, e da T2 a T4 non ci sono flussi.
 >
 > | Scenario | WACC | T0 | T1 | T2 | T3 | T4 | VAN | Probabilità | VAN atteso |
 > |---|---|---|---|---|---|---|---|---|---|
@@ -745,12 +743,12 @@ L'opzione di abbandono consiste nell'interrompere il progetto, smantellando e ve
 >
 > $$VAN_{\text{opzione}} = VAN_{\text{con opzione}} - VAN_{\text{senza opzione}} = -11.782 - (-77.703) = 65.921$$
 >
-> Il valore di abbandono in T1 ammette due interpretazioni. Nella prima, adottata nel calcolo precedente, si ricavano soltanto i 170.000 euro dello smantellamento. Nella seconda l'abbandono avviene alla fine del primo anno, dopo un anno completo di attività, e si tiene conto anche dei 20.000 euro incassati in quell'anno, perché sono comunque stati acquisiti dall'azienda: in T1 si hanno allora 190.000 euro e non 170.000, da attualizzare di un periodo.
+> Il valore di abbandono in T1 ammette due interpretazioni. La prima, usata sopra, considera soltanto i 170.000 euro dello smantellamento. Nella seconda l'abbandono avviene alla fine del primo anno, dopo un anno completo di attività: si contano anche i 20.000 euro incassati, comunque acquisiti dall'azienda, e in T1 si hanno 190.000 euro, non 170.000, da attualizzare di un periodo. Quando il testo colloca l'abbandono alla fine del primo anno, è questa la regola d'esame: il flusso del primo anno non si esclude e si somma al valore di dismissione. Per il gelato il VAN con opzione sarebbe allora −2.691 e il valore dell'opzione 75.012.
 
 ## Limiti e potenzialità delle opzioni reali
 
-Nella pratica, e soprattutto per le imprese di piccole dimensioni, le opzioni reali sono spesso inapplicabili per tre ragioni. Le opzioni di espansione e di attesa si basano su flussi prospettici spesso lontani nel tempo e di difficile determinazione. Le probabilità di accadimento degli eventi sono difficili da determinare e non sempre riconducibili a modelli teorici. Infine, ammesso di voler modellizzare i progetti, questi sono spesso nuovi e non simili ai flussi dell'impresa nel suo complesso, oppure è difficile trovare progetti comparabili.
+Nella pratica, e soprattutto per le imprese di piccole dimensioni, le opzioni reali sono spesso inapplicabili per tre ragioni. Espansione e attesa si basano su flussi prospettici spesso lontani nel tempo e difficili da determinare. Le probabilità degli eventi sono difficili da determinare e non sempre riconducibili a modelli teorici. Infine, anche volendo modellizzare i progetti, questi sono spesso nuovi e non simili ai flussi dell'impresa nel suo complesso, o è difficile trovare progetti comparabili.
 
-La scarsa comparabilità dei progetti riguarda l'intero percorso di valutazione degli investimenti. Il VAN rende confrontabili progetti diversi: tra l'apertura di un punto vendita ad Abano con un VAN di un milione e l'acquisizione di una catena con un VAN di un milione e mezzo, i due valori si possono mettere a confronto. Nella realtà i due progetti sono però poco comparabili, perché il primo consiste nel costruire da zero un punto vendita e il secondo nell'acquisire una catena, con tutte le conseguenze e le implicazioni del caso. Il confronto tra i VAN è quindi molto riduttivo.
+La scarsa comparabilità riguarda l'intero percorso di valutazione degli investimenti. Il VAN rende confrontabili progetti diversi, come un punto vendita ad Abano (VAN di un milione) e l'acquisizione di una catena (un milione e mezzo). Nella realtà però sono poco comparabili: il primo consiste nel costruire da zero un punto vendita, il secondo nell'acquisire una catena, con tutte le conseguenze e le implicazioni del caso. Il confronto tra i VAN è quindi molto riduttivo.
 
-Pur essendo spesso inapplicabili, le opzioni reali servono ad abbinare alla tecnicità un approccio elastico e di tipo manageriale, e avvicinano il metodo del VAN alla realtà. Indicano alcuni aspetti su cui riflettere: se il progetto da lanciare è modulare, se attendere per implementarlo comporta un vantaggio o uno svantaggio e se, a progetto iniziato, conviene continuare o smantellare tutto. Restano però un modello che semplifica fortemente la realtà e sono di difficile applicazione: forniscono un'indicazione di massima.
+Pur spesso inapplicabili, le opzioni reali abbinano alla tecnicità un approccio elastico e manageriale e avvicinano il VAN alla realtà. Invitano a chiedersi se il progetto è modulare, se attendere per implementarlo comporta un vantaggio o uno svantaggio e se, a progetto iniziato, conviene continuare o smantellare tutto. Restano però un modello che semplifica fortemente la realtà, di difficile applicazione, che fornisce un'indicazione di massima.

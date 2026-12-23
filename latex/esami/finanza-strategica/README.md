@@ -84,7 +84,7 @@ Oltre ai file singoli ci sono due volumi, un file per tutti gli appelli e uno pe
 - **Benefici privati** (appelli 03, 07, 10): trattati come senza effetto sui flussi stand alone del target, quindi per intero ad A.
 - **Teoria:** nessuna domanda propone la formula con α, per non contraddire l'esercizio.
 - **Opzione di abbandono (08):** il flusso dell'anno 1 si attualizza una volta sola. Lo svolgimento dell'Esercizio 4 delle dispense (`Moodle/.../FSTR_Eserc_Extra-Dispense-sol_...`, p. 3) sconta due volte il flusso dell'anno 1 e non è stato replicato.
-- Escluse dalle domande le convenzioni dove slide e note divergono (EV con PFN negativa, definizione di ROI, plusvalenza della lezione 08, numeri del razionamento di capitale, FCFE di DeLonghi, TV dello scudo fiscale con (1+g), tipo di fusione di Eni/Matrìca-Novamont).
+- Escluse dalle domande le voci in cui le fonti divergono (EV con PFN negativa, definizione di ROI, plusvalenza della lezione 08, numeri del razionamento di capitale, FCFE di DeLonghi, TV dello scudo fiscale con (1+g), tipo di fusione di Eni/Matrìca-Novamont). La scelta da usare per ciascuna è nel formulario, «Dove le fonti divergono».
 
 ### Come sono stati controllati
 
