@@ -136,7 +136,8 @@ def course_title_pages(course: build_esami.Course) -> dict[str, dict[str, str]]:
     """Return every title page ``build_esami.main`` can print for ``course``.
 
     The keys are ``single`` (a source with no front matter of its own), ``volume`` (the single
-    volume, when there is one) and ``edition:<stem>`` for each extra edition.
+    volume, when there is one), ``edition:<stem>`` for each extra edition and ``paper`` (the blank
+    paper of a source, for a course that derives one).
     """
     pages = {"single": pandoc_metadata(course, "sorgente", {})}
     if course.volume:
@@ -147,6 +148,12 @@ def course_title_pages(course: build_esami.Course) -> dict[str, dict[str, str]]:
         pages[f"edition:{edition.stem}"] = pandoc_metadata(
             course, edition.stem,
             {"title": edition.title, "subtitle": edition.subtitle, "disclaimer": edition.disclaimer})
+    if course.paper:
+        with tempfile.TemporaryDirectory() as scratch:
+            source = Path(scratch) / f"{course.paper.solution_prefix}sorgente.md"
+            source.write_text("", encoding="utf-8", newline="\n")
+            _solution, (stem, meta, _body) = build_esami.documents(course, source)
+            pages["paper"] = pandoc_metadata(course, stem, meta)
     return pages
 
 

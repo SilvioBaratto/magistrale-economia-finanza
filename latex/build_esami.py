@@ -10,7 +10,8 @@
 
 Four kinds of material, one pipeline, the template of the dispense:
 
-- econometria: worked solutions of past written exams, one PDF per sitting;
+- econometria: worked solutions of past written exams, one PDF per sitting, each
+  beside the blank paper derived from it (testo_esame.py);
 - legislazione-bancaria-1/-2: question-and-answer tracks for the oral exam,
   one PDF per point of the syllabus;
 - test-ingresso: the multiple-choice bank of the EMR20 entry test, questions
@@ -50,6 +51,8 @@ sys.path.insert(0, str(REPO / "plugin" / "studio" / "lib"))
 from studiolib import piattaforma, scrittura  # noqa: E402
 from studiolib.corsi import Corso, carica_corsi  # noqa: E402
 from studiolib.repo import carica_repo  # noqa: E402
+
+from testo_esame import blank_paper  # noqa: E402
 
 TEMPLATE = LATEX / "template" / "dispensa.latex"
 # Exam blocks first: their callout kinds mean something else in the dispense.
@@ -95,6 +98,23 @@ class Volume:
 
 
 @dataclass(frozen=True)
+class Paper:
+    """The blank paper printed beside each worked source of a course.
+
+    Attributes:
+        solution_prefix: Start of a source's file name that marks it as a solution.
+        paper_prefix: What takes its place in the file name of the blank paper.
+        subtitle: Subtitle of the blank paper.
+        disclaimer: Last line of its title page.
+    """
+
+    solution_prefix: str
+    paper_prefix: str
+    subtitle: str
+    disclaimer: str
+
+
+@dataclass(frozen=True)
 class Course:
     """What differs between the exam material of two courses.
 
@@ -121,6 +141,8 @@ class Course:
             whose papers and solutions each deserve one file.
         macros: LaTeX preamble file, for a course whose macros live outside its
             sources folder; by default ``macros.tex`` next to the sources.
+        paper: The blank paper derived from each source, for a course whose
+            sources are worked exams that carry their own text.
     """
 
     slug: str
@@ -139,6 +161,7 @@ class Course:
     dated: bool = True
     volumes: tuple[Volume, ...] = ()
     macros: Path | None = None
+    paper: Paper | None = None
 
     @property
     def sources_dir(self) -> Path:
@@ -354,6 +377,14 @@ COURSES = {c.slug: c for c in (
         parts=True,
         question_re=r"^## ",
         unit="appelli",
+        paper=Paper(
+            solution_prefix="ECON_Sol_",
+            paper_prefix="ECON_Esame_",
+            subtitle="Testo d'esame",
+            disclaimer=(f"Testo del tema d'esame ({_ECONOMETRIA.nome} {_ECONOMETRIA.codice}, "
+                        f"prof. {_ECONOMETRIA.docente}), trascritto per esercitarsi. "
+                        "Non è una copia ufficiale."),
+        ),
     ),
     _orale(1, "Punti 1\u20137 del programma (prova intermedia)"),
     _orale(2, "Punti 8\u201311 del programma (seconda prova)"),
@@ -890,6 +921,33 @@ def sources(course: Course) -> list[Path]:
     return sorted(course.src_dir.glob(course.pattern))
 
 
+def documents(course: Course, source: Path) -> list[tuple[str, dict[str, str], str]]:
+    """Return what one source prints, each as (file stem, title-page fields, Markdown body).
+
+    The source itself comes first; a course with blank papers adds the paper of the same sitting.
+    """
+    meta, body = course.load(source)
+    printed = [(source.stem, meta, body)]
+    if course.paper:
+        printed.append(_blank_edition(course.paper, source.stem, meta, body))
+    return printed
+
+
+def _blank_edition(paper: Paper, stem: str, meta: dict[str, str], body: str) -> tuple[str, dict[str, str], str]:
+    try:
+        text = blank_paper(body)
+    except ValueError as unprintable:
+        raise ValueError(f"{stem}: {unprintable}") from unprintable
+    paper_stem = stem.replace(paper.solution_prefix, paper.paper_prefix, 1)
+    exercises = len(re.findall(r"^# ", text, re.M))
+    questions = len(re.findall(r"^## ", text, re.M))
+    # A past sitting belongs to no current year, so the title page shows no date.
+    fields = {"title": meta.get("title", paper_stem), "subtitle": paper.subtitle,
+              "stats": f"{exercises} esercizi \u00b7 {questions} domande",
+              "disclaimer": paper.disclaimer, "date": ""}
+    return paper_stem, fields, text
+
+
 def list_course(course: Course) -> None:
     print(f"{course.slug}:")
     for p in sources(course):
@@ -900,7 +958,58 @@ def list_course(course: Course) -> None:
               f"pdf:{'si' if pdf.exists() else 'no'}")
 
 
-def main(argv: list[str] | None = None) -> int:
+def _print_pdf(course: Course, stem: str, body: str, meta: dict[str, str], toc_depth: int, keep: bool) -> None:
+    print(f"==> {stem}")
+    out = render(course, stem, body, meta, toc_depth, keep)
+    print(f"    {out.relative_to(REPO)}")
+
+
+def _selected_sources(course: Course, every: bool, key: str | None) -> list[Path]:
+    if every:
+        return sources(course)
+    return [p for p in sources(course) if key in p.stem] if key else []
+
+
+def _build_sources(course: Course, todo: list[Path], toc_depth: int, keep: bool) -> int:
+    built = 0
+    for source in todo:
+        for stem, meta, body in documents(course, source):
+            _print_pdf(course, stem, body, meta, toc_depth, keep)
+            built += 1
+    return built
+
+
+def _build_volume(course: Course, toc_depth: int, keep: bool) -> int:
+    if not course.volume or not sources(course):
+        return 0
+    body, meta = volume_markdown(course)
+    depth = max(toc_depth, 3) if course.parts else toc_depth
+    _print_pdf(course, course.volume, body, meta, depth, keep)
+    return 1
+
+
+def _build_editions(course: Course, toc_depth: int, keep: bool) -> int:
+    built = 0
+    for spec in course.volumes:
+        if not any(course.src_dir.glob(spec.pattern)):
+            print(f"nessun sorgente per {spec.stem}: genera prima i sorgenti del corso", file=sys.stderr)
+            continue
+        body, meta = edition_markdown(course, spec)
+        _print_pdf(course, spec.stem, body, meta, max(toc_depth, 2), keep)
+        built += 1
+    return built
+
+
+def _build_course(course: Course, args: argparse.Namespace) -> int:
+    """Return how many PDFs of ``course`` the request wrote."""
+    built = _build_sources(course, _selected_sources(course, args.all, args.exam), args.toc_depth, args.keep)
+    if args.volume:
+        built += _build_volume(course, args.toc_depth, args.keep)
+        built += _build_editions(course, args.toc_depth, args.keep)
+    return built
+
+
+def _parse_arguments(argv: list[str] | None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--corso", action="append", choices=sorted(COURSES),
@@ -912,42 +1021,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--volume", action="store_true", help="compila anche il volume unico")
     ap.add_argument("--toc-depth", type=int, default=2)
     ap.add_argument("--keep", action="store_true", help="conserva i file .tex intermedi")
-    args = ap.parse_args(argv)
+    return ap.parse_args(argv)
 
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parse_arguments(argv)
     courses = [COURSES[c] for c in args.corso] if args.corso else list(COURSES.values())
     if args.list or not (args.all or args.exam or args.volume):
         for course in courses:
             list_course(course)
         return 0
 
-    built = 0
-    for course in courses:
-        todo = sources(course) if args.all else (
-            [p for p in sources(course) if args.exam in p.stem] if args.exam else [])
-        for p in todo:
-            print(f"==> {p.stem}")
-            meta, body = course.load(p)
-            out = render(course, p.stem, body, meta, args.toc_depth, args.keep)
-            print(f"    {out.relative_to(REPO)}")
-            built += 1
-        volume = course.volume
-        if args.volume and volume and sources(course):
-            print(f"==> {volume}")
-            body, meta = volume_markdown(course)
-            depth = max(args.toc_depth, 3) if course.parts else args.toc_depth
-            out = render(course, volume, body, meta, depth, args.keep)
-            print(f"    {out.relative_to(REPO)}")
-            built += 1
-        for spec in course.volumes if args.volume else ():
-            if not any(course.src_dir.glob(spec.pattern)):
-                print(f"nessun sorgente per {spec.stem}: genera prima i sorgenti del corso",
-                      file=sys.stderr)
-                continue
-            print(f"==> {spec.stem}")
-            body, meta = edition_markdown(course, spec)
-            out = render(course, spec.stem, body, meta, max(args.toc_depth, 2), args.keep)
-            print(f"    {out.relative_to(REPO)}")
-            built += 1
+    built = sum(_build_course(course, args) for course in courses)
     if not built:
         print(f"nessun sorgente corrisponde a {args.exam!r}", file=sys.stderr)
         return 1

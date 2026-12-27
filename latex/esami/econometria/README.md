@@ -2,7 +2,8 @@
 
 Soluzioni dei temi d'esame **in stile docente** (prof. Raggi): per ogni domanda il
 testo integrale, una risposta breve di 3-8 righe (lunghezza dedotta dai Problem Set:
-a lezione il docente non l'ha mai precisata) e una figura. Un PDF per appello.
+a lezione il docente non l'ha mai precisata) e una figura. Due PDF per appello: il testo
+vuoto da svolgere (`ECON_Esame_<data>.pdf`) e la soluzione (`ECON_Sol_<data>.pdf`).
 
 Il metodo è quello delle soluzioni dei Problem Set e, in primo luogo, delle soluzioni
 digitate del materiale 2026-27, che nello stile del docente prevalgono in caso di
@@ -48,6 +49,7 @@ significato (per esempio `abstract` sono i dati, non una definizione).
 ```
 latex/
 ├── build_esami.py                <- Markdown -> PDF (pandoc + latexmk)
+├── testo_esame.py                <- dalla soluzione ricava il testo vuoto
 ├── filters/esami.lua             <- blocchi d'esame (Testo, Dati, Richiamo, Svolgimento, Risposta)
 └── esami/econometria/
     ├── src/ECON_Sol_<data>.md    <- sorgente Markdown di ogni soluzione
@@ -57,8 +59,26 @@ latex/
     ├── figure/econstyle.py       <- stile e primitive grafiche condivise
     └── macros.tex                <- notazione del corso (\Var, \Cov, \Ex, \plim, \se, \betah)
 
-esami/econometria/ECON_Sol_<data>.pdf   <- i PDF finali
+esami/econometria/ECON_Esame_<data>.pdf <- il testo vuoto
+esami/econometria/ECON_Sol_<data>.pdf   <- la soluzione
 ```
+
+## Il testo vuoto
+
+Non ha una sorgente propria: `latex/testo_esame.py` lo ricava da quella della soluzione,
+così il testo è scritto una volta sola. Restano le intestazioni degli esercizi, i blocchi
+`abstract` e `question`, le figure sotto `figure/<data>/esame/` e i comandi di
+impaginazione; le intestazioni delle domande diventano «Domanda N *(k punti)*», perché il
+titolo della soluzione anticipa spesso la risposta. Nel testo vuoto le figure perdono la
+numerazione automatica e una domanda non comincia in fondo a una pagina (`needspace`, in
+`macros.tex`). Scrivendo una sorgente, quindi:
+
+- tutto il testo d'esame sta dentro un blocco `abstract` o `question`;
+- un riassunto scritto da chi risolve va in un blocco `note`, mai `abstract`;
+- la didascalia di una figura dell'originale dice quale «Figura N» del tema è;
+- le figure dell'originale stanno in `figure/<data>/esame/`, quelle della soluzione fuori;
+- ogni intestazione `##` è una domanda numerata, altrimenti la compilazione si ferma;
+- in quei blocchi non vanno suggerimenti né rimandi a etichette della soluzione.
 
 ## Il volume unico
 
@@ -80,8 +100,8 @@ Dalla cartella `latex/`:
 
 ```bash
 python3 build_esami.py --corso econometria --list               # cosa c'è e cosa è già compilato
-python3 build_esami.py --corso econometria --all                # ricompila tutti gli appelli
-python3 build_esami.py --corso econometria --exam 2025-01-21    # ricompila un PDF
+python3 build_esami.py --corso econometria --all                # ricompila testo e soluzione di ogni appello
+python3 build_esami.py --corso econometria --exam 2025-01-21    # ricompila testo e soluzione di un appello
 python3 build_esami.py --corso econometria --volume             # il volume unico
 python3 build_esami.py --corso econometria --exam 2025-01-21 --keep   # conserva il .tex
 python3 esami/econometria/figure/2025-01-21/plots.py   # rigenera le figure di un appello

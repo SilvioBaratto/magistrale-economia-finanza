@@ -172,22 +172,23 @@ segna le formule che le slide non scrivono. Appunti di studio, non materiale dei
 
 ## Esami svolti — Econometria
 
-Testo d'esame, richiami di teoria, svolgimento e risposta per ogni domanda, con
-una figura per ogni passaggio inferenziale.
+Per ogni appello il testo vuoto, da svolgere, e la soluzione: testo d'esame,
+richiami di teoria, svolgimento e risposta per ogni domanda, con una figura per
+ogni passaggio inferenziale. Le pagine indicate sono quelle della soluzione.
 
-| Appello | Soluzione | Pagine | Sorgente |
-|---|---|---|---|
-| 22/12/2022 | [PDF](esami/econometria/ECON_Sol_2022-12-22.pdf) | 19 | [sorgente](latex/esami/econometria/src/ECON_Sol_2022-12-22.md) |
-| 17/01/2023 | [PDF](esami/econometria/ECON_Sol_2023-01-17.pdf) | 18 | [sorgente](latex/esami/econometria/src/ECON_Sol_2023-01-17.md) |
-| 15/06/2023 | [PDF](esami/econometria/ECON_Sol_2023-06-15.pdf) | 17 | [sorgente](latex/esami/econometria/src/ECON_Sol_2023-06-15.md) |
-| 29/08/2023 | [PDF](esami/econometria/ECON_Sol_2023-08-29.pdf) | 15 | [sorgente](latex/esami/econometria/src/ECON_Sol_2023-08-29.md) |
-| 21/12/2023 | [PDF](esami/econometria/ECON_Sol_2023-12-21.pdf) | 16 | [sorgente](latex/esami/econometria/src/ECON_Sol_2023-12-21.md) |
-| 16/01/2024 | [PDF](esami/econometria/ECON_Sol_2024-01-16.pdf) | 14 | [sorgente](latex/esami/econometria/src/ECON_Sol_2024-01-16.md) |
-| 13/06/2024 | [PDF](esami/econometria/ECON_Sol_2024-06-13.pdf) | 17 | [sorgente](latex/esami/econometria/src/ECON_Sol_2024-06-13.md) |
-| 21/01/2025 | [PDF](esami/econometria/ECON_Sol_2025-01-21.pdf) | 16 | [sorgente](latex/esami/econometria/src/ECON_Sol_2025-01-21.md) |
-| 23/01/2026 | [PDF](esami/econometria/ECON_Sol_2026-01-23.pdf) | 18 | [sorgente](latex/esami/econometria/src/ECON_Sol_2026-01-23.md) |
-| 17/09/2026 | [PDF](esami/econometria/ECON_Sol_2026-09-17.pdf) | 17 | [sorgente](latex/esami/econometria/src/ECON_Sol_2026-09-17.md) |
-| **Tutti gli appelli** | [PDF](esami/econometria/ECON_Soluzioni_Raccolta.pdf) | 163 | |
+| Appello | Testo | Soluzione | Pagine | Sorgente |
+|---|---|---|---|---|
+| 22/12/2022 | [PDF](esami/econometria/ECON_Esame_2022-12-22.pdf) | [PDF](esami/econometria/ECON_Sol_2022-12-22.pdf) | 19 | [sorgente](latex/esami/econometria/src/ECON_Sol_2022-12-22.md) |
+| 17/01/2023 | [PDF](esami/econometria/ECON_Esame_2023-01-17.pdf) | [PDF](esami/econometria/ECON_Sol_2023-01-17.pdf) | 18 | [sorgente](latex/esami/econometria/src/ECON_Sol_2023-01-17.md) |
+| 15/06/2023 | [PDF](esami/econometria/ECON_Esame_2023-06-15.pdf) | [PDF](esami/econometria/ECON_Sol_2023-06-15.pdf) | 17 | [sorgente](latex/esami/econometria/src/ECON_Sol_2023-06-15.md) |
+| 29/08/2023 | [PDF](esami/econometria/ECON_Esame_2023-08-29.pdf) | [PDF](esami/econometria/ECON_Sol_2023-08-29.pdf) | 15 | [sorgente](latex/esami/econometria/src/ECON_Sol_2023-08-29.md) |
+| 21/12/2023 | [PDF](esami/econometria/ECON_Esame_2023-12-21.pdf) | [PDF](esami/econometria/ECON_Sol_2023-12-21.pdf) | 16 | [sorgente](latex/esami/econometria/src/ECON_Sol_2023-12-21.md) |
+| 16/01/2024 | [PDF](esami/econometria/ECON_Esame_2024-01-16.pdf) | [PDF](esami/econometria/ECON_Sol_2024-01-16.pdf) | 14 | [sorgente](latex/esami/econometria/src/ECON_Sol_2024-01-16.md) |
+| 13/06/2024 | [PDF](esami/econometria/ECON_Esame_2024-06-13.pdf) | [PDF](esami/econometria/ECON_Sol_2024-06-13.pdf) | 17 | [sorgente](latex/esami/econometria/src/ECON_Sol_2024-06-13.md) |
+| 21/01/2025 | [PDF](esami/econometria/ECON_Esame_2025-01-21.pdf) | [PDF](esami/econometria/ECON_Sol_2025-01-21.pdf) | 16 | [sorgente](latex/esami/econometria/src/ECON_Sol_2025-01-21.md) |
+| 23/01/2026 | [PDF](esami/econometria/ECON_Esame_2026-01-23.pdf) | [PDF](esami/econometria/ECON_Sol_2026-01-23.pdf) | 18 | [sorgente](latex/esami/econometria/src/ECON_Sol_2026-01-23.md) |
+| 17/09/2026 | [PDF](esami/econometria/ECON_Esame_2026-09-17.pdf) | [PDF](esami/econometria/ECON_Sol_2026-09-17.pdf) | 17 | [sorgente](latex/esami/econometria/src/ECON_Sol_2026-09-17.md) |
+| **Tutti gli appelli** | — | [PDF](esami/econometria/ECON_Soluzioni_Raccolta.pdf) | 163 | |
 
 ## Esercitazioni — Econometria
 
@@ -300,6 +301,7 @@ statistica), organizzate per materia e argomento.
 └── latex/                 l'unica soluzione LaTeX: template, filtri, script, figure
     ├── build.py           dispense  (obsidian/ -> dispense/)
     ├── build_esami.py     esami     (latex/esami/<corso>/ -> esami/<corso>/)
+    ├── testo_esame.py     testo vuoto di un appello, ricavato dalla sua soluzione
     ├── build_formulari.py formulari (Formulari/*.md -> Formulari/*.pdf)
     ├── verifica_orale.py  controllo di formato delle tracce d'orale
     ├── esami/<corso>/     sorgenti (e figure) del materiale d'esame

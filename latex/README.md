@@ -14,7 +14,7 @@ Nulla viene scritto dentro `../obsidian/`. Il materiale d'esame di ogni corso ha
 
 | Corso | Che cosa | README |
 |---|---|---|
-| `econometria` | soluzioni svolte dei temi d'esame, con figure | [`esami/econometria/README.md`](esami/econometria/README.md) |
+| `econometria` | per ogni appello il testo vuoto e la soluzione svolta, con figure | [`esami/econometria/README.md`](esami/econometria/README.md) |
 | `legislazione-bancaria-1` | tracce per la prova orale, punti 1-7 | [`esami/legislazione-bancaria-1/README.md`](esami/legislazione-bancaria-1/README.md) |
 | `legislazione-bancaria-2` | tracce per la prova orale, punti 8-11 | [`esami/legislazione-bancaria-2/README.md`](esami/legislazione-bancaria-2/README.md) |
 | `test-ingresso` | 647 domande a risposta multipla del test EMR20, domande e soluzioni (solo PDF: i sorgenti non sono nell'export) | [`esami/test-ingresso/README.md`](esami/test-ingresso/README.md) |
